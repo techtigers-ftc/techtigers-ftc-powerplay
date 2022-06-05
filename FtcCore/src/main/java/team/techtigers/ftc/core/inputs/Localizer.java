@@ -25,15 +25,12 @@ public class Localizer implements IInput {
     }
 
     /**
-     * Used to update the state object with new values
+     * Calculates the net movement since last call based on encoder movements
      *
-     * @param state
+     * @param state The object that holds the current state
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        /**
-         * calculates the net movement since last call based on encoder movements
-         */
 
         //gets delta ticks
         double dn1 = state.getValue("delta_left_ticks");
