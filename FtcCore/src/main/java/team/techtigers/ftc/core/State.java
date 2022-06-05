@@ -1,6 +1,9 @@
 package team.techtigers.ftc.core;
 
 import java.util.HashMap;
+import org.tinylog.Logger;
+import org.tinylog.TaggedLogger;
+
 
 /**
  * Singleton class that stores inputs, which are accessible from any area of the code
@@ -9,6 +12,7 @@ public class State {
     String[] keys;
     double[] values;
     HashMap<String, Double> state;
+    TaggedLogger logger;
 
 
     /**
