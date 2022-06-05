@@ -19,7 +19,7 @@ public class LocalizerTest {
     private static Stream<Arguments> providesParametersForLocalization() {
 
         return Stream.of(
-                Arguments.of("Test Innit", 0,0,0,0,0,0),
+                Arguments.of("Test (Tommy) Innit", 0,0,0,0,0,0),
                 Arguments.of("Test 1 rotation in Y", 0,0,8192,0,Math.PI*6,0),
                 Arguments.of("Test 1 rotation in X", 8192,8192,0,Math.PI*6,0,0),
                 Arguments.of("Test 1 rotation turn left", 8192,-8192,0,0,0,-37.699),
