@@ -22,7 +22,6 @@ public class State {
         // Initializes the Hashmap for where all inputs are stored
         state = new HashMap<>();
         logger = Logger.tag("state");
-        logger.info("Emotional Damage");
     }
 
     /**
