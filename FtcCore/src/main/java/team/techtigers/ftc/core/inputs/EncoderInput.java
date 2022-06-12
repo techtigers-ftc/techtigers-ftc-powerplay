@@ -16,8 +16,8 @@ public class EncoderInput implements IInput {
 
     /**
      * Initializes the last position and sets class variables
-     * @param name name of the encoder
-     * @param encoder encoder object
+     * @param name Name of the encoder
+     * @param encoder Encoder object
      */
     public EncoderInput(String name, DcMotor encoder) {
         this.encoder = encoder;
