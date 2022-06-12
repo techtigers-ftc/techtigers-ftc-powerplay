@@ -10,16 +10,21 @@ public class InputBuilder {
 
     }
 
+    /**
+     * construct a tree-like structure for all IInputs
+     * @return the root node, which is an IInput
+     */
     public IInput createInputs() {
         HardwareManager hwManager = HardwareManager.getInstance();
+
         IInput X1Encoder = new EncoderInput("x1", hwManager.getX1Encoder());
         IInput X2Encoder = new EncoderInput("x2", hwManager.getX2Encoder());
-        IInput YEncoder = new EncoderInput("y", hwManager.getX2Encoder());
-        IInput XPosition = new Localizer();
-        IInput YPosition = new Localizer();
-        IInput Theta = new Localizer();
+        IInput YEncoder = new EncoderInput("y", hwManager.getYEncoder());
+        IInput Localizer = new Localizer();
+
         IInput level1 = new InputSet(new IInput[]{X1Encoder, X2Encoder, YEncoder});
-        IInput level2 = new InputSet(new IInput[]{XPosition, YPosition, Theta});
+        IInput level2 = new InputSet(new IInput[]{Localizer});
+
         IInput root = new InputSet(new IInput[]{level1, level2});
         return root;
     }
