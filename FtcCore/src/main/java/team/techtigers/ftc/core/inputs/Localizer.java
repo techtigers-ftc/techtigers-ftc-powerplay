@@ -4,21 +4,22 @@ import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
+/**
+ * Finds the total movement for the robot in a small frame of time based on encoder movement
+ */
 public class Localizer implements IInput {
-    /**
-     * Finds the total movement for the robot in a small frame of time based on encoder movement
-     */
     private final double L  = 1; // Dist between left and right encoder
     private final double B = 1; // Dist between midpoint of encoder left and right and the back encoder
     private final double R = 3; // Wheel radius
     private final double N = 8192; // Encoder ticks per revolution, REV through bore encoder
     private final double cmPerTick = 2 * Math.PI * R / N;
 
+    /**
+     * Initializes values so that we dont get nulls
+     */
     @Override
     public void init(State state) {
-        /**
-         * Initializes values
-         */
+
         state.setValue("RobotX",0);
         state.setValue("RobotY",0);
         state.setValue("RobotHeading",0);
