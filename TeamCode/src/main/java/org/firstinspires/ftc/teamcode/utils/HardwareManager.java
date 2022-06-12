@@ -5,6 +5,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
+/**
+ * This class stores instances of all the hardware on the robot
+ */
 public class HardwareManager {
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {}
 
@@ -13,7 +16,13 @@ public class HardwareManager {
     private DcMotor leftBack;
     private DcMotor rightBack;
 
-    // initialize hardware map
+    private static HardwareManager instance;
+
+    /**
+     * Initialize hardware map
+     * @param hardwareMap
+     * @param telemetry
+     */
     public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
         DcMotor leftFront = hardwareMap.get(DcMotor.class, "left_front");
         DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
@@ -21,14 +30,20 @@ public class HardwareManager {
         DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
     }
 
-    // get new instance of HardwareManager
+    /**
+     * Get instance of HardwareManager
+     * @return Instance of HardwareManager
+     */
     public static HardwareManager getInstance(){
-        return new HardwareManager(null, null);
+        if (instance == null){
+            throw new IllegalStateException("Hardware Manager has not been initialized");
+        }
+        return instance;
     }
 
     /**
      * The following functions get their respective encoders: X1, X2, and Y.
-     * @return DcMotor
+     * @return A reference to a DcMotor
      */
     public DcMotor getX1Encoder() {
         return leftFront;

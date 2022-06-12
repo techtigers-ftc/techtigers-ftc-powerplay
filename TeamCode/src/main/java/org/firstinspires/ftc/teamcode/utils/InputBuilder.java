@@ -6,12 +6,10 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 
 public class InputBuilder {
-    public InputBuilder() {
-
-    }
+    public InputBuilder() {}
 
     /**
-     * construct a tree-like structure for all IInputs
+     * Construct a tree-like structure for all IInputs
      * @return the root node, which is an IInput
      */
     public IInput createInputs() {
