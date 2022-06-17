@@ -69,7 +69,7 @@ public class HardwareManager {
         return leftBack;
     }
 
-    public DcMotor getYRightBack() {
+    public DcMotor getRightBack() {
         return rightBack;
     }
 }
