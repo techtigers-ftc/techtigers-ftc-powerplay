@@ -1,9 +1,19 @@
 package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+
+import team.techtigers.ftc.core.State;
+
+
+/**
+ * Is a manager for all of our physical devices that we connect to the robot
+ */
 
 /**
  * This class stores instances of all the hardware on the robot
@@ -13,7 +23,6 @@ public class HardwareManager {
     private DcMotor rightFront;
     private DcMotor leftBack;
     private DcMotor rightBack;
-
     private static HardwareManager instance;
 
     /**
@@ -81,4 +90,3 @@ public class HardwareManager {
     public DcMotor getRightBack() {
         return rightBack;
     }
-}
