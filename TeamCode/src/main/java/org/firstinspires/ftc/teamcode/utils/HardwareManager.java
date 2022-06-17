@@ -9,8 +9,6 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
  * This class stores instances of all the hardware on the robot
  */
 public class HardwareManager {
-    private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {}
-
     private DcMotor leftFront;
     private DcMotor rightFront;
     private DcMotor leftBack;
@@ -19,15 +17,26 @@ public class HardwareManager {
     private static HardwareManager instance;
 
     /**
-     * Initialize hardware map
-     * @param hardwareMap
-     * @param telemetry
+     * Initialize motors in HardwareManager
+     * @param hardwareMap The map to the hardware on the robot
+     * @param telemetry The Telemetry object from the OpMode
      */
-    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
+    private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {
         DcMotor leftFront = hardwareMap.get(DcMotor.class, "left_front");
         DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
         DcMotor leftBack = hardwareMap.get(DcMotor.class, "left_back");
         DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
+    }
+
+    /**
+     * Initialize hardware manager object
+     * @param hardwareMap The map to the hardware on the robot
+     * @param telemetry The Telemetry object from the OpMode
+     */
+    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
+        if (instance != null){
+            instance = new HardwareManager(hardwareMap, telemetry);
+        }
     }
 
     /**
