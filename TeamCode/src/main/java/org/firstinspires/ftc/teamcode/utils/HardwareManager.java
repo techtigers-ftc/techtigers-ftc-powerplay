@@ -27,8 +27,9 @@ public class HardwareManager {
 
     /**
      * Initialize motors in HardwareManager
+     *
      * @param hardwareMap The map to the hardware on the robot
-     * @param telemetry The Telemetry object from the OpMode
+     * @param telemetry   The Telemetry object from the OpMode
      */
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {
         DcMotor leftFront = hardwareMap.get(DcMotor.class, "left_front");
@@ -39,21 +40,23 @@ public class HardwareManager {
 
     /**
      * Initialize hardware manager object
+     *
      * @param hardwareMap The map to the hardware on the robot
-     * @param telemetry The Telemetry object from the OpMode
+     * @param telemetry   The Telemetry object from the OpMode
      */
-    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
-        if (instance != null){
+    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry) {
+        if (instance != null) {
             instance = new HardwareManager(hardwareMap, telemetry);
         }
     }
 
     /**
      * Get instance of HardwareManager
+     *
      * @return Instance of HardwareManager
      */
-    public static HardwareManager getInstance(){
-        if (instance == null){
+    public static HardwareManager getInstance() {
+        if (instance == null) {
             throw new IllegalStateException("Hardware Manager has not been initialized");
         }
         return instance;
@@ -61,6 +64,7 @@ public class HardwareManager {
 
     /**
      * The following functions get their respective encoders: X1, X2, and Y.
+     *
      * @return A reference to a DcMotor
      */
     public DcMotor getX1Encoder() {
@@ -90,3 +94,4 @@ public class HardwareManager {
     public DcMotor getRightBack() {
         return rightBack;
     }
+}
