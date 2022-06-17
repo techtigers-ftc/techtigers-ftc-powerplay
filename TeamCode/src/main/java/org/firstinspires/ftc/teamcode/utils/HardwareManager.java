@@ -15,99 +15,64 @@ import team.techtigers.ftc.core.State;
  * Is a manager for all of our physical devices that we connect to the robot
  */
 
+/**
+ * This class stores instances of all the hardware on the robot
+ */
 public class HardwareManager {
     private DcMotor leftFront;
     private DcMotor rightFront;
     private DcMotor leftBack;
     private DcMotor rightBack;
-    private DcMotor spinnerMotor;
-    private DcMotor intakeMotor;
-
-    private Servo leftArm;
-    private Servo rightArm;
-    private Servo cage;
-    private Servo intake;
-    private Telemetry telemetry;
-    private WebcamName cameraName;
-    private DistanceSensor color;
-    private State state;
-
-    private DcMotor rightEncoder;
-    private DcMotor leftEncoder;
-    private DcMotor backEncoder;
-
     private static HardwareManager instance;
 
-    public HardwareManager() {
+    /**
+     * Initialize motors in HardwareManager
+     * @param hardwareMap The map to the hardware on the robot
+     * @param telemetry The Telemetry object from the OpMode
+     */
+    private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {
+        DcMotor leftFront = hardwareMap.get(DcMotor.class, "left_front");
+        DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
+        DcMotor leftBack = hardwareMap.get(DcMotor.class, "left_back");
+        DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
     }
 
     /**
-     * Initializes hardware
-     *
-     * @param hardwareMap The Hardware map to the robot's ports
-     * @param telemetry   The telemetry for debugging
+     * Initialize hardware manager object
+     * @param hardwareMap The map to the hardware on the robot
+     * @param telemetry The Telemetry object from the OpMode
      */
-
-    private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {
-        this.leftFront = hardwareMap.get(DcMotor.class, "left_front");
-        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        this.leftBack = hardwareMap.get(DcMotor.class, "left_back");
-        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        this.rightFront = hardwareMap.get(DcMotor.class, "right_front");
-        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        this.rightBack = hardwareMap.get(DcMotor.class, "right_back");
-        rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-
-        this.spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
-        this.intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
-
-        this.leftArm = hardwareMap.get(Servo.class, "left_arm");
-        this.rightArm = hardwareMap.get(Servo.class, "right_arm");
-        this.cage = hardwareMap.get(Servo.class, "cage");
-        this.intake = hardwareMap.get(Servo.class, "intake_servo");
-
-        this.color = hardwareMap.get(DistanceSensor.class, "color");
-
-        this.leftEncoder = hardwareMap.get(DcMotor.class, "left_encoder");
-        this.rightEncoder = hardwareMap.get(DcMotor.class, "right_encoder");
-        this.backEncoder = hardwareMap.get(DcMotor.class, "back_encoder");
-
-
-        this.telemetry = telemetry;
-
-        this.leftFront.setDirection(DcMotor.Direction.REVERSE);
-        this.leftBack.setDirection(DcMotor.Direction.REVERSE);
-        this.rightFront.setDirection(DcMotor.Direction.FORWARD);
-        this.rightBack.setDirection(DcMotor.Direction.FORWARD);
-
-
-        this.leftArm.setDirection(Servo.Direction.FORWARD);
-        this.rightArm.setDirection(Servo.Direction.REVERSE);
-
-        this.cage.setDirection(Servo.Direction.REVERSE);
-
-        this.intake.setDirection(Servo.Direction.REVERSE);
-
-        this.cameraName = hardwareMap.get(WebcamName.class, "cam");
-
-        this.state = new State();
+    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
+        if (instance != null){
+            instance = new HardwareManager(hardwareMap, telemetry);
+        }
     }
 
-    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry) {
-//        if (instance == null) {
-        instance = new HardwareManager(hardwareMap, telemetry);
-//        }
-    }
-
-    public static HardwareManager getInstance() {
-        if (instance == null) {
+    /**
+     * Get instance of HardwareManager
+     * @return Instance of HardwareManager
+     */
+    public static HardwareManager getInstance(){
+        if (instance == null){
             throw new IllegalStateException("Hardware Manager has not been initialized");
         }
         return instance;
+    }
+
+    /**
+     * The following functions get their respective encoders: X1, X2, and Y.
+     * @return A reference to a DcMotor
+     */
+    public DcMotor getX1Encoder() {
+        return leftFront;
+    }
+
+    public DcMotor getX2Encoder() {
+        return rightFront;
+    }
+
+    public DcMotor getYEncoder() {
+        return rightBack;
     }
 
     public DcMotor getLeftFront() {
@@ -125,53 +90,3 @@ public class HardwareManager {
     public DcMotor getRightBack() {
         return rightBack;
     }
-
-    public DcMotor getSpinnerMotor() {
-        return spinnerMotor;
-    }
-
-    public DcMotor getIntakeMotor() {
-        return intakeMotor;
-    }
-
-    public Servo getLeftArm() {
-        return leftArm;
-    }
-
-    public Servo getRightArm() {
-        return rightArm;
-    }
-
-    public Servo getCage() {
-        return cage;
-    }
-
-    public Servo getIntake() {
-        return intake;
-    }
-
-    public Telemetry getTelemetry() {
-        return telemetry;
-    }
-
-    public WebcamName getWebcamName() {
-        return cameraName;
-    }
-
-
-    public State getState() {
-        return state;
-    }
-
-    public DcMotor getRightEncoder() {
-        return rightEncoder;
-    }
-
-    public DcMotor getLeftEncoder() {
-        return leftEncoder;
-    }
-
-    public DcMotor getBackEncoder() {
-        return backEncoder;
-    }
-}

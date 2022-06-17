@@ -9,11 +9,9 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
 import team.techtigers.ftc.core.IInput;
-import team.techtigers.ftc.core.InputSet;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.inputs.EncoderInput;
-import team.techtigers.ftc.core.inputs.Localizer;
+
 
 
 @TeleOp(name="SANDBOX", group="SANDBOX")
@@ -21,7 +19,10 @@ public class Sandbox extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         InputBuilder builder = new InputBuilder();
-        builder.createInputs();
+
+        IInput root = builder.createInputs();
+        State state = new State();
+
         ElapsedTime time = new ElapsedTime();
 
         DcMotor leftBack = hardwareMap.get(DcMotor.class, "0");
@@ -65,13 +66,12 @@ public class Sandbox extends LinearOpMode {
 
         while(opModeIsActive()){
             try {
-                inputSet.update(state);
-                telemetry.addData("X", state.getValue("RobotX"));
-                telemetry.addData("Y", state.getValue("RobotY"));
-                telemetry.addData("Heading", state.getValue("RobotHeading"));
+                root.update(state);
             } catch (StatePropertyNotFoundException e) {
                 e.printStackTrace();
             }
+            telemetry.addData("Time Elapsed: ", time.milliseconds());
+
             telemetry.update();
         }
     }
