@@ -14,6 +14,8 @@ import fi.iki.elonen.NanoHTTPD;
 // import org.nanohttpd.NanoHTTPD;
 
 public class HttpdTest extends NanoHTTPD {
+    // TODO: Delete this file
+
     private String[] logMessages;
 
     public HttpdTest() throws IOException {
@@ -22,18 +24,18 @@ public class HttpdTest extends NanoHTTPD {
         System.out.println("\nRunning! Point your browsers to http://localhost:8080/ \n");
 
         this.logMessages = new String[]{
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
-                createMessage().toString(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage(),
+                createMessage()
         };
     }
 
@@ -73,7 +75,7 @@ public class HttpdTest extends NanoHTTPD {
             msg += message + ",";
 
         }
-        msg += createMessage().toString();
+        msg += createMessage();
         msg += "]}";
         Response resp = newFixedLengthResponse(msg);
         resp.addHeader("content-type", "application/json");
