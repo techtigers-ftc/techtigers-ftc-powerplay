@@ -9,9 +9,11 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
 import team.techtigers.ftc.core.IInput;
+import team.techtigers.ftc.core.InputSet;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
-
+import team.techtigers.ftc.core.inputs.EncoderInput;
+import team.techtigers.ftc.core.inputs.Localizer;
 
 
 @TeleOp(name="SANDBOX", group="SANDBOX")
@@ -53,9 +55,6 @@ public class Sandbox extends LinearOpMode {
                 backEncoderInput,
                 localizer
         });
-
-        State state = new State();
-
         inputSet.init(state);
 
 
