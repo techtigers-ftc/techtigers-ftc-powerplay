@@ -4,8 +4,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -13,88 +15,102 @@ import team.techtigers.ftc.core.logging.LogBuffer;
 
 public class LogBufferTest {
 
-    @Test
-    @DisplayName("Test read function on an empty array")
-    public void testReadEmpty() {
-        LogBuffer logBuffer = new LogBuffer();
-        List<String> output = new ArrayList<>();
+    private String[] populateArray(int count) {
+        String[] list = new String[count];
+        for(int index=0; index<count; index++) {
+            list[index] = "message-" + index;
+        }
+        return list;
+    }
 
-        assertEquals(output, logBuffer.read());
+    private void populateBuffer(LogBuffer buffer, String[] messages) {
+        for(String message: messages) {
+            buffer.append(message);
+        }
     }
 
     @Test
-    @DisplayName("Test append function")
+    @DisplayName("Add null message")
+    public void testNullMessage() {
+        LogBuffer buffer = new LogBuffer();
+
+        assertThrows(NullPointerException.class, () -> {
+            buffer.append(null);
+        });
+    }
+
+    @Test
+    @DisplayName("Add non null message")
     public void testAppend() {
-        // Test append with multiple lines
-        LogBuffer logBuffer = new LogBuffer();
-        List<String> output = new ArrayList<>();
+        LogBuffer buffer = new LogBuffer(5);
+        ArrayList<String> expected = new ArrayList<>();
 
-        logBuffer.append("hello");
-        output.add("hello");
-
-        assertEquals(output, logBuffer.read());
+        for (String message : populateArray(10)) {
+            buffer.append(message);
+            expected.add(message);
+            assertArrayEquals(expected.toArray(), buffer.read(0));
+        }
     }
 
     @Test
-    @DisplayName("Test read with only start index")
+    @DisplayName("Read from an empty buffer")
+    public void testReadEmpty() {
+        LogBuffer buffer = new LogBuffer();
+        assertEquals(0, buffer.read(0).length);
+    }
+
+    @Test
+    @DisplayName("Read from start index to end")
     public void testReadStartIndex(){
-        LogBuffer logBuffer = new LogBuffer();
-        List<String> output = new ArrayList<>();
+        int length = 10;
+        int startIndex = 2;
+        LogBuffer buffer = new LogBuffer(100);
 
-        assertEquals(output, logBuffer.read());
+        assertEquals(0, buffer.read(0).length);
 
-        logBuffer.append("hello");
-        logBuffer.append("foo");
-        logBuffer.append("bar");
-        logBuffer.append("hi");
-        logBuffer.append("poo");
+        String[] messages = populateArray(length);
+        populateBuffer(buffer, messages);
 
-        output.add("bar");
-        output.add("hi");
-        output.add("poo");
-
-        assertEquals(output, logBuffer.read(2));
+        String[] expected = Arrays.copyOfRange(messages, startIndex, length);
+        assertArrayEquals(expected, buffer.read(startIndex));
     }
 
     @Test
-    @DisplayName("Test read with start and end index")
-    public void testReadStartAndEndIndex(){
-        LogBuffer logBuffer = new LogBuffer();
-        List<String> output = new ArrayList<>();
+    @DisplayName("Read using start index and count")
+    public void testReadStartAndCount(){
+        int length = 10;
+        int startIndex = 2;
+        int count = 4;
+        LogBuffer buffer = new LogBuffer(100);
 
-        assertEquals(output, logBuffer.read());
+        assertEquals(0, buffer.read(0).length);
 
-        logBuffer.append("hello"); //0
-        logBuffer.append("foo"); //1
-        logBuffer.append("bar"); //2
-        logBuffer.append("hi"); //3
-        logBuffer.append("poo"); //4
-        logBuffer.append("oop"); //5
-        logBuffer.append("wasd"); //6
+        String[] messages = populateArray(length);
+        populateBuffer(buffer, messages);
 
-        output.add("bar");
-        output.add("hi");
-        output.add("poo");
-        output.add("oop");
-
-        assertEquals(output, logBuffer.read(2, 6)); // 2-6 (Not including 6)
+        String[] expected = Arrays.copyOfRange(messages, startIndex, startIndex + count);
+        assertArrayEquals(expected, buffer.read(startIndex, count));
     }
 
     @Test
-    @DisplayName("Test buffer loop")
+    @DisplayName("Read wraparound values")
     public void testBufferLoop(){
-        LogBuffer logBuffer = new LogBuffer(3);
-        List<String> output = new ArrayList<>();
+        int length = 5;
+        int startIndex = 0;
+        int count = 3;
+        LogBuffer buffer = new LogBuffer(3);
 
-        logBuffer.append("foo"); // 1
-        logBuffer.append("bar"); // 2
-        logBuffer.append("ink"); // 3
-        logBuffer.append("set"); // 4 (but overwrites 1)
+        assertEquals(0, buffer.read(0).length);
 
-        output.add("set");
-        output.add("bar");
-        output.add("ink");
+        String[] messages = populateArray(length);
+        populateBuffer(buffer, messages);
 
-        assertEquals(output, logBuffer.read(0)); // 4, 2, 3
+        String[] expected = new String[]{ messages[3], messages[4], messages[2]};
+        for(String message: buffer.read(startIndex, count)) {
+            System.out.println(message);
+        }
+//        System.out.println(expected);
+//        System.out.println(buffer.read(startIndex, count));
+        //assertArrayEquals(expected, buffer.read(startIndex, count));
     }
 }
