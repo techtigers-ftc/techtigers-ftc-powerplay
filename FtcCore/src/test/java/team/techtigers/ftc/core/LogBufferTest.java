@@ -2,10 +2,11 @@ package team.techtigers.ftc.core;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -13,18 +14,79 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import team.techtigers.ftc.core.logging.LogBuffer;
 
-public class LogBufferTest {
+class LogBufferReadInputs {
+    public int bufferSize;
+    public String[] logRecords;
+    public int readIndex;
+    public int count;
 
-    private String[] populateArray(int count) {
+    public LogBufferReadInputs(int bufferSize, String[] logRecords, int readIndex, int count) {
+        this.bufferSize = bufferSize;
+        this.logRecords = logRecords;
+        this.readIndex = readIndex;
+        this.count = count;
+    }
+
+    public LogBufferReadInputs(int bufferSize, String[] logRecords, int readIndex) {
+        this(bufferSize, logRecords, readIndex, -1);
+    }
+
+    public LogBufferReadInputs(int bufferSize, String[] logRecords) {
+        this(bufferSize, logRecords, -1, -1);
+    }
+}
+
+public class LogBufferTest {
+    private static Stream<Arguments> provideParametersForStartAndCount() {
+
+        return Stream.of(
+                Arguments.of("No records - read(0, 0)", new LogBufferReadInputs(10, new String[0], 0, 0), new String[0]),
+                Arguments.of("No records - read(0, 5)", new LogBufferReadInputs(10, new String[0], 0, 5), new String[0]),
+                Arguments.of("5 records - read(0, 5)", new LogBufferReadInputs(10, createStringArray(5), 0, 5), createStringArray(5)),
+                Arguments.of("5 records - read(0, 10)", new LogBufferReadInputs(10, createStringArray(5), 0, 10), createStringArray(5)),
+                Arguments.of("15 records - read(0, 10)", new LogBufferReadInputs(10, createStringArray(15), 0, 10), createStringArray(5, 10)),
+                Arguments.of("15 records - read(0, 2)", new LogBufferReadInputs(10, createStringArray(15), 0, 2), createStringArray(2, 10)),
+                Arguments.of("15 records - read(8, 4)", new LogBufferReadInputs(10, createStringArray(15), 8, 4), createStringArray(4, 8)),
+                Arguments.of("15 records - read(8, 4)", new LogBufferReadInputs(10, createStringArray(15), 8, 4), createStringArray(4, 8))
+                );
+    }
+
+    private static Stream<Arguments> provideParametersForStart() {
+
+        return Stream.of(
+                Arguments.of("No records - read(0)", new LogBufferReadInputs(10, new String[0], 0), new String[0]),
+                Arguments.of("5 records - read(0)", new LogBufferReadInputs(10, createStringArray(5), 0), createStringArray(5)),
+                Arguments.of("5 records - read(2)", new LogBufferReadInputs(10, createStringArray(5), 2), createStringArray(3, 2)),
+                Arguments.of("15 records - read(0)", new LogBufferReadInputs(10, createStringArray(15), 0), createStringArray(5, 10)),
+                Arguments.of("15 records - read(5)", new LogBufferReadInputs(10, createStringArray(15), 5), createStringArray(10, 5)),
+                Arguments.of("15 records - read(8)", new LogBufferReadInputs(10, createStringArray(15), 8), createStringArray(7, 8)),
+                Arguments.of("5 records - read(2)", new LogBufferReadInputs(10, createStringArray(5), 2), createStringArray(3, 2))
+        );
+    }
+
+    private static Stream<Arguments> provideParametersForNoArgs() {
+
+        return Stream.of(
+                Arguments.of("No records", new LogBufferReadInputs(10, new String[0]), new String[0]),
+                Arguments.of("10 records", new LogBufferReadInputs(10, createStringArray(10)), createStringArray(10))
+        );
+    }
+
+
+    private static String[] createStringArray(int count) {
+        return createStringArray(count, 0);
+    }
+
+    private static String[] createStringArray(int count, int startIndex) {
         String[] list = new String[count];
-        for(int index=0; index<count; index++) {
-            list[index] = "message-" + index;
+        for (int index = 0; index < count; index++) {
+            list[index] = "message-" + (startIndex + index);
         }
         return list;
     }
 
     private void populateBuffer(LogBuffer buffer, String[] messages) {
-        for(String message: messages) {
+        for (String message : messages) {
             buffer.append(message);
         }
     }
@@ -42,14 +104,9 @@ public class LogBufferTest {
     @Test
     @DisplayName("Add non null message")
     public void testAppend() {
-        LogBuffer buffer = new LogBuffer(5);
-        ArrayList<String> expected = new ArrayList<>();
-
-        for (String message : populateArray(10)) {
-            buffer.append(message);
-            expected.add(message);
-            assertArrayEquals(expected.toArray(), buffer.read(0));
-        }
+        LogBuffer buffer = new LogBuffer(100);
+        buffer.append("test-123");
+        assertArrayEquals(new String[]{"test-123"}, buffer.read(0));
     }
 
     @Test
@@ -61,56 +118,46 @@ public class LogBufferTest {
 
     @Test
     @DisplayName("Read from start index to end")
-    public void testReadStartIndex(){
+    public void testReadStartIndex() {
         int length = 10;
         int startIndex = 2;
         LogBuffer buffer = new LogBuffer(100);
 
         assertEquals(0, buffer.read(0).length);
 
-        String[] messages = populateArray(length);
+        String[] messages = createStringArray(length);
         populateBuffer(buffer, messages);
 
-        String[] expected = Arrays.copyOfRange(messages, startIndex, length);
+        String[] expected = new String[length - startIndex];
+        for (int i = 0; i < expected.length; i++) {
+            expected[i] = messages[(startIndex + i) % length];
+        }
         assertArrayEquals(expected, buffer.read(startIndex));
     }
 
-    @Test
+    @ParameterizedTest(name = "[{index}] {0}")
+    @MethodSource("provideParametersForStartAndCount")
     @DisplayName("Read using start index and count")
-    public void testReadStartAndCount(){
-        int length = 10;
-        int startIndex = 2;
-        int count = 4;
-        LogBuffer buffer = new LogBuffer(100);
+    public void testReadStartAndCount(String title, LogBufferReadInputs inputs, String[] expected) {
+        LogBuffer buffer = new LogBuffer(inputs.bufferSize);
 
         assertEquals(0, buffer.read(0).length);
 
-        String[] messages = populateArray(length);
-        populateBuffer(buffer, messages);
+        populateBuffer(buffer, inputs.logRecords);
 
-        String[] expected = Arrays.copyOfRange(messages, startIndex, startIndex + count);
-        assertArrayEquals(expected, buffer.read(startIndex, count));
+        assertArrayEquals(expected, buffer.read(inputs.readIndex, inputs.count));
     }
 
-    @Test
-    @DisplayName("Read wraparound values")
-    public void testBufferLoop(){
-        int length = 5;
-        int startIndex = 0;
-        int count = 3;
-        LogBuffer buffer = new LogBuffer(3);
+    @ParameterizedTest(name = "[{index}] {0}")
+    @MethodSource("provideParametersForNoArgs")
+    @DisplayName("Read using start index and count")
+    public void testReadNoArgs(String title, LogBufferReadInputs inputs, String[] expected) {
+        LogBuffer buffer = new LogBuffer(inputs.bufferSize);
 
         assertEquals(0, buffer.read(0).length);
 
-        String[] messages = populateArray(length);
-        populateBuffer(buffer, messages);
+        populateBuffer(buffer, inputs.logRecords);
 
-        String[] expected = new String[]{ messages[3], messages[4], messages[2]};
-        for(String message: buffer.read(startIndex, count)) {
-            System.out.println(message);
-        }
-//        System.out.println(expected);
-//        System.out.println(buffer.read(startIndex, count));
-        //assertArrayEquals(expected, buffer.read(startIndex, count));
+        assertArrayEquals(expected, buffer.read());
     }
 }

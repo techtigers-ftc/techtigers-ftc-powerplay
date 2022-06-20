@@ -8,7 +8,7 @@ import static java.lang.Math.min;
 public class LogBuffer {
     private String[] logs;
 
-    private int endIndex;
+    private int totalItemCount;
     private int startIndex;
 
     private int bufferSize;
@@ -29,7 +29,7 @@ public class LogBuffer {
     public LogBuffer(int bufferSize){
         logs = new String[bufferSize];
         startIndex = 0;
-        endIndex = 0;
+        totalItemCount = 0;
 
         this.bufferSize = bufferSize;
     }
@@ -54,12 +54,12 @@ public class LogBuffer {
             throw new NullPointerException("Content for log is null");
         }
 
-        logs[endIndex] = content;
+        logs[(startIndex + totalItemCount) % bufferSize] = content;
 
-        endIndex = (endIndex + 1)%bufferSize;
-        if (endIndex == startIndex){
-            startIndex++;
+        if (totalItemCount == bufferSize){
+            startIndex = (startIndex + 1) % bufferSize;
         }
+        totalItemCount = min(totalItemCount + 1, bufferSize);
     }
 
     /**
@@ -69,37 +69,56 @@ public class LogBuffer {
      * @return The list of messages
      */
     public String[] read(int startIndex) {
-        int itemCount = getItemCount(startIndex, endIndex);
-        return this.read(startIndex, itemCount);
+        return this.read(startIndex, totalItemCount);
+    }
+
+    /**
+     * Reads all messages that are in the current buffer
+     *
+     * @return The list of messages
+     */
+    public String[] read() {
+        return this.read(startIndex, totalItemCount);
     }
 
     /**
      * Returns a specified number of logs from a given starting point
      *
-     * @param startIndex Index of the first log that is returned
-     * @param numberOfElements Number of log messages requested
+     * @param reqStartIndex Index of the first log that is returned
+     * @param reqCount Number of log messages requested
      * @return All logs from the start index to the end of the list
      */
-    public String[] read(int startIndex, int numberOfElements) {
+    public String[] read(int reqStartIndex, int reqCount) {
         // Checks if the start index is starting on a null value
-        int requestedItemCount = getItemCount(startIndex, this.endIndex);
-        int fullItemCount = getItemCount(this.startIndex, this.endIndex);
-
-        if (requestedItemCount > fullItemCount){
-            throw new IllegalArgumentException("Start index is out of range (arg 1)");
+        if (reqStartIndex < 0){
+            throw new IllegalArgumentException("Start index cannot be negative (param 1)");
         }
 
-        String[] output = new String[numberOfElements];
-
-        if (startIndex == this.endIndex){
-            return output;
+        if (reqCount < 0){
+            throw new IllegalArgumentException("Count cannot be negative (param 2)");
         }
 
-        int counter = 0;
+        // If there are not items in the buffer, return an empty array
+        if (totalItemCount == 0){
+            return new String[]{};
+        }
 
-        for (int index = 0; index < min(requestedItemCount, numberOfElements); index++){
-            output[index] = logs[(startIndex + counter) % bufferSize];
-            counter++;
+        // Validate reqStart Index
+        int moduloShift = bufferSize - this.startIndex;
+        int shiftedReqStartIndex = (reqStartIndex + moduloShift) % bufferSize;
+
+        if (shiftedReqStartIndex >= totalItemCount){
+            throw new IllegalArgumentException("Start index reading from a null value");
+        }
+
+        // Calculate correct reqCount
+        reqCount = min(totalItemCount - shiftedReqStartIndex, reqCount);
+
+        String[] output = new String[reqCount];
+
+        // Copy the items from buffer to output array
+        for (int index = 0; index < reqCount; index++){
+            output[index] = logs[(reqStartIndex + index) % bufferSize];
         }
 
         return output;
@@ -111,13 +130,5 @@ public class LogBuffer {
      */
     public int getStartIndex(){
         return startIndex;
-    }
-
-    /**
-     * Returns the ending index value
-     * @return The end index
-     */
-    public int getEndIndex(){
-        return endIndex;
     }
 }
