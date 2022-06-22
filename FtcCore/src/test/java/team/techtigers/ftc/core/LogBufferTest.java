@@ -6,6 +6,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.lang.reflect.Constructor;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -37,8 +38,8 @@ class LogBufferReadInputs {
 }
 
 public class LogBufferTest {
-    private static Stream<Arguments> provideParametersForStartAndCount() {
 
+    private static Stream<Arguments> provideParametersForStartAndCount() {
         return Stream.of(
                 Arguments.of("No records - read(0, 0)", new LogBufferReadInputs(10, new String[0], 0, 0), new String[0]),
                 Arguments.of("No records - read(0, 5)", new LogBufferReadInputs(10, new String[0], 0, 5), new String[0]),
@@ -48,11 +49,10 @@ public class LogBufferTest {
                 Arguments.of("15 records - read(0, 2)", new LogBufferReadInputs(10, createStringArray(15), 0, 2), createStringArray(2, 10)),
                 Arguments.of("15 records - read(8, 4)", new LogBufferReadInputs(10, createStringArray(15), 8, 4), createStringArray(4, 8)),
                 Arguments.of("15 records - read(8, 4)", new LogBufferReadInputs(10, createStringArray(15), 8, 4), createStringArray(4, 8))
-                );
+        );
     }
 
     private static Stream<Arguments> provideParametersForStart() {
-
         return Stream.of(
                 Arguments.of("No records - read(0)", new LogBufferReadInputs(10, new String[0], 0), new String[0]),
                 Arguments.of("5 records - read(0)", new LogBufferReadInputs(10, createStringArray(5), 0), createStringArray(5)),
@@ -65,13 +65,11 @@ public class LogBufferTest {
     }
 
     private static Stream<Arguments> provideParametersForNoArgs() {
-
         return Stream.of(
                 Arguments.of("No records", new LogBufferReadInputs(10, new String[0]), new String[0]),
                 Arguments.of("10 records", new LogBufferReadInputs(10, createStringArray(10)), createStringArray(10))
         );
     }
-
 
     private static String[] createStringArray(int count) {
         return createStringArray(count, 0);
@@ -91,20 +89,29 @@ public class LogBufferTest {
         }
     }
 
+    private static LogBuffer createInstance(int bufferSize) {
+        try {
+            Class[] args = new Class[]{int.class};
+            Constructor<LogBuffer> constructor = LogBuffer.class.getDeclaredConstructor(args);
+            constructor.setAccessible(true);
+            return constructor.newInstance((Object) bufferSize);
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to create LogBuffer using reflection");
+        }
+    }
+
     @Test
     @DisplayName("Add null message")
     public void testNullMessage() {
-        LogBuffer buffer = new LogBuffer();
+        LogBuffer buffer = createInstance(10);
 
-        assertThrows(NullPointerException.class, () -> {
-            buffer.append(null);
-        });
+        assertThrows(IllegalArgumentException.class, () -> buffer.append(null));
     }
 
     @Test
     @DisplayName("Add non null message")
     public void testAppend() {
-        LogBuffer buffer = new LogBuffer(100);
+        LogBuffer buffer = createInstance(100);
         buffer.append("test-123");
         assertArrayEquals(new String[]{"test-123"}, buffer.read(0));
     }
@@ -112,7 +119,7 @@ public class LogBufferTest {
     @Test
     @DisplayName("Read from an empty buffer")
     public void testReadEmpty() {
-        LogBuffer buffer = new LogBuffer();
+        LogBuffer buffer = createInstance(10);
         assertEquals(0, buffer.read(0).length);
     }
 
@@ -121,7 +128,7 @@ public class LogBufferTest {
     public void testReadStartIndex() {
         int length = 10;
         int startIndex = 2;
-        LogBuffer buffer = new LogBuffer(100);
+        LogBuffer buffer = createInstance(100);
 
         assertEquals(0, buffer.read(0).length);
 
@@ -135,11 +142,20 @@ public class LogBufferTest {
         assertArrayEquals(expected, buffer.read(startIndex));
     }
 
+    @Test
+    @DisplayName("Test Singleton")
+    public void testSingletonInstances() {
+        LogBuffer buffer1 = LogBuffer.getInstance();
+        LogBuffer buffer2 = LogBuffer.getInstance();
+
+        assertEquals(buffer1, buffer2);
+    }
+
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("provideParametersForStartAndCount")
     @DisplayName("Read using start index and count")
     public void testReadStartAndCount(String title, LogBufferReadInputs inputs, String[] expected) {
-        LogBuffer buffer = new LogBuffer(inputs.bufferSize);
+        LogBuffer buffer = createInstance(inputs.bufferSize);
 
         assertEquals(0, buffer.read(0).length);
 
@@ -152,7 +168,7 @@ public class LogBufferTest {
     @MethodSource("provideParametersForNoArgs")
     @DisplayName("Read using start index and count")
     public void testReadNoArgs(String title, LogBufferReadInputs inputs, String[] expected) {
-        LogBuffer buffer = new LogBuffer(inputs.bufferSize);
+        LogBuffer buffer = createInstance(inputs.bufferSize);
 
         assertEquals(0, buffer.read(0).length);
 

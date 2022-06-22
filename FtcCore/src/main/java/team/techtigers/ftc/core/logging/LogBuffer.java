@@ -12,21 +12,16 @@ public class LogBuffer {
     private int startIndex;
 
     private int bufferSize;
+    private static LogBuffer instance;
 
     private static final int DEFAULT_BUFFER_SIZE = 5000;
 
     /**
-     * Initializes the class with a default buffer size
-     */
-    public LogBuffer() {
-        this(DEFAULT_BUFFER_SIZE);
-    }
-
-    /**
      * Initializes logBuffer array and counters
+     *
      * @param bufferSize The size of the buffer
      */
-    public LogBuffer(int bufferSize){
+    private LogBuffer(int bufferSize) {
         logs = new String[bufferSize];
         startIndex = 0;
         totalItemCount = 0;
@@ -35,13 +30,15 @@ public class LogBuffer {
     }
 
     /**
-     * Returns the length from a start index to an end index in the buffer
-     * @param startIndex The requested starting index (inclusive)
-     * @param endIndex The requested ending index (exclusive)
-     * @return The length from start to end
+     * Returns a singleton instance of the LogBuffer.
+     *
+     * @return The LogBuffer instance.
      */
-    private int getItemCount(int startIndex, int endIndex){
-        return (endIndex - startIndex + logs.length) % logs.length;
+    public static LogBuffer getInstance() {
+        if (instance == null) {
+            instance = new LogBuffer(DEFAULT_BUFFER_SIZE);
+        }
+        return instance;
     }
 
     /**
@@ -51,12 +48,12 @@ public class LogBuffer {
      */
     public void append(String content) {
         if (content == null) {
-            throw new NullPointerException("Content for log is null");
+            throw new IllegalArgumentException("Content for log is null");
         }
 
         logs[(startIndex + totalItemCount) % bufferSize] = content;
 
-        if (totalItemCount == bufferSize){
+        if (totalItemCount == bufferSize) {
             startIndex = (startIndex + 1) % bufferSize;
         }
         totalItemCount = min(totalItemCount + 1, bufferSize);
@@ -85,21 +82,21 @@ public class LogBuffer {
      * Returns a specified number of logs from a given starting point
      *
      * @param reqStartIndex Index of the first log that is returned
-     * @param reqCount Number of log messages requested
+     * @param reqCount      Number of log messages requested
      * @return All logs from the start index to the end of the list
      */
     public String[] read(int reqStartIndex, int reqCount) {
         // Checks if the start index is starting on a null value
-        if (reqStartIndex < 0){
+        if (reqStartIndex < 0) {
             throw new IllegalArgumentException("Start index cannot be negative (param 1)");
         }
 
-        if (reqCount < 0){
+        if (reqCount < 0) {
             throw new IllegalArgumentException("Count cannot be negative (param 2)");
         }
 
         // If there are not items in the buffer, return an empty array
-        if (totalItemCount == 0){
+        if (totalItemCount == 0) {
             return new String[]{};
         }
 
@@ -107,7 +104,7 @@ public class LogBuffer {
         int moduloShift = bufferSize - this.startIndex;
         int shiftedReqStartIndex = (reqStartIndex + moduloShift) % bufferSize;
 
-        if (shiftedReqStartIndex >= totalItemCount){
+        if (shiftedReqStartIndex >= totalItemCount) {
             throw new IllegalArgumentException("Start index reading from a null value");
         }
 
@@ -117,7 +114,7 @@ public class LogBuffer {
         String[] output = new String[reqCount];
 
         // Copy the items from buffer to output array
-        for (int index = 0; index < reqCount; index++){
+        for (int index = 0; index < reqCount; index++) {
             output[index] = logs[(reqStartIndex + index) % bufferSize];
         }
 
@@ -126,9 +123,10 @@ public class LogBuffer {
 
     /**
      * Returns the starting index value
+     *
      * @return The start index
      */
-    public int getStartIndex(){
+    public int getStartIndex() {
         return startIndex;
     }
 }
