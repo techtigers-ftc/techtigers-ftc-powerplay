@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
@@ -24,12 +25,13 @@ import org.tinylog.Logger;
 @TeleOp(name="Logger", group="Logger")
 public class LoggerOpMode extends LinearOpMode {
     @Override
-    public void runOpMode() throws InterruptedException {
-        InputBuilder builder = new InputBuilder();
+    public void runOpMode() {
+        HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
+//        InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
 
-        IInput root = builder.createInputs();
+//        IInput root = builder.createInputs();
         State state = new State();
 
         ElapsedTime time = new ElapsedTime();
@@ -38,7 +40,7 @@ public class LoggerOpMode extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
-        root.init(state);
+//        root.init(state);
         try {
             server.start();
         } catch (IOException e) {
@@ -46,11 +48,11 @@ public class LoggerOpMode extends LinearOpMode {
         }
 
         while(opModeIsActive()){
-            try {
-                root.update(state);
-            } catch (StatePropertyNotFoundException e) {
-                e.printStackTrace();
-            }
+//            try {
+//                root.update(state);
+//            } catch (StatePropertyNotFoundException e) {
+//                e.printStackTrace();
+//            }
             Logger.info("time: " + time.milliseconds());
             telemetry.addData("Time Elapsed: ", time.milliseconds());
 
