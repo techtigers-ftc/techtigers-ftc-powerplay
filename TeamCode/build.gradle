@@ -18,5 +18,6 @@ apply from: '../build.dependencies.gradle'
 dependencies {
     implementation project(':FtcRobotController')
     implementation project(':FtcCore')
+    implementation 'org.tinylog:tinylog-impl:2.4.1'
     annotationProcessor files('lib/OpModeAnnotationProcessor.jar')
 }

@@ -18,6 +18,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
+import org.tinylog.Logger;
 
 
 @TeleOp(name="Logger", group="Logger")
@@ -50,6 +51,7 @@ public class LoggerOpMode extends LinearOpMode {
             } catch (StatePropertyNotFoundException e) {
                 e.printStackTrace();
             }
+            Logger.info("time: " + time.milliseconds());
             telemetry.addData("Time Elapsed: ", time.milliseconds());
 
             telemetry.update();
