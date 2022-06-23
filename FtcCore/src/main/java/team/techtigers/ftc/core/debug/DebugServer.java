@@ -19,7 +19,7 @@ import static java.lang.Math.max;
  * Web Server that provides access to logs and allows setting of runtime parameters
  */
 public class DebugServer extends NanoHTTPD {
-    private static final int PORT = 8080;
+    private static final int PORT = 8888;
 
     /**
      * Initializes HTTP server running on a default port
@@ -82,7 +82,7 @@ public class DebugServer extends NanoHTTPD {
         message.append("]}");
 
         Response response = newFixedLengthResponse(message.toString());
-        response.addHeader("content-type", "application/json");
+        response.addHeader("Content-Type", "application/json");
         return response;
     }
 }
