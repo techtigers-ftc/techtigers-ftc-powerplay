@@ -30,7 +30,9 @@ public class LogBufferWriter extends AbstractFormatPatternWriter {
     }
 
     @Override
-    public void flush() {}
+    public void flush() {
+        // Will be implemented later
+    }
 
     @Override
     public void close() {}

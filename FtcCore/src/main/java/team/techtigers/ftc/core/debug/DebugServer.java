@@ -44,6 +44,11 @@ public class DebugServer extends NanoHTTPD {
         System.out.println("\nRunning! Point your browsers to http://localhost:8080/ \n");
     }
 
+    /**
+     * Returns an integer from a string, and returns -1 if invalid
+     * @param value Value that will be converted
+     * @return The correct integer, or -1 if invalid
+     */
     private int getInt(String value) {
         try {
             return Integer.parseInt(value);
