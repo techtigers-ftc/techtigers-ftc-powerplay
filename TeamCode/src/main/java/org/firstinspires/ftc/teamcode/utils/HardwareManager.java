@@ -45,7 +45,7 @@ public class HardwareManager {
      * @param telemetry   The Telemetry object from the OpMode
      */
     public static void initialize(HardwareMap hardwareMap, Telemetry telemetry) {
-        if (instance != null) {
+        if (instance == null) {
             instance = new HardwareManager(hardwareMap, telemetry);
         }
     }

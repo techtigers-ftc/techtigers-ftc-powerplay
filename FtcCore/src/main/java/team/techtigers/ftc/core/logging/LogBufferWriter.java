@@ -12,26 +12,26 @@ import java.util.Map;
 /**
  * Writes logs to a web server buffer that can then be sent by a web server to a remote client
  */
-public class WebServerWriter extends AbstractFormatPatternWriter {
+public class LogBufferWriter extends AbstractFormatPatternWriter {
+    LogBuffer buffer;
 
     /**
-     * Initializes WebServerWriter and configures connection to web server
+     * Initializes LogBufferWriter and configures connection to web server
      * @param properties Configuration properties that are passed to the parent constructor
      */
-    public WebServerWriter(final Map<String, String> properties) {
+    public LogBufferWriter(final Map<String, String> properties) {
         super(properties);
+        buffer = LogBuffer.getInstance();
     }
-
-    // TODO: Replace placeholder functions to write messages to web server
 
     @Override
     public void write(LogEntry logEntry) {
-        System.out.println(render(logEntry));
+        buffer.append(this.render(logEntry));
     }
 
     @Override
     public void flush() {
-        System.out.flush();
+        // Will be implemented later
     }
 
     @Override
