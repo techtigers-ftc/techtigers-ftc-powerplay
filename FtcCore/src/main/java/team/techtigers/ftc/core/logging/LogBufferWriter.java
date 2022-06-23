@@ -26,7 +26,7 @@ public class LogBufferWriter extends AbstractFormatPatternWriter {
 
     @Override
     public void write(LogEntry logEntry) {
-        buffer.append(logEntry.getMessage());
+        buffer.append(this.render(logEntry));
     }
 
     @Override
