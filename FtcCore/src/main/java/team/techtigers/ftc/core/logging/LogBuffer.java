@@ -1,5 +1,6 @@
 package team.techtigers.ftc.core.logging;
 
+import static java.lang.Math.max;
 import static java.lang.Math.min;
 
 /**
@@ -121,12 +122,8 @@ public class LogBuffer {
         return output;
     }
 
-    /**
-     * Returns the starting index value
-     *
-     * @return The start index
-     */
-    public int getStartIndex() {
-        return startIndex;
+    public String[] tail(int count){
+        int startCount = max(totalItemCount - count, 0);
+        return this.read(startCount);
     }
 }
