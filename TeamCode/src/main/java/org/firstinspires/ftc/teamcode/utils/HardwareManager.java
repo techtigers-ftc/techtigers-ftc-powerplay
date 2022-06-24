@@ -32,10 +32,14 @@ public class HardwareManager {
      * @param telemetry   The Telemetry object from the OpMode
      */
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {
-        DcMotor leftFront = hardwareMap.get(DcMotor.class, "left_front");
-        DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
-        DcMotor leftBack = hardwareMap.get(DcMotor.class, "left_back");
-        DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
+        leftFront = hardwareMap.get(DcMotor.class, "left_front");
+        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        rightFront = hardwareMap.get(DcMotor.class, "right_front");
+        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        leftBack = hardwareMap.get(DcMotor.class, "left_back");
+        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        rightBack = hardwareMap.get(DcMotor.class, "right_back");
+        rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     /**
@@ -76,7 +80,7 @@ public class HardwareManager {
     }
 
     public DcMotor getYEncoder() {
-        return rightBack;
+        return leftBack;
     }
 
     public DcMotor getLeftFront() {

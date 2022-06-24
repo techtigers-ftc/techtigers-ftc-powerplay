@@ -5,20 +5,40 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
- * Finds the total movement for the robot in a small frame of time based on encoder movement
+ * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
 public class Localizer implements IInput {
-    private final double L  = 1; // Dist between left and right encoder
-    private final double B = 1; // Dist between midpoint of encoder left and right and the back encoder
-    private final double R = 3; // Wheel radius
-    private final double N = 8192; // Encoder ticks per revolution, REV through bore encoder
-    private final double cmPerTick = 2 * Math.PI * R / N;
+    private double lateralDistance;
+    private double verticalDistance;
+    private double radius;
+    private double encoderTicks;
+    private double cmPerTick;
 
     /**
-     * Initializes values so that we dont get nulls
+     * Initializes values so that we don't get nulls
+     */
+
+    public Localizer(double lateralDistance, double verticalDistance){
+        this.lateralDistance = lateralDistance;
+        this.verticalDistance = verticalDistance;
+    }
+
+    /**
+     * Constructor that uses default distances
+     */
+    public Localizer(){
+        this(1,1);
+    }
+
+    /**
+     * Initialzes the values so that we dont get an arg not found error
+     * @param state The State object that the values are initialized in
      */
     @Override
     public void init(State state) {
+        if (state == null){
+            throw new IllegalArgumentException("state is null");
+        }
 
         state.setValue("RobotX",0);
         state.setValue("RobotY",0);
@@ -33,15 +53,19 @@ public class Localizer implements IInput {
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
 
-        //gets delta ticks
-        double dn1 = state.getValue("delta_left_ticks");
-        double dn2 = state.getValue("delta_right_ticks");
-        double dn3 = state.getValue("delta_back_ticks");
+        if (state == null){
+            throw new IllegalArgumentException("state is null");
+        }
+
+        //gets delta distance
+        double dn1 = state.getValue("delta_left_dist");
+        double dn2 = state.getValue("delta_right_dist");
+        double dn3 = state.getValue("delta_back_dist");
 
         //calculates movements in robot centric POV
-        double rTheta = cmPerTick* (dn2-dn1) / L;
-        double rX = cmPerTick* (dn1+dn2) / 2;
-        double rY = cmPerTick *(dn3 - (dn2-dn1) * B / L);
+        double rTheta = (dn2-dn1) / lateralDistance;
+        double rX = (dn1+dn2) / 2;
+        double rY = (dn3 - (dn2-dn1) * verticalDistance / lateralDistance);
 
         //Convert to field centric using matrix rotation
         double theta = state.getValue("RobotHeading") + (rTheta/2);

@@ -21,12 +21,12 @@ public class LocalizerTest {
 
         return Stream.of(
                 Arguments.of("Test init", new Inputs(0,0,0), new Outputs(0,0,0)),
-                Arguments.of("Test 1 rotation in Y", new Inputs(0, 0, 8192) , new Outputs(0, Math.PI * 6, 0)),
-                Arguments.of("Test 1 rotation in X", new Inputs(8192, 8192, 0), new Outputs(Math.PI * 6, 0, 0)),
-                Arguments.of("Test 1 rotation turn left", new Inputs(8192, -8192, 0), new Outputs(0, 0, -37.699)),
-                Arguments.of("Test 1 rotation turn right", new Inputs( -8192, 8192, 0), new Outputs(0, 0, 37.699)),
-                Arguments.of("Test moving and turning 1 rotation", new Inputs(8192, 8192 * 2, 8192), new Outputs( -28.274, 0, 18.85)),
-                Arguments.of("Test moving and turning with different values", new Inputs(8192, 8192 * 2, 8192 / 2), new Outputs(-28.274, 9.425, 18.85))
+                Arguments.of("Test 1 rotation in Y", new Inputs(0, 0, 10) , new Outputs(0, 10, 0)),
+                Arguments.of("Test 1 rotation in X", new Inputs(10, 10, 0), new Outputs(10, 0, 0)),
+                Arguments.of("Test 1 rotation turn left", new Inputs(10, -10, 0), new Outputs(0, 0, -20)),
+                Arguments.of("Test 1 rotation turn right", new Inputs( -10, 10, 0), new Outputs(0, 0, 20)),
+                Arguments.of("Test moving and turning 1 rotation", new Inputs(10, 20, 10), new Outputs( 4.255, -14.384, 10)),
+                Arguments.of("Test moving and turning with different values", new Inputs(10, 20, 5), new Outputs(-0.54, -15.802, 10))
         );
     }
 
@@ -35,9 +35,9 @@ public class LocalizerTest {
     public void testLocalization(String title, Inputs inputs, Outputs outputs) throws StatePropertyNotFoundException {
         State state = new State();
         DecimalFormat df = new DecimalFormat("###.###");
-        state.setValue("delta_right_ticks", inputs.rightTicks);
-        state.setValue("delta_left_ticks", inputs.leftTicks);
-        state.setValue("delta_back_ticks", inputs.backTicks);
+        state.setValue("delta_right_dist", inputs.rightDist);
+        state.setValue("delta_left_dist", inputs.leftDist);
+        state.setValue("delta_back_dist", inputs.backDist);
         IInput localization = new Localizer();
         localization.init(state);
         localization.update(state);
@@ -53,14 +53,14 @@ public class LocalizerTest {
 }
 
 class Inputs{
-    public double leftTicks;
-    public double rightTicks;
-    public double backTicks;
+    public double leftDist;
+    public double rightDist;
+    public double backDist;
 
     public Inputs(double leftTicks, double rightTicks, double backTicks){
-        this.leftTicks = leftTicks;
-        this.rightTicks = rightTicks;
-        this.backTicks = backTicks;
+        this.leftDist = leftTicks;
+        this.rightDist = rightTicks;
+        this.backDist = backTicks;
     }
 
 }
