@@ -20,9 +20,10 @@ public class InputBuilder {
         IInput X2Encoder = new EncoderInput("x2", hwManager.getX2Encoder());
         IInput YEncoder = new EncoderInput("y", hwManager.getYEncoder());
         IInput Localizer = new Localizer();
-        IInput Gamepad = new GamepadInput(0, 0);
+        IInput Driver1Gamepad = new GamepadInput(0, 0, "driver1");
+        IInput Driver2Gamepad = new GamepadInput(0, 0, "driver2");
 
-        IInput level1 = new InputSet(new IInput[]{X1Encoder, X2Encoder, YEncoder, Gamepad});
+        IInput level1 = new InputSet(new IInput[]{X1Encoder, X2Encoder, YEncoder, Driver1Gamepad, Driver2Gamepad});
         IInput level2 = new InputSet(new IInput[]{Localizer});
 
         IInput root = new InputSet(new IInput[]{level1, level2});
