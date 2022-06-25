@@ -17,15 +17,15 @@ public class InputBuilder {
     public IInput createInputs() {
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        IInput X1Encoder = new EncoderInput("x1", hwManager.getX1Encoder());
-        IInput X2Encoder = new EncoderInput("x2", hwManager.getX2Encoder());
-        IInput YEncoder = new EncoderInput("y", hwManager.getYEncoder());
-        IInput Localizer = new Localizer();
-        IInput Gamepad1 = new Gamepad1Input(hwManager.getGamepad1());
-        IInput Gamepad2 = new Gamepad2Input(hwManager.getGamepad2());
+        IInput x1Encoder = new EncoderInput("x1", hwManager.getX1Encoder());
+        IInput x2Encoder = new EncoderInput("x2", hwManager.getX2Encoder());
+        IInput yEncoder = new EncoderInput("y", hwManager.getYEncoder());
+        IInput localizer = new Localizer();
+        IInput gamepad1 = new Gamepad1Input(hwManager.getGamepad1());
+        IInput gamepad2 = new Gamepad2Input(hwManager.getGamepad2());
 
-        IInput level1 = new InputSet(new IInput[]{X1Encoder, X2Encoder, YEncoder, Gamepad1, Gamepad2});
-        IInput level2 = new InputSet(new IInput[]{Localizer});
+        IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, gamepad1, gamepad2});
+        IInput level2 = new InputSet(new IInput[]{localizer});
 
         IInput root = new InputSet(new IInput[]{level1, level2});
         return root;

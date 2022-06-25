@@ -18,16 +18,10 @@ public class Gamepad2Input implements IInput {
         this.gamepad = gamepad;
     }
 
-    /**
-     * @param state The State object that the values are initialized in
-     */
     @Override
     public void init(State state) {}
 
-    /**
-     * @param state
-     * @throws StatePropertyNotFoundException
-     */
+
     @Override
     public void update(State state) throws StatePropertyNotFoundException {}
 }
