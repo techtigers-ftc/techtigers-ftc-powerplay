@@ -20,7 +20,7 @@ public class StateTest {
     public void testValidKey() {
         State state = new State();
 
-        state.setValue("test", 0);
+        state.setValue(StateKeys.ROBOT_HEADING, 0);
     }
 
     @Test
@@ -36,7 +36,7 @@ public class StateTest {
     public void testNoInputInState() {
         State state = new State();
 
-        assertThrows(StatePropertyNotFoundException.class, () -> state.getValue("key does not exist"));
+        assertThrows(StatePropertyNotFoundException.class, () -> state.getValue(StateKeys.ROBOT_HEADING));
     }
 
     @Test
@@ -46,8 +46,8 @@ public class StateTest {
 
         for (int i = 0; i < 10; i++) {
             double value = Math.random();
-            state.setValue("test", value);
-            assertEquals(value, state.getValue("test"));
+            state.setValue(StateKeys.ROBOT_HEADING, value);
+            assertEquals(value, state.getValue(StateKeys.ROBOT_HEADING));
         }
     }
 }

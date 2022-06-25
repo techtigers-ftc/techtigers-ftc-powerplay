@@ -7,6 +7,7 @@ import org.tinylog.TaggedLogger;
 
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
@@ -15,7 +16,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 public class EncoderInput implements IInput {
     private double lastPos;
     private DcMotor encoder;
-    private String name;
+    private StateKeys name;
     private TaggedLogger logger;
     private double cmPerTick;
 
@@ -24,7 +25,7 @@ public class EncoderInput implements IInput {
      * @param name Name of the encoder
      * @param encoder Encoder object
      */
-    public EncoderInput(String name, DcMotor encoder, double wheelRadius, double encoderTicks) {
+    public EncoderInput(StateKeys name, DcMotor encoder, double wheelRadius, double encoderTicks) {
         if (encoder == null){
             throw new IllegalArgumentException("Encoder Is null");
         }
@@ -43,14 +44,14 @@ public class EncoderInput implements IInput {
         this.cmPerTick = 2 * Math.PI * wheelRadius /encoderTicks;
     }
 
-    public EncoderInput(String name, DcMotor encoder){
+    public EncoderInput(StateKeys name, DcMotor encoder){
         this(name, encoder, 3,8192);
     }
 
-    @Override
     /**
      * Initalizes the encoder value in state
      */
+    @Override
     public void init(State state) {
         if (state == null){
             throw new IllegalArgumentException("state is null");
@@ -58,10 +59,11 @@ public class EncoderInput implements IInput {
         state.setValue(name, encoder.getCurrentPosition()*cmPerTick);
     }
 
-    @Override
+
     /**
      * Calculates delta ticks since last call and sets a property in state accordingly
      */
+    @Override
     public void update(State state){
         if (state == null){
             throw new IllegalArgumentException("state is null");

@@ -2,6 +2,7 @@ package team.techtigers.ftc.core.inputs;
 
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
@@ -38,9 +39,9 @@ public class Localizer implements IInput {
             throw new IllegalArgumentException("state is null");
         }
 
-        state.setValue("RobotX",0);
-        state.setValue("RobotY",0);
-        state.setValue("RobotHeading",0);
+        state.setValue(StateKeys.ROBOT_X,0);
+        state.setValue(StateKeys.ROBOT_Y,0);
+        state.setValue(StateKeys.ROBOT_HEADING,0);
     }
 
     /**
@@ -56,9 +57,9 @@ public class Localizer implements IInput {
         }
 
         //gets delta distance
-        double dn1 = state.getValue("delta_left_dist");
-        double dn2 = state.getValue("delta_right_dist");
-        double dn3 = state.getValue("delta_back_dist");
+        double dn1 = state.getValue(StateKeys.ENCODER_X_1);
+        double dn2 = state.getValue(StateKeys.ENCODER_X_2);
+        double dn3 = state.getValue(StateKeys.ENCODER_Y);
 
         //calculates movements in robot centric POV
         double rTheta = (dn2-dn1) / lateralDistance;
@@ -66,15 +67,15 @@ public class Localizer implements IInput {
         double rY = (dn3 - (dn2-dn1) * verticalDistance / lateralDistance);
 
         //Convert to field centric using matrix rotation
-        double theta = state.getValue("RobotHeading") + (rTheta/2);
-        double fX = state.getValue("RobotX") + rX * Math.cos(theta) - rY * Math.sin(theta);
-        double fY = state.getValue("RobotY") + rX * Math.sin(theta) + rY * Math.cos(theta);
-        double fH = state.getValue("RobotHeading") + rTheta;
+        double theta = state.getValue(StateKeys.ROBOT_HEADING) + (rTheta/2);
+        double fX = state.getValue(StateKeys.ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
+        double fY = state.getValue(StateKeys.ROBOT_Y) + rX * Math.sin(theta) + rY * Math.cos(theta);
+        double fH = state.getValue(StateKeys.ROBOT_HEADING) + rTheta;
 
         //set values
-        state.setValue("RobotX", fX);
-        state.setValue("RobotY", fY);
-        state.setValue("RobotHeading", fH);
+        state.setValue(StateKeys.ROBOT_X, fX);
+        state.setValue(StateKeys.ROBOT_Y, fY);
+        state.setValue(StateKeys.ROBOT_HEADING, fH);
     }
 }
 
