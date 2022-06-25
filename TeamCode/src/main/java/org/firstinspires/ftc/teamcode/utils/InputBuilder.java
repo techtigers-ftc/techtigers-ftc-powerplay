@@ -18,7 +18,7 @@ public class InputBuilder {
         IInput X1Encoder = new EncoderInput("delta_left_dist", hwManager.getX1Encoder(),3,8192);
         IInput X2Encoder = new EncoderInput("delta_right_dist", hwManager.getX2Encoder(),3,8192);
         IInput YEncoder = new EncoderInput("delta_back_dist", hwManager.getYEncoder(),3,8192);
-        IInput Localizer = new Localizer(41,6);
+        IInput Localizer = new Localizer(36,6);
 
         IInput level1 = new InputSet(new IInput[]{X1Encoder, X2Encoder, YEncoder});
         IInput level2 = new InputSet(new IInput[]{Localizer});
