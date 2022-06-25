@@ -15,15 +15,16 @@ public class InputBuilder {
     public IInput createInputs() {
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        IInput X1Encoder = new EncoderInput("x1", hwManager.getX1Encoder());
-        IInput X2Encoder = new EncoderInput("x2", hwManager.getX2Encoder());
-        IInput YEncoder = new EncoderInput("y", hwManager.getYEncoder());
-        IInput Localizer = new Localizer();
+        IInput X1Encoder = new EncoderInput("delta_left_dist", hwManager.getX1Encoder(),3,8192);
+        IInput X2Encoder = new EncoderInput("delta_right_dist", hwManager.getX2Encoder(),3,8192);
+        IInput YEncoder = new EncoderInput("delta_back_dist", hwManager.getYEncoder(),3,8192);
+        IInput Localizer = new Localizer(41,6);
 
         IInput level1 = new InputSet(new IInput[]{X1Encoder, X2Encoder, YEncoder});
         IInput level2 = new InputSet(new IInput[]{Localizer});
 
         IInput root = new InputSet(new IInput[]{level1, level2});
+
         return root;
     }
 }
