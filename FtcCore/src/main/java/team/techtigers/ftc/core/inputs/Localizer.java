@@ -10,9 +10,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 public class Localizer implements IInput {
     private double lateralDistance;
     private double verticalDistance;
-    private double radius;
-    private double encoderTicks;
-    private double cmPerTick;
+
 
     /**
      * Initializes values so that we don't get nulls
