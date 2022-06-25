@@ -30,10 +30,8 @@ public class DebugServer extends NanoHTTPD {
 
     /**
      * Starts the server
-     *
-     * @param args Arguments passed to the server
      */
-    public void start(String[] args) {
+    public void start() {
         try {
             if (!this.isAlive()) {
                 start(NanoHTTPD.SOCKET_READ_TIMEOUT, false);
@@ -41,7 +39,6 @@ public class DebugServer extends NanoHTTPD {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        System.out.println("\nRunning! Point your browsers to http://localhost:8080/ \n");
     }
 
     /**
