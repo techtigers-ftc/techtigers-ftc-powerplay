@@ -9,10 +9,8 @@ import org.tinylog.TaggedLogger;
  * Singleton class that stores inputs, which are accessible from any area of the code
  */
 public class State {
-    String[] keys;
-    double[] values;
-    HashMap<String, Double> state;
-    TaggedLogger logger;
+    private HashMap<StateKeys, Double> state;
+    private TaggedLogger logger;
 
 
     /**
@@ -30,7 +28,7 @@ public class State {
      * @param key The key of the desired value in the state
      * @return The corresponding value to the key
      */
-    public double getValue(String key) throws IllegalArgumentException, StatePropertyNotFoundException {
+    public double getValue(StateKeys key) throws IllegalArgumentException, StatePropertyNotFoundException {
         if (key == null) {
             throw new IllegalArgumentException("State property key cannot be null");
         }
@@ -47,7 +45,7 @@ public class State {
      *              the value, while a new key will create a new key-value pair
      * @param value The desired value to be with the key
      */
-    public void setValue(String key, double value) throws IllegalArgumentException {
+    public void setValue(StateKeys key, double value) throws IllegalArgumentException {
         if (key == null) {
             throw new IllegalArgumentException("State property key cannot be null");
         }

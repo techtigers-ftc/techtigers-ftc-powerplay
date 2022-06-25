@@ -8,7 +8,7 @@ public class StatePropertyNotFoundException extends Exception {
      * Initializes error class with message
      * @param property The property that was not found
      */
-    public StatePropertyNotFoundException(String property) {
-        super("State does not contain property: " + property);
+    public StatePropertyNotFoundException(StateKeys property) {
+        super("State does not contain property: " + property.toString());
     }
 }

@@ -1,0 +1,43 @@
+package team.techtigers.ftc.core;
+
+/**
+ Enumeration of all possible keys stored in state.
+ */
+public enum StateKeys {
+    /**
+     X-Coordinate of Robot
+     */
+    ROBOT_X,
+    /**
+     Y-Coordinate of Robot
+     */
+    ROBOT_Y,
+    /**
+     Orientation of Robot
+     */
+    ROBOT_HEADING,
+    /**
+     Reading of X-Value Encoder 1 (Left)
+     */
+    ENCODER_X_1,
+
+    /**
+     Reading of X-Value Encoder 2 (Right)
+     */
+    ENCODER_X_2,
+    /**
+     Reading of Y-Value Encoder
+     */
+    ENCODER_Y,
+
+    /**
+     Drive Power in X-Direction
+     */
+    DRIVE_POWER_X,
+
+    /**
+     Drive Power in Y-Direction
+     */
+    DRIVE_POWER_Y,
+
+}
