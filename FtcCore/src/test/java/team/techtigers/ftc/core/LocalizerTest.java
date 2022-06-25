@@ -35,18 +35,18 @@ public class LocalizerTest {
     public void testLocalization(String title, Inputs inputs, Outputs outputs) throws StatePropertyNotFoundException {
         State state = new State();
         DecimalFormat df = new DecimalFormat("###.###");
-        state.setValue("delta_right_dist", inputs.rightDist);
-        state.setValue("delta_left_dist", inputs.leftDist);
-        state.setValue("delta_back_dist", inputs.backDist);
+        state.setValue(StateKeys.ENCODER_X_2, inputs.rightDist);
+        state.setValue(StateKeys.ENCODER_X_1, inputs.leftDist);
+        state.setValue(StateKeys.ENCODER_Y, inputs.backDist);
         IInput localization = new Localizer();
         localization.init(state);
         localization.update(state);
 
-        if (title != ("Test 1 rotation turn left") && title != "Test 1 rotation turn right") {
-            assertEquals(df.format(state.getValue("RobotX")), df.format(outputs.x));
-            assertEquals(df.format(state.getValue("RobotY")), df.format(outputs.y));
+        if (!title.equals("Test 1 rotation turn left") && !title.equals( "Test 1 rotation turn right")){
+            assertEquals(df.format(state.getValue(StateKeys.ROBOT_X)), df.format(outputs.x));
+            assertEquals(df.format(state.getValue(StateKeys.ROBOT_Y)), df.format(outputs.y));
         }
-        assertEquals(df.format(state.getValue("RobotHeading")), df.format(outputs.h));
+        assertEquals(df.format(state.getValue(StateKeys.ROBOT_HEADING)), df.format(outputs.h));
 
     }
 
