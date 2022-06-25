@@ -71,6 +71,14 @@ public class LogBufferTest {
         );
     }
 
+    private static Stream<Arguments> provideParametersForTail() {
+        return Stream.of(
+                Arguments.of("No records", new LogBufferReadInputs(10, new String[0], -1, 0), new String[0]),
+                Arguments.of("5 records", new LogBufferReadInputs(10, createStringArray(10), -1, 5), createStringArray(5, 5)),
+                Arguments.of("15 records", new LogBufferReadInputs(10, createStringArray(10), -1, 15), createStringArray(10, 0))
+                );
+    }
+
     private static String[] createStringArray(int count) {
         return createStringArray(count, 0);
     }
@@ -175,5 +183,31 @@ public class LogBufferTest {
         populateBuffer(buffer, inputs.logRecords);
 
         assertArrayEquals(expected, buffer.read());
+    }
+
+    @ParameterizedTest(name = "[{index}] {0}")
+    @MethodSource("provideParametersForStart")
+    @DisplayName("Read using start index only")
+    public void testReadStart(String title, LogBufferReadInputs inputs, String[] expected) {
+        LogBuffer buffer = createInstance(inputs.bufferSize);
+
+        assertEquals(0, buffer.read(0).length);
+
+        populateBuffer(buffer, inputs.logRecords);
+
+        assertArrayEquals(expected, buffer.read(inputs.readIndex));
+    }
+
+    @ParameterizedTest(name = "[{index}] {0}")
+    @MethodSource("provideParametersForTail")
+    @DisplayName("Read from end and a count")
+    public void testTailRead(String title, LogBufferReadInputs inputs, String[] expected) {
+        LogBuffer buffer = createInstance(inputs.bufferSize);
+
+        assertEquals(0, buffer.read(0).length);
+
+        populateBuffer(buffer, inputs.logRecords);
+
+        assertArrayEquals(expected, buffer.tail(inputs.count));
     }
 }
