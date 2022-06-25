@@ -41,8 +41,6 @@ public class EncoderInput implements IInput {
         this.lastPos=0;
         this.name = name;
         this.cmPerTick = 2 * Math.PI * wheelRadius /encoderTicks;
-
-        this.logger = Logger.tag("inputs::encoder-input");
     }
 
     public EncoderInput(String name, DcMotor encoder){
