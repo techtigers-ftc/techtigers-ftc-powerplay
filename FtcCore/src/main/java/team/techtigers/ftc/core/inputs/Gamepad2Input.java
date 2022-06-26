@@ -12,7 +12,8 @@ public class Gamepad2Input implements IInput {
     private Gamepad gamepad;
 
     /**
-     * @param gamepad
+     * Constructor for Gamepad Input
+     * @param gamepad The gamepad reference
      */
     public Gamepad2Input(Gamepad gamepad) {
         this.gamepad = gamepad;
@@ -20,7 +21,6 @@ public class Gamepad2Input implements IInput {
 
     @Override
     public void init(State state) {}
-
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {}
