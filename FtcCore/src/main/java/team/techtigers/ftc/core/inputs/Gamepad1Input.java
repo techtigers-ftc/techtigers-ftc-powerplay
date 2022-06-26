@@ -12,7 +12,8 @@ public class Gamepad1Input implements IInput {
     private Gamepad gamepad;
 
     /**
-     * @param gamepad
+     * Constructor for Gamepad Input
+     * @param gamepad The gamepad reference
      */
     public Gamepad1Input(Gamepad gamepad) {
         this.gamepad = gamepad;
