@@ -41,11 +41,7 @@ public class LoggerOpMode extends LinearOpMode {
 
         waitForStart();
 //        root.init(state);
-        try {
-            server.start();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        server.start();
 
         while(opModeIsActive()){
 //            try {
@@ -53,7 +49,7 @@ public class LoggerOpMode extends LinearOpMode {
 //            } catch (StatePropertyNotFoundException e) {
 //                e.printStackTrace();
 //            }
-            Logger.info("time: " + time.milliseconds());
+
             telemetry.addData("Time Elapsed: ", time.milliseconds());
 
             telemetry.update();

@@ -11,6 +11,7 @@ import java.io.IOException;
 
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 
@@ -23,11 +24,7 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         HardwareManager hwManager = HardwareManager.getInstance();
         InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
-        try {
-            server.start();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        server.start();
 
         IInput root = builder.createInputs();
         State state = new State();
@@ -42,13 +39,13 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         while(opModeIsActive()){
             try {
                 root.update(state);
-                Logger.info("X: " + state.getValue("RobotX"));
-                Logger.info("Y: " + state.getValue("RobotY"));
-                Logger.info("H: " + state.getValue("RobotHeading"));
+                Logger.info("X: " + state.getValue(StateKeys.ROBOT_X));
+                Logger.info("Y: " + state.getValue(StateKeys.ROBOT_Y));
+                Logger.info("H: " + state.getValue(StateKeys.ROBOT_HEADING));
 
-                telemetry.addData("RobotX: ", state.getValue("RobotX"));
-                telemetry.addData("RobotY: ", state.getValue("RobotY"));
-                telemetry.addData("RobotHeading: ", state.getValue("RobotHeading")*180/Math.PI);
+                telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
+                telemetry.addData("RobotY: ", state.getValue(StateKeys.ROBOT_Y));
+                telemetry.addData("RobotHeading: ", state.getValue(StateKeys.ROBOT_HEADING)*180/Math.PI);
 
                 telemetry.addData("Raw X1:  ", hwManager.getX1Encoder().getCurrentPosition());
                 telemetry.addData("Raw X2: ", hwManager.getX2Encoder().getCurrentPosition());

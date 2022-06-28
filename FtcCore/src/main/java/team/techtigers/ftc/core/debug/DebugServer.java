@@ -1,24 +1,20 @@
 package team.techtigers.ftc.core.debug;
 
-import android.os.Build;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 import fi.iki.elonen.NanoHTTPD;
+import fi.iki.elonen.NanoWSD;
+import team.techtigers.ftc.core.inputs.Localizer;
 import team.techtigers.ftc.core.logging.LogBuffer;
-
 import static java.lang.Math.max;
+import org.tinylog.Logger;
 
 /**
  * Web Server that provides access to logs and allows setting of runtime parameters
  */
-public class DebugServer extends NanoHTTPD {
+public class DebugServer extends NanoWSD {
     private static final int PORT = 8888;
 
     /**
@@ -55,7 +51,24 @@ public class DebugServer extends NanoHTTPD {
     }
 
     @Override
+    protected WebSocket openWebSocket(IHTTPSession handshake) {
+        System.out.println("opening websocket");
+
+        return new Ws(handshake);
+    }
+
+    @Override
     public Response serve(IHTTPSession session) {
+
+        if (session.getUri().startsWith("/logs")){
+            return returnLogs(session);
+        } else if (session.getUri().startsWith("/log-stream")){
+            return super.serve(session);
+        }
+        return newFixedLengthResponse(Response.Status.NOT_FOUND, "text/html", "Not found");
+    }
+
+    private Response returnLogs(IHTTPSession session){
         LogBuffer buffer = LogBuffer.getInstance();
         Map<String, List<String>> params = session.getParameters();
         int startIndex = 0;
@@ -86,5 +99,47 @@ public class DebugServer extends NanoHTTPD {
         Response response = newFixedLengthResponse(message.toString());
         response.addHeader("Content-Type", "application/json");
         return response;
+    }
+}
+
+class Ws extends NanoWSD.WebSocket {
+    NanoHTTPD.IHTTPSession httpSession;
+
+    public Ws(NanoHTTPD.IHTTPSession handshakeRequest) {
+        super(handshakeRequest);
+        this.httpSession = handshakeRequest;
+    }
+
+    @Override
+    protected void onPong(NanoWSD.WebSocketFrame pongFrame) {
+        System.out.println("onpong ");
+    }
+
+    @Override
+    protected void onMessage(NanoWSD.WebSocketFrame messageFrame) {
+        System.out.println("message received");
+        System.out.println(messageFrame.getTextPayload());
+        try {
+            this.send("---------- HI ----------------");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    protected void onOpen() {
+        System.out.println("socket opened");
+    }
+
+    @Override
+    protected void onClose(NanoWSD.WebSocketFrame.CloseCode code, String reason,
+                           boolean initiatedByRemote) {
+        System.out.println("connection closed");
+    }
+
+    @Override
+    protected void onException(IOException e) {
+        System.out.println("exception thrown");
+        e.printStackTrace();
     }
 }
