@@ -16,12 +16,14 @@ import org.tinylog.Logger;
  */
 public class DebugServer extends NanoWSD {
     private static final int PORT = 8888;
+    UserList userList;
 
     /**
      * Initializes HTTP server running on a default port
      */
     public DebugServer() {
         super(PORT);
+        userList = new UserList();
     }
 
     /**
@@ -54,7 +56,7 @@ public class DebugServer extends NanoWSD {
     protected WebSocket openWebSocket(IHTTPSession handshake) {
         System.out.println("opening websocket");
 
-        return new Ws(handshake);
+        return new team.techtigers.ftc.core.debug.WebSocket(handshake, userList);
     }
 
     @Override
@@ -102,44 +104,3 @@ public class DebugServer extends NanoWSD {
     }
 }
 
-class Ws extends NanoWSD.WebSocket {
-    NanoHTTPD.IHTTPSession httpSession;
-
-    public Ws(NanoHTTPD.IHTTPSession handshakeRequest) {
-        super(handshakeRequest);
-        this.httpSession = handshakeRequest;
-    }
-
-    @Override
-    protected void onPong(NanoWSD.WebSocketFrame pongFrame) {
-        System.out.println("onpong ");
-    }
-
-    @Override
-    protected void onMessage(NanoWSD.WebSocketFrame messageFrame) {
-        System.out.println("message received");
-        System.out.println(messageFrame.getTextPayload());
-        try {
-            this.send("---------- HI ----------------");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
-    protected void onOpen() {
-        System.out.println("socket opened");
-    }
-
-    @Override
-    protected void onClose(NanoWSD.WebSocketFrame.CloseCode code, String reason,
-                           boolean initiatedByRemote) {
-        System.out.println("connection closed");
-    }
-
-    @Override
-    protected void onException(IOException e) {
-        System.out.println("exception thrown");
-        e.printStackTrace();
-    }
-}
