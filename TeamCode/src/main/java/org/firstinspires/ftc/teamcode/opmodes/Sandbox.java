@@ -15,6 +15,7 @@ import java.io.IOException;
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.InputSet;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
@@ -48,13 +49,13 @@ public class Sandbox extends LinearOpMode {
         while(opModeIsActive()){
             try {
                 root.update(state);
-                Logger.info("X: " + state.getValue("RobotX"));
-                Logger.info("Y: " + state.getValue("RobotY"));
-                Logger.info("H: " + state.getValue("RobotHeading"));
+                Logger.info("X: " + state.getValue(StateKeys.ROBOT_X));
+                Logger.info("Y: " + state.getValue(StateKeys.ROBOT_Y));
+                Logger.info("H: " + state.getValue(StateKeys.ROBOT_HEADING));
 
-                telemetry.addData("X: ", state.getValue("RobotX"));
-                telemetry.addData("Y: ", state.getValue("RobotY"));
-                telemetry.addData("H: ", state.getValue("RobotHeading")*180/Math.PI);
+                telemetry.addData("X: ", state.getValue(StateKeys.ROBOT_X));
+                telemetry.addData("Y: ", state.getValue(StateKeys.ROBOT_Y));
+                telemetry.addData("H: ", state.getValue(StateKeys.ROBOT_HEADING)*180/Math.PI);
 
 //                telemetry.addData("Delta X1:  ", state.getValue("delta_left_ticks"));
 //                telemetry.addData("Delta X2: ", state.getValue("delta_right_ticks"));
