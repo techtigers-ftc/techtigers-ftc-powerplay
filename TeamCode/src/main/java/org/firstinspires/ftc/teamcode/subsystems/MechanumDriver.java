@@ -2,6 +2,9 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
+import java.util.HashMap;
+
+import team.techtigers.ftc.core.Instruction;
 import team.techtigers.ftc.core.Observer;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -63,9 +66,9 @@ public class MechanumDriver implements Observer {
         return turnValues;
     }
 
-    public void drive(State state) throws StatePropertyNotFoundException {
-        double xPower = state.getValue(StateKeys.DRIVE_POWER_X);
-        double yPower = state.getValue(StateKeys.DRIVE_POWER_Y);
+    public void drive(Instruction i) throws StatePropertyNotFoundException {
+        double xPower = i.getValue("DRIVE_POWER_X");
+        double yPower = i.getValue("DRIVE_POWER_Y");
         double[] motorPowers = this.computeDrive(xPower, yPower);
         double magnitude = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
         motorPowers = this.computeTurn(motorPowers, xPower/magnitude);
@@ -75,8 +78,13 @@ public class MechanumDriver implements Observer {
         this.rightBack.setPower(motorPowers[3]);
     }
 
-    public void update(State s) throws StatePropertyNotFoundException {
-        drive(s);
+    /**
+     * Drives the robot based on Instruction set
+     * @param i This is the instruction
+     * @throws StatePropertyNotFoundException
+     */
+    @Override
+    public void update(Instruction i) throws StatePropertyNotFoundException {
+        drive(i);
     }
-
 }
