@@ -39,5 +39,25 @@ public enum StateKeys {
      Drive Power in Y-Direction
      */
     DRIVE_POWER_Y,
+    /**
+     The change in the left encoder (X1)
+     */
+    DELTA_LEFT_DIST,
+    /**
+     The change in the right encoder (X2)
+     */
+    DELTA_RIGHT_DIST,
+    /**
+     The change in the back encoder (Y)
+     */
+    DELTA_BACK_DIST;
+
+    /**
+     ∆ ∆
+     \_/
+     */
+    public static final StateKeys Δ_LEFT_DIST = DELTA_LEFT_DIST;
+    public static final StateKeys Δ_RIGHT_DIST = DELTA_RIGHT_DIST;
+    public static final StateKeys Δ_BACK_DIST = DELTA_BACK_DIST;
 
 }

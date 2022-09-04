@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -23,6 +24,8 @@ public class HardwareManager {
     private DcMotor rightFront;
     private DcMotor leftBack;
     private DcMotor rightBack;
+    private Gamepad gamepad1;
+    private Gamepad gamepad2;
     private static HardwareManager instance;
 
     /**
@@ -40,6 +43,9 @@ public class HardwareManager {
         leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         rightBack = hardwareMap.get(DcMotor.class, "right_back");
         rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        Gamepad gamepad1 = hardwareMap.get(Gamepad.class, "gamepad1");
+        Gamepad gamepad2 = hardwareMap.get(Gamepad.class, "gamepad2");
     }
 
     /**
@@ -98,4 +104,8 @@ public class HardwareManager {
     public DcMotor getRightBack() {
         return rightBack;
     }
+
+    public Gamepad getGamepad1() { return gamepad1; }
+
+    public Gamepad getGamepad2() { return gamepad2; }
 }
