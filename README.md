@@ -15,7 +15,7 @@ Even if you are an advanced Java programmer, it is helpful to start with the [FT
 ## Downloading the Project
 If you are an Android Studio programmer, there are several ways to download this repo.  Note that if you use the Blocks or OnBot Java Tool to program your robot, then you do not need to download this repository.
 
-* If you are a git user, you can clone the most current version of the repository:
+* If you are a git client, you can clone the most current version of the repository:
 
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;git clone https://github.com/FIRST-Tech-Challenge/FtcRobotController.git</p>
 
@@ -136,7 +136,7 @@ The readme.md file located in the [/TeamCode/src/main/java/org/firstinspires/ftc
  * Fixes Robot Controller app crash on Android 9+ when a Driver Station connects
  * Fixes issue where an Op Mode was responsible for calling shutdown on the
    TensorFlow TFObjectDetector. Now this is done automatically.
- * Fixes Vuforia initialization blocks to allow user to chose AxesOrder. Updated
+ * Fixes Vuforia initialization blocks to allow client to chose AxesOrder. Updated
    relevant blocks sample opmodes.
  * Fixes [FtcRobotController issue #114](https://github.com/FIRST-Tech-Challenge/FtcRobotController/issues/114)
    LED blocks and Java class do not work
@@ -276,8 +276,8 @@ Version 5.5 requires Android Studio 4.0 or later.
 * Adds support for Sony PS4 gamepad, and reworks how gamepads work on the Driver Station
     * Removes preference which sets gamepad type based on driver position. Replaced with menu which allows specifying type for gamepads with unknown VID and PID
 	* Attempts to auto-detect gamepad type based on USB VID and PID
-	* If gamepad VID and PID is not known, use type specified by user for that VID and PID
-	* If gamepad VID and PID is not known AND the user has not specified a type for that VID and PID, an educated guess is made about how to map the gamepad
+	* If gamepad VID and PID is not known, use type specified by client for that VID and PID
+	* If gamepad VID and PID is not known AND the client has not specified a type for that VID and PID, an educated guess is made about how to map the gamepad
 * Driver Station will now attempt to automatically recover from a gamepad disconnecting, and re-assign it to the position it was assigned to when it dropped
     * If only one gamepad is assigned and it drops: it can be recovered
     * If two gamepads are assigned, and have **different** VID/PID signatures, and only one drops: it will be recovered
@@ -285,7 +285,7 @@ Version 5.5 requires Android Studio 4.0 or later.
     * If two gamepads are assigned, and have **the same** VID/PID signatures, and only one drops: it will be recovered
     * If two gamepads are assigned, and have **the same** VID/PID signatures, and BOTH drop: **neither** will be recovered, because of the ambiguity of the gamepads when they re-appear on the USB bus.
     * There is currently one known edge case: if there are **two** gamepads with **the same** VID/PID signature plugged in, **but only one is assigned**, and they BOTH drop, it's a 50-50 chance of which one will be chosen for automatic recovery to the assigned position: it is determined by whichever one is re-enumerated first by the USB bus controller.
-* Adds landscape user interface to Driver Station
+* Adds landscape client interface to Driver Station
     * New feature: practice timer with audio cues
     * New feature (Control Hub only): wireless network connection strength indicator (0-5 bars)
     * New feature (Control Hub only): tapping on the ping/channel display will switch to an alternate display showing radio RX dBm and link speed (tap again to switch back)
@@ -301,7 +301,7 @@ Version 5.5 requires Android Studio 4.0 or later.
     * The Control Hub light will now normally be solid green, without blinking to indicate the address
     * The Control Hub will not be shown on the Expansion Hub Address Change settings page
 * Improves REV Hub firmware updater
-    * The user can now choose between all available firmware update files
+    * The client can now choose between all available firmware update files
     * Version 1.8.2 of the REV Hub firmware is bundled into the Robot Controller app.
     * Text was added to clarify that Expansion Hubs can only be updated via USB.
     * Firmware update speed was reduced to improve reliability
@@ -313,7 +313,7 @@ Version 5.5 requires Android Studio 4.0 or later.
     * Error messages are highlighted
     * New color scheme
 * Attempts to force-stop a runaway/stuck OpMode without restarting the entire app
-    * Not all types of runaway conditions are stoppable, but if the user code attempts to talk to hardware during the runaway, the system should be able to capture it.
+    * Not all types of runaway conditions are stoppable, but if the client code attempts to talk to hardware during the runaway, the system should be able to capture it.
 * Makes various tweaks to the Self Inspect screen
     * Renames "OS version" entry to "Android version"
     * Renames "Wi-Fi Direct Name" to "Wi-Fi Name"
@@ -415,7 +415,7 @@ Version 5.5 requires Android Studio 4.0 or later.
   * The following following Hub bulk caching modes are available:
     * `BulkCachingMode.OFF` (default): All hardware calls operate as usual. Bulk data can read through `LynxModule#getBulkData()` and processed manually.
     * `BulkCachingMode.AUTO`: Applicable hardware calls are served from a bulk read cache that is cleared/refreshed automatically to ensure identical commands don't hit the same cache. The cache can also be cleared manually with `LynxModule#clearBulkCache()`, although this is not recommended.
-    * (advanced users) `BulkCachingMode.MANUAL`: Same as `BulkCachingMode.AUTO` except the cache is never cleared automatically. To avoid getting stale data, the cache must be manually cleared at the beginning of each loop body or as the user deems appropriate.
+    * (advanced users) `BulkCachingMode.MANUAL`: Same as `BulkCachingMode.AUTO` except the cache is never cleared automatically. To avoid getting stale data, the cache must be manually cleared at the beginning of each loop body or as the client deems appropriate.
 * Removes PIDF Annotation values added in Rev 5.3 (to AndyMark, goBILDA and TETRIX motor configurations).
   * The new motor types will still be available but their Default control behavior will revert back to Rev 5.2
 * Adds new `ConceptMotorBulkRead` sample Opmode to demonstrate and compare Motor Bulk-Read modes for reducing I/O latencies.
@@ -431,7 +431,7 @@ Version 5.5 requires Android Studio 4.0 or later.
     * Internet Explorer 11 should work
     * Large dropdown lists display properly on lower res screens
     * Disabled buttons are now visually identifiable as disabled
-    * A warning is shown if a user selects a TFOD sample, but their device is not compatible
+    * A warning is shown if a client selects a TFOD sample, but their device is not compatible
     * Warning messages in a Blocks op mode are now visible by default.
 * Adds goBILDA 5201 and 5202 motors to Robot Configurator
 * Adds PIDF Annotation values to AndyMark, goBILDA and TETRIX motor configurations.
@@ -483,7 +483,7 @@ Version 5.5 requires Android Studio 4.0 or later.
 * Added Skystone Sounds Chooser Sample Program.
 * Switches out startup, connect chimes, and error/warning sounds for Star Wars sounds
 * Updates OnBot Java to use a WebSocket for communication with the robot
-    * The OnBot Java page no longer has to do a full refresh when a user switches from editing one file to another
+    * The OnBot Java page no longer has to do a full refresh when a client switches from editing one file to another
 
 Known issues:
 * Camera Stream
@@ -492,7 +492,7 @@ Known issues:
 * OnBotJava
     * Browser back button may not always work correctly
     * It's possible for a build to be queued, but not started. The OnBot Java build console will display a warning if this occurs.
-    * A user might not realize they are editing a different file if the user inadvertently switches from one file to another since this switch is now seamless. The name of the currently open file is displayed in the browser tab.
+    * A client might not realize they are editing a different file if the client inadvertently switches from one file to another since this switch is now seamless. The name of the currently open file is displayed in the browser tab.
 
 ## Version 5.0 (built on 19.06.14)
  * Support for the REV Robotics Control Hub.
@@ -512,7 +512,7 @@ Known issues:
 
 ## Version 4.2 (built on 18.10.30)
  * Includes fix to avoid deadlock situation with WatchdogMonitor which could result in USB communication errors.
-     - Comm error appeared to require that user disconnect USB cable and restart the Robot Controller app to recover.
+     - Comm error appeared to require that client disconnect USB cable and restart the Robot Controller app to recover.
      - robotControllerLog.txt would have error messages that included the words "E RobotCore: lynx xmit lock: #### abandoning lock:"
  * Includes fix to correctly list the parent module address for a REV Robotics Expansion Hub in a configuration (.xml) file.
      - Bug in versions 4.0 and 4.1 would incorrect list the address module for a parent REV Robotics device as "1".
@@ -572,9 +572,9 @@ Changes include:
 * Improved Expansion Hub firmware update support in Robot Controller app
     - Changes to make the system more robust during the firmware update process (when performed through Robot Controller app).
     - User no longer has to disconnect a downstream daisy-chained Expansion Hub when updating an Expansion Hub's firmware.
-        + If user is updating an Expansion Hub's firmware through a USB connection, he/she does not have to disconnect RS485 connection to other Expansion Hubs.
-	+ The user still must use a USB connection to update an Expansion Hub's firmware.
-	+ The user cannot update the Expansion Hub firmware for a downstream device that is daisy chained through an RS485 connection.
+        + If client is updating an Expansion Hub's firmware through a USB connection, he/she does not have to disconnect RS485 connection to other Expansion Hubs.
+	+ The client still must use a USB connection to update an Expansion Hub's firmware.
+	+ The client cannot update the Expansion Hub firmware for a downstream device that is daisy chained through an RS485 connection.
     - If an Expansion Hub accidentally gets "bricked" the Robot Controller app is now more likely to recognize the Hub when it scans the USB bus.
         + Robot Controller app should be able to detect an Expansion Hub, even if it accidentally was bricked in a previous update attempt.
 	+ Robot Controller app should be able to install the firmware onto the Hub, even if if accidentally was bricked in a previous update attempt.
@@ -591,7 +591,7 @@ Changes include:
     - Support for USB connected UVC webcams.
     - Refactored optimized Blocks Vuforia code to support Rover Ruckus image targets.
     - Added programming blocks to support PIDF (proportional, integral, derivative and feed forward) motor control.
-    - Added formatting options (under Telemetry and Miscellaneous categories) so user can set how many decimal places to display a numerical value.
+    - Added formatting options (under Telemetry and Miscellaneous categories) so client can set how many decimal places to display a numerical value.
     - Support to play audio files (which are uploaded through Blocks web interface) on Driver Station in addition to the Robot Controller.
     - Fixed bug with Download Image of Blocks feature.
     - Support for REV Robotics Blinkin LED Controller.
@@ -606,8 +606,8 @@ Changes include:
     - Decrease frequency of battery checker voltage statements.
     - Removed non-FTC related log statements (wherever possible).
     - Introduced a "Match Logging" feature.
-        + Under "Settings" a user can enable/disable this feature (it's disabled by default).
-	+ If enabled, user provides a "Match Number" through the Driver Station user interface (top of the screen).
+        + Under "Settings" a client can enable/disable this feature (it's disabled by default).
+	+ If enabled, client provides a "Match Number" through the Driver Station client interface (top of the screen).
 	    * The Match Number is used to create a log file specifically with log statements from that particular Op Mode run.
 	    * Match log files are stored in /sdcard/FIRST/matlogs on the Robot Controller.
 	    * Once an op mode run is complete, the Match Number is cleared.
@@ -622,7 +622,7 @@ Changes include:
  * Miscellaneous
     - Fixed some errors in the definitions for acceleration and velocity in our javadoc documentation.
     - Added ability to play audio files on Driver Station
-    - When user is configuring an Expansion Hub, the LED on the Expansion Hub will change blink pattern (purple-cyan)  to indicate which Hub is currently being configured.
+    - When client is configuring an Expansion Hub, the LED on the Expansion Hub will change blink pattern (purple-cyan)  to indicate which Hub is currently being configured.
     - Renamed I2cSensorType to I2cDeviceType.
     - Added an external sample Op Mode that demonstrates localization using 2018-2019 (Rover Ruckus presented by QualComm) Vuforia targets.
     - Added an external sample Op Mode that demonstrates how to use the REV Robotics 2m Laser Distance Sensor.
@@ -638,7 +638,7 @@ Known issues:
     - There might be a possible deadlock which causes the RC to become unresponsive when using a UVC webcam with a Nougat Android Robot Controller.
 
  * Wireless
-    - When user selects a wireless channel, this channel does not necessarily persist if the phone is power cycled.
+    - When client selects a wireless channel, this channel does not necessarily persist if the phone is power cycled.
         + Tech Team is hoping to eventually address this issue in a future release.
 	+ Issue has been present since apps were introduced (i.e., it is not new with the v4.0 release).
     - Wireless channel is not currently displayed for Wi-Fi Direct connections.
@@ -654,15 +654,15 @@ Changes include:
      - Uses updated Google Blockly software to allow users to edit their op modes on Apple iOS devices (including iPad and iPhone).
      - Improvement in Blocks tool to handle corrupt op mode files.
      - Autonomous op modes should no longer get switched back to tele-op after re-opening them to be edited.
-     - The system can now detect type mismatches during runtime and alert the user with a message on the Driver Station.
+     - The system can now detect type mismatches during runtime and alert the client with a message on the Driver Station.
  * Updated javadoc documentation for setPower() method to reflect correct range of values (-1 to +1).
- * Modified VuforiaLocalizerImpl to allow for user rendering of frames
-     - Added a user-overrideable onRenderFrame() method which gets called by the class's renderFrame() method.
+ * Modified VuforiaLocalizerImpl to allow for client rendering of frames
+     - Added a client-overrideable onRenderFrame() method which gets called by the class's renderFrame() method.
 
 ## Version 3.5 (built on 17.10.30)
 
 Changes with version 3.5 include:
- * Introduced a fix to prevent random op mode stops, which can occur after the Robot Controller app has been paused and then resumed (for example, when a user temporarily turns off the display of the Robot Controller phone, and then turns the screen back on).
+ * Introduced a fix to prevent random op mode stops, which can occur after the Robot Controller app has been paused and then resumed (for example, when a client temporarily turns off the display of the Robot Controller phone, and then turns the screen back on).
  * Introduced a fix to prevent random op mode stops, which were previously caused by random peer disconnect events on the Driver Station.
  * Fixes issue where log files would be closed on pause of the RC or DS, but not re-opened upon resume.
  * Fixes issue with battery handler (voltage) start/stop race.
@@ -715,7 +715,7 @@ Known issues:
 
 ## Version 3.2 (built on 17.08.02)
 
-This version of the software introduces the "OnBot Java" Development Tool.  Similar to the FTC Blocks Development Tool, the FTC OnBot Java Development Tool allows a user to create, edit and build op modes dynamically using only a Javascript-enabled web browser.
+This version of the software introduces the "OnBot Java" Development Tool.  Similar to the FTC Blocks Development Tool, the FTC OnBot Java Development Tool allows a client to create, edit and build op modes dynamically using only a Javascript-enabled web browser.
 
 The OnBot Java Development Tool is an integrated development environment (IDE) that is served up by the Robot Controller.  Op modes are created and edited using a Javascript-enabled browser (Google Chromse is recommended).  Op modes are saved on the Robot Controller Android device directly.
 
@@ -726,8 +726,8 @@ The OnBot Java Development Tool provides a Java programming environment that doe
 Changes with version 3.2 include:
  * Enhanced web-based development tools
     - Introduction of OnBot Java Development Tool.
-    - Web-based programming and management features are "always on" (user no longer needs to put Robot Controller into programming mode).
-    - Web-based management interface (where user can change Robot Controller name and also easily download Robot Controller log file).
+    - Web-based programming and management features are "always on" (client no longer needs to put Robot Controller into programming mode).
+    - Web-based management interface (where client can change Robot Controller name and also easily download Robot Controller log file).
     - OnBot Java, Blocks and Management features available from web based interface.
 
 * Blocks Programming Development Tool:
@@ -753,7 +753,7 @@ Known issues:
 
 This version of the software provides support for the REV Robotics Expansion Hub.  This version also includes improvements in the USB communication layer in an effort to enhance system resiliency.  If you were using a 2.x version of the software previously, updating to version 3.1 requires that you also update your Driver Station software in addition to updating the Robot Controller software.
 
-Also note that in version 3.10 software, the setMaxSpeed and getMaxSpeed methods are no longer available (not deprecated, they have been removed from the SDK). Also note that the the new 3.x software incorporates motor profiles that a user can select as he/she configures the robot.
+Also note that in version 3.10 software, the setMaxSpeed and getMaxSpeed methods are no longer available (not deprecated, they have been removed from the SDK). Also note that the the new 3.x software incorporates motor profiles that a client can select as he/she configures the robot.
 
 Changes include:
  * Blocks changes
@@ -770,7 +770,7 @@ Additional Notes Regarding Version 3.00 (built on 17.04.13)
 In addition to the release changes listed below (see section labeled "Version 3.00 (built on 17.04.013)"), version 3.00 has the following important changes:
 
 1. Version 3.00 software uses a new version of the FTC Robocol (robot protocol).  If you upgrade to v3.0 on the Robot Controller and/or Android Studio side, you must also upgrade the Driver Station software to match the new Robocol.
-2. Version 3.00 software removes the setMaxSpeed and getMaxSpeed methods from the DcMotor class.  If you have an op mode that formerly used these methods, you will need to remove the references/calls to these methods.  Instead, v3.0 provides the max speed information through the use of motor profiles that are selected by the user during robot configuration.
+2. Version 3.00 software removes the setMaxSpeed and getMaxSpeed methods from the DcMotor class.  If you have an op mode that formerly used these methods, you will need to remove the references/calls to these methods.  Instead, v3.0 provides the max speed information through the use of motor profiles that are selected by the client during robot configuration.
 3. Version 3.00 software currently does not have a mechanism to disable extra i2c sensors.  We hope to re-introduce this function with a release in the near future.
 
 **************************************************************************************
@@ -892,8 +892,8 @@ Changes include:
      - Updated to latest blockly.
      - Added default variable blocks to navigation and matrix blocks.
      - Fixed toolbox entry for openGLMatrix_rotation_withAxesArgs.
-     - When user downloads Blocks-generated op mode, only the .blk file is downloaded.
-     - When user uploads Blocks-generated op mode (.blk file), Javascript code is auto generated.
+     - When client downloads Blocks-generated op mode, only the .blk file is downloaded.
+     - When client uploads Blocks-generated op mode (.blk file), Javascript code is auto generated.
      - Added DbgLog support.
      - Added logging when a blocks file is read/written.
      - Fixed bug to properly render blocks even if missing devices from configuration file.
@@ -902,11 +902,11 @@ Changes include:
   * Changes to Samples to prevent tutorial issues.
   * Incorporated suggested changes from public pull 216 (“Replace .. paths”).
   * Remove Servo Glitches when robot stopped.
-  * if user hits “Cancels” when editing a configuration file, clears the unsaved changes and reverts to original unmodified configuration.
+  * if client hits “Cancels” when editing a configuration file, clears the unsaved changes and reverts to original unmodified configuration.
   * Added log info to help diagnose why the Robot Controller app was terminated (for example, by watch dog function).
   * Added ability to transfer log from the controller.
   * Fixed inconsistency for AngularVelocity
-  * Limit unbounded growth of data for telemetry.  If user does not call telemetry.update() for LinearOpMode in a timely manner, data added for telemetry might get lost if size limit is exceeded.
+  * Limit unbounded growth of data for telemetry.  If client does not call telemetry.update() for LinearOpMode in a timely manner, data added for telemetry might get lost if size limit is exceeded.
 
 ## Version 2.35 (released on 16.10.06)
   * Blockly programming mode - Removed unnecesary idle() call from blocks for new project.
@@ -964,7 +964,7 @@ Changes include:
     - support for LED.
     - support for color sensor.
     - support for CRServo
-    - prompt user to configure robot before using programming mode.
+    - prompt client to configure robot before using programming mode.
  * Provides ability to disable audio cues.
  * various bug fixes and improvements.
 
@@ -979,7 +979,7 @@ Changes include:
  * setMode and getMode were added to the DcMotor class.
  * ContinuousRotationServo class has been added to the FTC SDK.
  * Range.clip() method has been overloaded so it can support this operation for int, short and byte integers.
- * Some changes have been made (new methods added) on how a user can access items from the hardware map.
+ * Some changes have been made (new methods added) on how a client can access items from the hardware map.
  * Users can now set the zero power behavior for a DC motor so that the motor will brake or float when power is zero.
  * Prototype Blockly Programming Mode has been added to FTC Robot Controller.  Users can place the Robot Controller into this mode, and then use a device (such as a laptop) that has a Javascript enabled browser to write Blockly-based Op Modes directly onto the Robot Controller.
  * Users can now configure the robot remotely through the FTC Driver Station app.
@@ -989,9 +989,9 @@ Changes include:
  * Inspection function has been integrated into the FTC Robot Controller and Driver Station Apps (Thanks Team HazMat… 9277 & 10650!).
  * Audio cues have been incorporated into FTC SDK.
  * Swap mechanism added to FTC Robot Controller configuration activity.  For example, if you have two motor controllers on a robot, and you misidentified them in your configuration file, you can use the Swap button to swap the devices within the configuration file (so you do not have to manually re-enter in the configuration info for the two devices).
- * Fix mechanism added to all user to replace an electronic module easily.  For example, suppose a servo controller dies on your robot. You replace the broken module with a new module, which has a different serial number from the original servo controller.  You can use the Fix button to automatically reconfigure your configuration file to use the serial number of the new module.
+ * Fix mechanism added to all client to replace an electronic module easily.  For example, suppose a servo controller dies on your robot. You replace the broken module with a new module, which has a different serial number from the original servo controller.  You can use the Fix button to automatically reconfigure your configuration file to use the serial number of the new module.
  * Improvements made to fix resiliency and responsiveness of the system.
- * For LinearOpMode the user now must for a telemetry.update() to update the telemetry data on the driver station.  This update() mechanism ensures that the driver station gets the updated data properly and at the same time.
+ * For LinearOpMode the client now must for a telemetry.update() to update the telemetry data on the driver station.  This update() mechanism ensures that the driver station gets the updated data properly and at the same time.
  * The Auto Configure function of the Robot Controller is now template based.  If there is a commonly used robot configuration, a template can be created so that the Auto Configure mechanism can be used to quickly configure a robot of this type.
  * The logic to detect a runaway op mode (both in the LinearOpMode and OpMode types) and to abort the run, then auto recover has been improved/implemented.
  * Fix has been incorporated so that Logitech F310 gamepad mappings will be correct for Marshmallow users.
@@ -1015,10 +1015,10 @@ Changes include:
     - loop() (for an OpMode) is now decoupled from the system's hardware read/write thread.
     - Methods are synchronous.
     - For example, if you call setMode(DcMotorController.RunMode.RESET_ENCODERS) for a motor, the encoder is guaranteed to be reset when the method call is complete.
-    - For legacy module (NXT compatible), user no longer has to toggle between read and write modes when reading from or writing to a legacy device.
+    - For legacy module (NXT compatible), client no longer has to toggle between read and write modes when reading from or writing to a legacy device.
  * Changes made to enhance reliability/robustness during ESD event.
  * Changes made to make code thread safe.
- * Debug keystore added so that user-generated robot controller APKs will all use the same signed key (to avoid conflicts if a team has multiple developer laptops for example).
+ * Debug keystore added so that client-generated robot controller APKs will all use the same signed key (to avoid conflicts if a team has multiple developer laptops for example).
  * Firmware version information for Modern Robotics modules are now logged.
  * Changes made to improve USB comm reliability and robustness.
  * Added support for voltage indicator for legacy (NXT-compatible) motor controllers.
@@ -1041,15 +1041,15 @@ Changes include:
 
 ## Release 16.02.09
 
- * Improved battery checker feature so that voltage values get refreshed regularly (every 250 msec) on Driver Station (DS) user interface.
+ * Improved battery checker feature so that voltage values get refreshed regularly (every 250 msec) on Driver Station (DS) client interface.
  * Improved software so that Robot Controller (RC) is much more resilient and “self-healing” to USB disconnects:
-    - If user attempts to start/restart RC with one or more module missing, it will display a warning but still start up.
+    - If client attempts to start/restart RC with one or more module missing, it will display a warning but still start up.
     - When running an op mode, if one or more modules gets disconnected, the RC & DS will display warnings,and robot will keep on working in spite of the missing module(s).
-    - If a disconnected module gets physically reconnected the RC will auto detect the module and the user will regain control of the recently connected module.
+    - If a disconnected module gets physically reconnected the RC will auto detect the module and the client will regain control of the recently connected module.
     - Warning messages are more helpful (identifies the type of module that’s missing plus its USB serial number).
  * Code changes to fix the null gamepad reference when users try to reference the gamepads in the init() portion of their op mode.
  * NXT light sensor output is now properly scaled.  Note that teams might have to readjust their light threshold values in their op modes.
- * On DS user interface, gamepad icon for a driver will disappear if the matching gamepad is disconnected or if that gamepad gets designated as a different driver.
+ * On DS client interface, gamepad icon for a driver will disappear if the matching gamepad is disconnected or if that gamepad gets designated as a different driver.
  * Robot Protocol (ROBOCOL) version number info is displayed in About screen on RC and DS apps.
  * Incorporated a display filter on pairing screen to filter out devices that don’t use the “<TEAM NUMBER>-“ format. This filter can be turned off to show all Wi-Fi Direct devices.
  * Updated text in License file.
@@ -1099,7 +1099,7 @@ Changes include:
   - Users can also access raw gyro data (X, Y, & Z axes).
   - Example MRGyroTest.java op mode included.
  * Improved error messages
-  - More descriptive error messages for exceptions in user code.
+  - More descriptive error messages for exceptions in client code.
  * Updated DcMotor API
  * Enable read mode on new address in setI2cAddress
  * Fix so that driver station app resets the gamepads when switching op modes.
@@ -1138,11 +1138,11 @@ Changes include:
 
 ## Release 15.08.03.001
 
- * New user interfaces for FTC Driver Station and FTC Robot Controller apps.
+ * New client interfaces for FTC Driver Station and FTC Robot Controller apps.
  * An init() method is added to the OpMode class.
    - For this release, init() is triggered right before the start() method.
-   - Eventually, the init() method will be triggered when the user presses an "INIT" button on driver station.
-   - The init() and loop() methods are now required (i.e., need to be overridden in the user's op mode).
+   - Eventually, the init() method will be triggered when the client presses an "INIT" button on driver station.
+   - The init() and loop() methods are now required (i.e., need to be overridden in the client's op mode).
    - The start() and stop() methods are optional.
  * A new LinearOpMode class is introduced.
    - Teams can use the LinearOpMode mode to create a linear (not event driven) program model.

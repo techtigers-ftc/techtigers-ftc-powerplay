@@ -5,14 +5,22 @@ import java.io.IOException;
 import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
 
+/**
+ * Handles all incoming websocket connection requests
+ */
 public class WebSocket extends NanoWSD.WebSocket {
     NanoHTTPD.IHTTPSession httpSession;
-    UserList userList;
-    User user;
+    ClientList clientList;
+    Client client;
 
-    public WebSocket(NanoHTTPD.IHTTPSession handshakeRequest, UserList userlist) {
+    /**
+     * Opens the websocket connection and initializes the clientList
+     * @param handshakeRequest connection request
+     * @param clientList list of open connections
+     */
+    public WebSocket(NanoHTTPD.IHTTPSession handshakeRequest, ClientList clientList) {
         super(handshakeRequest);
-        this.userList = userlist;
+        this.clientList = clientList;
         this.httpSession = handshakeRequest;
 
 
@@ -38,9 +46,9 @@ public class WebSocket extends NanoWSD.WebSocket {
     @Override
     protected void onOpen() {
         System.out.println("socket opened");
-        user = new User();
-        user.webSocket = this;
-        userList.addUser(user);
+        client = new Client();
+        client.webSocket = this;
+        clientList.addUser(client);
     }
 
     @Override

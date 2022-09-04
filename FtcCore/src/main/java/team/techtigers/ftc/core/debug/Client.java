@@ -2,6 +2,9 @@ package team.techtigers.ftc.core.debug;
 
 import fi.iki.elonen.NanoWSD;
 
-public class User {
+/**
+ * Represents an open websocket connection
+ */
+public class Client {
     NanoWSD.WebSocket webSocket;
 }

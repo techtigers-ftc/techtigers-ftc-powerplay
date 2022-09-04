@@ -6,24 +6,22 @@ import java.util.Map;
 
 import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
-import team.techtigers.ftc.core.inputs.Localizer;
 import team.techtigers.ftc.core.logging.LogBuffer;
 import static java.lang.Math.max;
-import org.tinylog.Logger;
 
 /**
  * Web Server that provides access to logs and allows setting of runtime parameters
  */
 public class DebugServer extends NanoWSD {
     private static final int PORT = 8888;
-    UserList userList;
+    ClientList clientList;
 
     /**
      * Initializes HTTP server running on a default port
      */
     public DebugServer() {
         super(PORT);
-        userList = new UserList();
+        clientList = new ClientList();
     }
 
     /**
@@ -56,7 +54,7 @@ public class DebugServer extends NanoWSD {
     protected WebSocket openWebSocket(IHTTPSession handshake) {
         System.out.println("opening websocket");
 
-        return new team.techtigers.ftc.core.debug.WebSocket(handshake, userList);
+        return new team.techtigers.ftc.core.debug.WebSocket(handshake, clientList);
     }
 
     @Override
