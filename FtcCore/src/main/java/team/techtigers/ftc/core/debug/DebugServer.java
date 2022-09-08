@@ -1,39 +1,33 @@
 package team.techtigers.ftc.core.debug;
 
-import android.os.Build;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 import fi.iki.elonen.NanoHTTPD;
+import fi.iki.elonen.NanoWSD;
 import team.techtigers.ftc.core.logging.LogBuffer;
-
 import static java.lang.Math.max;
 
 /**
  * Web Server that provides access to logs and allows setting of runtime parameters
  */
-public class DebugServer extends NanoHTTPD {
+public class DebugServer extends NanoWSD {
     private static final int PORT = 8888;
+    ClientList clientList;
 
     /**
      * Initializes HTTP server running on a default port
      */
     public DebugServer() {
         super(PORT);
+        clientList = new ClientList();
     }
 
     /**
      * Starts the server
-     *
-     * @param args Arguments passed to the server
      */
-    public void start(String[] args) {
+    public void start() {
         try {
             if (!this.isAlive()) {
                 start(NanoHTTPD.SOCKET_READ_TIMEOUT, false);
@@ -41,7 +35,6 @@ public class DebugServer extends NanoHTTPD {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        System.out.println("\nRunning! Point your browsers to http://localhost:8080/ \n");
     }
 
     /**
@@ -58,7 +51,24 @@ public class DebugServer extends NanoHTTPD {
     }
 
     @Override
+    protected WebSocket openWebSocket(IHTTPSession handshake) {
+        System.out.println("opening websocket");
+
+        return new team.techtigers.ftc.core.debug.WebSocket(handshake, clientList);
+    }
+
+    @Override
     public Response serve(IHTTPSession session) {
+
+        if (session.getUri().startsWith("/logs")){
+            return returnLogs(session);
+        } else if (session.getUri().startsWith("/log-stream")){
+            return super.serve(session);
+        }
+        return newFixedLengthResponse(Response.Status.NOT_FOUND, "text/html", "Not found");
+    }
+
+    private Response returnLogs(IHTTPSession session){
         LogBuffer buffer = LogBuffer.getInstance();
         Map<String, List<String>> params = session.getParameters();
         int startIndex = 0;
@@ -91,3 +101,4 @@ public class DebugServer extends NanoHTTPD {
         return response;
     }
 }
+

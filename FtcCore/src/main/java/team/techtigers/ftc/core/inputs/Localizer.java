@@ -12,11 +12,9 @@ public class Localizer implements IInput {
     private double lateralDistance;
     private double verticalDistance;
 
-
     /**
      * Initializes values so that we don't get nulls
      */
-
     public Localizer(double lateralDistance, double verticalDistance){
         this.lateralDistance = lateralDistance;
         this.verticalDistance = verticalDistance;
