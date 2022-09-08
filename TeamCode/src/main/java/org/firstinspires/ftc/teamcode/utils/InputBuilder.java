@@ -16,15 +16,12 @@ public class InputBuilder {
      */
     public IInput createInputs() {
         HardwareManager hwManager = HardwareManager.getInstance();
-
-
         IInput x1Encoder = new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder(),3,8192);
         IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(),3,8192);
         IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(),3,8192);
         IInput localizer = new Localizer(41,6);
         IInput gamepad1 = new Gamepad1Input(hwManager.getGamepad1());
         IInput gamepad2 = new Gamepad2Input(hwManager.getGamepad2());
-
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, gamepad1, gamepad2});
         IInput level2 = new InputSet(new IInput[]{localizer});

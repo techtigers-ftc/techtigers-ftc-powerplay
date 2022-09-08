@@ -22,9 +22,6 @@ public class WebSocket extends NanoWSD.WebSocket {
         super(handshakeRequest);
         this.clientList = clientList;
         this.httpSession = handshakeRequest;
-
-
-
     }
 
     @Override
@@ -36,11 +33,6 @@ public class WebSocket extends NanoWSD.WebSocket {
     protected void onMessage(NanoWSD.WebSocketFrame messageFrame) {
         System.out.println("message received");
         System.out.println(messageFrame.getTextPayload());
-        try {
-            this.send("---------- HI ----------------");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     @Override
