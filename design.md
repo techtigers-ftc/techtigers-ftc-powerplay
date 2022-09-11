@@ -24,6 +24,7 @@ and the new design allows us to make outputs also pass inputs to the *State* abo
 Another system we considered had no *Maestro*, and resulted in the *State* being passed directly to the outputs. This design would be simpler, as the *Maestro* requires a lot of logic code to be developed before it can work properly, so simply removing it would be easier. But, doing this means that the outputs would have to do this logic themselves, resulting in more complicated outputs. Also, for outputs to know what the tasks of other outputs are, they would have to recalculate the logic themselves, resulting in repeated calculations. Overall, it is better to use a *Maestro* to control the calculation of instructions for all the outputs.
 
 <h2> Input Design </h2>
+**![](InputSystem.png)**
 
 Our input system has all inputs implementing the IInput interface. These inputs will have an update function, which will allow each input to update its value to the State. In order to call all levels of the input, we implement multiple levels of inputs. We have a root input, which calls every other input. The level 1 inputs are called first, followed by level 2 and 3. The level 2 inputs use values from the level one inputs in order to calculate something. For example, We can calculate the robot's velocity by measuring the position over time. This allows us to put many different values in the state, which can be used later to create instructions.
 
