@@ -3,6 +3,8 @@ package team.techtigers.ftc.core.debug;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.Observable;
+import java.util.Observer;
 
 import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
@@ -12,7 +14,7 @@ import static java.lang.Math.max;
 /**
  * Web Server that provides access to logs and allows setting of runtime parameters
  */
-public class DebugServer extends NanoWSD {
+public class DebugServer extends NanoWSD implements Observer {
     private static final int PORT = 8888;
     ClientList clientList;
 
@@ -22,6 +24,7 @@ public class DebugServer extends NanoWSD {
     public DebugServer() {
         super(PORT);
         clientList = new ClientList();
+        LogBuffer.getInstance().addObserver(this);
     }
 
     /**
@@ -99,6 +102,15 @@ public class DebugServer extends NanoWSD {
         Response response = newFixedLengthResponse(message.toString());
         response.addHeader("Content-Type", "application/json");
         return response;
+    }
+
+    @Override
+    public void update(Observable observable, Object o) {
+        try {
+            clientList.sendToAll((String) o);
+        } catch (Exception e){
+            e.printStackTrace();
+        }
     }
 }
 
