@@ -2,15 +2,12 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
-import java.util.HashMap;
-
 import team.techtigers.ftc.core.Instruction;
-import team.techtigers.ftc.core.Observer;
-import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.InstructionPropertyNotFoundException;
+import team.techtigers.ftc.core.Output;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-public class MechanumDriver implements Observer {
+public class MecanumDriver implements Output {
     private DcMotor rightFront;
     private DcMotor rightBack;
     private DcMotor leftFront;
@@ -84,7 +81,21 @@ public class MechanumDriver implements Observer {
      * @throws StatePropertyNotFoundException
      */
     @Override
-    public void update(Instruction i) throws StatePropertyNotFoundException {
+    public void update(Instruction i) throws StatePropertyNotFoundException { // add InstructionPropertyNotFoundException
         drive(i);
+//        verifyInstruction(i);
+    }
+
+    /**
+     * Checks if the instruction is valid
+     * @param i This is the instruction
+     * @throws InstructionPropertyNotFoundException
+     */
+    public void verifyInstruction(Instruction i) throws InstructionPropertyNotFoundException {
+        for (String field : i.data.keySet()) {
+            if (field == null || i.getValue(field) == null ) {
+                throw new InstructionPropertyNotFoundException(field);
+            }
+        }
     }
 }

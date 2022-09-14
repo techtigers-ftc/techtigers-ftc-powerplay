@@ -6,14 +6,14 @@ import java.util.HashMap;
  * Instruction contains a set of instructions for Observers to read
  */
 public class Instruction {
-    public Observer target;
+    public Output target;
     public HashMap<String, Double> data;
 
     /**
      * @param target This is the intended recipient for the Instruction
      * @param data This is the data that will be sent to that recipient
      */
-    public Instruction(Observer target, HashMap<String, Double> data) {
+    public Instruction(Output target, HashMap<String, Double> data) {
         this.target = target;
         this.data = data;
     }

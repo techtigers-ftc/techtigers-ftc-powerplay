@@ -1,8 +1,9 @@
 package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.subsystems.MechanumDriver;
+import org.firstinspires.ftc.teamcode.subsystems.MecanumDriver;
 
+import team.techtigers.ftc.core.InstructionPropertyNotFoundException;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
@@ -16,9 +17,9 @@ public class CommandCentral extends LinearOpMode {
      * @throws InterruptedException
      */
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() throws InterruptedException { // add throws InstructionPropertyNotFoundException
         Maestro driveCommander = new Maestro(new State());
-        MechanumDriver driver = new MechanumDriver();
+        MecanumDriver driver = new MecanumDriver();
         driveCommander.attach(driver);
 
         while(opModeIsActive()){
