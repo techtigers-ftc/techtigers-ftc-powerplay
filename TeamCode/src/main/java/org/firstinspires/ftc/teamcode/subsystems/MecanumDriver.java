@@ -40,7 +40,7 @@ public class MecanumDriver implements Output {
     }
 
     /**
-     *
+     * Computes the required motor powers for a given turn
      * @param motorPowers Motor powers from computeDrive
      * @param turnPower The x coordinate of the
      * @return
@@ -63,6 +63,11 @@ public class MecanumDriver implements Output {
         return turnValues;
     }
 
+    /**
+     * Drives the robot given some instruction
+     * @param i this is the instruction
+     * @throws StatePropertyNotFoundException
+     */
     public void drive(Instruction i) throws StatePropertyNotFoundException {
         double xPower = i.getValue("DRIVE_POWER_X");
         double yPower = i.getValue("DRIVE_POWER_Y");
@@ -83,19 +88,5 @@ public class MecanumDriver implements Output {
     @Override
     public void update(Instruction i) throws StatePropertyNotFoundException { // add InstructionPropertyNotFoundException
         drive(i);
-//        verifyInstruction(i);
-    }
-
-    /**
-     * Checks if the instruction is valid
-     * @param i This is the instruction
-     * @throws InstructionPropertyNotFoundException
-     */
-    public void verifyInstruction(Instruction i) throws InstructionPropertyNotFoundException {
-        for (String field : i.data.keySet()) {
-            if (field == null || i.getValue(field) == null ) {
-                throw new InstructionPropertyNotFoundException(field);
-            }
-        }
     }
 }

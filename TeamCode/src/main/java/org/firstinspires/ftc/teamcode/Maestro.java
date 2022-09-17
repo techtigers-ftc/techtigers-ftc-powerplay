@@ -1,38 +1,40 @@
 package org.firstinspires.ftc.teamcode;
 
-import java.util.ArrayList;
-
 import team.techtigers.ftc.core.Instruction;
 import team.techtigers.ftc.core.Output;
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.Subject;
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
  * This is the Commander, which gives tasks to the observers which are attached to it
  */
-public class Maestro extends Subject {
+public class Maestro {
     public State state;
+    public Output[] outputs;
 
     /**
      * Initialize state
      * @param state The state
      */
     public Maestro(State state){
-        super(state);
+        this.state = state;
     }
 
     /**
      * Generate a set of instructions
      * @return the instructions
      */
-    @Override
     public Instruction[] parseState() {
         return new Instruction[10];
     }
 
     /**
-     * Initialize the list of observers
+     * Sends instructions to all the outputs
+     * @throws StatePropertyNotFoundException
      */
-    ArrayList<Output> observers = new ArrayList<>();
-
+    public void notifyObservers() throws StatePropertyNotFoundException { // add throws InstructionPropertyNotFoundException
+        for (Output o: outputs) {
+//            do translator + getting instructions here.
+        }
+    }
 }

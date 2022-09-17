@@ -1,7 +1,7 @@
 package team.techtigers.ftc.core;
 
 /**
- * This is the observer, which will execute tasks given a set of instructions
+ * This is the output, which will execute tasks given a set of instructions
  */
 public interface Output {
     /**
