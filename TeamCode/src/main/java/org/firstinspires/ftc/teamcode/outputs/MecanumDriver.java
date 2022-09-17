@@ -1,13 +1,12 @@
-package org.firstinspires.ftc.teamcode.subsystems;
+package org.firstinspires.ftc.teamcode.outputs;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
-import team.techtigers.ftc.core.Instruction;
-import team.techtigers.ftc.core.InstructionPropertyNotFoundException;
-import team.techtigers.ftc.core.Output;
+import team.techtigers.ftc.core.Instructions;
+import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-public class MecanumDriver implements Output {
+public class MecanumDriver implements IOutput {
     private DcMotor rightFront;
     private DcMotor rightBack;
     private DcMotor leftFront;
@@ -68,7 +67,7 @@ public class MecanumDriver implements Output {
      * @param i this is the instruction
      * @throws StatePropertyNotFoundException
      */
-    public void drive(Instruction i) throws StatePropertyNotFoundException {
+    public void drive(Instructions i) throws StatePropertyNotFoundException {
         double xPower = i.getValue("DRIVE_POWER_X");
         double yPower = i.getValue("DRIVE_POWER_Y");
         double[] motorPowers = this.computeDrive(xPower, yPower);
@@ -80,13 +79,8 @@ public class MecanumDriver implements Output {
         this.rightBack.setPower(motorPowers[3]);
     }
 
-    /**
-     * Drives the robot based on Instruction set
-     * @param i This is the instruction
-     * @throws StatePropertyNotFoundException
-     */
     @Override
-    public void update(Instruction i) throws StatePropertyNotFoundException { // add InstructionPropertyNotFoundException
-        drive(i);
+    public void update(Object instructions) throws StatePropertyNotFoundException {
+
     }
 }

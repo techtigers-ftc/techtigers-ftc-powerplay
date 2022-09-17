@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
-import team.techtigers.ftc.core.Instruction;
-import team.techtigers.ftc.core.Output;
+import team.techtigers.ftc.core.Instructions;
+import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
@@ -10,22 +10,23 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class Maestro {
     public State state;
-    public Output[] outputs;
+    public IOutput[] outputs;
 
     /**
      * Initialize state
      * @param state The state
      */
-    public Maestro(State state){
+    public Maestro(State state, IOutput[] outputs){
         this.state = state;
+        this.outputs = outputs;
     }
 
     /**
      * Generate a set of instructions
      * @return the instructions
      */
-    public Instruction[] parseState() {
-        return new Instruction[10];
+    public Instructions[] parseState() {
+        return new Instructions[10];
     }
 
     /**
@@ -33,7 +34,7 @@ public class Maestro {
      * @throws StatePropertyNotFoundException
      */
     public void notifyObservers() throws StatePropertyNotFoundException { // add throws InstructionPropertyNotFoundException
-        for (Output o: outputs) {
+        for (IOutput o: outputs) {
 //            do translator + getting instructions here.
         }
     }
