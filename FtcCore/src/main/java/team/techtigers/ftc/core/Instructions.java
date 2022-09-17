@@ -3,7 +3,7 @@ package team.techtigers.ftc.core;
 import java.util.HashMap;
 
 /**
- * Instructions contains a set of instructions for Observers to read
+ * Instructions contains a set of instructions for the Outputs to read
  */
 public class Instructions {
     public HashMap<String, Double> data;
@@ -16,11 +16,17 @@ public class Instructions {
     public Instructions(HashMap<String, Double> data) {
         this.data = data;
     }
+
     /**
      * @param name This is the key that will be used as a reference to get the respective value from the data.
      * @return Returns the respective value from the data.
      */
     public Double getValue(String name) {
-        return data.get(name);
+        try {
+            double property = data.get(name);
+            return property;
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Instructions Key: " + name + " is invalid");
+        }
     }
 }

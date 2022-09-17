@@ -6,7 +6,7 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
- * This is the Maestro, which gives tasks to the observers which are attached to it
+ * This is the Maestro, which gives tasks to the Outputs
  */
 public class Maestro {
     public State state;
