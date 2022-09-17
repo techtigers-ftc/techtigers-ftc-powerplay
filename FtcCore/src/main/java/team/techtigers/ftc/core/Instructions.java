@@ -3,18 +3,17 @@ package team.techtigers.ftc.core;
 import java.util.HashMap;
 
 /**
- * Instruction contains a set of instructions for Observers to read
+ * Instructions contains a set of instructions for Observers to read
  */
-public class Instruction {
-    public Output target;
+public class Instructions {
     public HashMap<String, Double> data;
 
     /**
-     * @param target This is the intended recipient for the Instruction
+     * Initializes the HashMap that stores the Instructions data
+     *
      * @param data This is the data that will be sent to that recipient
      */
-    public Instruction(Output target, HashMap<String, Double> data) {
-        this.target = target;
+    public Instructions(HashMap<String, Double> data) {
         this.data = data;
     }
     /**
