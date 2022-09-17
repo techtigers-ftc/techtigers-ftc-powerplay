@@ -1,6 +1,7 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.subsystems.MecanumDriver;
 
 import team.techtigers.ftc.core.InstructionPropertyNotFoundException;
