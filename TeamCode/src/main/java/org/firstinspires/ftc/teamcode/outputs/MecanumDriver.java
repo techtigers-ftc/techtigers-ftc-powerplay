@@ -2,11 +2,13 @@ package org.firstinspires.ftc.teamcode.outputs;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
+import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+
 import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-public class MecanumDriver implements IOutput {
+public class MecanumDriver implements IOutput<DriveInstructions> {
     private DcMotor rightFront;
     private DcMotor rightBack;
     private DcMotor leftFront;
@@ -42,7 +44,7 @@ public class MecanumDriver implements IOutput {
      * Computes the required motor powers for a given turn
      * @param motorPowers Motor powers from computeDrive
      * @param turnPower The x coordinate of the
-     * @return
+     * @return The final motor powers for the drive
      */
     private double[] computeTurn(double[] motorPowers, double turnPower) {
         double[] turnValues = new double[motorPowers.length];
@@ -64,12 +66,11 @@ public class MecanumDriver implements IOutput {
 
     /**
      * Drives the robot given some instruction
-     * @param i this is the instruction
-     * @throws StatePropertyNotFoundException
+     * @param instructions this is the instruction
      */
-    public void drive(Instructions i) throws StatePropertyNotFoundException {
-        double xPower = i.getValue("DRIVE_POWER_X");
-        double yPower = i.getValue("DRIVE_POWER_Y");
+    public void update(DriveInstructions instructions) {
+        double xPower = instructions.drivePowerX;
+        double yPower = instructions.drivePowerY;
         double[] motorPowers = this.computeDrive(xPower, yPower);
         double magnitude = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
         motorPowers = this.computeTurn(motorPowers, xPower/magnitude);
@@ -77,10 +78,5 @@ public class MecanumDriver implements IOutput {
         this.leftBack.setPower(motorPowers[1]);
         this.rightFront.setPower(motorPowers[2]);
         this.rightBack.setPower(motorPowers[3]);
-    }
-
-    @Override
-    public void update(Object instructions) throws StatePropertyNotFoundException {
-
     }
 }
