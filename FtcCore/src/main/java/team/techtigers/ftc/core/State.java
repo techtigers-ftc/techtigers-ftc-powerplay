@@ -12,7 +12,6 @@ public class State {
     private HashMap<StateKeys, Double> state;
     private TaggedLogger logger;
 
-
     /**
      * Initializes an empty state that can hold double values
      */
