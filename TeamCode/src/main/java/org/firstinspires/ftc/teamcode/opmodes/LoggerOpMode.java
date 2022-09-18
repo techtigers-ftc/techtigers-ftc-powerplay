@@ -26,8 +26,8 @@ import org.tinylog.Logger;
 public class LoggerOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
-        HardwareManager.initialize(hardwareMap, telemetry);
-        HardwareManager hwManager = HardwareManager.getInstance();
+//        HardwareManager.initialize(hardwareMap, telemetry);
+//        HardwareManager hwManager = HardwareManager.getInstance();
 //        InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
 
@@ -44,6 +44,8 @@ public class LoggerOpMode extends LinearOpMode {
         server.start();
 
         while(opModeIsActive()){
+
+            Logger.info(time.milliseconds());
 //            try {
 //                root.update(state);
 //            } catch (StatePropertyNotFoundException e) {

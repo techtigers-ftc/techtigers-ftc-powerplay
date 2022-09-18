@@ -1,5 +1,8 @@
 package team.techtigers.ftc.core.inputs;
 
+import org.tinylog.Logger;
+import org.tinylog.TaggedLogger;
+
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -11,6 +14,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 public class Localizer implements IInput {
     private double lateralDistance;
     private double verticalDistance;
+    private TaggedLogger logger;
 
     /**
      * Initializes values so that we don't get nulls
@@ -18,6 +22,7 @@ public class Localizer implements IInput {
     public Localizer(double lateralDistance, double verticalDistance){
         this.lateralDistance = lateralDistance;
         this.verticalDistance = verticalDistance;
+        this.logger = Logger.tag("Localization");
     }
 
     /**
@@ -74,6 +79,9 @@ public class Localizer implements IInput {
         state.setValue(StateKeys.ROBOT_X, fX);
         state.setValue(StateKeys.ROBOT_Y, fY);
         state.setValue(StateKeys.ROBOT_HEADING, fH);
+        logger.info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotY\":"+ fH + "}");
+
+
     }
 }
 
