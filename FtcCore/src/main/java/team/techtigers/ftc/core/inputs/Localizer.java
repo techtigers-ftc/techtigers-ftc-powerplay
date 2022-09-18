@@ -79,7 +79,7 @@ public class Localizer implements IInput {
         state.setValue(StateKeys.ROBOT_X, fX);
         state.setValue(StateKeys.ROBOT_Y, fY);
         state.setValue(StateKeys.ROBOT_HEADING, fH);
-        logger.info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotY\":"+ fH + "}");
+        logger.info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":"+ fH + "}");
 
 
     }
