@@ -7,11 +7,15 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.lang.reflect.Constructor;
+import java.util.Observable;
+import java.util.Observer;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 import team.techtigers.ftc.core.logging.LogBuffer;
 
@@ -34,6 +38,13 @@ class LogBufferReadInputs {
 
     public LogBufferReadInputs(int bufferSize, String[] logRecords) {
         this(bufferSize, logRecords, -1, -1);
+    }
+}
+
+class LogBufferObserver implements Observer {
+
+    @Override
+    public void update(Observable observable, Object o) {
     }
 }
 
@@ -76,7 +87,7 @@ public class LogBufferTest {
                 Arguments.of("No records", new LogBufferReadInputs(10, new String[0], -1, 0), new String[0]),
                 Arguments.of("5 records", new LogBufferReadInputs(10, createStringArray(10), -1, 5), createStringArray(5, 5)),
                 Arguments.of("15 records", new LogBufferReadInputs(10, createStringArray(10), -1, 15), createStringArray(10, 0))
-                );
+        );
     }
 
     private static String[] createStringArray(int count) {
@@ -209,5 +220,18 @@ public class LogBufferTest {
         populateBuffer(buffer, inputs.logRecords);
 
         assertArrayEquals(expected, buffer.tail(inputs.count));
+    }
+
+    @Test
+    @DisplayName("Test Observable")
+    public void testObservable() {
+        String message = "Test";
+        LogBuffer buffer = LogBuffer.getInstance();
+        Observer observer = mock(LogBufferObserver.class);
+
+        buffer.addObserver(observer);
+
+        buffer.append(message);
+        verify(observer).update(buffer, message);
     }
 }

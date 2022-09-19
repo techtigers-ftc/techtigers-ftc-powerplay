@@ -1,12 +1,14 @@
 package team.techtigers.ftc.core.logging;
 
+import java.util.Observable;
+
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 
 /**
  * Is a buffer to hold all the log statements that are outputted by the logger
  */
-public class LogBuffer {
+public class LogBuffer extends Observable {
     private String[] logs;
 
     private int totalItemCount;
@@ -58,6 +60,10 @@ public class LogBuffer {
             startIndex = (startIndex + 1) % bufferSize;
         }
         totalItemCount = min(totalItemCount + 1, bufferSize);
+
+        // Notifying all observers
+        this.setChanged();
+        this.notifyObservers(content);
     }
 
     /**
