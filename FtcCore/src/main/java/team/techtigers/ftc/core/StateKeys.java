@@ -50,8 +50,19 @@ public enum StateKeys {
     /**
      The change in the back encoder (Y)
      */
-    DELTA_BACK_DIST;
-
+    DELTA_BACK_DIST,
+    /**
+     The speed of the robot
+     */
+    ROBOT_SPEED,
+    /**
+     The X-component of the acceleration of the robot
+     */
+    ROBOT_ACCELERATION_X,
+    /**
+     The Y-component of the acceleration of the robot
+     */
+    ROBOT_ACCELERATION_Y;
     /**
      ∆ ∆
      \_/
