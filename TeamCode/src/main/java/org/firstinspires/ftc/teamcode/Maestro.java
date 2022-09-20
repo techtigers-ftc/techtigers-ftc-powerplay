@@ -30,7 +30,7 @@ public class Maestro {
     /**
      * Generate a set of instructions
      */
-    public void parseState() {
+    public void parseState() throws StatePropertyNotFoundException {
         Instructions baseInstructions = new Instructions();
 
         try {
@@ -41,6 +41,7 @@ public class Maestro {
         }
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
+        updateOutputs();
     }
 
     /**

@@ -20,11 +20,10 @@ public class Instructions {
      * @return Returns the respective value from the data.
      */
     public Double getValue(String name) {
-        try {
-            return data.get(name);
-        } catch (Exception e) {
+        if(!data.containsKey(name)) {
             throw new IllegalArgumentException("Instructions Key: " + name + " is invalid");
         }
+        return data.get(name);
     }
 
 

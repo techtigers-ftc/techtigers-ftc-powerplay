@@ -6,6 +6,7 @@ package team.techtigers.ftc.core;
  */
 public interface IOutput<T> {
     /**
+     * Makes a physical part robot move
      *
      * @param instructions The instruction set
      * @throws StatePropertyNotFoundException

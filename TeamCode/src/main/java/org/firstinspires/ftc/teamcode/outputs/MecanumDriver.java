@@ -9,11 +9,18 @@ import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 public class MecanumDriver implements IOutput<DriveInstructions> {
-    private DcMotor rightFront;
-    private DcMotor rightBack;
     private DcMotor leftFront;
     private DcMotor leftBack;
+    private DcMotor rightFront;
+    private DcMotor rightBack;
 
+
+    public MecanumDriver(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack){
+        this.leftFront = leftFront;
+        this.leftBack = leftBack;
+        this.rightFront = rightFront;
+        this.rightBack = rightBack;
+    }
     /**
      * Compute the drive without turn
      * @param xPower This is the x-power given from the gamepad
