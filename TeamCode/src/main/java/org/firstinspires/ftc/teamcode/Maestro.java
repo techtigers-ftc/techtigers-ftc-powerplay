@@ -1,8 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
+import java.util.HashMap;
+
 import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
@@ -11,6 +17,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 public class Maestro {
     public State state;
     public IOutput[] outputs;
+    private DriveInstructions driveInstructions;
 
     /**
      * Initialize state
@@ -23,19 +30,27 @@ public class Maestro {
 
     /**
      * Generate a set of instructions
-     * @return the instructions
      */
-    public Instructions[] parseState() {
-        return new Instructions[10];
+    public void parseState() throws StatePropertyNotFoundException {
+        Instructions baseInstructions = new Instructions();
+
+        try {
+            baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
+            baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
+        } catch (StatePropertyNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
+
+        updateOutputs();
     }
 
     /**
      * Sends instructions to all the outputs
-     * @throws StatePropertyNotFoundException
+     * @throws StatePropertyNotFoundException Is thown when an Instruction property is not found
      */
-    public void notifyObservers() throws StatePropertyNotFoundException { // add throws InstructionPropertyNotFoundException
-        for (IOutput o: outputs) {
-//            do translator + getting instructions here.
-        }
+    public void updateOutputs() throws StatePropertyNotFoundException { // add throws InstructionPropertyNotFoundException
+        outputs[0].update(driveInstructions);
     }
 }

@@ -20,7 +20,7 @@ import team.techtigers.ftc.core.debug.DebugServer;
 public class LocalizationTestingOpmode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
-        HardwareManager.initialize(hardwareMap, telemetry);
+        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         HardwareManager hwManager = HardwareManager.getInstance();
         InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();

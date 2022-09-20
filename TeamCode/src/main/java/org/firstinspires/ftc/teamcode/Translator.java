@@ -15,8 +15,8 @@ public class Translator {
      * @return The instructions for the driver
      */
     public static DriveInstructions getDriveInstructions(Instructions instructions) {
-        double power = instructions.getValue("drivePower");
-        double direction = instructions.getValue("drivePower");
+        double power = instructions.getValue("drivePowerX");
+        double direction = instructions.getValue("drivePowerY");
 
         return new DriveInstructions(power, direction);
     }

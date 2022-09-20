@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -34,7 +35,8 @@ public class HardwareManager {
      * @param hardwareMap The map to the hardware on the robot
      * @param telemetry   The Telemetry object from the OpMode
      */
-    private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {
+    private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry,
+                            Gamepad gamepad1, Gamepad gamepad2) {
         leftFront = hardwareMap.get(DcMotor.class, "left_front");
         leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         rightFront = hardwareMap.get(DcMotor.class, "right_front");
@@ -44,8 +46,13 @@ public class HardwareManager {
         rightBack = hardwareMap.get(DcMotor.class, "right_back");
         rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        Gamepad gamepad1 = hardwareMap.get(Gamepad.class, "gamepad1");
-        Gamepad gamepad2 = hardwareMap.get(Gamepad.class, "gamepad2");
+        leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
+        leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
+        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        this.gamepad1 = gamepad1;
+        this.gamepad2 = gamepad2;
     }
 
     /**
@@ -54,9 +61,10 @@ public class HardwareManager {
      * @param hardwareMap The map to the hardware on the robot
      * @param telemetry   The Telemetry object from the OpMode
      */
-    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry) {
+    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry,
+                                  Gamepad gamepad1, Gamepad gamepad2) {
         if (instance == null) {
-            instance = new HardwareManager(hardwareMap, telemetry);
+            instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2);
         }
     }
 
