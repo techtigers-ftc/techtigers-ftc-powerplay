@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import java.util.HashMap;
 
@@ -41,6 +42,7 @@ public class Maestro {
         }
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
+
         updateOutputs();
     }
 

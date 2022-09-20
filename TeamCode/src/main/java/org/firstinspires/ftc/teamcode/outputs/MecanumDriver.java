@@ -80,7 +80,7 @@ public class MecanumDriver implements IOutput<DriveInstructions> {
         double yPower = instructions.drivePowerY;
         double[] motorPowers = this.computeDrive(xPower, yPower);
         double magnitude = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
-        motorPowers = this.computeTurn(motorPowers, xPower/magnitude);
+        motorPowers = this.computeTurn(motorPowers, 0);
         this.leftFront.setPower(motorPowers[0]);
         this.leftBack.setPower(motorPowers[1]);
         this.rightFront.setPower(motorPowers[2]);

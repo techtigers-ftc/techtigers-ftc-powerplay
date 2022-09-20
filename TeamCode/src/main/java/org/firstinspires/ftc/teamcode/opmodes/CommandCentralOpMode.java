@@ -35,6 +35,8 @@ public class CommandCentralOpMode extends LinearOpMode {
 
         Maestro maestro = new Maestro(state, new IOutput[]{driver});
         root.init(state);
+        DebugServer server = new DebugServer();
+        server.start();
 
         waitForStart();
 

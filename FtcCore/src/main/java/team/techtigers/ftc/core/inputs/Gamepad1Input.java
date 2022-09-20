@@ -29,7 +29,8 @@ public class Gamepad1Input implements IInput {
     public void update(State state) throws StatePropertyNotFoundException {
         double x = this.gamepad.left_stick_x;
         double y = this.gamepad.left_stick_y;
-        state.setValue(StateKeys.DRIVE_POWER_X, x);
+
+        state.setValue(StateKeys.DRIVE_POWER_X, -x);
         state.setValue(StateKeys.DRIVE_POWER_Y, y);
     }
 
