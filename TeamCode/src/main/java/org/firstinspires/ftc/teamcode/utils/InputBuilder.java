@@ -5,7 +5,7 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Gamepad2Input;
 import team.techtigers.ftc.core.inputs.Localizer;
-import team.techtigers.ftc.core.inputs.Gamepad1Input;
+import team.techtigers.ftc.core.inputs.DriverInput;
 
 public class InputBuilder {
     public InputBuilder() {}
@@ -20,7 +20,7 @@ public class InputBuilder {
         IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(),3,8192);
         IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(),3,8192);
         IInput localizer = new Localizer(41,6);
-        IInput gamepad1 = new Gamepad1Input(hwManager.getGamepad1());
+        IInput gamepad1 = new DriverInput(hwManager.getGamepad1());
         IInput gamepad2 = new Gamepad2Input(hwManager.getGamepad2());
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, gamepad1, gamepad2});

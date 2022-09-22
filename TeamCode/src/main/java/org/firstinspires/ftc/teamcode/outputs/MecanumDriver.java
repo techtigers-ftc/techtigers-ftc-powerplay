@@ -42,7 +42,11 @@ public class MecanumDriver implements IOutput<DriveInstructions> {
         double drivePower = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
         double[] driveValues = new double [rawValues.length];
         for (int index = 0; index < rawValues.length; index++) {
-            driveValues[index] = (rawValues[index]*drivePower)/absMax;
+            if (absMax != 0) {
+                driveValues[index] = (rawValues[index] * drivePower) / absMax;
+            } else {
+                driveValues[index] = 0;
+            }
         }
         return driveValues;
     }
@@ -78,9 +82,10 @@ public class MecanumDriver implements IOutput<DriveInstructions> {
     public void update(DriveInstructions instructions) {
         double xPower = instructions.drivePowerX;
         double yPower = instructions.drivePowerY;
+        double turnPower = instructions.turnPower;
         double[] motorPowers = this.computeDrive(xPower, yPower);
-        double magnitude = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
-        motorPowers = this.computeTurn(motorPowers, 0);
+//        double magnitude = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
+        motorPowers = this.computeTurn(motorPowers, turnPower);
         this.leftFront.setPower(motorPowers[0]);
         this.leftBack.setPower(motorPowers[1]);
         this.rightFront.setPower(motorPowers[2]);

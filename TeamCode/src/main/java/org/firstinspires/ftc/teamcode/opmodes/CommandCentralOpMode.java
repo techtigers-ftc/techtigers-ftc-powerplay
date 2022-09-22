@@ -47,9 +47,10 @@ public class CommandCentralOpMode extends LinearOpMode {
 
                 telemetry.addData("Drive Power X", state.getValue(StateKeys.DRIVE_POWER_X));
                 telemetry.addData("Drive Power Y", state.getValue(StateKeys.DRIVE_POWER_Y));
+                telemetry.addData("Turn Power", state.getValue(StateKeys.TURN_POWER));
 
             } catch (StatePropertyNotFoundException e) {
-                throw new IllegalArgumentException("Opmode values invlalid");
+                throw new IllegalArgumentException("Opmode values invalid");
             }
         }
     }
