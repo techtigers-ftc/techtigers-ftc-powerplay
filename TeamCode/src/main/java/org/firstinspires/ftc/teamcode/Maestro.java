@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import java.util.HashMap;
@@ -16,22 +17,28 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class Maestro {
     public State state;
-    public IOutput[] outputs;
     private DriveInstructions driveInstructions;
+    private IOutput driver;
 
     /**
      * Initialize state
      * @param state The state
      */
-    public Maestro(State state, IOutput[] outputs){
+    public Maestro(State state){
         this.state = state;
-        this.outputs = outputs;
     }
 
+    private void updateOutput(IOutput output, Object instructions){
+        try {
+            output.update(instructions);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Output: " + output + "is not initialized");
+        }
+    }
     /**
      * Generate a set of instructions
      */
-    public void parseState() throws StatePropertyNotFoundException {
+    public void parseState() {
         Instructions baseInstructions = new Instructions();
 
         try {
@@ -43,14 +50,10 @@ public class Maestro {
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
 
-        updateOutputs();
+        updateOutput(driver, driveInstructions);
     }
 
-    /**
-     * Sends instructions to all the outputs
-     * @throws StatePropertyNotFoundException Is thown when an Instruction property is not found
-     */
-    public void updateOutputs() throws StatePropertyNotFoundException { // add throws InstructionPropertyNotFoundException
-        outputs[0].update(driveInstructions);
+    public void setDriver(IOutput driver){
+        this.driver = driver;
     }
 }
