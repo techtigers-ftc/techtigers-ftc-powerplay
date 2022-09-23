@@ -37,6 +37,7 @@ public class Maestro {
         try {
             baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
             baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
+            baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
         } catch (StatePropertyNotFoundException e) {
             e.printStackTrace();
         }
