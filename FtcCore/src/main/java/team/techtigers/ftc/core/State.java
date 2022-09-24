@@ -35,7 +35,7 @@ public class State {
 
     public static State getInstance() {
         if (instance == null) {
-            throw new IllegalStateException("Hardware Manager has not been initialized");
+            throw new IllegalStateException("State has not been initialized");
          }
         return instance;
     }
