@@ -33,10 +33,12 @@ public class CommandCentralOpMode extends LinearOpMode {
         MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
 
-        Maestro maestro = new Maestro(state, new IOutput[]{driver});
         root.init(state);
         DebugServer server = new DebugServer();
         server.start();
+
+        Maestro maestro = new Maestro(state);
+        maestro.setDriver(driver);
 
         waitForStart();
 
