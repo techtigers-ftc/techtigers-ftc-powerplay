@@ -1,5 +1,7 @@
 package team.techtigers.ftc.core.inputs;
 
+import org.tinylog.Logger;
+
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -74,6 +76,8 @@ public class Localizer implements IInput {
         state.setValue(StateKeys.ROBOT_X, fX);
         state.setValue(StateKeys.ROBOT_Y, fY);
         state.setValue(StateKeys.ROBOT_HEADING, fH);
+
+        Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":"+ fH + "}");
     }
 }
 
