@@ -1,5 +1,4 @@
 package org.firstinspires.ftc.teamcode.utils;
-import org.checkerframework.checker.units.qual.Speed;
 
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.InputSet;
@@ -28,7 +27,6 @@ public class InputBuilder {
         IInput gamepad1 = new Gamepad1Input(hwManager.getGamepad1());
         IInput gamepad2 = new Gamepad2Input(hwManager.getGamepad2());
         IInput time = new TimeInput();
-        // adjust time_between_readings below to correct value
         IInput speed = new SpeedInput();
         IInput acceleration = new AccelerationInput();
 
