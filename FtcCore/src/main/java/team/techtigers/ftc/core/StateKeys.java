@@ -39,6 +39,12 @@ public enum StateKeys {
      Drive Power in Y-Direction
      */
     DRIVE_POWER_Y,
+
+    /**
+     Turn Power
+     */
+    TURN_POWER,
+
     /**
      The change in the left encoder (X1)
      */

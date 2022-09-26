@@ -10,11 +10,9 @@ public class Instructions {
 
     /**
      * Initializes the HashMap that stores the Instructions data
-     *
-     * @param data This is the data that will be sent to that recipient
      */
-    public Instructions(HashMap<String, Double> data) {
-        this.data = data;
+    public Instructions() {
+        this.data = new HashMap<String, Double>();
     }
 
     /**
@@ -22,11 +20,24 @@ public class Instructions {
      * @return Returns the respective value from the data.
      */
     public Double getValue(String name) {
-        try {
-            double property = data.get(name);
-            return property;
-        } catch (Exception e) {
+        if(!data.containsKey(name)) {
             throw new IllegalArgumentException("Instructions Key: " + name + " is invalid");
         }
+        return data.get(name);
+    }
+
+
+    /**
+     * Sets a new or pre-existing value with a key in the data
+     *
+     * @param key   The key associated with the value. If it is already in the instructions, it will overwrite
+     *              the value, while a new key will create a new key-value pair
+     * @param value The desired value to be with the key
+     */
+    public void setValue(String key, double value) throws IllegalArgumentException {
+        if (key == null) {
+            throw new IllegalArgumentException("Instructions property key cannot be null");
+        }
+        data.put(key, value);
     }
 }

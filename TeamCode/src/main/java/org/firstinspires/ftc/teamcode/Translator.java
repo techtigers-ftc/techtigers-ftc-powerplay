@@ -15,10 +15,11 @@ public class Translator {
      * @return The instructions for the driver
      */
     public static DriveInstructions getDriveInstructions(Instructions instructions) {
-        double power = instructions.getValue("drivePower");
-        double direction = instructions.getValue("drivePower");
+        double powerX = instructions.getValue("drivePowerX");
+        double powerY = instructions.getValue("drivePowerY");
+        double turnPower = instructions.getValue("turnPower");
 
-        return new DriveInstructions(power, direction);
+        return new DriveInstructions(powerX, powerY, turnPower);
     }
 
 }

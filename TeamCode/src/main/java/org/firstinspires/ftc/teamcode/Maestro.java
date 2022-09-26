@@ -1,8 +1,15 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
+import java.util.HashMap;
+
 import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
@@ -10,32 +17,44 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class Maestro {
     public State state;
-    public IOutput[] outputs;
+    private DriveInstructions driveInstructions;
+    private IOutput driver;
 
     /**
      * Initialize state
      * @param state The state
      */
-    public Maestro(State state, IOutput[] outputs){
+    public Maestro(State state){
         this.state = state;
-        this.outputs = outputs;
     }
 
+    private void updateOutput(IOutput output, Object instructions){
+        try {
+            output.update(instructions);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Output: " + output + "is not initialized");
+        }
+    }
     /**
      * Generate a set of instructions
-     * @return the instructions
      */
-    public Instructions[] parseState() {
-        return new Instructions[10];
+    public void parseState() {
+        Instructions baseInstructions = new Instructions();
+
+        try {
+            baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
+            baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
+            baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
+        } catch (StatePropertyNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
+
+        updateOutput(driver, driveInstructions);
     }
 
-    /**
-     * Sends instructions to all the outputs
-     * @throws StatePropertyNotFoundException
-     */
-    public void notifyObservers() throws StatePropertyNotFoundException { // add throws InstructionPropertyNotFoundException
-        for (IOutput o: outputs) {
-//            do translator + getting instructions here.
-        }
+    public void setDriver(IOutput driver){
+        this.driver = driver;
     }
 }

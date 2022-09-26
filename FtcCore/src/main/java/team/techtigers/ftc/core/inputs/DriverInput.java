@@ -8,14 +8,14 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-public class Gamepad1Input implements IInput {
+public class DriverInput implements IInput {
     private Gamepad gamepad;
 
     /**
-     * Constructor for Gamepad Input
+     * Constructor for Driver Input
      * @param gamepad The gamepad reference
      */
-    public Gamepad1Input(Gamepad gamepad) {
+    public DriverInput(Gamepad gamepad) {
         this.gamepad = gamepad;
     }
 
@@ -23,14 +23,18 @@ public class Gamepad1Input implements IInput {
     public void init(State state) {
         state.setValue(StateKeys.DRIVE_POWER_X, 0);
         state.setValue(StateKeys.DRIVE_POWER_Y, 0);
+        state.setValue(StateKeys.TURN_POWER, 0);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        double x = this.gamepad.left_stick_x;
-        double y = this.gamepad.left_stick_y;
-        state.setValue(StateKeys.DRIVE_POWER_X, x);
-        state.setValue(StateKeys.DRIVE_POWER_Y, y);
+        double leftX = this.gamepad.left_stick_x;
+        double leftY = this.gamepad.left_stick_y;
+        double rightX = this.gamepad.right_stick_x;
+
+        state.setValue(StateKeys.DRIVE_POWER_X, -leftX);
+        state.setValue(StateKeys.DRIVE_POWER_Y, leftY);
+        state.setValue(StateKeys.TURN_POWER, -rightX);
     }
 
 }
