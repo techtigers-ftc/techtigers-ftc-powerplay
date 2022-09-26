@@ -10,6 +10,7 @@ import team.techtigers.ftc.core.inputs.Gamepad2Input;
 import team.techtigers.ftc.core.inputs.Localizer;
 import team.techtigers.ftc.core.inputs.Gamepad1Input;
 import team.techtigers.ftc.core.inputs.SpeedInput;
+import team.techtigers.ftc.core.inputs.TimeInput;
 
 public class InputBuilder {
     public InputBuilder() {}
@@ -26,11 +27,12 @@ public class InputBuilder {
         IInput localizer = new Localizer(41,6);
         IInput gamepad1 = new Gamepad1Input(hwManager.getGamepad1());
         IInput gamepad2 = new Gamepad2Input(hwManager.getGamepad2());
+        IInput time = new TimeInput();
         // adjust time_between_readings below to correct value
-        IInput speed = new SpeedInput(0.01);
-        IInput acceleration = new AccelerationInput(0.01);
+        IInput speed = new SpeedInput();
+        IInput acceleration = new AccelerationInput();
 
-        IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, gamepad1, gamepad2});
+        IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, gamepad1, gamepad2, time});
         IInput level2 = new InputSet(new IInput[]{localizer});
         IInput level3 = new InputSet(new IInput[]{speed});
         IInput level4 = new InputSet(new IInput[]{acceleration});

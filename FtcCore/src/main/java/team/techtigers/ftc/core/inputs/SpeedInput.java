@@ -9,13 +9,10 @@ public class SpeedInput implements IInput {
     private double velocity;
     private double prevX = 0;
     private double prevY = 0;
+    private double prevTime = 0;
     private double currX = 0;
     private double currY = 0;
-    private double time_between_readings;
-
-    public SpeedInput(double time_between_readings) {
-        this.time_between_readings = time_between_readings;
-    }
+    private double currTime = 0;
 
     @Override
     public void init(State state) {
@@ -24,12 +21,15 @@ public class SpeedInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        currX = state.getValue(StateKeys.ROBOT_X);
-        currY = state.getValue(StateKeys.ROBOT_Y);
+        this.currTime =  state.getValue(StateKeys.TIME);
+        double elapsedTime =  this.currTime - this.prevTime;
+        this.currX = state.getValue(StateKeys.ROBOT_X);
+        this.currY = state.getValue(StateKeys.ROBOT_Y);
         double distance = Math.sqrt(Math.pow(this.currX - this.prevX, 2) + Math.pow(this.currY - this.prevY, 2));
-        velocity = distance/this.time_between_readings;
+        velocity = distance/elapsedTime;
         state.setValue(StateKeys.ROBOT_SPEED, velocity);
         this.prevX = this.currX;
         this.prevY = this.currY;
+        this.prevTime = this.currTime;
     }
 }
