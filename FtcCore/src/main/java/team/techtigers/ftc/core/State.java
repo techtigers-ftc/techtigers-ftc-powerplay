@@ -27,17 +27,32 @@ public class State {
         logger = Logger.tag("state");
     }
 
+    /**
+     * Initialize hardware manager object
+     */
     public static void initialize() {
         if (instance == null) {
             instance = new State();
         }
     }
 
+    /**
+     * Get instance of State
+     *
+     * @return Instance of State
+     */
     public static State getInstance() {
         if (instance == null) {
             throw new IllegalStateException("State has not been initialized");
          }
         return instance;
+    }
+
+    /**
+     * Resets the instance. Used to prevent instances carrying over OpModes.
+     */
+    public static void reset() {
+        instance = null;
     }
 
     /**

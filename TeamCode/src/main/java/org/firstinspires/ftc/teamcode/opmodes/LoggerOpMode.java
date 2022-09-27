@@ -26,6 +26,9 @@ import org.tinylog.Logger;
 public class LoggerOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
+        HardwareManager.reset();
+        State.reset();
+
         HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         HardwareManager hwManager = HardwareManager.getInstance();
 //        InputBuilder builder = new InputBuilder();
