@@ -8,6 +8,9 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
+/**
+ * Sets the gamepad values to drive and turn powers
+ */
 public class DriverInput implements IInput {
     private Gamepad gamepad;
 
