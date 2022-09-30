@@ -44,6 +44,11 @@ public class EncoderInput implements IInput {
         this.cmPerTick = 2 * Math.PI * wheelRadius /encoderTicks;
     }
 
+    /**
+     * Initializes encoder with default wheel radius and encoder ticks
+     * @param name Name of the encoder
+     * @param encoder Encoder object
+     */
     public EncoderInput(StateKeys name, DcMotor encoder){
         this(name, encoder, 3,8192);
     }
