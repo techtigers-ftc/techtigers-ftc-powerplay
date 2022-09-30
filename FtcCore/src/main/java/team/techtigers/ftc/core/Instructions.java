@@ -16,6 +16,8 @@ public class Instructions {
     }
 
     /**
+     * Returns a value from the Instructions Hashmap given a key
+     *
      * @param name This is the key that will be used as a reference to get the respective value from the data.
      * @return Returns the respective value from the data.
      */
