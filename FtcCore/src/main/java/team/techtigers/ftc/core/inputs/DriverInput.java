@@ -16,6 +16,7 @@ public class DriverInput implements IInput {
 
     /**
      * Constructor for Driver Input
+     *
      * @param gamepad The gamepad reference
      */
     public DriverInput(Gamepad gamepad) {

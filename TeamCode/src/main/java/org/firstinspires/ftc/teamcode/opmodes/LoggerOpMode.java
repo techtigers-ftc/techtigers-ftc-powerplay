@@ -19,10 +19,11 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
+
 import org.tinylog.Logger;
 
 
-@TeleOp(name="Logger", group="Logger")
+@TeleOp(name = "Logger", group = "Logger")
 public class LoggerOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
@@ -44,7 +45,7 @@ public class LoggerOpMode extends LinearOpMode {
 //        root.init(state);
         server.start();
 
-        while(opModeIsActive()){
+        while (opModeIsActive()) {
 //            try {
 //                root.update(state);
 //            } catch (StatePropertyNotFoundException e) {

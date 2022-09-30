@@ -21,7 +21,7 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 
 
-@TeleOp(name="SANDBOX", group="SANDBOX")
+@TeleOp(name = "SANDBOX", group = "SANDBOX")
 public class Sandbox extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
@@ -42,7 +42,7 @@ public class Sandbox extends LinearOpMode {
 
         waitForStart();
 
-        while(opModeIsActive()){
+        while (opModeIsActive()) {
 
 
 //                telemetry.addData("Delta X1:  ", state.getValue("delta_left_ticks"));

@@ -22,19 +22,21 @@ public class Maestro {
 
     /**
      * Initialize state
+     *
      * @param state The state
      */
-    public Maestro(State state){
+    public Maestro(State state) {
         this.state = state;
     }
 
-    private void updateOutput(IOutput output, Object instructions){
+    private void updateOutput(IOutput output, Object instructions) {
         try {
             output.update(instructions);
         } catch (Exception e) {
             throw new IllegalArgumentException("Output: " + output + "is not initialized");
         }
     }
+
     /**
      * Generate a set of instructions
      */
@@ -54,7 +56,7 @@ public class Maestro {
         updateOutput(driver, driveInstructions);
     }
 
-    public void setDriver(IOutput driver){
+    public void setDriver(IOutput driver) {
         this.driver = driver;
     }
 }

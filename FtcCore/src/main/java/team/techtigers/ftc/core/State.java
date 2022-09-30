@@ -36,7 +36,7 @@ public class State {
     public static State getInstance() {
         if (instance == null) {
             throw new IllegalStateException("State has not been initialized");
-         }
+        }
         return instance;
     }
 

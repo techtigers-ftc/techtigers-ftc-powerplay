@@ -17,7 +17,7 @@ public class Localizer implements IInput {
     /**
      * Initializes values so that we don't get nulls
      */
-    public Localizer(double lateralDistance, double verticalDistance){
+    public Localizer(double lateralDistance, double verticalDistance) {
         this.lateralDistance = lateralDistance;
         this.verticalDistance = verticalDistance;
     }
@@ -25,23 +25,24 @@ public class Localizer implements IInput {
     /**
      * Constructor that uses default distances
      */
-    public Localizer(){
-        this(1,1);
+    public Localizer() {
+        this(1, 1);
     }
 
     /**
      * Initializes the values so that we dont get an arg not found error
+     *
      * @param state The State object that the values are initialized in
      */
     @Override
     public void init(State state) {
-        if (state == null){
+        if (state == null) {
             throw new IllegalArgumentException("State is null");
         }
 
-        state.setValue(StateKeys.ROBOT_X,0);
-        state.setValue(StateKeys.ROBOT_Y,0);
-        state.setValue(StateKeys.ROBOT_HEADING,0);
+        state.setValue(StateKeys.ROBOT_X, 0);
+        state.setValue(StateKeys.ROBOT_Y, 0);
+        state.setValue(StateKeys.ROBOT_HEADING, 0);
     }
 
     /**
@@ -52,7 +53,7 @@ public class Localizer implements IInput {
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
 
-        if (state == null){
+        if (state == null) {
             throw new IllegalArgumentException("State is null");
         }
 
@@ -62,12 +63,12 @@ public class Localizer implements IInput {
         double dn3 = state.getValue(StateKeys.DELTA_BACK_DIST);
 
         //calculates movements in robot centric POV
-        double rTheta = (dn2-dn1) / lateralDistance;
-        double rX = (dn1+dn2) / 2;
-        double rY = (dn3 - (dn2-dn1) * verticalDistance / lateralDistance);
+        double rTheta = (dn2 - dn1) / lateralDistance;
+        double rX = (dn1 + dn2) / 2;
+        double rY = (dn3 - (dn2 - dn1) * verticalDistance / lateralDistance);
 
         //Convert to field centric using matrix rotation
-        double theta = state.getValue(StateKeys.ROBOT_HEADING) + (rTheta/2);
+        double theta = state.getValue(StateKeys.ROBOT_HEADING) + (rTheta / 2);
         double fX = state.getValue(StateKeys.ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
         double fY = state.getValue(StateKeys.ROBOT_Y) + rX * Math.sin(theta) + rY * Math.cos(theta);
         double fH = state.getValue(StateKeys.ROBOT_HEADING) + rTheta;
@@ -77,7 +78,7 @@ public class Localizer implements IInput {
         state.setValue(StateKeys.ROBOT_Y, fY);
         state.setValue(StateKeys.ROBOT_HEADING, fH);
 
-        Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":"+ fH + "}");
+        Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":" + fH + "}");
     }
 }
 

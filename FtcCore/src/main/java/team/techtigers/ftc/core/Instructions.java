@@ -22,7 +22,7 @@ public class Instructions {
      * @return Returns the respective value from the data.
      */
     public Double getValue(String name) {
-        if(!data.containsKey(name)) {
+        if (!data.containsKey(name)) {
             throw new IllegalArgumentException("Instructions Key: " + name + " is invalid");
         }
         return data.get(name);

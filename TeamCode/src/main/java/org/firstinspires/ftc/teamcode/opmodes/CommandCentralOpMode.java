@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -17,7 +18,7 @@ import team.techtigers.ftc.core.debug.DebugServer;
 /**
  * This is the base OpMode that will run
  */
-@TeleOp(name="Command Central", group="Govind bad")
+@TeleOp(name = "Command Central", group = "Govind bad")
 public class CommandCentralOpMode extends LinearOpMode {
 
     @Override
@@ -43,7 +44,7 @@ public class CommandCentralOpMode extends LinearOpMode {
 
         waitForStart();
 
-        while(opModeIsActive()){
+        while (opModeIsActive()) {
             try {
                 root.update(state);
                 maestro.parseState();
