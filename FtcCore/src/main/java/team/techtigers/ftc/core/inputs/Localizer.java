@@ -30,13 +30,13 @@ public class Localizer implements IInput {
     }
 
     /**
-     * Initialzes the values so that we dont get an arg not found error
+     * Initializes the values so that we dont get an arg not found error
      * @param state The State object that the values are initialized in
      */
     @Override
     public void init(State state) {
         if (state == null){
-            throw new IllegalArgumentException("state is null");
+            throw new IllegalArgumentException("State is null");
         }
 
         state.setValue(StateKeys.ROBOT_X,0);
@@ -53,7 +53,7 @@ public class Localizer implements IInput {
     public void update(State state) throws StatePropertyNotFoundException {
 
         if (state == null){
-            throw new IllegalArgumentException("state is null");
+            throw new IllegalArgumentException("State is null");
         }
 
         //gets delta distance
