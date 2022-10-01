@@ -1,69 +1,64 @@
 package team.techtigers.ftc.core;
 
 /**
- Enumeration of all possible keys stored in state.
+ * Enumeration of all possible keys stored in state.
  */
 public enum StateKeys {
     /**
-     X-Coordinate of Robot
+     * X-Coordinate of Robot
      */
     ROBOT_X,
     /**
-     Y-Coordinate of Robot
+     * Y-Coordinate of Robot
      */
     ROBOT_Y,
     /**
-     Orientation of Robot
+     * Orientation of Robot
      */
     ROBOT_HEADING,
     /**
-     Reading of X-Value Encoder 1 (Left)
+     * Reading of X-Value Encoder 1 (Left)
      */
     ENCODER_X_1,
 
     /**
-     Reading of X-Value Encoder 2 (Right)
+     * Reading of X-Value Encoder 2 (Right)
      */
     ENCODER_X_2,
     /**
-     Reading of Y-Value Encoder
+     * Reading of Y-Value Encoder
      */
     ENCODER_Y,
 
     /**
-     Drive Power in X-Direction
+     * Drive Power in X-Direction
      */
     DRIVE_POWER_X,
 
     /**
-     Drive Power in Y-Direction
+     * Drive Power in Y-Direction
      */
     DRIVE_POWER_Y,
 
     /**
-     Turn Power
+     * Turn Power
      */
     TURN_POWER,
 
     /**
-     The change in the left encoder (X1)
+     * The change in the left encoder (X1)
      */
     DELTA_LEFT_DIST,
     /**
-     The change in the right encoder (X2)
+     * The change in the right encoder (X2)
      */
     DELTA_RIGHT_DIST,
     /**
-     The change in the back encoder (Y)
+     * The change in the back encoder (Y)
      */
-    DELTA_BACK_DIST;
-
+    DELTA_BACK_DIST,
     /**
-     ∆ ∆
-     \_/
+     * The power given to the vertical slides
      */
-    public static final StateKeys Δ_LEFT_DIST = DELTA_LEFT_DIST;
-    public static final StateKeys Δ_RIGHT_DIST = DELTA_RIGHT_DIST;
-    public static final StateKeys Δ_BACK_DIST = DELTA_BACK_DIST;
-
+    SLIDE_POWER;
 }
