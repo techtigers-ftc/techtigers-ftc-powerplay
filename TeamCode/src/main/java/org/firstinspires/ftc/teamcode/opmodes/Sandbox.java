@@ -22,7 +22,7 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 
 
-@TeleOp(name="SANDBOX", group="SANDBOX")
+@TeleOp(name = "SANDBOX", group = "SANDBOX")
 public class Sandbox extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {

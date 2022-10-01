@@ -17,6 +17,7 @@ public class LogBufferWriter extends AbstractFormatPatternWriter {
 
     /**
      * Initializes LogBufferWriter and configures connection to web server
+     *
      * @param properties Configuration properties that are passed to the parent constructor
      */
     public LogBufferWriter(final Map<String, String> properties) {
@@ -35,5 +36,6 @@ public class LogBufferWriter extends AbstractFormatPatternWriter {
     }
 
     @Override
-    public void close() {}
+    public void close() {
+    }
 }

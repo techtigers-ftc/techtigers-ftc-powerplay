@@ -108,7 +108,11 @@ public class HardwareManager {
         return rightBack;
     }
 
-    public Gamepad getGamepad1() { return gamepad1; }
+    public Gamepad getGamepad1() {
+        return gamepad1;
+    }
 
-    public Gamepad getGamepad2() { return gamepad2; }
+    public Gamepad getGamepad2() {
+        return gamepad2;
+    }
 }

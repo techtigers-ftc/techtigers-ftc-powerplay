@@ -9,6 +9,7 @@ import java.util.Observer;
 import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
 import team.techtigers.ftc.core.logging.LogBuffer;
+
 import static java.lang.Math.max;
 
 /**
@@ -42,6 +43,7 @@ public class DebugServer extends NanoWSD implements Observer {
 
     /**
      * Returns an integer from a string, and returns -1 if invalid
+     *
      * @param value Value that will be converted
      * @return The correct integer, or -1 if invalid
      */
@@ -63,15 +65,15 @@ public class DebugServer extends NanoWSD implements Observer {
     @Override
     public Response serve(IHTTPSession session) {
 
-        if (session.getUri().startsWith("/logs")){
+        if (session.getUri().startsWith("/logs")) {
             return returnLogs(session);
-        } else if (session.getUri().startsWith("/log-stream")){
+        } else if (session.getUri().startsWith("/log-stream")) {
             return super.serve(session);
         }
         return newFixedLengthResponse(Response.Status.NOT_FOUND, "text/html", "Not found");
     }
 
-    private Response returnLogs(IHTTPSession session){
+    private Response returnLogs(IHTTPSession session) {
         LogBuffer buffer = LogBuffer.getInstance();
         Map<String, List<String>> params = session.getParameters();
         int startIndex = 0;
@@ -108,7 +110,7 @@ public class DebugServer extends NanoWSD implements Observer {
     public void update(Observable observable, Object o) {
         try {
             clientList.sendToAll((String) o);
-        } catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

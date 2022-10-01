@@ -22,30 +22,37 @@ public class EncoderInput implements IInput {
 
     /**
      * Initializes the last position and sets class variables
-     * @param name Name of the encoder
+     *
+     * @param name    Name of the encoder
      * @param encoder Encoder object
      */
     public EncoderInput(StateKeys name, DcMotor encoder, double wheelRadius, double encoderTicks) {
-        if (encoder == null){
+        if (encoder == null) {
             throw new IllegalArgumentException("Encoder Is null");
         }
-        if (name == null){
+        if (name == null) {
             throw new IllegalArgumentException("Name Is null");
         }
-        if (wheelRadius <= 0){
+        if (wheelRadius <= 0) {
             throw new IllegalArgumentException("Illegal wheel radius");
         }
-        if (encoderTicks <= 0){
+        if (encoderTicks <= 0) {
             throw new IllegalArgumentException("Illegal encoder ticks");
         }
         this.encoder = encoder;
-        this.lastPos=0;
+        this.lastPos = 0;
         this.name = name;
-        this.cmPerTick = 2 * Math.PI * wheelRadius /encoderTicks;
+        this.cmPerTick = 2 * Math.PI * wheelRadius / encoderTicks;
     }
 
-    public EncoderInput(StateKeys name, DcMotor encoder){
-        this(name, encoder, 3,8192);
+    /**
+     * Initializes encoder with default wheel radius and encoder ticks
+     *
+     * @param name    Name of the encoder
+     * @param encoder Encoder object
+     */
+    public EncoderInput(StateKeys name, DcMotor encoder) {
+        this(name, encoder, 3, 8192);
     }
 
     /**
@@ -53,10 +60,10 @@ public class EncoderInput implements IInput {
      */
     @Override
     public void init(State state) {
-        if (state == null){
+        if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
-        state.setValue(name, encoder.getCurrentPosition()*cmPerTick);
+        state.setValue(name, encoder.getCurrentPosition() * cmPerTick);
     }
 
 
@@ -64,8 +71,8 @@ public class EncoderInput implements IInput {
      * Calculates delta ticks since last call and sets a property in state accordingly
      */
     @Override
-    public void update(State state){
-        if (state == null){
+    public void update(State state) {
+        if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
         int actualPos = -encoder.getCurrentPosition();
