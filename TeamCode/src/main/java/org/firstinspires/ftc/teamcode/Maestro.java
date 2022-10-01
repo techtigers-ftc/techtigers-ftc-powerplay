@@ -40,7 +40,7 @@ public class Maestro {
     /**
      * Generate a set of instructions
      */
-    public void parseState() {
+    public void process() {
         Instructions baseInstructions = new Instructions();
 
         try {
