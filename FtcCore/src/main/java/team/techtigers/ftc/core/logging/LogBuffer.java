@@ -130,10 +130,11 @@ public class LogBuffer extends Observable {
 
     /**
      * Reads logs a requested amount from the end of the logs
+     *
      * @param count The amount of logs requested
      * @return The logs requested
      */
-    public String[] tail(int count){
+    public String[] tail(int count) {
         int startCount = max(totalItemCount - count, 0);
         return this.read(startCount);
     }
