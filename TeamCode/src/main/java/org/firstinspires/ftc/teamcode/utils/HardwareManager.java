@@ -12,11 +12,6 @@ import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 
 import team.techtigers.ftc.core.State;
 
-
-/**
- * Is a manager for all of our physical devices that we connect to the robot
- */
-
 /**
  * This class stores instances of all the hardware on the robot
  */
