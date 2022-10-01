@@ -32,8 +32,8 @@ public class Sandbox extends LinearOpMode {
         telemetry.addLine("Waiting For Start");
         telemetry.update();
 
-        Servo leftServo = hardwareMap.get(Servo.class, "leftServo");
-        Servo rightServo = hardwareMap.get(Servo.class, "rightServo");
+        Servo leftServo = hardwareMap.get(Servo.class, "left_servo");
+        Servo rightServo = hardwareMap.get(Servo.class, "right_servo");
 
         double servoPower;
 
