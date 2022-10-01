@@ -2,10 +2,12 @@ package org.firstinspires.ftc.teamcode.outputs;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import org.firstinspires.ftc.teamcode.outputInstructions.SlidesInstructions;
+
 import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-public class SlidesManipulator implements IOutput {
+public class SlidesManipulator implements IOutput<SlidesInstructions> {
     private DcMotor leftSlide;
     private DcMotor rightSlide;
 
@@ -15,7 +17,8 @@ public class SlidesManipulator implements IOutput {
     }
 
     @Override
-    public void update(Object instructions) throws StatePropertyNotFoundException {
-
+    public void update(SlidesInstructions instructions) throws StatePropertyNotFoundException {
+        leftSlide.setPower(instructions.slidePower);
+        rightSlide.setPower(instructions.slidePower);
     }
 }

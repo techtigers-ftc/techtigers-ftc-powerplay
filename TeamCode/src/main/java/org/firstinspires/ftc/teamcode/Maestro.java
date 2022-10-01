@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputInstructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
@@ -17,8 +18,10 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class Maestro {
     public State state;
-    private DriveInstructions driveInstructions;
     private IOutput driver;
+    private IOutput slidesManipulator;
+    private DriveInstructions driveInstructions;
+    private SlidesInstructions slidesInstructions;
 
     /**
      * Initialize state
@@ -47,16 +50,24 @@ public class Maestro {
             baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
             baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
             baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
+
+            baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
         } catch (StatePropertyNotFoundException e) {
             e.printStackTrace();
         }
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
+        this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
 
         updateOutput(driver, driveInstructions);
+        updateOutput(slidesManipulator, driveInstructions);
     }
 
     public void setDriver(IOutput driver) {
         this.driver = driver;
+    }
+
+    public void setSlidesManipulator(IOutput slidesManipulator) {
+        this.slidesManipulator = slidesManipulator;
     }
 }
