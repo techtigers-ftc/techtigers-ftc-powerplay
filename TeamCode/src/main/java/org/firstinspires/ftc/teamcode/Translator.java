@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
-import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
 import team.techtigers.ftc.core.Instructions;
 
