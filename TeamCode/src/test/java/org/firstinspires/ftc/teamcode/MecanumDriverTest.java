@@ -171,6 +171,11 @@ public class MecanumDriverTest {
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("providesParametersForDrive")
     public void testMecanumDrive(String title, FakeMecanumDriver input, MotorOutput output) {
-        assertEquals(input.computeFinalPowers(), output.getPowers());
+        double[] inputPowers = input.computeFinalPowers();
+        double[] outputPowers = output.getPowers();
+        assertEquals(inputPowers[0], outputPowers[0]);
+        assertEquals(inputPowers[1], outputPowers[1]);
+        assertEquals(inputPowers[2], outputPowers[2]);
+        assertEquals(inputPowers[3], outputPowers[3]);
     }
 }
