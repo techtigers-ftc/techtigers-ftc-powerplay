@@ -58,7 +58,7 @@ public enum StateKeys {
     /**
      * The change in the back encoder (Y)
      */
-    DELTA_BACKj_DIST,
+    DELTA_BACK_DIST,
 
     /**
      The speed of the robot
