@@ -21,7 +21,7 @@ public class State {
     /**
      * Initializes an empty state that can hold double values
      */
-    public State() {
+    private State() {
         // Initializes the Hashmap for where all inputs are stored
         state = new HashMap<>();
         logger = Logger.tag("state");
