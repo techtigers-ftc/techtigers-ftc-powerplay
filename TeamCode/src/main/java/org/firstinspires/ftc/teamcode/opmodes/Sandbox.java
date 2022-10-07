@@ -32,7 +32,6 @@ public class Sandbox extends LinearOpMode {
         server.start();
 
         IInput root = builder.createInputs();
-        State.initialize();
         State state = State.getInstance();
         root.init(state);
 

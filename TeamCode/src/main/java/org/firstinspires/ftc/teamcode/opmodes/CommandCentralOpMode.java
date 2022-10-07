@@ -26,7 +26,6 @@ public class CommandCentralOpMode extends LinearOpMode {
         HardwareManager hwManager = HardwareManager.getInstance();
 
         InputBuilder builder = new InputBuilder();
-        State.initialize();
         State state = State.getInstance();
 
         IInput root = builder.createInputs();

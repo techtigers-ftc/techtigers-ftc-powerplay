@@ -27,15 +27,9 @@ public class State {
         logger = Logger.tag("state");
     }
 
-    public static void initialize() {
-        if (instance == null) {
-            instance = new State();
-        }
-    }
-
     public static State getInstance() {
         if (instance == null) {
-            throw new IllegalStateException("State has not been initialized");
+            instance = new State();
         }
         return instance;
     }
