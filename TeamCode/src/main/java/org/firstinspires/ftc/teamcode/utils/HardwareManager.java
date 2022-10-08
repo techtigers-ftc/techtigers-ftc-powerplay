@@ -65,6 +65,13 @@ public class HardwareManager {
         }
         return instance;
     }
+    public static HardwareManager getInstance() {
+        if (instance == null) {
+            throw new IllegalArgumentException("No instance of Hardware Manager created");
+        }
+        return instance;
+    }
+
 
     /**
      * Resets the instance. Used to prevent instances carrying over OpModes.

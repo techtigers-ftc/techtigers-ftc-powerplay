@@ -57,7 +57,7 @@ public class LocalizationTestingOpmode extends LinearOpMode {
 
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
-                e.printStackTrace();
+                throw new IllegalArgumentException("telemetru bad");
             }
             telemetry.update();
         }
