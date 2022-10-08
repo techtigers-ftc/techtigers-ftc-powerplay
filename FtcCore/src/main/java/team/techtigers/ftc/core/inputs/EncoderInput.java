@@ -1,5 +1,7 @@
 package team.techtigers.ftc.core.inputs;
 
+import android.util.Half;
+
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.tinylog.Logger;
@@ -75,8 +77,11 @@ public class EncoderInput implements IInput {
         if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
-        int actualPos = -encoder.getCurrentPosition();
-        state.setValue(name, (actualPos - lastPos) * cmPerTick);
-        lastPos = -encoder.getCurrentPosition();
+        int position = -encoder.getCurrentPosition();
+        if (name == StateKeys.DELTA_RIGHT_DIST) {
+            position = -position;
+        }
+        state.setValue(name, (position - lastPos) * cmPerTick);
+        lastPos = position;
     }
 }

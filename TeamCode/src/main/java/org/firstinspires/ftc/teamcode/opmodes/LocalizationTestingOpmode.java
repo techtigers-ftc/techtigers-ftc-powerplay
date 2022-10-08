@@ -20,7 +20,12 @@ import team.techtigers.ftc.core.debug.DebugServer;
 public class LocalizationTestingOpmode extends LinearOpMode {
     @Override
     public void runOpMode() {
+        HardwareManager.reset();
+        State.reset();
+
         HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
+        hwManager.resetEncoders();
+
         InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
         server.start();
@@ -49,6 +54,8 @@ public class LocalizationTestingOpmode extends LinearOpMode {
                 telemetry.addData("Raw X1:  ", hwManager.getX1Encoder().getCurrentPosition());
                 telemetry.addData("Raw X2: ", hwManager.getX2Encoder().getCurrentPosition());
                 telemetry.addData("Raw Y: ", hwManager.getYEncoder().getCurrentPosition());
+
+                telemetry.update();
             } catch (StatePropertyNotFoundException e) {
                 e.printStackTrace();
             }

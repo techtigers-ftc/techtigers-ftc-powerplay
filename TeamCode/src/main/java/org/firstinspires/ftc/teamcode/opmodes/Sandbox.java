@@ -25,7 +25,11 @@ import team.techtigers.ftc.core.inputs.Localizer;
 public class Sandbox extends LinearOpMode {
     @Override
     public void runOpMode() {
+        HardwareManager.reset();
+        State.reset();
+
         HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
+        hwManager.resetEncoders();
         InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
         server.start();

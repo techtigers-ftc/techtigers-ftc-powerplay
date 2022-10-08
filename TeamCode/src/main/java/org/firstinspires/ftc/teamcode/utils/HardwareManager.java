@@ -67,6 +67,24 @@ public class HardwareManager {
     }
 
     /**
+     * Resets the instance. Used to prevent instances carrying over OpModes.
+     */
+    public static void reset() {
+        instance = null;
+    }
+
+    public void resetEncoders() {
+        leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    }
+
+    /**
      * The following functions get their respective encoders: X1, X2, and Y.
      *
      * @return A reference to a DcMotor

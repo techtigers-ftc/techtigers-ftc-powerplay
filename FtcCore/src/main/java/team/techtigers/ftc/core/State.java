@@ -35,6 +35,13 @@ public class State {
     }
 
     /**
+     * Resets the instance. Used to prevent instances carrying over OpModes.
+     */
+    public static void reset() {
+        instance = null;
+    }
+
+    /**
      * Returns the corresponding value for a given key from the state
      *
      * @param key The key of the desired value in the state
