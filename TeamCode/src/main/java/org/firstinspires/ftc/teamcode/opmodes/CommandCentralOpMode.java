@@ -21,15 +21,14 @@ import team.techtigers.ftc.core.debug.DebugServer;
 public class CommandCentralOpMode extends LinearOpMode {
 
     @Override
-    public void runOpMode() throws InterruptedException { // add throws InstructionPropertyNotFoundException
+    public void runOpMode() { // add throws InstructionPropertyNotFoundException
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
+        HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
-        State.initialize();
+
         State state = State.getInstance();
 
         InputBuilder builder = new InputBuilder();

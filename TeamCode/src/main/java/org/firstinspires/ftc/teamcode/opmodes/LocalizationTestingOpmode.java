@@ -19,12 +19,11 @@ import team.techtigers.ftc.core.debug.DebugServer;
 @TeleOp(name = "LocalizationTestingOpmode", group = "SANDBOX")
 public class LocalizationTestingOpmode extends LinearOpMode {
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() {
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
+        HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
         InputBuilder builder = new InputBuilder();
@@ -32,7 +31,6 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         server.start();
 
         IInput root = builder.createInputs();
-        State.initialize();
         State state = State.getInstance();
         root.init(state);
 

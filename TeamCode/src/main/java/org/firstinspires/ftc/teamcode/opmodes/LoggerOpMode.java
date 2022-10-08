@@ -30,13 +30,12 @@ public class LoggerOpMode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
+        HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
+        hwManager.resetEncoders();
 //        InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
 
 //        IInput root = builder.createInputs();
-        State.initialize();
         State state = State.getInstance();
 
         ElapsedTime time = new ElapsedTime();
