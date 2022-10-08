@@ -15,7 +15,7 @@ import static junit.framework.TestCase.assertEquals;
 public class TranslatorTest {
     @Test
     @DisplayName("Get Drive Instructions")
-    public void testGetDriveInstructions(){
+    public void testGetDriveInstructions() {
         Instructions instructions = new Instructions();
 
         double drivePowerX = 3;

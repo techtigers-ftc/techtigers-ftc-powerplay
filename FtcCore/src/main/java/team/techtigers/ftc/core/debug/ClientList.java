@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Vector;
 
 import fi.iki.elonen.NanoWSD;
+
 /**
  * Keeps track of all open connections and gives the ability to easily send data to each open
  * connection
@@ -21,6 +22,7 @@ public class ClientList {
 
     /**
      * Adds a user to the client list
+     *
      * @param client Websocket connection
      */
     public void addUser(Client client) {
@@ -29,6 +31,7 @@ public class ClientList {
 
     /**
      * Removes a user from the client list
+     *
      * @param client Websocket connection
      */
     public void removeUser(Client client) {
@@ -37,6 +40,7 @@ public class ClientList {
 
     /**
      * Gives the amount of open connections at any time
+     *
      * @return amount of open connections
      */
     public int userCount() {
@@ -45,6 +49,7 @@ public class ClientList {
 
     /**
      * Sends some text to all open websocket connections
+     *
      * @param str Text data that will be sent to open connections
      */
     public void sendToAll(String str) {

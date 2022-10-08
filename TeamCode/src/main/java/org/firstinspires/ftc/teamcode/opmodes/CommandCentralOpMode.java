@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -8,7 +9,6 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
 import team.techtigers.ftc.core.IInput;
-import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
@@ -17,7 +17,7 @@ import team.techtigers.ftc.core.debug.DebugServer;
 /**
  * This is the base OpMode that will run
  */
-@TeleOp(name="Command Central", group="Govind bad")
+@TeleOp(name = "Command Central", group = "Govind bad")
 public class CommandCentralOpMode extends LinearOpMode {
 
     @Override
@@ -47,10 +47,10 @@ public class CommandCentralOpMode extends LinearOpMode {
 
         waitForStart();
 
-        while(opModeIsActive()){
+        while (opModeIsActive()) {
             try {
                 root.update(state);
-                maestro.parseState();
+                maestro.process();
 
                 telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
                 telemetry.addData("RobotY: ", state.getValue(StateKeys.ROBOT_Y));

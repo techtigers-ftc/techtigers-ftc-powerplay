@@ -16,7 +16,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 
 
-@TeleOp(name="LocalizationTestingOpmode", group="SANDBOX")
+@TeleOp(name = "LocalizationTestingOpmode", group = "SANDBOX")
 public class LocalizationTestingOpmode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
@@ -42,7 +42,7 @@ public class LocalizationTestingOpmode extends LinearOpMode {
 
         waitForStart();
 
-        while(opModeIsActive()){
+        while (opModeIsActive()) {
             try {
                 root.update(state);
                 Logger.info("X: " + state.getValue(StateKeys.ROBOT_X));
@@ -51,7 +51,7 @@ public class LocalizationTestingOpmode extends LinearOpMode {
 
                 telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
                 telemetry.addData("RobotY: ", state.getValue(StateKeys.ROBOT_Y));
-                telemetry.addData("RobotHeading: ", state.getValue(StateKeys.ROBOT_HEADING)*180/Math.PI);
+                telemetry.addData("RobotHeading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
 
                 telemetry.addData("Raw X1:  ", hwManager.getX1Encoder().getCurrentPosition());
                 telemetry.addData("Raw X2: ", hwManager.getX2Encoder().getCurrentPosition());
