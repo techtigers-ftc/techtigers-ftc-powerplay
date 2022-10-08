@@ -5,15 +5,17 @@ package org.firstinspires.ftc.teamcode.utils;
  * and its jerk and duration
  */
 public class MotionSegment {
-    double iV; // initial velocity
-    double iA; // initial acceleration
-    double J; // jerk
-    double t; // time for this segment
-    public MotionSegment(double initialVelocity, double initialAcceleration, double jerk, double time) {
-        this.iV = initialVelocity;
-        this.iA = initialAcceleration;
-        this.J = jerk;
-        this.t = time;
+    double initialVelocity;
+    double initialAcceleration;
+    double initialPosition;
+    double jerk;
+    double duration;
+    public MotionSegment(double initialVelocity, double initialAcceleration, double initialPosition, double jerk, double duration) {
+        this.initialVelocity = initialVelocity;
+        this.initialAcceleration = initialAcceleration;
+        this.initialPosition = initialPosition;
+        this.jerk = jerk;
+        this.duration = duration;
     }
 
     /**
@@ -21,15 +23,12 @@ public class MotionSegment {
      * @param time The required time
      * @return Return the required velocity
      */
-    public double getVelocity(double time) {
-        return (this.iA + this.J * time / 4) * time + iV;
-        // derivation of this:
-        // Acceleration is the integral of jerk. Jerk here is a constant function with slope j.
-        // Therefore acceleration is the area of a trapezoid with parallel sides
-        // iA and iA + j * time, and height time.
-        // So the area is (iA + iA + j * time)/2 = iA + j * time / 2
-        // Now we must integrate this function and then add the iV to find velocity.
-        // Integrating, we get iA  * time + j * time^2 / 4  = (iA + j*time/4)*time
-        // Now, we just add iV, getting the final result of (iA + j*time/4)*time+iV
+    public MotionState getMotionState(double time) {
+        double acceleration = this.initialAcceleration + this.jerk * time;
+        double velocity = this.initialVelocity + this.initialAcceleration * time + 1/2 *
+                this.jerk * Math.pow(time, 2);
+        double position = this.initialPosition + this.initialVelocity * time + 1/2 *
+                this.initialAcceleration * Math.pow(time, 2) + 1/3 * this.jerk * Math.pow(time, 3);
+        return new MotionState(acceleration, velocity, position);
     }
 }
