@@ -21,21 +21,15 @@ public class State {
     /**
      * Initializes an empty state that can hold double values
      */
-    public State() {
+    private State() {
         // Initializes the Hashmap for where all inputs are stored
         state = new HashMap<>();
         logger = Logger.tag("state");
     }
 
-    public static void initialize() {
-        if (instance == null) {
-            instance = new State();
-        }
-    }
-
     public static State getInstance() {
         if (instance == null) {
-            throw new IllegalStateException("State has not been initialized");
+            instance = new State();
         }
         return instance;
     }
