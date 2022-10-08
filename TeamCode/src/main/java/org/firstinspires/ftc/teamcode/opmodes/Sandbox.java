@@ -26,7 +26,6 @@ import team.techtigers.ftc.core.inputs.Localizer;
 public class Sandbox extends LinearOpMode {
     @Override
     public void runOpMode() {
-    public void runOpMode() {
         HardwareManager.reset();
         State.reset();
 
