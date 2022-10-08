@@ -22,13 +22,16 @@ import team.techtigers.ftc.core.debug.DebugServer;
 public class CommandCentralOpMode extends LinearOpMode {
 
     @Override
-    public void runOpMode() {
+    public void runOpMode() { // add throws InstructionPropertyNotFoundException
+        // Reset singletons
+        HardwareManager.reset();
+        State.reset();
+
         // Initialize HardwareManager
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
+        HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
+        hwManager.resetEncoders();
 
         // Initialize State
-        State.initialize();
         State state = State.getInstance();
 
         // Initialize Debug server
@@ -59,9 +62,15 @@ public class CommandCentralOpMode extends LinearOpMode {
                 root.update(state);
                 maestro.process();
 
-                telemetry.addData("Drive Power X", state.getValue(StateKeys.DRIVE_POWER_X));
-                telemetry.addData("Drive Power Y", state.getValue(StateKeys.DRIVE_POWER_Y));
-                telemetry.addData("Turn Power", state.getValue(StateKeys.TURN_POWER));
+                telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
+                telemetry.addData("RobotY: ", state.getValue(StateKeys.ROBOT_Y));
+                telemetry.addData("RobotHeading: ", state.getValue(StateKeys.ROBOT_HEADING)*180/Math.PI);
+
+                telemetry.addData("Raw X1:  ", hwManager.getX1Encoder().getCurrentPosition());
+                telemetry.addData("Raw X2: ", hwManager.getX2Encoder().getCurrentPosition());
+                telemetry.addData("Raw Y: ", hwManager.getYEncoder().getCurrentPosition());
+
+                telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("Opmode values invalid");

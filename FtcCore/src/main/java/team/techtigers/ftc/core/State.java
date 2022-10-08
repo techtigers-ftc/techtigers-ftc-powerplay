@@ -21,23 +21,24 @@ public class State {
     /**
      * Initializes an empty state that can hold double values
      */
-    public State() {
+    private State() {
         // Initializes the Hashmap for where all inputs are stored
         state = new HashMap<>();
         logger = Logger.tag("state");
     }
 
-    public static void initialize() {
+    public static State getInstance() {
         if (instance == null) {
             instance = new State();
         }
+        return instance;
     }
 
-    public static State getInstance() {
-        if (instance == null) {
-            throw new IllegalStateException("State has not been initialized");
-        }
-        return instance;
+    /**
+     * Resets the instance. Used to prevent instances carrying over OpModes.
+     */
+    public static void reset() {
+        instance = null;
     }
 
     /**

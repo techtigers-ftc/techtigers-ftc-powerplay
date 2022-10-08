@@ -19,15 +19,18 @@ import team.techtigers.ftc.core.debug.DebugServer;
 @TeleOp(name = "LocalizationTestingOpmode", group = "SANDBOX")
 public class LocalizationTestingOpmode extends LinearOpMode {
     @Override
-    public void runOpMode() throws InterruptedException {
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
+    public void runOpMode() {
+        HardwareManager.reset();
+        State.reset();
+
+        HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
+        hwManager.resetEncoders();
+
         InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
         server.start();
 
         IInput root = builder.createInputs();
-        State.initialize();
         State state = State.getInstance();
         root.init(state);
 
@@ -51,6 +54,8 @@ public class LocalizationTestingOpmode extends LinearOpMode {
                 telemetry.addData("Raw X1:  ", hwManager.getX1Encoder().getCurrentPosition());
                 telemetry.addData("Raw X2: ", hwManager.getX2Encoder().getCurrentPosition());
                 telemetry.addData("Raw Y: ", hwManager.getYEncoder().getCurrentPosition());
+
+                telemetry.update();
             } catch (StatePropertyNotFoundException e) {
                 e.printStackTrace();
             }

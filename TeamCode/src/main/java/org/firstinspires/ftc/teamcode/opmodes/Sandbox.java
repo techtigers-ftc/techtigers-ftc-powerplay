@@ -25,10 +25,23 @@ import team.techtigers.ftc.core.inputs.Localizer;
 @TeleOp(name = "SANDBOX", group = "SANDBOX")
 public class Sandbox extends LinearOpMode {
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() {
+    public void runOpMode() {
+        HardwareManager.reset();
+        State.reset();
+
+        HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
+        hwManager.resetEncoders();
+        InputBuilder builder = new InputBuilder();
+        DebugServer server = new DebugServer();
+        server.start();
 
         Servo leftServo = hardwareMap.get(Servo.class, "left_servo");
         Servo rightServo = hardwareMap.get(Servo.class, "right_servo");
+
+        IInput root = builder.createInputs();
+        State state = State.getInstance();
+        root.init(state);
 
         double servoPower;
 
