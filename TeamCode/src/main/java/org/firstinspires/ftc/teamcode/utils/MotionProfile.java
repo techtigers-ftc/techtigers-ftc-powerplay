@@ -16,12 +16,16 @@ public class MotionProfile {
      * @return Return the required velocity
      */
     public MotionState getMotionState(double time) {
-        double timeSoFar = 0;
-        for (MotionSegment segment : this.segments) {
-            timeSoFar += segment.duration;
+        MotionState motionState;
+        double timeSoFar = this.segments[0].getDuration();
+        double lastTimeSoFar = 0;
+        for (int i = 1; i<7; i++) {
             if (timeSoFar > time) {
-                return segment.getMotionState(timeSoFar - time);
+                return this.segments[i-1].getMotionState(time - lastTimeSoFar);
             }
+            timeSoFar += this.segments[i].getDuration();
+            lastTimeSoFar += this.segments[i-1].getDuration();
+
         }
         throw new IllegalArgumentException("The time provided is greater than the duration of the motion profile.");
     }

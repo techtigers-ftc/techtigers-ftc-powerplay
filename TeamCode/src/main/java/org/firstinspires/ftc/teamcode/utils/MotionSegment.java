@@ -5,11 +5,11 @@ package org.firstinspires.ftc.teamcode.utils;
  * and its jerk and duration
  */
 public class MotionSegment {
-    double initialVelocity;
-    double initialAcceleration;
-    double initialPosition;
-    double jerk;
-    double duration;
+    private double initialVelocity;
+    private double initialAcceleration;
+    private double initialPosition;
+    private double jerk;
+    private double duration;
     public MotionSegment(double initialVelocity, double initialAcceleration, double initialPosition, double jerk, double duration) {
         this.initialVelocity = initialVelocity;
         this.initialAcceleration = initialAcceleration;
@@ -18,6 +18,9 @@ public class MotionSegment {
         this.duration = duration;
     }
 
+    public double getDuration() {
+        return this.duration;
+    }
     /**
      * Get the required velocity at a given time from the beginning of this segment
      * @param time The required time
