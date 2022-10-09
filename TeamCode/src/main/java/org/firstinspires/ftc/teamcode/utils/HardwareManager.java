@@ -14,10 +14,6 @@ import team.techtigers.ftc.core.State;
 
 
 /**
- * Is a manager for all of our physical devices that we connect to the robot
- */
-
-/**
  * This class stores instances of all the hardware on the robot
  */
 public class HardwareManager {
@@ -60,24 +56,32 @@ public class HardwareManager {
      *
      * @param hardwareMap The map to the hardware on the robot
      * @param telemetry   The Telemetry object from the OpMode
+     * @return A new or already existing HardwareManager instance
      */
-    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry,
+    public static HardwareManager getInstance(HardwareMap hardwareMap, Telemetry telemetry,
                                   Gamepad gamepad1, Gamepad gamepad2) {
         if (instance == null) {
             instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2);
         }
+        return instance;
     }
 
     /**
-     * Get instance of HardwareManager
-     *
-     * @return Instance of HardwareManager
+     * Resets the instance. Used to prevent instances carrying over OpModes.
      */
-    public static HardwareManager getInstance() {
-        if (instance == null) {
-            throw new IllegalStateException("Hardware Manager has not been initialized");
-        }
-        return instance;
+    public static void reset() {
+        instance = null;
+    }
+
+    public void resetEncoders() {
+        leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     /**
