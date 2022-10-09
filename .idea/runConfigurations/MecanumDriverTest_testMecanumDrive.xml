@@ -1,0 +1,21 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="MecanumDriverTest.testMecanumDrive" type="AndroidJUnit" factoryName="Android JUnit" nameIsGenerated="true">
+    <module name="ftc-preseason-2022.TeamCode" />
+    <useClassPathOnly />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="org.firstinspires.ftc.teamcode.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <option name="PACKAGE_NAME" value="org.firstinspires.ftc.teamcode" />
+    <option name="MAIN_CLASS_NAME" value="org.firstinspires.ftc.teamcode.MecanumDriverTest" />
+    <option name="METHOD_NAME" value="testMecanumDrive(java.lang.String,org.firstinspires.ftc.teamcode.outputs.FakeMecanumDriver,org.firstinspires.ftc.teamcode.MotorOutput)" />
+    <option name="TEST_OBJECT" value="method" />
+    <option name="PARAMETERS" value="" />
+    <option name="WORKING_DIRECTORY" value="$MODULE_DIR$" />
+    <method v="2">
+      <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>
