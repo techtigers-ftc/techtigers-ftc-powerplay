@@ -7,6 +7,9 @@ import org.firstinspires.ftc.teamcode.outputInstructions.SlidesInstructions;
 import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
+/**
+ * Controls the vertical slides on the robot
+ */
 public class SlidesManipulator implements IOutput<SlidesInstructions> {
     private DcMotor leftSlide;
     private DcMotor rightSlide;
