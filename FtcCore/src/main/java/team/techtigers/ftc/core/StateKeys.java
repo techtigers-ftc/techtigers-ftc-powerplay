@@ -72,11 +72,15 @@ public enum StateKeys {
     /**
      * The elapsed time since the start of the run
      */
-    TIME;
+    TIME,
     /**
-     ∆ ∆
-     \_/
+     * The current velocity of the robot in the x direction
      */
+    VELOCITY_X,
+    /**
+     * The current velocity of the robot in the x direction
+     */
+    VELOCITY_Y;
     public static final StateKeys Δ_LEFT_DIST = DELTA_LEFT_DIST;
     public static final StateKeys Δ_RIGHT_DIST = DELTA_RIGHT_DIST;
     public static final StateKeys Δ_BACK_DIST = DELTA_BACK_DIST;

@@ -5,7 +5,7 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-public class SpeedInput implements IInput {
+public class VelocityInput implements IInput {
     private double velocity;
     private double prevX = 0;
     private double prevY = 0;
@@ -16,8 +16,10 @@ public class SpeedInput implements IInput {
 
     @Override
     public void init(State state) {
-        state.setValue(StateKeys.ROBOT_SPEED, 0);
+        state.setValue(StateKeys.VELOCITY_X, 0);
+        state.setValue(StateKeys.VELOCITY_Y, 0);
     }
+
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
@@ -28,6 +30,8 @@ public class SpeedInput implements IInput {
         double distance = Math.sqrt(Math.pow(this.currX - this.prevX, 2) + Math.pow(this.currY - this.prevY, 2));
         velocity = distance/elapsedTime;
         state.setValue(StateKeys.ROBOT_SPEED, velocity);
+        state.setValue(StateKeys.VELOCITY_X, (this.currX - this.prevX)/elapsedTime);
+        state.setValue(StateKeys.VELOCITY_Y, (this.currY - this.prevY)/elapsedTime);
         this.prevX = this.currX;
         this.prevY = this.currY;
         this.prevTime = this.currTime;

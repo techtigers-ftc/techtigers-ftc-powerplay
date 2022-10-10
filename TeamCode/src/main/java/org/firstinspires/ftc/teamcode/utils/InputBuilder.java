@@ -7,7 +7,7 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Gamepad2Input;
 import team.techtigers.ftc.core.inputs.Localizer;
 import team.techtigers.ftc.core.inputs.DriverInput;
-import team.techtigers.ftc.core.inputs.SpeedInput;
+import team.techtigers.ftc.core.inputs.VelocityInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 
 public class InputBuilder {
@@ -26,7 +26,7 @@ public class InputBuilder {
         IInput gamepad1 = new DriverInput(hwManager.getGamepad1());
         IInput gamepad2 = new Gamepad2Input(hwManager.getGamepad2());
         IInput time = new TimeInput();
-        IInput speed = new SpeedInput();
+        IInput speed = new VelocityInput();
         IInput acceleration = new AccelerationInput();
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, gamepad1, gamepad2, time});
