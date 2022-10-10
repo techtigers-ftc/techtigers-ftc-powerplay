@@ -75,12 +75,12 @@ public enum StateKeys {
     TIME,
 
     /**
-     * The X-component of the velocity of the robot
+     * The X of the velocity of the robot
      */
     VELOCITY_X,
 
     /**
-     * The Y-component of the velocity of the robot
+     * The Y of the velocity of the robot
      */
     VELOCITY_Y;
     /**
