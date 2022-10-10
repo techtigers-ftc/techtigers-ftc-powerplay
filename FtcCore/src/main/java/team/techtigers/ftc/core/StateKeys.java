@@ -72,7 +72,17 @@ public enum StateKeys {
     /**
      * The elapsed time since the start of the run
      */
-    TIME;
+    TIME,
+
+    /**
+     * The X-component of the velocity of the robot
+     */
+    VELOCITY_X,
+
+    /**
+     * The Y-component of the velocity of the robot
+     */
+    VELOCITY_Y;
     /**
      * ∆ ∆
      * \_/
