@@ -11,7 +11,7 @@ import static org.mockito.Mockito.verify;
 public class InputSetTest {
     @Test
     @DisplayName("Null Inputs")
-    public void testNullInputs(){
+    public void testNullInputs() {
         assertThrows(IllegalArgumentException.class, () -> {
             InputSet inputSet = new InputSet(null);
         });
@@ -19,7 +19,7 @@ public class InputSetTest {
 
     @Test
     @DisplayName("Null State in Init")
-    public void testNullStateInInit(){
+    public void testNullStateInInit() {
         InputSet inputSet = new InputSet(new IInput[]{});
 
         assertThrows(IllegalArgumentException.class, () -> inputSet.init(null));
@@ -27,7 +27,7 @@ public class InputSetTest {
 
     @Test
     @DisplayName("Null State in Update")
-    public void testNullStateInUpdate(){
+    public void testNullStateInUpdate() {
         InputSet inputSet = new InputSet(new IInput[]{});
 
         assertThrows(IllegalArgumentException.class, () -> inputSet.update(null));
@@ -35,8 +35,8 @@ public class InputSetTest {
 
     @Test
     @DisplayName("Init test")
-    public void testInitTest(){
-        State state = new State();
+    public void testInitTest() {
+        State state = State.getInstance();
 
         IInput input1 = mock(IInput.class);
         IInput input2 = mock(IInput.class);
@@ -51,7 +51,7 @@ public class InputSetTest {
 
         inputSet.init(state);
 
-        for (IInput input: inputs){
+        for (IInput input : inputs) {
             verify(input).init(state);
         }
     }
@@ -59,7 +59,7 @@ public class InputSetTest {
     @Test
     @DisplayName("Update test")
     public void testUpdateTest() throws StatePropertyNotFoundException {
-        State state = new State();
+        State state = State.getInstance();
 
         IInput input1 = mock(IInput.class);
         IInput input2 = mock(IInput.class);
@@ -74,7 +74,7 @@ public class InputSetTest {
 
         inputSet.update(state);
 
-        for (IInput input: inputs){
+        for (IInput input : inputs) {
             verify(input).update(state);
         }
     }

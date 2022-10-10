@@ -14,10 +14,6 @@ import team.techtigers.ftc.core.State;
 
 
 /**
- * Is a manager for all of our physical devices that we connect to the robot
- */
-
-/**
  * This class stores instances of all the hardware on the robot
  */
 public class HardwareManager {
@@ -60,24 +56,46 @@ public class HardwareManager {
      *
      * @param hardwareMap The map to the hardware on the robot
      * @param telemetry   The Telemetry object from the OpMode
+     * @param gamepad1   The gamepad 1 reference
+     * @param gamepad2   The gamepad 2 reference
+     * @return A new or already existing HardwareManager instance
      */
-    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry,
+    public static HardwareManager initialize(HardwareMap hardwareMap, Telemetry telemetry,
                                   Gamepad gamepad1, Gamepad gamepad2) {
         if (instance == null) {
             instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2);
         }
+        return instance;
     }
 
     /**
-     * Get instance of HardwareManager
+     * Initialize hardware manager object
      *
-     * @return Instance of HardwareManager
+     * @return A new or already existing HardwareManager instance
      */
     public static HardwareManager getInstance() {
         if (instance == null) {
-            throw new IllegalStateException("Hardware Manager has not been initialized");
+            throw new IllegalStateException("No HardwareManager has been initialized");
         }
         return instance;
+    }
+
+    /**
+     * Resets the instance. Used to prevent instances carrying over OpModes.
+     */
+    public static void reset() {
+        instance = null;
+    }
+
+    public void resetEncoders() {
+        leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     /**
@@ -113,7 +131,11 @@ public class HardwareManager {
         return rightBack;
     }
 
-    public Gamepad getGamepad1() { return gamepad1; }
+    public Gamepad getGamepad1() {
+        return gamepad1;
+    }
 
-    public Gamepad getGamepad2() { return gamepad2; }
+    public Gamepad getGamepad2() {
+        return gamepad2;
+    }
 }

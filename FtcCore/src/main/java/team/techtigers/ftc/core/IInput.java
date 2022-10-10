@@ -7,6 +7,7 @@ public interface IInput {
 
     /**
      * Used to initialize values in the State object for each input
+     *
      * @param state The State object that the values are initialized in
      */
     void init(State state);
