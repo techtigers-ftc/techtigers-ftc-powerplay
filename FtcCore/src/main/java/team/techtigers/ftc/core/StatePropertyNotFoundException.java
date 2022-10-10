@@ -6,6 +6,7 @@ package team.techtigers.ftc.core;
 public class StatePropertyNotFoundException extends Exception {
     /**
      * Initializes error class with message
+     *
      * @param property The property that was not found
      */
     public StatePropertyNotFoundException(StateKeys property) {

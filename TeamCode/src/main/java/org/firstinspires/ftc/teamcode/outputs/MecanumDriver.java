@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.outputs;
+
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
@@ -15,32 +16,34 @@ public class MecanumDriver implements IOutput<DriveInstructions> {
     private DcMotor rightBack;
 
 
-    public MecanumDriver(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack){
+    public MecanumDriver(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
         this.leftFront = leftFront;
         this.leftBack = leftBack;
         this.rightFront = rightFront;
         this.rightBack = rightBack;
     }
+
     /**
      * Compute the drive without turn
+     *
      * @param xPower This is the x-power given from the gamepad
      * @param yPower This is the y-power given from the gamepad
      * @return Return a list of doubles representing the individual powers for the motors without turn
      */
-    private double[] computeDrive(double xPower, double yPower){
+    private double[] computeDrive(double xPower, double yPower) {
 
-        double[] rawValues = new double[] {
+        double[] rawValues = new double[]{
                 yPower - xPower,
                 yPower + xPower,
                 yPower + xPower,
                 yPower - xPower
         };
         double absMax = Math.abs(rawValues[0]);
-        for(double value: rawValues){
-            absMax = Math.max(Math.abs(value), absMax );
+        for (double value : rawValues) {
+            absMax = Math.max(Math.abs(value), absMax);
         }
         double drivePower = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
-        double[] driveValues = new double [rawValues.length];
+        double[] driveValues = new double[rawValues.length];
         for (int index = 0; index < rawValues.length; index++) {
             if (absMax != 0) {
                 driveValues[index] = (rawValues[index] * drivePower) / absMax;
@@ -53,8 +56,9 @@ public class MecanumDriver implements IOutput<DriveInstructions> {
 
     /**
      * Computes the required motor powers for a given turn
+     *
      * @param motorPowers Motor powers from computeDrive
-     * @param turnPower The x coordinate of the
+     * @param turnPower   The x coordinate of the
      * @return The final motor powers for the drive
      */
     private double[] computeTurn(double[] motorPowers, double turnPower) {
@@ -62,7 +66,7 @@ public class MecanumDriver implements IOutput<DriveInstructions> {
 
         for (int index = 0; index < motorPowers.length; index++) {
             double motorPower = motorPowers[index];
-            int sign = (motorPower == 0)? 1: (int) Math.signum(motorPower);
+            int sign = (motorPower == 0) ? 1 : (int) Math.signum(motorPower);
 
             // The last two array values are the right wheels, so they must be turned in the
             // opposite direction.
@@ -77,6 +81,7 @@ public class MecanumDriver implements IOutput<DriveInstructions> {
 
     /**
      * Drives the robot given some instruction
+     *
      * @param instructions this is the instruction
      */
     public void update(DriveInstructions instructions) {

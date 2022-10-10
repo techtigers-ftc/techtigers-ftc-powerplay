@@ -15,8 +15,9 @@ public class WebSocket extends NanoWSD.WebSocket {
 
     /**
      * Opens the websocket connection and initializes the clientList
+     *
      * @param handshakeRequest connection request
-     * @param clientList list of open connections
+     * @param clientList       list of open connections
      */
     public WebSocket(NanoHTTPD.IHTTPSession handshakeRequest, ClientList clientList) {
         super(handshakeRequest);

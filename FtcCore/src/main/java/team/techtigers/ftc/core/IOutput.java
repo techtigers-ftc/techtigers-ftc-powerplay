@@ -2,6 +2,7 @@ package team.techtigers.ftc.core;
 
 /**
  * This is the output, which will execute tasks given a set of instructions
+ *
  * @param <T> The datatype of the Instructions to the output
  */
 public interface IOutput<T> {

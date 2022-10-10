@@ -21,18 +21,22 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 
 
-@TeleOp(name="SANDBOX", group="SANDBOX")
+@TeleOp(name = "SANDBOX", group = "SANDBOX")
 public class Sandbox extends LinearOpMode {
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() {
+        HardwareManager.reset();
+        State.reset();
+
         HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         HardwareManager hwManager = HardwareManager.getInstance();
+
+        hwManager.resetEncoders();
         InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
         server.start();
 
         IInput root = builder.createInputs();
-        State.initialize();
         State state = State.getInstance();
         root.init(state);
 
@@ -42,7 +46,7 @@ public class Sandbox extends LinearOpMode {
 
         waitForStart();
 
-        while(opModeIsActive()){
+        while (opModeIsActive()) {
 
 
 //                telemetry.addData("Delta X1:  ", state.getValue("delta_left_ticks"));

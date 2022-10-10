@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 public class ClientListTest {
 
     @Test
-    public void testAppend(){
+    public void testAppend() {
         Client client = new Client();
         ClientList clientList = new ClientList();
 
@@ -19,8 +19,9 @@ public class ClientListTest {
 
         assertEquals(1, clientList.userCount());
     }
+
     @Test
-    public void testRemove(){
+    public void testRemove() {
         Client client = new Client();
         ClientList clientList = new ClientList();
 
@@ -29,8 +30,9 @@ public class ClientListTest {
 
         assertEquals(0, clientList.userCount());
     }
+
     @Test
-    public void testAppend10(){
+    public void testAppend10() {
         Client client = new Client();
         ClientList clientList = new ClientList();
 
