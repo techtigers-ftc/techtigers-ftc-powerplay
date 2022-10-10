@@ -33,11 +33,11 @@ public class LocalizerTest {
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("providesParametersForLocalization")
     public void testLocalization(String title, Inputs inputs, Outputs outputs) throws StatePropertyNotFoundException {
-        State state = new State();
+        State state = State.getInstance();
         DecimalFormat df = new DecimalFormat("###.###");
-        state.setValue(StateKeys.ENCODER_X_2, inputs.rightDist);
-        state.setValue(StateKeys.ENCODER_X_1, inputs.leftDist);
-        state.setValue(StateKeys.ENCODER_Y, inputs.backDist);
+        state.setValue(StateKeys.DELTA_RIGHT_DIST, inputs.rightDist);
+        state.setValue(StateKeys.DELTA_LEFT_DIST, inputs.leftDist);
+        state.setValue(StateKeys.DELTA_BACK_DIST, inputs.backDist);
         IInput localization = new Localizer();
         localization.init(state);
         localization.update(state);
