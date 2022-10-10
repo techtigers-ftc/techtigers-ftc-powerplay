@@ -19,20 +19,24 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
+
 import org.tinylog.Logger;
 
 
-@TeleOp(name="Logger", group="Logger")
+@TeleOp(name = "Logger", group = "Logger")
 public class LoggerOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
+        HardwareManager.reset();
+        State.reset();
+
         HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         HardwareManager hwManager = HardwareManager.getInstance();
+        hwManager.resetEncoders();
 //        InputBuilder builder = new InputBuilder();
         DebugServer server = new DebugServer();
 
 //        IInput root = builder.createInputs();
-        State.initialize();
         State state = State.getInstance();
 
         ElapsedTime time = new ElapsedTime();
@@ -44,7 +48,7 @@ public class LoggerOpMode extends LinearOpMode {
 //        root.init(state);
         server.start();
 
-        while(opModeIsActive()){
+        while (opModeIsActive()) {
 //            try {
 //                root.update(state);
 //            } catch (StatePropertyNotFoundException e) {
