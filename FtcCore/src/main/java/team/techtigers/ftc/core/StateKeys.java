@@ -57,6 +57,21 @@ public enum StateKeys {
      * The change in the back encoder (Y)
      */
     DELTA_BACK_DIST,
+
+    /**
+     * The power given to the dropper rotation servo
+     */
+    DROPPER_ROTATION,
+
+    /**
+     * The power given to the dropper extension servo
+     */
+    DROPPER_EXTENSION,
+
+    /**
+     * The power given to the dropper claw servo
+     */
+    DROPPER_CLAW,
     /**
      The speed of the robot
      */
@@ -73,12 +88,4 @@ public enum StateKeys {
      * The elapsed time since the start of the run
      */
     TIME;
-    /**
-     * ∆ ∆
-     * \_/
-     */
-    public static final StateKeys Δ_LEFT_DIST = DELTA_LEFT_DIST;
-    public static final StateKeys Δ_RIGHT_DIST = DELTA_RIGHT_DIST;
-    public static final StateKeys Δ_BACK_DIST = DELTA_BACK_DIST;
-
 }
