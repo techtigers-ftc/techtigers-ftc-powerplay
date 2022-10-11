@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputInstructions.DropperInstructions;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
@@ -18,7 +19,9 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 public class Maestro {
     public State state;
     private DriveInstructions driveInstructions;
+    private DropperInstructions dropperInstructions;
     private IOutput driver;
+    private IOutput dropper;
 
     /**
      * Initialize state
@@ -47,16 +50,26 @@ public class Maestro {
             baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
             baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
             baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
+
+            baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
+            baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
+            baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
         } catch (StatePropertyNotFoundException e) {
             e.printStackTrace();
         }
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
+        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
 
         updateOutput(driver, driveInstructions);
+        updateOutput(driver, dropperInstructions);
     }
 
     public void setDriver(IOutput driver) {
         this.driver = driver;
+    }
+
+    public void setDropper(IOutput dropper) {
+        this.dropper = dropper;
     }
 }
