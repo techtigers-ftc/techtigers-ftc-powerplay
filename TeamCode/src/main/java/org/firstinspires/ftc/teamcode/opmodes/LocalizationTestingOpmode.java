@@ -23,7 +23,8 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager hwManager = HardwareManager.getInstance();
         hwManager.resetEncoders();
 
         InputBuilder builder = new InputBuilder();
