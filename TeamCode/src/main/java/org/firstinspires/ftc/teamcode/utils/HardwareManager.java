@@ -136,11 +136,11 @@ public class HardwareManager {
     }
 
     public DcMotor getLeftSlide() {
-        return leftBack;
+        return leftSlide;
     }
 
     public DcMotor getRightSlide() {
-        return rightBack;
+        return rightSlide;
     }
 
     public Gamepad getGamepad1() {

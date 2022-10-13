@@ -43,24 +43,20 @@ public class Maestro {
     /**
      * Generate a set of instructions
      */
-    public void process() {
+    public void process() throws StatePropertyNotFoundException {
         Instructions baseInstructions = new Instructions();
 
-        try {
-            baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
-            baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
-            baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
+        baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
+        baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
+        baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
 
-            baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
-        } catch (StatePropertyNotFoundException e) {
-            e.printStackTrace();
-        }
+        baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
         this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
 
         updateOutput(driver, driveInstructions);
-        updateOutput(slidesManipulator, driveInstructions);
+        updateOutput(slidesManipulator, slidesInstructions);
     }
 
     public void setDriver(IOutput driver) {
