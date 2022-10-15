@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import androidx.core.widget.TextViewCompat;
 
 import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 
 import team.techtigers.ftc.core.Instructions;
