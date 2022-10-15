@@ -56,9 +56,11 @@ public class HardwareManager {
      *
      * @param hardwareMap The map to the hardware on the robot
      * @param telemetry   The Telemetry object from the OpMode
+     * @param gamepad1   The gamepad 1 reference
+     * @param gamepad2   The gamepad 2 reference
      * @return A new or already existing HardwareManager instance
      */
-    public static HardwareManager getInstance(HardwareMap hardwareMap, Telemetry telemetry,
+    public static HardwareManager initialize(HardwareMap hardwareMap, Telemetry telemetry,
                                   Gamepad gamepad1, Gamepad gamepad2) {
         if (instance == null) {
             instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2);
@@ -72,6 +74,18 @@ public class HardwareManager {
         return instance;
     }
 
+
+    /**
+     * Initialize hardware manager object
+     *
+     * @return A new or already existing HardwareManager instance
+     */
+    public static HardwareManager getInstance() {
+        if (instance == null) {
+            throw new IllegalStateException("No HardwareManager has been initialized");
+        }
+        return instance;
+    }
 
     /**
      * Resets the instance. Used to prevent instances carrying over OpModes.
