@@ -34,8 +34,7 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
+        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
         DebugServer server = new DebugServer();
@@ -62,6 +61,7 @@ public class LocalizationTestingOpmode extends LinearOpMode {
             try {
                 root.update(state);
                 maestro.process();
+
                 Logger.info("X: " + state.getValue(StateKeys.ROBOT_X));
                 Logger.info("Y: " + state.getValue(StateKeys.ROBOT_Y));
                 Logger.info("H: " + state.getValue(StateKeys.ROBOT_HEADING));
