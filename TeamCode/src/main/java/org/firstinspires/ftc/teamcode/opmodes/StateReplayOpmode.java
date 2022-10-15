@@ -31,7 +31,7 @@ public class StateReplayOpmode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager hwManager = HardwareManager.getInstance(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager hwManager = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
         DebugServer server = new DebugServer();
