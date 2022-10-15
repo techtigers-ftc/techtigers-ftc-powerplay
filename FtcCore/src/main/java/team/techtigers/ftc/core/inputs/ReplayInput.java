@@ -13,6 +13,11 @@ public class ReplayInput implements IInput {
     ElapsedTime time = new ElapsedTime();
     PlaybackState[] states;
 
+    /**
+     * Input to the robot that allows it to pass a series of states and durations and it will replay
+     * them
+     * @param states Array of states
+     */
     public ReplayInput(PlaybackState[] states){
         this.states = states;
     }
@@ -38,6 +43,7 @@ public class ReplayInput implements IInput {
         for ( PlaybackState playbackState :states) {
             if (elapsedTime + playbackState.getDuration() > time.milliseconds()){
                 playbackState.apply(state);
+                return;
             } else{
                 elapsedTime += playbackState.getDuration();
             }

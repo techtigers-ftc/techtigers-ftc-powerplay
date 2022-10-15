@@ -26,16 +26,7 @@ public class InputBuilder {
      */
     public IInput createInputs() {
 
-        PlaybackState[] states = new PlaybackState[]{
-            new PlaybackState(  new HashMap<StateKeys, Double>() {{
-                put(StateKeys.DRIVE_POWER_Y, 1.0);
-            }}, 1),
 
-            new PlaybackState(  new HashMap<StateKeys, Double>() {{
-                put(StateKeys.DRIVE_POWER_Y, -1.0);
-            }}, 1)
-
-        };
         HardwareManager hwManager = HardwareManager.getInstance();
         IInput x1Encoder = new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder(), 3, 8192);
         IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(), 3, 8192);
@@ -48,15 +39,12 @@ public class InputBuilder {
         IInput speed = new SpeedInput();
         IInput acceleration = new AccelerationInput();
 
-        IInput replayInput = new ReplayInput(states);
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, gamepad1, time});
         IInput level2 = new InputSet(new IInput[]{localizer});
         IInput level3 = new InputSet(new IInput[]{speed});
         IInput level4 = new InputSet(new IInput[]{acceleration});
-        IInput level5 = new InputSet(new IInput[]{replayInput});
-
-        IInput root = new InputSet(new IInput[]{level1, level2, level3, level4, level5});
+        IInput root = new InputSet(new IInput[]{level1, level2, level3, level4});
         return root;
     }
 }
