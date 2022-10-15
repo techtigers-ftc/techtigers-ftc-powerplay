@@ -11,12 +11,11 @@ public class MotionProfile {
     }
 
     /**
-     * Get the required velocity at a given time
+     * Get the required MotionState at a given time
      * @param time The given time
-     * @return Return the required velocity
+     * @return Return the required MotionState
      */
     public MotionState getMotionState(double time) {
-        MotionState motionState;
         double timeSoFar = this.segments[0].getDuration();
         double lastTimeSoFar = 0;
         for (int i = 1; i<7; i++) {

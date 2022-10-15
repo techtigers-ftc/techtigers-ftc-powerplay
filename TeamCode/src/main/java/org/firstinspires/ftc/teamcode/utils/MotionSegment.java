@@ -34,4 +34,8 @@ public class MotionSegment {
                 this.initialAcceleration * Math.pow(time, 2) + 1/3 * this.jerk * Math.pow(time, 3);
         return new MotionState(acceleration, velocity, position);
     }
+
+    public MotionState getFinalMotionState() {
+        return this.getMotionState(this.duration);
+    }
 }
