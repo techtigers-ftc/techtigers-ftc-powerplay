@@ -1,9 +1,10 @@
-package org.firstinspires.ftc.teamcode.outputinstructions;
+package org.firstinspires.ftc.teamcode.output_instructions;
 
 /**
  * Contains the instructions for the driver
  */
 public class DriveInstructions {
+
     public final double drivePowerX;
     public final double drivePowerY;
     public final double turnPower;
