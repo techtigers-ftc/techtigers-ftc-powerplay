@@ -10,6 +10,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 public class FakeMecanumDriver {
     double drivePower, driveDirection, turnPower;
+
     public FakeMecanumDriver(double drivePower, double driveDirection, double turnPower){
         this.drivePower = drivePower;
         this.driveDirection = driveDirection;
@@ -32,7 +33,7 @@ public class FakeMecanumDriver {
         };
         double absMax = Math.abs(rawValues[0]);
         for(double value: rawValues){
-            absMax = Math.max(Math.abs(value), absMax );
+            absMax = Math.max(Math.abs(value), absMax);
         }
         double drivePower = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
         double[] driveValues = new double [rawValues.length];
