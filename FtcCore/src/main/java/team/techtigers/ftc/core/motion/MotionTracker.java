@@ -14,10 +14,11 @@ public class MotionTracker {
 
     /**
      * Initializes the basic values of the tracker
+     *
      * @param profile The motion profile the tracker is tracking to.
-     * @param kp The proportional constant for the PID
-     * @param ki The integral constant for the PID
-     * @param kd The derivative constant for the PID
+     * @param kp      The proportional constant for the PID
+     * @param ki      The integral constant for the PID
+     * @param kd      The derivative constant for the PID
      */
     public MotionTracker(MotionProfile profile, double kp, double ki, double kd) {
         this.profile = profile;
@@ -29,12 +30,13 @@ public class MotionTracker {
     /**
      * Resets the timer (Run when starting MotionProfile cycle)
      */
-    public void init(){
+    public void init() {
         elapsedTime.reset();
     }
 
     /**
      * Runs PID calculations on the robot's position and the given position from the MotionProfile
+     *
      * @param actualPosition The actual position of the robot
      * @return The power that should be given to a robot output
      */
