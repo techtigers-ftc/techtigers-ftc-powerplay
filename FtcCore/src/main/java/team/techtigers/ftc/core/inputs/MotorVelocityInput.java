@@ -8,7 +8,7 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
- * Takes the encoder of the slide and pushes the velocity of the slide in ticks per second into state
+ * Takes the encoder of a motor and pushes the velocity of the slide in ticks per second into state
  */
 public class MotorVelocityInput implements IInput {
     private double prevTime = 0;
@@ -18,7 +18,7 @@ public class MotorVelocityInput implements IInput {
 
     /**
      * Sets class variables
-     * @param motor Slide motor object
+     * @param motor Motor object
      */
     public MotorVelocityInput(DcMotor motor, StateKeys name){
         this.slideMotor = motor;
@@ -27,7 +27,7 @@ public class MotorVelocityInput implements IInput {
 
     @Override
     public void init(State state) {
-        state.setValue(StateKeys.SLIDE_TICKS_PER_SECOND, 0);
+        state.setValue(name, 0);
     }
 
 
