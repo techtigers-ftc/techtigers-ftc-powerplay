@@ -82,11 +82,7 @@ public enum StateKeys {
     /**
      * The Y of the velocity of the robot
      */
-    VELOCITY_Y,
-    /**
-     * Speed of the slide motor in ticks per second
-     */
-    SLIDE_TICKS_PER_SECOND;
+    VELOCITY_Y;
     /**
      * ∆ ∆
      * \_/
