@@ -1,8 +1,13 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.MotionProfile;
 import team.techtigers.ftc.core.motion.MotionProfileBuilder;
+import team.techtigers.ftc.core.motion.MotionState;
 import team.techtigers.ftc.core.motion.MotionTracker;
 
 public class SlideCalculator {
@@ -20,6 +25,12 @@ public class SlideCalculator {
 
     /**
      * Resets motion profiles for slide movement
+     *
+     * @param distance The distance for the motion profile
+     * @param duration The duration of the motion
+     * @param maxVelocity The maximum velocity that can be attained
+     * @param maxAcceleration The maximum acceleration that can be attained
+     * @param jerk The jerk value used in the motion profile
      */
     public void reset(double distance, double duration, double maxVelocity, double maxAcceleration,
                       double jerk) {
@@ -34,8 +45,17 @@ public class SlideCalculator {
 
     /**
      * Performs the subprocess' task every cycle
+     *
+     * @param state The state object used to get the slide motor velocities
      */
-    void process(State state) {
-//        this.tracker.calculateOutput(state.getValue())
+    void process(State state) throws StatePropertyNotFoundException {
+        HardwareManager hwManager = HardwareManager.getInstance();
+        double avgSlidePosition = (hwManager.getLeftSlide().getCurrentPosition() +
+                hwManager.getRightSlide().getCurrentPosition())/2;
+        double avgSlideVelocity = (state.getValue(StateKeys.LEFT_SLIDE_SPEED) +
+                state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2);
+        MotionState motionState = new MotionState(avgSlideVelocity, 0, avgSlidePosition);
+
+        this.tracker.calculateOutput(motionState);
     }
 }

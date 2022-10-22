@@ -95,12 +95,12 @@ public enum StateKeys {
     SLIDE_POWER,
 
     /**
-     *
+     * The speed of the left slide
      */
     LEFT_SLIDE_SPEED,
 
     /**
-     *
+     * The speed of the right slide
      */
     RIGHT_SLIDE_SPEED,
 }
