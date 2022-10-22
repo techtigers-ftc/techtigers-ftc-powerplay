@@ -12,8 +12,4 @@ public class StatePropertyNotFoundException extends Exception {
     public StatePropertyNotFoundException(StateKeys property) {
         super("State does not contain property: " + property.toString());
     }
-
-    public StatePropertyNotFoundException() {
-
-    }
 }
