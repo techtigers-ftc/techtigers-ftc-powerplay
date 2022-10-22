@@ -3,6 +3,7 @@ package team.techtigers.ftc.core.utils;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 // TODO: Write tests for this class
+
 /**
  * Computes an output based input and PID values
  */
@@ -47,30 +48,41 @@ public class Pid {
     }
 
     /**
-     * Calculate the PID output based class properties and input error
+     * Calculates the PID output with error derivative calculations
      *
-     * @param error The error reported from an external source
+     * @param error The error reported from external sources
      * @return The PID correction
      */
     public double calculateOutput(double error) {
         double currentTime = this.runTime.milliseconds();
-        double errorChange = 0;
+        double elapsedTime = currentTime - lastTime;
+        double errorChange = (error - lastError) / elapsedTime;
+
+        return calculateOutput(error, errorChange);
+    }
+
+    /**
+     * Calculate the PID output with a given derivative calculation, most likely the velocity
+     *
+     * @param error The error reported from an external source
+     * @param deltaError The given derivative calculation, most likely the velocity
+     * @return The PID correction
+     */
+    public double calculateOutput(double error, double deltaError) {
+        double currentTime = this.runTime.milliseconds();
 
         double elapsedTime = currentTime - lastTime;
         lastTime = currentTime;
 
         if (elapsedTime > 0) {
-            // Slope
-            errorChange = (error - lastError) / elapsedTime;
-
-            // Integral
-            totalError += lastError * elapsedTime;
+            // Integral (Trapezoid style)
+            totalError += 0.5 * (lastError + error) * elapsedTime;
         }
 
         lastError = error;
 
         double output = error * kp;
-        output += errorChange * kd;
+        output += deltaError * kd;
         output += totalError * ki;
 
         return output;
