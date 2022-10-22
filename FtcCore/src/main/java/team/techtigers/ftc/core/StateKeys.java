@@ -61,17 +61,17 @@ public enum StateKeys {
     DELTA_BACK_DIST,
 
     /**
-     The speed of the robot
+     * The speed of the robot
      */
     ROBOT_SPEED,
 
     /**
-     The X-component of the acceleration of the robot
+     * The X-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_X,
 
     /**
-     The Y-component of the acceleration of the robot
+     * The Y-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_Y,
 
@@ -88,9 +88,19 @@ public enum StateKeys {
     /**
      * The Y of the velocity of the robot
      */
-    VELOCITY_Y;
+    VELOCITY_Y,
     /**
      * The power given to the vertical slides
      */
-    SLIDE_POWER;
+    SLIDE_POWER,
+
+    /**
+     *
+     */
+    LEFT_SLIDE_SPEED,
+
+    /**
+     *
+     */
+    RIGHT_SLIDE_SPEED,
 }
