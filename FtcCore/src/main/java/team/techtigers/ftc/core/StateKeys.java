@@ -73,19 +73,27 @@ public enum StateKeys {
      */
     DROPPER_CLAW,
     /**
-     The speed of the robot
+     * The speed of the robot
      */
     ROBOT_SPEED,
     /**
-     The X-component of the acceleration of the robot
+     * The X-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_X,
     /**
-     The Y-component of the acceleration of the robot
+     * The Y-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_Y,
     /**
      * The elapsed time since the start of the run
      */
-    TIME;
+    TIME,
+    /**
+     * The X of the velocity of the robot
+     */
+    VELOCITY_X,
+    /**
+     * The Y of the velocity of the robot
+     */
+    VELOCITY_Y;
 }

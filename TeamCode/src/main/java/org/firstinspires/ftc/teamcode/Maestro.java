@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
-import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.outputInstructions.DropperInstructions;
+import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
