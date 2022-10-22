@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputInstructions.SlidesInstructions;
 
 import team.techtigers.ftc.core.Instructions;
 
@@ -22,4 +24,15 @@ public class Translator {
         return new DriveInstructions(powerX, powerY, turnPower);
     }
 
+    /**
+     * Creates instructions for the slides
+     *
+     * @param instructions The overall Instructions class
+     * @return The instructions for the slides
+     */
+    public static SlidesInstructions getSlidesInstructions(Instructions instructions) {
+        double slidePower = instructions.getValue("slidePower");
+
+        return new SlidesInstructions(slidePower);
+    }
 }
