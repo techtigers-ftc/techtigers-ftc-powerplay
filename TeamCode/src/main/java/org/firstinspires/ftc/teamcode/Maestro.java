@@ -49,7 +49,6 @@ public class Maestro {
         baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
         baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
         baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
-
         baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
