@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.Instructions;
@@ -14,6 +16,8 @@ import team.techtigers.ftc.core.motion.MotionTracker;
 public class SlidesCalculator {
     private MotionProfile profile;
     private MotionTracker tracker;
+    private boolean isRunning;
+    private ElapsedTime elapsedTime;
 
     private final double KP = 1;
     private final double KI = 1;
@@ -22,6 +26,8 @@ public class SlidesCalculator {
     public SlidesCalculator() {
        profile = null;
        tracker = null;
+       isRunning = false;
+       elapsedTime = new ElapsedTime();
     }
 
     /**
@@ -42,6 +48,9 @@ public class SlidesCalculator {
 
         this.tracker = new MotionTracker(this.profile, KP, KI, KD);
         this.tracker.init();
+
+        elapsedTime.reset();
+        this.isRunning = true;
     }
 
     /**
@@ -51,12 +60,22 @@ public class SlidesCalculator {
      * @param instructions The instructions that the pid output values will be set in
      */
     public void process(State state, Instructions instructions) throws StatePropertyNotFoundException {
+        if (!isRunning) {
+            return;
+        }
+
+        if (elapsedTime.milliseconds() > profile.duration) {
+            instructions.setValue("slidePower", 0);
+            isRunning = false;
+            return;
+        }
         HardwareManager hwManager = HardwareManager.getInstance();
         double avgSlidePosition = (hwManager.getLeftSlide().getCurrentPosition() +
                 hwManager.getRightSlide().getCurrentPosition())/2;
         double avgSlideVelocity = (state.getValue(StateKeys.LEFT_SLIDE_SPEED) +
                 state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2);
         MotionState motionState = new MotionState(avgSlideVelocity, 0, avgSlidePosition);
+
 
         instructions.setValue("slidePower", tracker.calculateOutput(motionState));
     }

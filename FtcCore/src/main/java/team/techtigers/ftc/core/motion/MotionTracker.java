@@ -21,6 +21,7 @@ public class MotionTracker {
      * @param kd      The derivative constant for the PID
      */
     public MotionTracker(MotionProfile profile, double kp, double ki, double kd) {
+        this.runTime = new ElapsedTime();
         this.profile = profile;
         this.pid = new Pid(kp, ki, kd);
     }

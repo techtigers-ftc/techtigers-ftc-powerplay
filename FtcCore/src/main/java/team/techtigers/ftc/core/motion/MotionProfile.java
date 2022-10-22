@@ -4,8 +4,8 @@ package team.techtigers.ftc.core.motion;
  * A motion profile, described using several MotionSegments (specifically 7)
  */
 public class MotionProfile {
-    MotionSegment[] segments;
-    double duration;
+    private MotionSegment[] segments;
+    public double duration;
 
     public MotionProfile(MotionSegment[] segments, double duration) {
         this.segments = segments;
