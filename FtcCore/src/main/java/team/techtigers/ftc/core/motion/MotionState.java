@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.utils;
+package team.techtigers.ftc.core.motion;
 
 /**
  * A brick containing data about position, velocity, and acceleration

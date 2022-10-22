@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.utils;
+package team.techtigers.ftc.core.motion;
 
 /**
  * A part of a motion profile, described using its initial conditions (in velocity and acceleration)
