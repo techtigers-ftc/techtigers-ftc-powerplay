@@ -1,7 +1,6 @@
 package team.techtigers.ftc.core.motion;
 
 public class MotionState {
-    // TODO: Implement this by merging code
     public final double velocity;
     public final double acceleration;
     public final double position;
