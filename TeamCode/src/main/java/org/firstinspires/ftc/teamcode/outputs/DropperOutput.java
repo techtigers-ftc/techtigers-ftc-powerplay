@@ -1,13 +1,10 @@
 package org.firstinspires.ftc.teamcode.outputs;
 
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.outputInstructions.DropperInstructions;
+import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 
 import team.techtigers.ftc.core.IOutput;
-import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**

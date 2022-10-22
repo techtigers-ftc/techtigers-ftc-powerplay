@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.outputInstructions;
+package org.firstinspires.ftc.teamcode.output_instructions;
 
 /**
  * Contains the instructions for the driver
