@@ -36,11 +36,11 @@ public class MotionTracker {
     /**
      * Runs PID calculations on the robot's position and the given position from the MotionProfile
      *
-     * @param actualPosition The actual position of the robot
+     * @param actualPose The actual position of the robot
      * @return The power that should be given to a robot output
      */
-    public double update(MotionState actualPosition) {
-//        return this.pid.calculateOutput
-        return 0.0;
+    public double calculateOutput(MotionState actualPose) {
+        double error = this.profile.getMotionState(runTime.milliseconds()).position - actualPose.position;
+        return this.pid.calculateOutput(error, actualPose.velocity);
     }
 }
