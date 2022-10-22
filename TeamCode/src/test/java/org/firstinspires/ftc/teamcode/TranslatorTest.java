@@ -1,11 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
-import androidx.core.widget.TextViewCompat;
 
-import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.outputInstructions.SlidesInstructions;
-import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
+import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.junit.Test;
 import org.junit.jupiter.api.DisplayName;
 

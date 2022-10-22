@@ -13,8 +13,8 @@ public class MotionProfileBuilderTest {
         double trapRule;
         double simpsonApproximation;
         while (t < m.duration - scale) {
-            midpointRule = scale * m.getMotionState(t + scale / 2).VELOCITY;
-            trapRule = scale * (m.getMotionState(t).VELOCITY + m.getMotionState(t + scale).VELOCITY) / 2;
+            midpointRule = scale * m.getMotionState(t + scale / 2).velocity;
+            trapRule = scale * (m.getMotionState(t).velocity + m.getMotionState(t + scale).velocity) / 2;
             simpsonApproximation = (2 * midpointRule + trapRule) / 3;
             integrated += simpsonApproximation;
             t += scale;

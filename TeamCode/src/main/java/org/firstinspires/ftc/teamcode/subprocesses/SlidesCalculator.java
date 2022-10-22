@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
@@ -10,7 +11,7 @@ import team.techtigers.ftc.core.motion.MotionProfileBuilder;
 import team.techtigers.ftc.core.motion.MotionState;
 import team.techtigers.ftc.core.motion.MotionTracker;
 
-public class SlideCalculator {
+public class SlidesCalculator {
     private MotionProfile profile;
     private MotionTracker tracker;
 
@@ -18,7 +19,7 @@ public class SlideCalculator {
     private final double KI = 1;
     private final double KD = 1;
 
-    public SlideCalculator() {
+    public SlidesCalculator() {
        profile = null;
        tracker = null;
     }
@@ -47,8 +48,9 @@ public class SlideCalculator {
      * Performs the subprocess' task every cycle
      *
      * @param state The state object used to get the slide motor velocities
+     * @param instructions The instructions that the pid output values will be set in
      */
-    void process(State state) throws StatePropertyNotFoundException {
+    public void process(State state, Instructions instructions) throws StatePropertyNotFoundException {
         HardwareManager hwManager = HardwareManager.getInstance();
         double avgSlidePosition = (hwManager.getLeftSlide().getCurrentPosition() +
                 hwManager.getRightSlide().getCurrentPosition())/2;
@@ -56,6 +58,6 @@ public class SlideCalculator {
                 state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2);
         MotionState motionState = new MotionState(avgSlideVelocity, 0, avgSlidePosition);
 
-        this.tracker.calculateOutput(motionState);
+        instructions.setValue("slidePower", tracker.calculateOutput(motionState));
     }
 }
