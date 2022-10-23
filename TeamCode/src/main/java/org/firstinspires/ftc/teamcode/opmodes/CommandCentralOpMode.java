@@ -27,9 +27,10 @@ public class CommandCentralOpMode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
+
+        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         // Initialize HardwareManager
         HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
         hwManager.resetEncoders();
 
         // Initialize State
