@@ -34,7 +34,7 @@ public class ReplayInput implements IInput {
     /**
      * Used to update the state object with new values
      *
-     * @param state
+     * @param state The State object that the values are initialized in
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
