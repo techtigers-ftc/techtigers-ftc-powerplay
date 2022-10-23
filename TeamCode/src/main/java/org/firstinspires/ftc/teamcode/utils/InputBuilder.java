@@ -21,14 +21,11 @@ public class InputBuilder {
      * @return the root node, which is an IInput
      */
     public IInput createInputs() {
-
-
         HardwareManager hwManager = HardwareManager.getInstance();
         IInput x1Encoder = new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder(), 3, 8192);
         IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(), 3, 8192);
         IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(), 3, 8192);
         IInput localizer = new Localizer(41, 6);
-
 
         IInput gamepad1 = new DriverInput(hwManager.getGamepad1());
         IInput time = new TimeInput();

@@ -37,8 +37,6 @@ public class StateReplayOpmode extends LinearOpMode {
         DebugServer server = new DebugServer();
         server.start();
 
-
-
         IInput x1Encoder = new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder(), 3, 8192);
         IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(), 3, 8192);
         IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(), 3, 8192);
@@ -48,10 +46,6 @@ public class StateReplayOpmode extends LinearOpMode {
         IInput time = new TimeInput();
         IInput speed = new VelocityInput();
         IInput acceleration = new AccelerationInput();
-        IInput level5 = new ReplayInput(new PlaybackState[] {
-                new PlaybackState(2000).setValue(StateKeys.DRIVE_POWER_X, 0.3).setValue(StateKeys.DRIVE_POWER_Y, 0.3),
-                new PlaybackState(1000).setValue(StateKeys.DRIVE_POWER_X, 0.0)
-        });
 
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, time, gamepad1});
@@ -59,12 +53,15 @@ public class StateReplayOpmode extends LinearOpMode {
         IInput level3 = new InputSet(new IInput[]{speed});
         IInput level4 = new InputSet(new IInput[]{acceleration});
 
+        IInput level5 = new ReplayInput(new PlaybackState[]{
+                new PlaybackState(2000).setValue(StateKeys.DRIVE_POWER_X, 0.3).setValue(StateKeys.DRIVE_POWER_Y, 0.3),
+                new PlaybackState(1000).setValue(StateKeys.DRIVE_POWER_X, 0.0)
+        });
+
         IInput root = new InputSet(new IInput[]{level1, level2, level3, level4, level5});
 
         MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-
-
 
 
         //InputBuilder builder = new InputBuilder();
