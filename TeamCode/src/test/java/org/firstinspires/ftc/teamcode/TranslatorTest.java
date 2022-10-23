@@ -5,12 +5,11 @@ import androidx.core.widget.TextViewCompat;
 import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.outputInstructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
+import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 import org.junit.Test;
 import org.junit.jupiter.api.DisplayName;
 
 import team.techtigers.ftc.core.Instructions;
-import team.techtigers.ftc.core.debug.Client;
-import team.techtigers.ftc.core.debug.ClientList;
 
 import static junit.framework.TestCase.assertEquals;
 
