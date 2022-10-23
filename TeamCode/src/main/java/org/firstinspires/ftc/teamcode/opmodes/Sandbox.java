@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -36,26 +37,27 @@ public class Sandbox extends LinearOpMode {
         DebugServer server = new DebugServer();
         server.start();
 
+        Servo leftServo = hardwareMap.get(Servo.class, "left_servo");
+        Servo rightServo = hardwareMap.get(Servo.class, "right_servo");
+
         IInput root = builder.createInputs();
         State state = State.getInstance();
         root.init(state);
 
+        double servoPower;
 
         telemetry.addLine("Waiting For Start");
         telemetry.update();
 
         waitForStart();
 
-        while (opModeIsActive()) {
+        while(opModeIsActive()){
+            servoPower = -gamepad1.left_trigger/2 + 0.5 + gamepad1.right_trigger/2;
+
+            leftServo.setPosition(servoPower);
+            rightServo.setPosition(0.5 - (servoPower-0.5));
 
 
-//                telemetry.addData("Delta X1:  ", state.getValue("delta_left_ticks"));
-//                telemetry.addData("Delta X2: ", state.getValue("delta_right_ticks"));
-//                telemetry.addData("Delta Y: ", state.getValue("delta_back_ticks"));
-
-            telemetry.addData("Raw X1:  ", hwManager.getX1Encoder().getCurrentPosition());
-            telemetry.addData("Raw X2: ", hwManager.getX2Encoder().getCurrentPosition());
-            telemetry.addData("Raw Y: ", hwManager.getYEncoder().getCurrentPosition());
             telemetry.update();
         }
     }
