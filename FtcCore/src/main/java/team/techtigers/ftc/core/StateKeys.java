@@ -97,9 +97,24 @@ public enum StateKeys {
      */
     VELOCITY_Y,
 
+    /**
+     * Slide KP used for tuning
+     */
     DEBUG_SLIDE_KP,
+    /**
+     * Slide KI used for tuning
+     */
     DEBUG_SLIDE_KI,
+    /**
+     * Slide KD used for tuning
+     */
     DEBUG_SLIDE_KD,
+    /**
+     * Tells whether the slide motion profile should run or stop
+     */
     DEBUG_SLIDE_RUN,
+    /**
+     * Tells whether the slide motion profile should pause or play
+     */
     DEBUG_SLIDE_PAUSE;
 }
