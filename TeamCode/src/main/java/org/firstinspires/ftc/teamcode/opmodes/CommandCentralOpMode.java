@@ -37,7 +37,7 @@ public class CommandCentralOpMode extends LinearOpMode {
         State state = State.getInstance();
 
         // Initialize Debug server
-        DebugServer server = new DebugServer();
+        DebugServer server = new DebugServer(state);
         server.start();
 
         // Initialize InputBuilder and root InputSet

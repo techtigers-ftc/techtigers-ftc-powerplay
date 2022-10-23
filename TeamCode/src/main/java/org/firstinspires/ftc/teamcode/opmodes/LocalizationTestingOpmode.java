@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import org.tinylog.Logger;
@@ -30,9 +31,6 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
-        DebugServer server = new DebugServer();
-        server.start();
-
 
         InputBuilder builder = new InputBuilder();
         IInput root = builder.createInputs();
@@ -44,6 +42,10 @@ public class LocalizationTestingOpmode extends LinearOpMode {
 
         Maestro maestro = new Maestro(state);
         maestro.setDriver(driver);
+
+
+        DebugServer server = new DebugServer(state);
+        server.start();
 
         telemetry.addLine("Waiting For Start");
         telemetry.update();
