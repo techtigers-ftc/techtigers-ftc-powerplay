@@ -12,7 +12,6 @@ import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 
 import team.techtigers.ftc.core.State;
 
-
 /**
  * This class stores instances of all the hardware on the robot
  */
@@ -21,6 +20,8 @@ public class HardwareManager {
     private DcMotor rightFront;
     private DcMotor leftBack;
     private DcMotor rightBack;
+    private DcMotor leftSlide;
+    private DcMotor rightSlide;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
     private static HardwareManager instance;
@@ -46,6 +47,9 @@ public class HardwareManager {
         leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
         rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
         rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        leftSlide = hardwareMap.get(DcMotor.class, "left_slide");
+        rightSlide = hardwareMap.get(DcMotor.class, "right_slide");
 
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
@@ -100,9 +104,9 @@ public class HardwareManager {
     }
 
     /**
-     * The following functions get their respective encoders: X1, X2, and Y.
+     * The following functions get their respective systems on the robot
      *
-     * @return A reference to a DcMotor
+     * @return A reference to a system on the robot
      */
     public DcMotor getX1Encoder() {
         return leftFront;
@@ -130,6 +134,14 @@ public class HardwareManager {
 
     public DcMotor getRightBack() {
         return rightBack;
+    }
+
+    public DcMotor getLeftSlide() {
+        return leftSlide;
+    }
+
+    public DcMotor getRightSlide() {
+        return rightSlide;
     }
 
     public Gamepad getGamepad1() {
