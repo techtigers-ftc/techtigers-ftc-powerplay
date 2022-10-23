@@ -39,11 +39,13 @@ public class CommandCentralOpMode extends LinearOpMode {
                 hwManager.getRightFront(), hwManager.getRightBack());
 
         root.init(state);
-        DebugServer server = new DebugServer();
-        server.start();
+
 
         Maestro maestro = new Maestro(state);
         maestro.setDriver(driver);
+
+        DebugServer server = new DebugServer(state);
+        server.start();
 
         waitForStart();
 

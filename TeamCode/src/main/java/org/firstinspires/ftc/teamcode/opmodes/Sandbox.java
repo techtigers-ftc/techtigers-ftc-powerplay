@@ -33,12 +33,14 @@ public class Sandbox extends LinearOpMode {
 
         hwManager.resetEncoders();
         InputBuilder builder = new InputBuilder();
-        DebugServer server = new DebugServer();
-        server.start();
+
 
         IInput root = builder.createInputs();
         State state = State.getInstance();
         root.init(state);
+
+        DebugServer server = new DebugServer(state);
+        server.start();
 
 
         telemetry.addLine("Waiting For Start");

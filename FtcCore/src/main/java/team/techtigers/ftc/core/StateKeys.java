@@ -95,5 +95,11 @@ public enum StateKeys {
     /**
      * The Y of the velocity of the robot
      */
-    VELOCITY_Y;
+    VELOCITY_Y,
+
+    DEBUG_SLIDE_KP,
+    DEBUG_SLIDE_KI,
+    DEBUG_SLIDE_KD,
+    DEBUG_SLIDE_RUN,
+    DEBUG_SLIDE_PAUSE;
 }

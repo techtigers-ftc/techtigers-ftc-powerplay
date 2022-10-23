@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import org.tinylog.Logger;
@@ -28,13 +29,16 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         hwManager.resetEncoders();
 
         InputBuilder builder = new InputBuilder();
-        DebugServer server = new DebugServer();
-        server.start();
+
 
         IInput root = builder.createInputs();
         State state = State.getInstance();
         root.init(state);
 
+
+
+        DebugServer server = new DebugServer(state);
+        server.start();
 
         telemetry.addLine("Waiting For Start");
         telemetry.update();
