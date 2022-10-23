@@ -29,7 +29,7 @@ public class PlaybackState{
      * Sets the given key and value pairs into the fake state
      * @param key Key of new entry
      * @param value Value of new  entry
-     * @return returns this to make it stackable
+     * @return returns instance to make it stackable
      */
     public PlaybackState setValue(StateKeys key, Double value) {
         fakeState.put(key,value);
@@ -50,7 +50,7 @@ public class PlaybackState{
 
     /**
      * Returns the duration that the state should be active for
-     * @return duration
+     * @return duration Duration that the playback state should be played
      */
     public double getDuration(){
         return duration;

@@ -17,14 +17,7 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
-import team.techtigers.ftc.core.inputs.AccelerationInput;
-import team.techtigers.ftc.core.inputs.DriverInput;
-import team.techtigers.ftc.core.inputs.EncoderInput;
-import team.techtigers.ftc.core.inputs.Localizer;
-import team.techtigers.ftc.core.inputs.PlaybackState;
-import team.techtigers.ftc.core.inputs.ReplayInput;
-import team.techtigers.ftc.core.inputs.SpeedInput;
-import team.techtigers.ftc.core.inputs.TimeInput;
+
 
 
 @TeleOp(name = "LocalizationTestingOpmode", group = "SANDBOX")
@@ -76,7 +69,7 @@ public class LocalizationTestingOpmode extends LinearOpMode {
 
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
-                throw new IllegalArgumentException("telemetru bad");
+                throw new IllegalArgumentException("telemetry bad");
             }
             telemetry.update();
         }

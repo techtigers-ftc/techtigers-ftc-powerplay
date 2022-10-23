@@ -12,14 +12,9 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 import team.techtigers.ftc.core.inputs.DriverInput;
 import team.techtigers.ftc.core.inputs.VelocityInput;
-import team.techtigers.ftc.core.inputs.PlaybackState;
-import team.techtigers.ftc.core.inputs.ReplayInput;
-import team.techtigers.ftc.core.inputs.SpeedInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 
 public class InputBuilder {
-    public InputBuilder() {
-    }
     /**
      * Construct a tree-like structure for all IInputs
      *

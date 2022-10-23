@@ -20,8 +20,8 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 import team.techtigers.ftc.core.inputs.PlaybackState;
 import team.techtigers.ftc.core.inputs.ReplayInput;
-import team.techtigers.ftc.core.inputs.SpeedInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
+import team.techtigers.ftc.core.inputs.VelocityInput;
 
 
 @TeleOp(name = "StateReplayOpmode", group = "SANDBOX")
@@ -46,7 +46,7 @@ public class StateReplayOpmode extends LinearOpMode {
         IInput gamepad1 = new DriverInput(hwManager.getGamepad1());
 
         IInput time = new TimeInput();
-        IInput speed = new SpeedInput();
+        IInput speed = new VelocityInput();
         IInput acceleration = new AccelerationInput();
         IInput level5 = new ReplayInput(new PlaybackState[] {
                 new PlaybackState(2000).setValue(StateKeys.DRIVE_POWER_X, 0.3).setValue(StateKeys.DRIVE_POWER_Y, 0.3),
@@ -98,7 +98,7 @@ public class StateReplayOpmode extends LinearOpMode {
 
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
-                throw new IllegalArgumentException("telemetru bad");
+                throw new IllegalArgumentException("Telemetry bad");
             }
             telemetry.update();
         }
