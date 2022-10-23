@@ -31,6 +31,7 @@ public class StateReplayOpmode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
+
         HardwareManager hwManager = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
@@ -41,14 +42,14 @@ public class StateReplayOpmode extends LinearOpMode {
         IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(), 3, 8192);
         IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(), 3, 8192);
         IInput localizer = new Localizer(41, 6);
-        IInput gamepad1 = new DriverInput(hwManager.getGamepad1());
+        IInput driverInput = new DriverInput(gamepad1);
 
         IInput time = new TimeInput();
         IInput speed = new VelocityInput();
         IInput acceleration = new AccelerationInput();
 
 
-        IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, time, gamepad1});
+        IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, time, driverInput});
         IInput level2 = new InputSet(new IInput[]{localizer});
         IInput level3 = new InputSet(new IInput[]{speed});
         IInput level4 = new InputSet(new IInput[]{acceleration});
