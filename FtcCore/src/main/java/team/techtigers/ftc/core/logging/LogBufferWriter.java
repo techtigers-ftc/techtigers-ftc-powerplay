@@ -1,4 +1,6 @@
 package team.techtigers.ftc.core.logging;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import org.tinylog.Logger;
 import org.tinylog.core.LogEntry;
@@ -26,8 +28,14 @@ public class LogBufferWriter extends AbstractFormatPatternWriter {
     }
 
     @Override
-    public void write(LogEntry logEntry) {
-        buffer.append(this.render(logEntry));
+    public void write(LogEntry logEntry) throws JSONException {
+        JSONObject entry = new JSONObject();
+        entry.put("time", logEntry.getTimestamp());
+        entry.put("tag", logEntry.getTag());
+        entry.put("message", logEntry.getMessage());
+        entry.put("level", logEntry.getLevel());
+
+        buffer.append(entry.toString());
     }
 
     @Override

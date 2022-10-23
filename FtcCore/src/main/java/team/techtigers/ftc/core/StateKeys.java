@@ -49,10 +49,12 @@ public enum StateKeys {
      * The change in the left encoder (X1)
      */
     DELTA_LEFT_DIST,
+
     /**
      * The change in the right encoder (X2)
      */
     DELTA_RIGHT_DIST,
+
     /**
      * The change in the back encoder (Y)
      */
@@ -72,30 +74,40 @@ public enum StateKeys {
      * The power given to the dropper claw servo
      */
     DROPPER_CLAW,
+
     /**
      * The speed of the robot
      */
     ROBOT_SPEED,
+
     /**
      * The X-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_X,
+
     /**
      * The Y-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_Y,
+
     /**
      * The elapsed time since the start of the run
      */
     TIME,
+
     /**
      * The X of the velocity of the robot
      */
     VELOCITY_X,
+
     /**
      * The Y of the velocity of the robot
      */
     VELOCITY_Y,
+    /**
+     * The power given to the vertical slides
+     */
+    SLIDE_POWER,
 
     /**
      * Slide KP used for tuning

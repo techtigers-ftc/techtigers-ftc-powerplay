@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 import org.junit.Test;
@@ -48,5 +49,19 @@ public class TranslatorTest {
         assertEquals(dropperInstructions.dropperRotation, dropperRotation);
         assertEquals(dropperInstructions.dropperExtension, dropperExtension);
         assertEquals(dropperInstructions.dropperClaw, dropperClaw);
+    }
+
+    @Test
+    @DisplayName("Get Slides Instructions")
+    public void testGetSlidesInstructions() {
+        Instructions instructions = new Instructions();
+
+        double slidePower = 3;
+
+        instructions.setValue("slidePower", slidePower);
+
+        SlidesInstructions slidesInstructions = Translator.getSlidesInstructions(instructions);
+
+        assertEquals(slidesInstructions.slidePower, slidePower);
     }
 }

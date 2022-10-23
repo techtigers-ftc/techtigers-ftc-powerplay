@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
+
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 
@@ -14,10 +16,12 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class Maestro {
     public State state;
-    private DriveInstructions driveInstructions;
-    private DropperInstructions dropperInstructions;
     private IOutput driver;
+    private IOutput slidesManipulator;
     private IOutput dropper;
+    private DriveInstructions driveInstructions;
+    private SlidesInstructions slidesInstructions;
+    private DropperInstructions dropperInstructions;
 
     /**
      * Initialize state
@@ -39,30 +43,32 @@ public class Maestro {
     /**
      * Generate a set of instructions
      */
-    public void process() {
+    public void process() throws StatePropertyNotFoundException {
         Instructions baseInstructions = new Instructions();
 
-        try {
-            baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
-            baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
-            baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
-
-            baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
-            baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
-            baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
-        } catch (StatePropertyNotFoundException e) {
-            e.printStackTrace();
-        }
+        baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
+        baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
+        baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
+        baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
+        baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
+        baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
+        baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
+        this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
         this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
 
         updateOutput(driver, driveInstructions);
+        updateOutput(slidesManipulator, slidesInstructions);
         updateOutput(driver, dropperInstructions);
     }
 
     public void setDriver(IOutput driver) {
         this.driver = driver;
+    }
+
+    public void setSlidesManipulator(IOutput slidesManipulator) {
+        this.slidesManipulator = slidesManipulator;
     }
 
     public void setDropper(IOutput dropper) {

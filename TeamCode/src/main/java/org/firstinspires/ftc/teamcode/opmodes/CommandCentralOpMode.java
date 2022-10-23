@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
@@ -22,30 +23,39 @@ public class CommandCentralOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() { // add throws InstructionPropertyNotFoundException
+        // Reset singletons
         HardwareManager.reset();
         State.reset();
 
+
+        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        // Initialize HardwareManager
         HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
         hwManager.resetEncoders();
 
-
+        // Initialize State
         State state = State.getInstance();
 
-        InputBuilder builder = new InputBuilder();
-        IInput root = builder.createInputs();
-
-        MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
-                hwManager.getRightFront(), hwManager.getRightBack());
-
-        root.init(state);
-
-
-        Maestro maestro = new Maestro(state);
-        maestro.setDriver(driver);
-
+        // Initialize Debug server
         DebugServer server = new DebugServer(state);
         server.start();
+
+        // Initialize InputBuilder and root InputSet
+        InputBuilder builder = new InputBuilder();
+        IInput root = builder.createInputs();
+        root.init(state);
+
+        // Initialize Maestro
+        Maestro maestro = new Maestro(state);
+
+        // Initialize Outputs
+        MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
+                hwManager.getRightFront(), hwManager.getRightBack());
+        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftSlide(), hwManager.getRightSlide());
+
+        // Set Outputs in Maestro
+        maestro.setDriver(driver);
+        maestro.setSlidesManipulator(slidesManipulator);
 
         waitForStart();
 

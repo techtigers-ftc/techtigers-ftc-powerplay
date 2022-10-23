@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.Maestro;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
@@ -11,10 +13,12 @@ import org.tinylog.Logger;
 import java.io.IOException;
 
 import team.techtigers.ftc.core.IInput;
+import team.techtigers.ftc.core.InputSet;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
+
 
 
 @TeleOp(name = "LocalizationTestingOpmode", group = "SANDBOX")
@@ -24,17 +28,20 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
+        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
+
         InputBuilder builder = new InputBuilder();
-
-
         IInput root = builder.createInputs();
         State state = State.getInstance();
         root.init(state);
 
+        MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
+                hwManager.getRightFront(), hwManager.getRightBack());
+
+        Maestro maestro = new Maestro(state);
+        maestro.setDriver(driver);
 
 
         DebugServer server = new DebugServer(state);
@@ -48,6 +55,8 @@ public class LocalizationTestingOpmode extends LinearOpMode {
         while (opModeIsActive()) {
             try {
                 root.update(state);
+                maestro.process();
+
                 Logger.info("X: " + state.getValue(StateKeys.ROBOT_X));
                 Logger.info("Y: " + state.getValue(StateKeys.ROBOT_Y));
                 Logger.info("H: " + state.getValue(StateKeys.ROBOT_HEADING));
@@ -62,7 +71,7 @@ public class LocalizationTestingOpmode extends LinearOpMode {
 
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
-                e.printStackTrace();
+                throw new IllegalArgumentException("telemetry bad");
             }
             telemetry.update();
         }
