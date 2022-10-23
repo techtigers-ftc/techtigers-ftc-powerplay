@@ -1,0 +1,70 @@
+package org.firstinspires.ftc.teamcode.outputs;
+import com.qualcomm.robotcore.util.Range;
+
+public class FakeMecanumDriver {
+    double drivePower, driveDirection, turnPower;
+
+    public FakeMecanumDriver(double drivePower, double driveDirection, double turnPower){
+        this.drivePower = drivePower;
+        this.driveDirection = driveDirection;
+        this.turnPower = turnPower;
+    }
+
+    /**
+     * Compute the drive without turn
+     * @param xPower This is the x-power given from the gamepad
+     * @param yPower This is the y-power given from the gamepad
+     * @return Return a list of doubles representing the individual powers for the motors without turn
+     */
+    private double[] computeDrive(double xPower, double yPower){
+
+        double[] rawValues = new double[] {
+                yPower - xPower,
+                yPower + xPower,
+                yPower + xPower,
+                yPower - xPower
+        };
+        double absMax = Math.abs(rawValues[0]);
+        for(double value: rawValues){
+            absMax = Math.max(Math.abs(value), absMax);
+        }
+        double drivePower = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
+        double[] driveValues = new double [rawValues.length];
+        for (int index = 0; index < rawValues.length; index++) {
+            if (absMax != 0) {
+                driveValues[index] = (rawValues[index] * drivePower) / absMax;
+            } else {
+                driveValues[index] = 0;
+            }
+        }
+        return driveValues;
+    }
+
+    /**
+     * Computes the required motor powers for a given turn
+     * @param motorPowers Motor powers from computeDrive
+     * @param turnPower The x coordinate of the
+     * @return The final motor powers for the drive
+     */
+    private double[] computeTurn(double[] motorPowers, double turnPower) {
+        double[] turnValues = new double[motorPowers.length];
+
+        for (int index = 0; index < motorPowers.length; index++) {
+            double motorPower = motorPowers[index];
+            int sign = (motorPower == 0)? 1: (int) Math.signum(motorPower);
+
+            // The last two array values are the right wheels, so they must be turned in the
+            // opposite direction.
+            if (index > 1) {
+                sign *= -1;
+            }
+            turnValues[index] = Range.clip(motorPower + (sign * turnPower), -1, 1);
+        }
+
+        return turnValues;
+    }
+
+    public double[] computeFinalPowers() {
+        return this.computeTurn(this.computeDrive(this.drivePower * Math.cos(this.driveDirection), this.drivePower * Math.sin(this.driveDirection)), this.turnPower);
+    }
+}

@@ -3,11 +3,9 @@ package org.firstinspires.ftc.teamcode.outputs;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 
-import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.IOutput;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 public class MecanumDriver implements IOutput<DriveInstructions> {
     private DcMotor leftFront;
