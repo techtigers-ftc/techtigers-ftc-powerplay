@@ -88,7 +88,7 @@ public enum StateKeys {
     /**
      * The Y of the velocity of the robot
      */
-    VELOCITY_Y;
+    VELOCITY_Y,
     /**
      * The power given to the vertical slides
      */

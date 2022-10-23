@@ -1,11 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
-import org.firstinspires.ftc.teamcode.outputInstructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.outputInstructions.SlidesInstructions;
-import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
-import java.util.HashMap;
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 
 import team.techtigers.ftc.core.Instructions;
