@@ -8,6 +8,8 @@ public class MotionProfileBuilder {
      */
     private static double[] calculateDurations(double distance, double duration, double limitVelocity,
                                               double maxAcceleration, double jerk) {
+        // TODO: Create exceptions for bad values in calculations
+        // TODO: Comment calculations
         double peakVelocity = 2 * distance / duration;
         double maxVelocity = Math.min(peakVelocity, limitVelocity);
         double requiredAcceleration = (2 * Math.pow(maxVelocity, 2)) / duration * (2 * maxVelocity - peakVelocity);
