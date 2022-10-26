@@ -41,10 +41,8 @@ public class SlidesCalculator {
      */
     public void reset(double distance, double duration, double maxVelocity, double maxAcceleration,
                       double jerk) {
-        MotionProfileBuilder builder = new MotionProfileBuilder(distance, duration, maxVelocity,
-                maxAcceleration, jerk);
-        builder.init();
-        this.profile = builder.build();
+                this.profile = MotionProfileBuilder.build(distance, duration, maxVelocity,
+                        maxAcceleration, jerk);
 
         this.tracker = new MotionTracker(this.profile, KP, KI, KD);
         this.tracker.init();

@@ -24,9 +24,9 @@ public class MotionProfileBuilderTest {
 
     @Test
     public void testMotionProfileBuilder() {
-        MotionProfileBuilder m1 = new MotionProfileBuilder(200, 300, 200, 1000, 50);
+        MotionProfile m1 = MotionProfileBuilder.build(200, 300, 200, 1000, 50);
         // to prove that motion profile is "good enough"
-        assertTrue(Math.abs((this.simpsonApproximation(m1.build(), 0.001)) - 200) < 3);
+        assertTrue(Math.abs((this.simpsonApproximation(m1, 0.001)) - 200) < 3);
     }
 }
 
