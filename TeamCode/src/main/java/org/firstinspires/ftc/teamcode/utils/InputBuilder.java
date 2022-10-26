@@ -5,6 +5,7 @@ import team.techtigers.ftc.core.InputSet;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.inputs.AccelerationInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
+import team.techtigers.ftc.core.inputs.IntakeSlidesInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 import team.techtigers.ftc.core.inputs.DriverInput;
 import team.techtigers.ftc.core.inputs.SlidesInput;
@@ -26,10 +27,11 @@ public class InputBuilder {
         IInput driver = new DriverInput(hwManager.getGamepad1());
         IInput time = new TimeInput();
         IInput velocity = new VelocityInput();
+        IInput intakeSlides = new IntakeSlidesInput(HardwareManager.getInstance().getGamepad1());
         IInput acceleration = new AccelerationInput();
         IInput slides = new SlidesInput(HardwareManager.getInstance().getGamepad1());
 
-        IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, driver, slides,
+        IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, driver, slides, intakeSlides,
                 time});
         IInput level2 = new InputSet(new IInput[]{localizer});
         IInput level3 = new InputSet(new IInput[]{velocity});

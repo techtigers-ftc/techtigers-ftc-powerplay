@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.output_instructions.IntakeSlidesInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
@@ -18,9 +19,11 @@ public class Maestro {
     public State state;
     private IOutput driver;
     private IOutput slidesManipulator;
+    private IOutput intakeSlidesManipulator;
     private IOutput dropper;
     private DriveInstructions driveInstructions;
     private SlidesInstructions slidesInstructions;
+    private IntakeSlidesInstructions intakeSlidesInstructions;
     private DropperInstructions dropperInstructions;
 
     /**
@@ -50,16 +53,19 @@ public class Maestro {
         baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
         baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
         baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
+        baseInstructions.setValue("intakeSlidePower", state.getValue(StateKeys.INTAKE_SLIDE_POWER));
         baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
         baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
         baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
         this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
+        this.intakeSlidesInstructions = Translator.getIntakeSlidesInstructions(baseInstructions);
         this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
 
         updateOutput(driver, driveInstructions);
         updateOutput(slidesManipulator, slidesInstructions);
+        updateOutput(intakeSlidesManipulator, intakeSlidesInstructions);
         updateOutput(driver, dropperInstructions);
     }
 
@@ -69,6 +75,10 @@ public class Maestro {
 
     public void setSlidesManipulator(IOutput slidesManipulator) {
         this.slidesManipulator = slidesManipulator;
+    }
+
+    public void setIntakeSlidesManipulator(IOutput intakeSlidesManipulator) {
+        this.intakeSlidesManipulator = intakeSlidesManipulator;
     }
 
     public void setDropper(IOutput dropper) {
