@@ -35,6 +35,10 @@ public class MotionSegment {
         return new MotionState(acceleration, velocity, position);
     }
 
+    /**
+     * Get the motion state at the end of this segment
+     * @return Return the final motion state
+     */
     public MotionState getFinalMotionState() {
         return this.getMotionState(this.duration);
     }

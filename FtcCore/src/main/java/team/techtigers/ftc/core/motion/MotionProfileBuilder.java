@@ -1,5 +1,8 @@
 package team.techtigers.ftc.core.motion;
 
+/**
+ * Class that can build a motion profile based on certain constants
+ */
 public class MotionProfileBuilder {
     double distance;
     double duration;
@@ -14,6 +17,14 @@ public class MotionProfileBuilder {
     double timeForConstantJerk;
     double timeForZeroJerk;
 
+    /**
+     * Create a MotionProfileBuilder
+     * @param distance The required distance
+     * @param duration The required duration
+     * @param maxVelocity The maximum velocity the robot is allowed to reach
+     * @param maxAcceleration The maximum acceleration the robot is allowed to reach
+     * @param jerk The jerk
+     */
     public MotionProfileBuilder(double distance, double duration, double maxVelocity, double maxAcceleration, double jerk) {
         this.distance = distance;
         this.duration = duration;
