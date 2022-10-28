@@ -49,26 +49,47 @@ public enum StateKeys {
      * The change in the left encoder (X1)
      */
     DELTA_LEFT_DIST,
+
     /**
      * The change in the right encoder (X2)
      */
     DELTA_RIGHT_DIST,
+
     /**
      * The change in the back encoder (Y)
      */
     DELTA_BACK_DIST,
+
     /**
-     The speed of the robot
+     * The power given to the dropper rotation servo
+     */
+    DROPPER_ROTATION,
+
+    /**
+     * The power given to the dropper extension servo
+     */
+    DROPPER_EXTENSION,
+
+    /**
+     * The power given to the dropper claw servo
+     */
+    DROPPER_CLAW,
+
+    /**
+     * The speed of the robot
      */
     ROBOT_SPEED,
+
     /**
-     The X-component of the acceleration of the robot
+     * The X-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_X,
+
     /**
-     The Y-component of the acceleration of the robot
+     * The Y-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_Y,
+
     /**
      * The elapsed time since the start of the run
      */
@@ -82,13 +103,30 @@ public enum StateKeys {
     /**
      * The Y of the velocity of the robot
      */
-    VELOCITY_Y;
+    VELOCITY_Y,
     /**
-     * ∆ ∆
-     * \_/
+     * The power given to the vertical slides
      */
-    public static final StateKeys Δ_LEFT_DIST = DELTA_LEFT_DIST;
-    public static final StateKeys Δ_RIGHT_DIST = DELTA_RIGHT_DIST;
-    public static final StateKeys Δ_BACK_DIST = DELTA_BACK_DIST;
+    SLIDE_POWER,
 
+    /**
+     * Slide KP used for tuning
+     */
+    DEBUG_SLIDE_KP,
+    /**
+     * Slide KI used for tuning
+     */
+    DEBUG_SLIDE_KI,
+    /**
+     * Slide KD used for tuning
+     */
+    DEBUG_SLIDE_KD,
+    /**
+     * Tells whether the slide motion profile should run or stop
+     */
+    DEBUG_SLIDE_RUN,
+    /**
+     * Tells whether the slide motion profile should pause or play
+     */
+    DEBUG_SLIDE_PAUSE;
 }

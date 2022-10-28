@@ -15,12 +15,22 @@
 apply from: '../build.common.gradle'
 apply from: '../build.dependencies.gradle'
 
+/*
+ This setting is required to run jUnit tests (org.junit.jupiter.api.Test) using a
+ Gradle run task
+ */
+android.testOptions {
+    unitTests.all {
+        useJUnitPlatform()
+    }
+}
+
 dependencies {
     implementation project(':FtcRobotController')
     implementation project(':FtcCore')
     implementation 'org.tinylog:tinylog-impl:2.4.1'
     annotationProcessor files('lib/OpModeAnnotationProcessor.jar')
-    testImplementation 'junit:junit:4.12'
 
+    testImplementation 'junit:junit:4.12'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
 }

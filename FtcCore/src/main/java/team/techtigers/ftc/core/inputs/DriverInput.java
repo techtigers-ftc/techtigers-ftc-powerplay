@@ -38,7 +38,7 @@ public class DriverInput implements IInput {
 
         state.setValue(StateKeys.DRIVE_POWER_X, -leftX);
         state.setValue(StateKeys.DRIVE_POWER_Y, leftY);
-        state.setValue(StateKeys.TURN_POWER, -rightX);
+        state.setValue(StateKeys.TURN_POWER, rightX);
     }
 
 }
