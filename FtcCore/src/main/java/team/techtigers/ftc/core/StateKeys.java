@@ -108,7 +108,11 @@ public enum StateKeys {
      * The power given to the vertical slides
      */
     SLIDE_POWER,
+    /**
+     * The power given to the intake slides.
+     */
 
+    INTAKE_SLIDE_POWER,
     /**
      * Slide KP used for tuning
      */
