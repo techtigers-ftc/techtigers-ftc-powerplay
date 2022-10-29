@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
+import team.techtigers.ftc.core.InvalidMotionProfileCalculationException;
+
 public class MotionProfileBuilderTest {
     double simpsonApproximation(MotionProfile m, double scale) {
         double t = 0;
@@ -23,7 +25,7 @@ public class MotionProfileBuilderTest {
     }
 
     @Test
-    public void testMotionProfileBuilder() {
+    public void testMotionProfileBuilder() throws InvalidMotionProfileCalculationException {
         MotionProfile m1 = MotionProfileBuilder.build(200, 300, 200, 1000);
         // to prove that motion profile is "good enough"
         assertTrue(Math.abs((this.simpsonApproximation(m1, 0.001)) - 200) < 3);

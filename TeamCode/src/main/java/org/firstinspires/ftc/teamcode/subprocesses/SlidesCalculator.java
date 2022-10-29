@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.Instructions;
+import team.techtigers.ftc.core.InvalidMotionProfileCalculationException;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
@@ -39,8 +40,13 @@ public class SlidesCalculator {
      * @param maxAcceleration The maximum acceleration that can be attained
      */
     public void reset(double distance, double duration, double maxVelocity, double maxAcceleration) {
-                this.profile = MotionProfileBuilder.build(distance, duration, maxVelocity,
-                        maxAcceleration);
+        try {
+            this.profile = MotionProfileBuilder.build(distance, duration, maxVelocity,
+                            maxAcceleration);
+        } catch (InvalidMotionProfileCalculationException e) {
+            e.printStackTrace();
+            throw new IllegalArgumentException("Bad values given to create motion profiles");
+        }
 
         this.tracker = new MotionTracker(this.profile, KP, KI, KD);
         this.tracker.init();

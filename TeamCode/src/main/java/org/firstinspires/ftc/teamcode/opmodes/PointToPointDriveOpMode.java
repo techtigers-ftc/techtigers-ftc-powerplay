@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.InvalidMotionProfileCalculationException;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
@@ -24,7 +25,7 @@ public class PointToPointDriveOpMode extends LinearOpMode {
         this.time = time;
     }
 
-    public void init(double maxVelocity, double maxAcceleration) {
+    public void init(double maxVelocity, double maxAcceleration) throws InvalidMotionProfileCalculationException {
         this.xProfile = MotionProfileBuilder.build(this.xChange, this.time, maxVelocity, maxAcceleration);
         this.yProfile = MotionProfileBuilder.build(this.yChange, this.time, maxVelocity, maxAcceleration);
     }
