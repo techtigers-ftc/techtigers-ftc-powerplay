@@ -34,8 +34,7 @@ public class Sandbox extends LinearOpMode {
 
         hwManager.resetEncoders();
         InputBuilder builder = new InputBuilder();
-        DebugServer server = new DebugServer();
-        server.start();
+
 
         Servo leftServo = hardwareMap.get(Servo.class, "left_servo");
         Servo rightServo = hardwareMap.get(Servo.class, "right_servo");
@@ -43,6 +42,9 @@ public class Sandbox extends LinearOpMode {
         IInput root = builder.createInputs();
         State state = State.getInstance();
         root.init(state);
+
+        DebugServer server = new DebugServer(state);
+        server.start();
 
         double servoPower;
 

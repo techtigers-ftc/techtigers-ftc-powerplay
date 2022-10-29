@@ -9,7 +9,7 @@ import java.util.Observer;
 import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
 import team.techtigers.ftc.core.logging.LogBuffer;
-
+import team.techtigers.ftc.core.State;
 import static java.lang.Math.max;
 
 /**
@@ -18,14 +18,16 @@ import static java.lang.Math.max;
 public class DebugServer extends NanoWSD implements Observer {
     private static final int PORT = 8888;
     ClientList clientList;
+    team.techtigers.ftc.core.State state;
 
     /**
      * Initializes HTTP server running on a default port
      */
-    public DebugServer() {
+    public DebugServer(team.techtigers.ftc.core.State state) {
         super(PORT);
         clientList = new ClientList();
         LogBuffer.getInstance().addObserver(this);
+        this.state = state;
     }
 
     /**
@@ -59,7 +61,7 @@ public class DebugServer extends NanoWSD implements Observer {
     protected WebSocket openWebSocket(IHTTPSession handshake) {
         System.out.println("opening websocket");
 
-        return new team.techtigers.ftc.core.debug.WebSocket(handshake, clientList);
+        return new team.techtigers.ftc.core.debug.WebSocket(handshake, clientList, state);
     }
 
     @Override
