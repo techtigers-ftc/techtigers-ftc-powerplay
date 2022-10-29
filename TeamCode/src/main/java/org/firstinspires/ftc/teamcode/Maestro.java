@@ -54,7 +54,7 @@ public class Maestro {
         if (hwManager.getGamepad1().a) {
             // TODO: Convert motor velocity from ticks/second to cm/seconds
             // TUNE THESE VALUES. They are in ticks per seconds, and need to be changed
-            slidesCalculator.reset(1000, 3000, 500, 500, 50);
+            slidesCalculator.reset(1000, 3000, 500, 500);
         } else {
             baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
         }

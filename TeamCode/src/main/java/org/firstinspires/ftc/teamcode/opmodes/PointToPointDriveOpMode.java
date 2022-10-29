@@ -24,9 +24,9 @@ public class PointToPointDriveOpMode extends LinearOpMode {
         this.time = time;
     }
 
-    public void init(double maxVelocity, double maxAcceleration, double jerk) {
-        this.xProfile = MotionProfileBuilder.build(this.xChange, this.time, maxVelocity, maxAcceleration, jerk);
-        this.yProfile = MotionProfileBuilder.build(this.yChange, this.time, maxVelocity, maxAcceleration, jerk);
+    public void init(double maxVelocity, double maxAcceleration) {
+        this.xProfile = MotionProfileBuilder.build(this.xChange, this.time, maxVelocity, maxAcceleration);
+        this.yProfile = MotionProfileBuilder.build(this.yChange, this.time, maxVelocity, maxAcceleration);
     }
 
 

@@ -37,12 +37,10 @@ public class SlidesCalculator {
      * @param duration The duration of the motion
      * @param maxVelocity The maximum velocity that can be attained
      * @param maxAcceleration The maximum acceleration that can be attained
-     * @param jerk The jerk value used in the motion profile
      */
-    public void reset(double distance, double duration, double maxVelocity, double maxAcceleration,
-                      double jerk) {
+    public void reset(double distance, double duration, double maxVelocity, double maxAcceleration) {
                 this.profile = MotionProfileBuilder.build(distance, duration, maxVelocity,
-                        maxAcceleration, jerk);
+                        maxAcceleration);
 
         this.tracker = new MotionTracker(this.profile, KP, KI, KD);
         this.tracker.init();
