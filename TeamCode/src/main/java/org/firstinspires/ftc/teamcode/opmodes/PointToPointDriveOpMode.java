@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
-import team.techtigers.ftc.core.InvalidMotionProfileCalculationException;
+import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;

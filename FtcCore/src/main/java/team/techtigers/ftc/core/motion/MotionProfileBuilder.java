@@ -1,6 +1,6 @@
 package team.techtigers.ftc.core.motion;
 
-import team.techtigers.ftc.core.InvalidMotionProfileCalculationException;
+import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
 
 public class MotionProfileBuilder {
     private MotionProfileBuilder() {}

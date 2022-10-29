@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import team.techtigers.ftc.core.InvalidMotionProfileCalculationException;
+import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
 
 public class MotionProfileBuilderTest {
     double simpsonApproximation(MotionProfile m, double scale) {
