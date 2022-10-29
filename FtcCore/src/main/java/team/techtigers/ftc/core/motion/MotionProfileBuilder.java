@@ -10,9 +10,6 @@ public class MotionProfileBuilder {
      */
     private static double[] calculateSegmentParams(double distance, double duration, double limitVelocity,
                                               double limitAcceleration) throws InvalidMotionProfileCalculationException {
-        // TODO: Create exceptions for bad values in calculations
-        // TODO: Comment calculations
-
         // Calculate peak and max velocities. Max is the minimum of peak and limit.
         double peakVelocity = 2 * distance / duration;
         double maxVelocity = Math.min(peakVelocity, limitVelocity);
@@ -51,24 +48,16 @@ public class MotionProfileBuilder {
     public static MotionProfile build(double distance, double duration, double limitVelocity,
                                double maxAcceleration) throws InvalidMotionProfileCalculationException {
         double[] durations = calculateSegmentParams(distance, duration, limitVelocity, maxAcceleration);
-
         double timeForJerk = durations[0];
         double timeForConstantVelocity = durations[1];
         double jerk = durations[2];
 
-        MotionSegment m1 = new MotionSegment(0, 0, 0, jerk, timeForJerk);
-        MotionState m1Final = m1.getFinalMotionState();
-
-        MotionSegment m2 = new MotionSegment(m1Final.velocity, m1Final.acceleration, m1Final.position, -jerk, timeForJerk);
-        MotionState m2Final = m2.getFinalMotionState();
-
-        MotionSegment m3 = new MotionSegment(m2Final.velocity, m2Final.acceleration, m2Final.position, 0, timeForConstantVelocity);
-        MotionState m3Final = m3.getFinalMotionState();
-
-        MotionSegment m4 = new MotionSegment(m3Final.velocity, m3Final.acceleration, m3Final.position, -jerk, timeForJerk);
-        MotionState m4Final = m4.getFinalMotionState();
-
-        MotionSegment m5 = new MotionSegment(m4Final.velocity, m4Final.acceleration, m4Final.position, jerk, timeForJerk);
+        MotionSegment m0 = new MotionSegment(0, 0, 0, 0, 0);
+        MotionSegment m1 = m0.getNextSegment(timeForJerk, jerk);
+        MotionSegment m2 = m1.getNextSegment(timeForJerk, -jerk);
+        MotionSegment m3 = m2.getNextSegment(timeForConstantVelocity, 0);
+        MotionSegment m4 = m3.getNextSegment(timeForJerk, -jerk);
+        MotionSegment m5 = m4.getNextSegment(timeForJerk, jerk);
 
         MotionSegment[] segments =  new MotionSegment[]{
             m1, m2, m3, m4, m5
