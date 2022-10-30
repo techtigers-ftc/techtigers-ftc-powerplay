@@ -2,23 +2,40 @@ package team.techtigers.ftc.core.inputs;
 
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
-//import org.opencv.core.Core;
-//import org.opencv.core.Mat;
-//import org.opencv.core.Point;
-//import org.opencv.core.Rect;
-//import org.opencv.core.Scalar;
-//import org.opencv.imgproc.Imgproc;
+import team.techtigers.ftc.core.cv.BasePipeline;
 
-public abstract class CameraInput implements IInput {
+public class CameraInput implements IInput {
+    BasePipeline pipeline;
+    StateKeys key;
+
+    /**
+     * Initialize the input with a specific pipeline and key where values will be set
+     * This is to avoid using many pipelines simultaneously
+     * @param pipeline The initial pipeline to be used
+     * @param key The StateKey which will be used
+     */
+    public CameraInput(BasePipeline pipeline, StateKeys key) {
+        this.pipeline = pipeline;
+        this.key = key;
+    }
+
+    /**
+     * Set the pipeline
+     * @param pipeline The pipeline that will be set
+     */
+    public void setPipeline(BasePipeline pipeline) {
+        this.pipeline = pipeline;
+    }
 
     @Override
     public void init(State state) {
-
+        state.setValue(this.key, 0.);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-
+        state.setValue(this.key, this.pipeline.getData());
     }
 }
