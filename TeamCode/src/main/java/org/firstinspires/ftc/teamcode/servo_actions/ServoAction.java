@@ -2,10 +2,14 @@ package org.firstinspires.ftc.teamcode.servo_actions;
 
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import team.techtigers.ftc.core.IOutput;
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
+
 /**
  * allows a servo to reach a final position in a set ammout of time
  */
-public class ServoAction implements IAction {
+public class ServoAction implements IAction, IOutput {
     private Servo servo;
     private double linkSize;
     private double initialServoPos;
@@ -70,5 +74,24 @@ public class ServoAction implements IAction {
     @Override
     public boolean isFinished() {
         return this.isFinished;
+    }
+
+    /**
+     * Makes a physical part robot move
+     *
+     * @param instructions The instruction set
+     * @throws StatePropertyNotFoundException
+     */
+    @Override
+    public void update(Object instructions) throws StatePropertyNotFoundException {
+        if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
+            this.currentLink++;
+        }
+        this.servo.setPosition(this.initialServoPos + (this.currentLink * this.linkSize));
+        this.isFinished = this.time.milliseconds() >= this.duration;
+
+        if (this.isFinished) {
+            this.servo.setPosition(expectedServoPos);
+        }
     }
 }

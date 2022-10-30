@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
+import org.firstinspires.ftc.teamcode.subprocessors.IntakeSubprocessor;
 
 import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.IOutput;
@@ -19,9 +21,11 @@ public class Maestro {
     private IOutput driver;
     private IOutput slidesManipulator;
     private IOutput dropper;
+    private IOutput intake;
     private DriveInstructions driveInstructions;
     private SlidesInstructions slidesInstructions;
     private DropperInstructions dropperInstructions;
+    private IntakeInstructions intakeInstructions;
 
     /**
      * Initialize state
@@ -45,6 +49,7 @@ public class Maestro {
      */
     public void process() throws StatePropertyNotFoundException {
         Instructions baseInstructions = new Instructions();
+        IntakeSubprocessor intakeSubprocessor = new IntakeSubprocessor();
 
         baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
         baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
@@ -53,11 +58,15 @@ public class Maestro {
         baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
         baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
         baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
+        baseInstructions.setValue("isBButtonPressed", state.getValue(StateKeys.B_BUTTON_PRESSED));
+        baseInstructions.setValue("intakeServoPosition", state.getValue(StateKeys.INTAKE_SERVO_POSITION));
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
         this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
         this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
+        this.intakeInstructions = intakeSubprocessor.getIntakeInstructions(baseInstructions);
 
+        updateOutput(intake, intakeInstructions);
         updateOutput(driver, driveInstructions);
         updateOutput(slidesManipulator, slidesInstructions);
         updateOutput(driver, dropperInstructions);
@@ -70,8 +79,10 @@ public class Maestro {
     public void setSlidesManipulator(IOutput slidesManipulator) {
         this.slidesManipulator = slidesManipulator;
     }
-
     public void setDropper(IOutput dropper) {
         this.dropper = dropper;
+    }
+    public void setIntake(IOutput intake) {
+        this.intake = intake;
     }
 }

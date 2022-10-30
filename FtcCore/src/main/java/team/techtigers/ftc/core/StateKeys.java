@@ -128,5 +128,9 @@ public enum StateKeys {
     /**
      * Tells whether the slide motion profile should pause or play
      */
-    DEBUG_SLIDE_PAUSE;
+    DEBUG_SLIDE_PAUSE,
+
+    INTAKE_SERVO_POSITION,
+
+    B_BUTTON_PRESSED;
 }
