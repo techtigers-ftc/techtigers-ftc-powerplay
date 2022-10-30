@@ -31,9 +31,9 @@ public class InputBuilder {
         IInput driver = new DriverInput(hwManager.getGamepad1());
         IInput time = new TimeInput();
         IInput velocity = new VelocityInput();
-        IInput intakeSlides = new IntakeSlidesInput(HardwareManager.getInstance().getGamepad1());
+        IInput intakeSlides = new IntakeSlidesInput(hwManager.getGamepad1());
         IInput acceleration = new AccelerationInput();
-        IInput slides = new SlidesInput(HardwareManager.getInstance().getGamepad1());
+        IInput slides = new SlidesInput(hwManager.getGamepad1());
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, driver, slides, intakeSlides,
                 time});

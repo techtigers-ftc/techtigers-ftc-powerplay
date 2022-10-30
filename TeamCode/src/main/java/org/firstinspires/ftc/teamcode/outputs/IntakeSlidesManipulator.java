@@ -21,8 +21,6 @@ public class IntakeSlidesManipulator implements IOutput<IntakeSlidesInstructions
      * @param leftIntakeSlide The left slide motor
      * @param rightIntakeSlide The right slide motor
      */
-
-
     public IntakeSlidesManipulator(DcMotor leftIntakeSlide, DcMotor rightIntakeSlide){
         this.leftIntakeSlide = leftIntakeSlide;
         this.rightIntakeSlide = rightIntakeSlide;

@@ -7,6 +7,9 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
+/**
+ * Input for the intake slides
+ */
 public class IntakeSlidesInput implements IInput {
     private Gamepad gamepad;
 
