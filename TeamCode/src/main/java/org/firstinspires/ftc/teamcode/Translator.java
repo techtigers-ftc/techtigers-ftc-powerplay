@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.IntakeSlidesInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
@@ -39,6 +40,11 @@ public class Translator {
     public static IntakeSlidesInstructions getIntakeSlidesInstructions(Instructions instructions){
         double intakeSlidePower = instructions.getValue("intakeSlidePower");
         return new IntakeSlidesInstructions(intakeSlidePower);
+    }
+
+    public static IntakeInstructions getIntakeInstructions(Instructions instructions){
+        double intakePower = instructions.getValue("intakePower");
+        return new IntakeInstructions(intakePower);
     }
     /**
      * Creates instructions for the dropper
