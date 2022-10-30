@@ -132,5 +132,25 @@ public enum StateKeys {
     /**
      * Tells whether the slide motion profile should pause or play
      */
-    DEBUG_SLIDE_PAUSE;
+    DEBUG_SLIDE_PAUSE,
+    /**
+     * Intake Slide KP used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KP,
+    /**
+     * Intake Slide KI used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KI,
+    /**
+     * Intake Slide KD used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KD,
+    /**
+     * Tells whether the intake slide motion profile should run or stop
+     */
+    DEBUG_INTAKE_SLIDE_RUN,
+    /**
+     * Tells whether the slide motion profile should pause or play
+     */
+    DEBUG_INTAKE_SLIDE_PAUSE,
 }
