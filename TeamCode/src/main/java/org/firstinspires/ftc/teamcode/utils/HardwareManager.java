@@ -2,15 +2,11 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-
-import team.techtigers.ftc.core.State;
 
 /**
  * This class stores instances of all the hardware on the robot
@@ -20,11 +16,16 @@ public class HardwareManager {
     private DcMotor rightFront;
     private DcMotor leftBack;
     private DcMotor rightBack;
-    private DcMotor leftSlide;
-    private DcMotor rightSlide;
+    private DcMotor leftVertSlide;
+    private DcMotor rightVertSlide;
+    private DcMotor leftHorizontalSlide;
+    private DcMotor rightHorizontalSlide;
     private Gamepad gamepad1;
+
     private Gamepad gamepad2;
     private static HardwareManager instance;
+
+    private Servo intakeServo;
 
     /**
      * Initialize motors in HardwareManager
@@ -48,8 +49,13 @@ public class HardwareManager {
         rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
         rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        leftSlide = hardwareMap.get(DcMotor.class, "left_slide");
-        rightSlide = hardwareMap.get(DcMotor.class, "right_slide");
+        leftVertSlide = hardwareMap.get(DcMotor.class, "left_vert_slide");
+        rightVertSlide = hardwareMap.get(DcMotor.class, "right_vert_slide");
+
+        leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
+        rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
+
+        intakeServo = hardwareMap.get(Servo.class, "s1");
 
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
@@ -136,12 +142,20 @@ public class HardwareManager {
         return rightBack;
     }
 
-    public DcMotor getLeftSlide() {
-        return leftSlide;
+    public DcMotor getLeftVertSlide() {
+        return leftVertSlide;
     }
 
-    public DcMotor getRightSlide() {
-        return rightSlide;
+    public DcMotor getRightVertSlide() {
+        return rightVertSlide;
+    }
+
+    public DcMotor getLeftHorizontalSlide() {
+        return leftHorizontalSlide;
+    }
+
+    public DcMotor getRightHorizontalSlide() {
+        return rightHorizontalSlide;
     }
 
     public Gamepad getGamepad1() {
@@ -151,4 +165,6 @@ public class HardwareManager {
     public Gamepad getGamepad2() {
         return gamepad2;
     }
+
+    public Servo getIntakeServo() {return intakeServo;}
 }

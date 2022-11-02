@@ -40,6 +40,7 @@ public class Maestro {
         try {
             output.update(instructions);
         } catch (Exception e) {
+            e.printStackTrace();
             throw new IllegalArgumentException("Output: " + output + "is not initialized");
         }
     }
@@ -55,21 +56,26 @@ public class Maestro {
         baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
         baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
         baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
-        baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
-        baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
-        baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
+//        baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
+//        baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
+//        baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
+
+        baseInstructions.setValue("isAButtonPressed", state.getValue(StateKeys.A_BUTTON_PRESSED));
         baseInstructions.setValue("isBButtonPressed", state.getValue(StateKeys.B_BUTTON_PRESSED));
+        baseInstructions.setValue("isXButtonPressed", state.getValue(StateKeys.X_BUTTON_PRESSED));
+        baseInstructions.setValue("isYButtonPressed", state.getValue(StateKeys.Y_BUTTON_PRESSED));
+
         baseInstructions.setValue("intakeServoPosition", state.getValue(StateKeys.INTAKE_SERVO_POSITION));
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
         this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
-        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
+//        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
         this.intakeInstructions = intakeSubprocessor.getIntakeInstructions(baseInstructions);
 
         updateOutput(intake, intakeInstructions);
         updateOutput(driver, driveInstructions);
         updateOutput(slidesManipulator, slidesInstructions);
-        updateOutput(driver, dropperInstructions);
+//        updateOutput(dropper, dropperInstructions);
     }
 
     public void setDriver(IOutput driver) {
@@ -79,9 +85,9 @@ public class Maestro {
     public void setSlidesManipulator(IOutput slidesManipulator) {
         this.slidesManipulator = slidesManipulator;
     }
-    public void setDropper(IOutput dropper) {
-        this.dropper = dropper;
-    }
+//    public void setDropper(IOutput dropper) {
+//        this.dropper = dropper;
+//    }
     public void setIntake(IOutput intake) {
         this.intake = intake;
     }

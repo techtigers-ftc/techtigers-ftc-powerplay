@@ -26,39 +26,16 @@ import team.techtigers.ftc.core.inputs.Localizer;
 public class Sandbox extends LinearOpMode {
     @Override
     public void runOpMode() {
-        HardwareManager.reset();
-        State.reset();
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        HardwareManager hwManager = HardwareManager.getInstance();
-
-        hwManager.resetEncoders();
-        InputBuilder builder = new InputBuilder();
-
-
-        Servo leftServo = hardwareMap.get(Servo.class, "left_servo");
-        Servo rightServo = hardwareMap.get(Servo.class, "right_servo");
-
-        IInput root = builder.createInputs();
-        State state = State.getInstance();
-        root.init(state);
-
-        DebugServer server = new DebugServer(state);
-        server.start();
-
-        double servoPower;
-
-        telemetry.addLine("Waiting For Start");
-        telemetry.update();
+        Servo Servo1 = hardwareMap.get(Servo.class, "s1");
+        Servo Servo2 = hardwareMap.get(Servo.class, "s2");
 
         waitForStart();
 
         while(opModeIsActive()){
-            servoPower = -gamepad1.left_trigger/2 + 0.5 + gamepad1.right_trigger/2;
 
-            leftServo.setPosition(servoPower);
-            rightServo.setPosition(0.5 - (servoPower-0.5));
-
+            Servo1.setPosition(0.5);
+            Servo2.setPosition(0.5);
 
             telemetry.update();
         }

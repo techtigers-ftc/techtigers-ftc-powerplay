@@ -3,13 +3,17 @@ package org.firstinspires.ftc.teamcode.servo_actions;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import java.util.HashMap;
+
 import team.techtigers.ftc.core.IOutput;
+import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
  * allows a servo to reach a final position in a set ammout of time
  */
-public class ServoAction implements IAction, IOutput {
+public class ServoAction implements IAction {
     private Servo servo;
     private double linkSize;
     private double initialServoPos;
@@ -19,17 +23,20 @@ public class ServoAction implements IAction, IOutput {
     private double actualDistance;
     private double expectedServoPos;
     private boolean isFinished;
+    private double currentExpectedPosition;
+
+    private HashMap<String, Double> outputPowers;
+    String key;
 
     private final double INTERVAL = 25;
 
     /**
      * Initializes all values as well as throws exeptions for invalid inputs
-     * @param servo Servo object
      * @param expectedServoPos servo final position
      * @param duration time for the servo to move over
      */
 
-    public ServoAction(Servo servo, double expectedServoPos, long duration) {
+    public ServoAction(double expectedServoPos, long duration, double initialServoPos, HashMap<String, Double> outputPowers, String key) {
 
         if (servo == null) {
             throw new IllegalArgumentException("Invalid servo (arg #1)");
@@ -42,18 +49,19 @@ public class ServoAction implements IAction, IOutput {
         }
 
         this.expectedServoPos = expectedServoPos;
-        this.servo = servo;
+        this.initialServoPos = initialServoPos;
         this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
 
         this.time = new ElapsedTime();
         this.currentLink = 1;
         this.isFinished = false;
+        this.outputPowers = outputPowers;
+        this.key = key;
     }
 
     @Override
     public void start(){
         this.time.reset();
-        this.initialServoPos = this.servo.getPosition();
         this.actualDistance = this.expectedServoPos - this.initialServoPos;
         this.linkSize = actualDistance / (this.duration / INTERVAL);
     }
@@ -63,35 +71,23 @@ public class ServoAction implements IAction, IOutput {
         if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
             this.currentLink++;
         }
-        this.servo.setPosition(this.initialServoPos + (this.currentLink * this.linkSize));
+        this.currentExpectedPosition = this.initialServoPos + (this.currentLink * this.linkSize);
         this.isFinished = this.time.milliseconds() >= this.duration;
 
         if (this.isFinished) {
-            this.servo.setPosition(expectedServoPos);
+            currentExpectedPosition = expectedServoPos;
         }
-    }
 
-    @Override
-    public boolean isFinished() {
-        return this.isFinished;
+        outputPowers.put(key, currentExpectedPosition);
     }
 
     /**
-     * Makes a physical part robot move
+     * Returns whether the motor or servo is done with the action
      *
-     * @param instructions The instruction set
-     * @throws StatePropertyNotFoundException
+     * @return if the servo has finished going to its position
      */
     @Override
-    public void update(Object instructions) throws StatePropertyNotFoundException {
-        if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
-            this.currentLink++;
-        }
-        this.servo.setPosition(this.initialServoPos + (this.currentLink * this.linkSize));
-        this.isFinished = this.time.milliseconds() >= this.duration;
-
-        if (this.isFinished) {
-            this.servo.setPosition(expectedServoPos);
-        }
+    public boolean isFinished() {
+        return isFinished;
     }
 }

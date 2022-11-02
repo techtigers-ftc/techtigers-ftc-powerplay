@@ -1,13 +1,11 @@
 package org.firstinspires.ftc.teamcode.outputs;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
-import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.servo_actions.IAction;
 import org.firstinspires.ftc.teamcode.servo_actions.ServoAction;
-
-import javax.net.ServerSocketFactory;
 
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.IOutput;
@@ -15,15 +13,16 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-public class IntakeManipulator implements IOutput<IntakeInstructions> {
+public class IntakeManipulator implements IOutput<IntakeInstructions>, IInput{
     IAction currentAction;
-    Servo servo1;
-    Servo servo2;
+    Servo clawServo;
+    DcMotor leftIntakeMotor;
+    DcMotor rightIntakeMotor;
     State state;
-    public IntakeManipulator(Servo servo1, Servo servo2, State state){
-        this.servo2 = servo2;
-        this.servo1 = servo1;
+    public IntakeManipulator(DcMotor leftIntakeMotor, DcMotor rightIntakeMotor, Servo clawServo, State state){
+        this.clawServo = clawServo;
         this.state = state;
+        currentAction = null;
     }
     /**
      * Makes a physical part robot move
@@ -33,14 +32,27 @@ public class IntakeManipulator implements IOutput<IntakeInstructions> {
      */
     @Override
     public void update(IntakeInstructions instructions) throws StatePropertyNotFoundException {
-        if (currentAction == null && instructions.servo1Duration != state.getValue(StateKeys.INTAKE_SERVO_POSITION)){
-            currentAction = new ServoAction(servo1, instructions.servo1TargetPos, (long) instructions.servo1Duration);
-        }
-        if (currentAction != null){
-            currentAction.update();
-        }
-        if (currentAction.isFinished()){
-            currentAction = null;
-        }
+        clawServo.setPosition(instructions.clawServoPos);
+        leftIntakeMotor.setPower(instructions.leftMotorPower);
+        rightIntakeMotor.setPower(instructions.rightMotorPower);
+    }
+
+    /**
+     * Used to initialize values in the State object for each input
+     *
+     * @param state The State object that the values are initialized in
+     */
+    @Override
+    public void init(State state) {
+        state.setValue(StateKeys.INTAKE_SERVO_POSITION, clawServo.getPosition());
+    }
+
+    /**
+     * Used to update the state object with new values
+     *
+     * @param state
+     */
+    @Override
+    public void update(State state) throws StatePropertyNotFoundException {
     }
 }

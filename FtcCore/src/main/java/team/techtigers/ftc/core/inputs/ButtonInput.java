@@ -20,7 +20,10 @@ public class ButtonInput implements IInput {
      */
     @Override
     public void init(State state) {
+        state.setValue(StateKeys.A_BUTTON_PRESSED, 0);
         state.setValue(StateKeys.B_BUTTON_PRESSED, 0);
+        state.setValue(StateKeys.X_BUTTON_PRESSED, 0);
+        state.setValue(StateKeys.Y_BUTTON_PRESSED, 0);
     }
 
     /**
@@ -30,10 +33,25 @@ public class ButtonInput implements IInput {
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
+        if (gamepad.a){
+            state.setValue(StateKeys.A_BUTTON_PRESSED, 1);
+        } else{
+            state.setValue(StateKeys.A_BUTTON_PRESSED, 0);
+        }
         if (gamepad.b){
             state.setValue(StateKeys.B_BUTTON_PRESSED, 1);
         } else{
             state.setValue(StateKeys.B_BUTTON_PRESSED, 0);
+        }
+        if (gamepad.x){
+            state.setValue(StateKeys.X_BUTTON_PRESSED, 1);
+        } else{
+            state.setValue(StateKeys.X_BUTTON_PRESSED, 0);
+        }
+        if (gamepad.y){
+            state.setValue(StateKeys.Y_BUTTON_PRESSED, 1);
+        } else{
+            state.setValue(StateKeys.Y_BUTTON_PRESSED, 0);
         }
     }
 }
