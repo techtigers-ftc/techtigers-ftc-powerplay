@@ -19,6 +19,7 @@ public class SlidesCalculator {
     private MotionTracker tracker;
     private boolean isRunning;
     private ElapsedTime elapsedTime;
+    private Boolean brakeAtEnd;
 
     private final double KP = 1;
     private final double KI = 1;
@@ -29,6 +30,7 @@ public class SlidesCalculator {
        tracker = null;
        isRunning = false;
        elapsedTime = new ElapsedTime();
+       brakeAtEnd = false;
     }
 
     /**
