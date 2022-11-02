@@ -7,11 +7,21 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
+/**
+ Sets the values for the intake servos
+ */
+
+
 public class IntakeInput implements IInput {
     private Gamepad gamepad;
 
     public IntakeInput(Gamepad gamepad){
         this.gamepad = gamepad;
+        /**
+         * Constructor for Intake Input
+         *
+         * @param gamepad The gamepad reference
+         */
     }
     @Override
     public void init(State state){
