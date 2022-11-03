@@ -24,6 +24,7 @@ public class SlidesCalculator {
     private final double KP = 1;
     private final double KI = 1;
     private final double KD = 1;
+    private final double BRAKE_POWER = 0.25;
 
     public SlidesCalculator() {
        profile = null;
@@ -40,8 +41,10 @@ public class SlidesCalculator {
      * @param duration The duration of the motion
      * @param maxVelocity The maximum velocity that can be attained
      * @param maxAcceleration The maximum acceleration that can be attained
+     * @param brake Choose whether to brake motion at end of slides movement
      */
-    public void reset(double distance, double duration, double maxVelocity, double maxAcceleration) {
+    public void reset(double distance, double duration, double maxVelocity, double maxAcceleration,
+                      boolean brake) {
         try {
             this.profile = MotionProfileBuilder.build(distance, duration, maxVelocity,
                             maxAcceleration);
@@ -55,6 +58,7 @@ public class SlidesCalculator {
 
         elapsedTime.reset();
         this.isRunning = true;
+        this.brakeAtEnd = brake;
     }
 
     /**
@@ -65,6 +69,9 @@ public class SlidesCalculator {
      */
     public void process(State state, Instructions instructions) throws StatePropertyNotFoundException {
         if (!isRunning) {
+            if (brakeAtEnd) {
+                instructions.setValue("slidePower", BRAKE_POWER);
+            }
             return;
         }
 
