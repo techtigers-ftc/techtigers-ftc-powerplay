@@ -20,8 +20,9 @@ public class MotionProfileBuilder {
         }
 
         // Calculate Required Acceleration and time for acceleration
-        double effectiveAcceleration = (2 * Math.pow(maxVelocity, 2)) / duration * (2 * maxVelocity - peakVelocity);
-        double timeForAcceleration = maxVelocity/effectiveAcceleration;
+        double timeForAcceleration = duration - distance/maxVelocity;
+        double effectiveAcceleration = maxVelocity/timeForAcceleration;
+
 
         // Calculate jerk (When assuming the discriminant of the acceleration quadratic is 0)
         double jerk = (4 * effectiveAcceleration) / timeForAcceleration;
@@ -31,7 +32,6 @@ public class MotionProfileBuilder {
         if (requiredAcceleration > limitAcceleration) {
             throw new InvalidMotionProfileCalculationException("Acceleration is too high");
         }
-
 
         /* Calculate final durations for segments (Note: There is 0 time for constant acceleration.
            This is part of our calculation of jerk to minimize acceleration */
