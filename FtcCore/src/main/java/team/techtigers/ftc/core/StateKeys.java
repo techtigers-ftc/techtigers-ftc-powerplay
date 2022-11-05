@@ -153,6 +153,8 @@ public enum StateKeys {
      * Tells whether the slide motion profile should pause or play
      */
     DEBUG_INTAKE_SLIDE_PAUSE,
-
+    /**
+     * Power assigned to the intake servos
+     */
     INTAKE_POWER,
 }
