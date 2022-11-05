@@ -1,21 +1,18 @@
 package org.firstinspires.ftc.teamcode.outputs;
 
 import com.qualcomm.robotcore.hardware.Servo;
-
 import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
-
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
-
 import team.techtigers.ftc.core.IOutput;
 
-/**
+/***
 Controls the Intake Servos
  */
 
 public class IntakeManipulator implements IOutput<IntakeInstructions>{
     private Servo leftIntakeServo;
     private Servo rightIntakeServo;
-    /**
+    /***
     Initializes Intake Servos
      * @param leftIntakeServo servo that controls the dropper rotation
      * @param rightIntakeServo The servo that controls the dropper extension
@@ -30,7 +27,7 @@ public class IntakeManipulator implements IOutput<IntakeInstructions>{
 
     @Override
     public void update(IntakeInstructions instructions) throws StatePropertyNotFoundException {
-        this.leftIntakeServo.setPosition(instructions.intakePower);
+        this.leftIntakeServo.setPosition(instructions.intakePower * -1);
         this.rightIntakeServo.setPosition(instructions.intakePower);
     }
 }
