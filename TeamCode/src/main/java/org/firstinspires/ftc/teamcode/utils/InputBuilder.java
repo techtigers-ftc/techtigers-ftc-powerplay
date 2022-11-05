@@ -1,15 +1,21 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.InputSet;
+import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.inputs.AccelerationInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
+import team.techtigers.ftc.core.inputs.IntakeSlidesInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 import team.techtigers.ftc.core.inputs.DriverInput;
 import team.techtigers.ftc.core.inputs.MotorVelocityInput;
 import team.techtigers.ftc.core.inputs.VelocityInput;
 import team.techtigers.ftc.core.inputs.SlidesInput;
+import team.techtigers.ftc.core.inputs.VelocityInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 
 public class InputBuilder {
@@ -27,6 +33,7 @@ public class InputBuilder {
         IInput driver = new DriverInput(hwManager.getGamepad1());
         IInput time = new TimeInput();
         IInput velocity = new VelocityInput();
+        IInput intakeSlides = new IntakeSlidesInput(hwManager.getGamepad1());
         IInput acceleration = new AccelerationInput();
         IInput slides = new SlidesInput(hwManager.getGamepad1());
 

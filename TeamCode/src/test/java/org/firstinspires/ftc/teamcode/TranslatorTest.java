@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
+import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 import org.junit.Test;
 import org.junit.jupiter.api.DisplayName;
 
@@ -29,6 +31,26 @@ public class TranslatorTest {
         assertEquals(driveInstructions.drivePowerX, drivePowerX);
         assertEquals(driveInstructions.drivePowerY, drivePowerY);
         assertEquals(driveInstructions.turnPower, turnPower);
+    }
+
+    @Test
+    @DisplayName("Get Dropper Instructions")
+    public void testGetDropperInstructions() {
+        Instructions instructions = new Instructions();
+
+        double dropperRotation = 1;
+        double dropperExtension = 0;
+        double dropperClaw = 0.5;
+
+        instructions.setValue("dropperRotation", dropperRotation);
+        instructions.setValue("dropperExtension", dropperExtension);
+        instructions.setValue("dropperClaw", dropperClaw);
+
+        DropperInstructions dropperInstructions = Translator.getDropperInstructions(instructions);
+
+        assertEquals(dropperInstructions.dropperRotation, dropperRotation);
+        assertEquals(dropperInstructions.dropperExtension, dropperExtension);
+        assertEquals(dropperInstructions.dropperClaw, dropperClaw);
     }
 
     @Test

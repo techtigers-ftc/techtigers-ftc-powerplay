@@ -2,6 +2,9 @@ package team.techtigers.ftc.core.motion;
 
 import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
 
+/**
+ * Class that can build a motion profile based on certain constants
+ */
 public class MotionProfileBuilder {
     private MotionProfileBuilder() {}
 

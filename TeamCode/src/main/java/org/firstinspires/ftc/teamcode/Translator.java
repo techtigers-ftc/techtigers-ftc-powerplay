@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 
+import org.firstinspires.ftc.teamcode.output_instructions.IntakeSlidesInstructions;
+import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
+import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 import team.techtigers.ftc.core.Instructions;
 
 /**
@@ -33,5 +36,23 @@ public class Translator {
         double slidePower = instructions.getValue("slidePower");
 
         return new SlidesInstructions(slidePower);
+    }
+
+    public static IntakeSlidesInstructions getIntakeSlidesInstructions(Instructions instructions){
+        double intakeSlidePower = instructions.getValue("intakeSlidePower");
+        return new IntakeSlidesInstructions(intakeSlidePower);
+    }
+    /**
+     * Creates instructions for the dropper
+     *
+     * @param instructions The overall Instructions class
+     * @return The instructions for the dropper
+     */
+    public static DropperInstructions getDropperInstructions(Instructions instructions) {
+        double dropperRotation = instructions.getValue("dropperRotation");
+        double dropperExtension = instructions.getValue("dropperExtension");
+        double dropperClaw = instructions.getValue("dropperClaw");
+
+        return new DropperInstructions(dropperRotation, dropperExtension, dropperClaw);
     }
 }

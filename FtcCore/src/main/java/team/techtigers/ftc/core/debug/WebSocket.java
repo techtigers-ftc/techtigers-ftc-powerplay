@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
+import team.techtigers.ftc.core.State;
 
 /**
  * Handles all incoming websocket connection requests
@@ -12,6 +13,8 @@ public class WebSocket extends NanoWSD.WebSocket {
     NanoHTTPD.IHTTPSession httpSession;
     ClientList clientList;
     Client client;
+    State state;
+    UserDataHandler userDataHandler = new UserDataHandler();
 
     /**
      * Opens the websocket connection and initializes the clientList
@@ -19,10 +22,11 @@ public class WebSocket extends NanoWSD.WebSocket {
      * @param handshakeRequest connection request
      * @param clientList       list of open connections
      */
-    public WebSocket(NanoHTTPD.IHTTPSession handshakeRequest, ClientList clientList) {
+    public WebSocket(NanoHTTPD.IHTTPSession handshakeRequest, ClientList clientList, State state) {
         super(handshakeRequest);
         this.clientList = clientList;
         this.httpSession = handshakeRequest;
+        this.state = state;
     }
 
     @Override
@@ -32,8 +36,8 @@ public class WebSocket extends NanoWSD.WebSocket {
 
     @Override
     protected void onMessage(NanoWSD.WebSocketFrame messageFrame) {
-        System.out.println("message received");
-        System.out.println(messageFrame.getTextPayload());
+        userDataHandler.updateState(messageFrame.getTextPayload(), state);
+
     }
 
     @Override

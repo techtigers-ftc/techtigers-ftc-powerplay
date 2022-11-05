@@ -61,6 +61,21 @@ public enum StateKeys {
     DELTA_BACK_DIST,
 
     /**
+     * The power given to the dropper rotation servo
+     */
+    DROPPER_ROTATION,
+
+    /**
+     * The power given to the dropper extension servo
+     */
+    DROPPER_EXTENSION,
+
+    /**
+     * The power given to the dropper claw servo
+     */
+    DROPPER_CLAW,
+
+    /**
      * The speed of the robot
      */
     ROBOT_SPEED,
@@ -103,4 +118,49 @@ public enum StateKeys {
      * The speed of the right slide
      */
     RIGHT_SLIDE_SPEED,
+    /**
+     * The power given to the intake slides.
+     */
+
+    INTAKE_SLIDE_POWER,
+    /**
+     * Slide KP used for tuning
+     */
+    DEBUG_SLIDE_KP,
+    /**
+     * Slide KI used for tuning
+     */
+    DEBUG_SLIDE_KI,
+    /**
+     * Slide KD used for tuning
+     */
+    DEBUG_SLIDE_KD,
+    /**
+     * Tells whether the slide motion profile should run or stop
+     */
+    DEBUG_SLIDE_RUN,
+    /**
+     * Tells whether the slide motion profile should pause or play
+     */
+    DEBUG_SLIDE_PAUSE,
+    /**
+     * Intake Slide KP used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KP,
+    /**
+     * Intake Slide KI used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KI,
+    /**
+     * Intake Slide KD used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KD,
+    /**
+     * Tells whether the intake slide motion profile should run or stop
+     */
+    DEBUG_INTAKE_SLIDE_RUN,
+    /**
+     * Tells whether the slide motion profile should pause or play
+     */
+    DEBUG_INTAKE_SLIDE_PAUSE,
 }
