@@ -22,8 +22,8 @@ public class SlidesCalculator {
     private Boolean brakeAtEnd;
 
     private final double KP = 0.1;
-    private final double KI = 0;
-    private final double KD = 0;
+    private final double KI = 0.1;
+    private final double KD = 0.1;
     private final double BRAKE_POWER = 0.25;
 
     public SlidesCalculator() {
@@ -82,9 +82,9 @@ public class SlidesCalculator {
         }
         HardwareManager hwManager = HardwareManager.getInstance();
         double avgSlidePosition = (hwManager.getLeftSlide().getCurrentPosition() +
-                hwManager.getRightSlide().getCurrentPosition())/2;
+                hwManager.getRightSlide().getCurrentPosition())/2.0;
         double avgSlideVelocity = (state.getValue(StateKeys.LEFT_SLIDE_SPEED) +
-                state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2);
+                state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2.0);
         MotionState motionState = new MotionState(avgSlideVelocity, 0, avgSlidePosition);
 
 
