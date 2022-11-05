@@ -82,8 +82,8 @@ public class Maestro {
 
         updateOutput(driver, driveInstructions);
         updateOutput(slidesManipulator, slidesInstructions);
-        updateOutput(intakeSlidesManipulator, intakeSlidesInstructions);
-        updateOutput(driver, dropperInstructions);
+//        updateOutput(intakeSlidesManipulator, intakeSlidesInstructions);
+//        updateOutput(dropper, dropperInstructions);
     }
 
     public void setDriver(IOutput driver) {

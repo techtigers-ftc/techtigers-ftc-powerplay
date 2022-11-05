@@ -21,9 +21,9 @@ public class SlidesCalculator {
     private ElapsedTime elapsedTime;
     private Boolean brakeAtEnd;
 
-    private final double KP = 1;
-    private final double KI = 1;
-    private final double KD = 1;
+    private final double KP = 0.1;
+    private final double KI = 0;
+    private final double KD = 0;
     private final double BRAKE_POWER = 0.25;
 
     public SlidesCalculator() {
