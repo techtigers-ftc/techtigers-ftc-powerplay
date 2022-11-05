@@ -108,6 +108,16 @@ public enum StateKeys {
      * The power given to the vertical slides
      */
     SLIDE_POWER,
+
+    /**
+     * The speed of the left slide
+     */
+    LEFT_SLIDE_SPEED,
+
+    /**
+     * The speed of the right slide
+     */
+    RIGHT_SLIDE_SPEED,
     /**
      * The power given to the intake slides.
      */
