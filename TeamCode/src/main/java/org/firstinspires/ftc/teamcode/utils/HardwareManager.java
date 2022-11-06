@@ -22,6 +22,8 @@ public class HardwareManager {
     private DcMotor rightBack;
     private DcMotor leftSlide;
     private DcMotor rightSlide;
+    private DcMotor leftIntakeSlide;
+    private DcMotor rightIntakeSlide;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
     private static HardwareManager instance;
@@ -50,7 +52,8 @@ public class HardwareManager {
 
         leftSlide = hardwareMap.get(DcMotor.class, "left_slide");
         rightSlide = hardwareMap.get(DcMotor.class, "right_slide");
-
+        leftIntakeSlide = hardwareMap.get(DcMotor.class, "left_intake_slide");
+        rightIntakeSlide = hardwareMap.get(DcMotor.class, "right_intake_slide");
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
     }
@@ -143,6 +146,10 @@ public class HardwareManager {
     public DcMotor getRightSlide() {
         return rightSlide;
     }
+
+    public DcMotor getLeftIntakeSlide(){return leftIntakeSlide;}
+
+    public DcMotor getRightIntakeSlide(){return rightIntakeSlide;}
 
     public Gamepad getGamepad1() {
         return gamepad1;

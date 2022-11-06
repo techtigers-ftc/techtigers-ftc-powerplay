@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Maestro;
+import org.firstinspires.ftc.teamcode.outputs.IntakeSlidesManipulator;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -52,10 +53,12 @@ public class CommandCentralOpMode extends LinearOpMode {
         MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
         SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftSlide(), hwManager.getRightSlide());
+        IntakeSlidesManipulator intakeSlidesManipulator = new IntakeSlidesManipulator((hwManager.getLeftIntakeSlide()), (hwManager.getRightIntakeSlide()));
 
         // Set Outputs in Maestro
         maestro.setDriver(driver);
         maestro.setSlidesManipulator(slidesManipulator);
+        maestro.setIntakeSlidesManipulator(intakeSlidesManipulator);
 
         waitForStart();
 
