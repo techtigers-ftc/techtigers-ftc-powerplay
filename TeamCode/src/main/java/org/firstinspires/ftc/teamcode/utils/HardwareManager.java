@@ -21,6 +21,7 @@ public class HardwareManager {
     private DcMotor rightVerticalSlide;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
+    private Telemetry telemetry;
     private static HardwareManager instance;
 
     /**
@@ -58,6 +59,8 @@ public class HardwareManager {
 
             leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+            this.telemetry = telemetry;
 
             this.gamepad1 = gamepad1;
             this.gamepad2 = gamepad2;
@@ -165,5 +168,9 @@ public class HardwareManager {
 
     public Gamepad getGamepad2() {
         return gamepad2;
+    }
+
+    public Telemetry getTelemetry() {
+        return telemetry;
     }
 }
