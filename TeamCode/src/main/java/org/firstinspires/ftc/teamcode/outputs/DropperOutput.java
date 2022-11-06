@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 
 import team.techtigers.ftc.core.IOutput;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Controls the dropper on the robot

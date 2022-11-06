@@ -8,7 +8,7 @@ import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.MotionProfile;
 import team.techtigers.ftc.core.motion.MotionProfileBuilder;
 import team.techtigers.ftc.core.motion.MotionState;
@@ -81,8 +81,8 @@ public class SlidesCalculator {
             return;
         }
         HardwareManager hwManager = HardwareManager.getInstance();
-        double avgSlidePosition = (hwManager.getLeftSlide().getCurrentPosition() +
-                hwManager.getRightSlide().getCurrentPosition())/2;
+        double avgSlidePosition = (hwManager.getLeftDropperSlide().getCurrentPosition() +
+                hwManager.getRightDropperSlide().getCurrentPosition())/2;
         double avgSlideVelocity = (state.getValue(StateKeys.LEFT_SLIDE_SPEED) +
                 state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2);
         MotionState motionState = new MotionState(avgSlideVelocity, 0, avgSlidePosition);

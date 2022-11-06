@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+
 public class InputSetTest {
     @Test
     @DisplayName("Null Inputs")

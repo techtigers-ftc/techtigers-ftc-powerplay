@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Takes the encoder of a motor and pushes the velocity of the slide in ticks per second into state

@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.motion.MotionProfile;
 import team.techtigers.ftc.core.motion.MotionProfileBuilder;

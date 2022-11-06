@@ -2,12 +2,10 @@ package team.techtigers.ftc.core.inputs;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import java.util.HashMap;
-
 import team.techtigers.ftc.core.IInput;
+import team.techtigers.ftc.core.PlaybackState;
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 public class ReplayInput implements IInput {
     ElapsedTime time = new ElapsedTime();

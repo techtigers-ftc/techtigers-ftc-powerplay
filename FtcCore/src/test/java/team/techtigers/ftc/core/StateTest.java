@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+
 public class StateTest {
     @Test
     @DisplayName("Throw error if key is null for setValue")

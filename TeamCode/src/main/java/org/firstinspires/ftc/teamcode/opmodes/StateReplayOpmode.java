@@ -12,13 +12,13 @@ import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.InputSet;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.inputs.AccelerationInput;
 import team.techtigers.ftc.core.inputs.DriverInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
-import team.techtigers.ftc.core.inputs.Localizer;
-import team.techtigers.ftc.core.inputs.PlaybackState;
+import team.techtigers.ftc.core.inputs.LocalizerInput;
+import team.techtigers.ftc.core.PlaybackState;
 import team.techtigers.ftc.core.inputs.ReplayInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.VelocityInput;
@@ -39,10 +39,10 @@ public class StateReplayOpmode extends LinearOpMode {
         DebugServer server = new DebugServer(state);
         server.start();
 
-        IInput x1Encoder = new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder(), 3, 8192);
-        IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(), 3, 8192);
-        IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(), 3, 8192);
-        IInput localizer = new Localizer(41, 6);
+        IInput x1Encoder = new EncoderInput(StateKeys.LEFT_ENCODER_DIST, StateKeys.LEFT_ENCODER_VELOCITY, StateKeys.LEFT_ENCODER_ACCELERATION, hwManager.getX1Encoder(), 3, 8192);
+        IInput x2Encoder = new EncoderInput(StateKeys.RIGHT_ENCODER_DIST, StateKeys.RIGHT_ENCODER_VELOCITY, StateKeys.RIGHT_ENCODER_ACCELERATION, hwManager.getX2Encoder(), 3, 8192);
+        IInput yEncoder = new EncoderInput(StateKeys.BACK_ENCODER_DIST, StateKeys.BACK_ENCODER_VELOCITY, StateKeys.BACK_ENCODER_ACCELERATION, hwManager.getYEncoder(), 3, 8192);
+        IInput localizer = new LocalizerInput(41, 6);
         IInput driverInput = new DriverInput(gamepad1);
 
         IInput time = new TimeInput();

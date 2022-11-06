@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
 import team.techtigers.ftc.core.IOutput;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Controls the vertical slides on the robot

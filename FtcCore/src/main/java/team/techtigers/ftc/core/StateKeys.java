@@ -46,19 +46,49 @@ public enum StateKeys {
     TURN_POWER,
 
     /**
-     * The change in the left encoder (X1)
+     * The position of the left encoder (X1)
      */
-    DELTA_LEFT_DIST,
+    LEFT_ENCODER_DIST,
 
     /**
-     * The change in the right encoder (X2)
+     * The velocity of the left encoder (X1)
      */
-    DELTA_RIGHT_DIST,
+    LEFT_ENCODER_VELOCITY,
 
     /**
-     * The change in the back encoder (Y)
+     * The acceleration of the left encoder (X1)
      */
-    DELTA_BACK_DIST,
+    LEFT_ENCODER_ACCELERATION,
+
+    /**
+     * The position of the right encoder (X2)
+     */
+    RIGHT_ENCODER_DIST,
+
+    /**
+     * The velocity of the right encoder (X2)
+     */
+    RIGHT_ENCODER_VELOCITY,
+
+    /**
+     * The acceleration of the right encoder (X2)
+     */
+    RIGHT_ENCODER_ACCELERATION,
+
+    /**
+     * The position of the back encoder (Y)
+     */
+    BACK_ENCODER_DIST,
+
+    /**
+     * The velocity of the back encoder (Y)
+     */
+    BACK_ENCODER_VELOCITY,
+
+    /**
+     * The acceleration of the left encoder (Y)
+     */
+    BACK_ENCODER_ACCELERATION,
 
     /**
      * The power given to the dropper rotation servo
@@ -163,4 +193,64 @@ public enum StateKeys {
      * Tells whether the slide motion profile should pause or play
      */
     DEBUG_INTAKE_SLIDE_PAUSE,
+
+    /**
+     * Position of the right dropper slides
+     */
+    DROPPER_SLIDES_RIGHT_POSITION,
+
+    /**
+     * Velocity of the right dropper slides
+     */
+    DROPPER_SLIDES_RIGHT_VELOCITY,
+
+    /**
+     * Acceleration of the right dropper slides
+     */
+    DROPPER_SLIDES_RIGHT_ACCELERATION,
+
+    /**
+     * Position of the left dropper slides
+     */
+    DROPPER_SLIDES_LEFT_POSITION,
+
+    /**
+     * Velocity of the left dropper slides
+     */
+    DROPPER_SLIDES_LEFT_VELOCITY,
+
+    /**
+     * Acceleration of the left dropper slides
+     */
+    DROPPER_SLIDES_LEFT_ACCELERATION,
+
+    /**
+     * Position of the right intake slides
+     */
+    INTAKE_SLIDES_RIGHT_POSITION,
+
+    /**
+     * Velocity of the right intake slides
+     */
+    INTAKE_SLIDES_RIGHT_VELOCITY,
+
+    /**
+     * Acceleration of the right intake slides
+     */
+    INTAKE_SLIDES_RIGHT_ACCELERATION,
+
+    /**
+     * Position of the left intake slides
+     */
+    INTAKE_SLIDES_LEFT_POSITION,
+
+    /**
+     * Velocity of the left intake slides
+     */
+    INTAKE_SLIDES_LEFT_VELOCITY,
+
+    /**
+     * Acceleration of the left intake slides
+     */
+    INTAKE_SLIDES_LEFT_ACCELERATION,
 }

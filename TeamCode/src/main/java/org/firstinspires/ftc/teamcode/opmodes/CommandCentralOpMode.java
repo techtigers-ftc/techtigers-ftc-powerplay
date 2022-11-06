@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 
 /**
@@ -51,7 +51,7 @@ public class CommandCentralOpMode extends LinearOpMode {
         // Initialize Outputs
         MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftSlide(), hwManager.getRightSlide());
+        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftDropperSlide(), hwManager.getRightDropperSlide());
 
         // Set Outputs in Maestro
         maestro.setDriver(driver);

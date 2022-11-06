@@ -1,17 +1,16 @@
 package team.techtigers.ftc.core.inputs;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
-public class SlidesInput implements IInput {
+public class DropperSlidesInput implements IInput {
     private Gamepad gamepad;
 
-    public SlidesInput(Gamepad gamepad) {
+    public DropperSlidesInput(Gamepad gamepad) {
         this.gamepad = gamepad;
     }
 

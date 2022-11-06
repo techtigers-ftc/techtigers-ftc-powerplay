@@ -1,13 +1,6 @@
-package team.techtigers.ftc.core.inputs;
-
-import android.os.Build;
+package team.techtigers.ftc.core;
 
 import java.util.HashMap;
-
-import team.techtigers.ftc.core.IInput;
-import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
  *  Gives the ability to replay states

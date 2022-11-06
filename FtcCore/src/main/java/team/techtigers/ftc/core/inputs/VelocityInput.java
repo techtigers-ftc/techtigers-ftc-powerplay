@@ -3,7 +3,7 @@ package team.techtigers.ftc.core.inputs;
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 public class VelocityInput implements IInput {
     private double prevX = 0;

@@ -4,7 +4,6 @@ import org.firstinspires.ftc.teamcode.output_instructions.IntakeSlidesInstructio
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.subprocesses.SlidesCalculator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
@@ -14,7 +13,7 @@ import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * This is the Maestro, which gives tasks to the Outputs

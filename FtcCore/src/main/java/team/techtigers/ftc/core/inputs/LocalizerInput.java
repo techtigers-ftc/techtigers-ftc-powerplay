@@ -5,19 +5,22 @@ import org.tinylog.Logger;
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
-public class Localizer implements IInput {
+public class LocalizerInput implements IInput {
     private double lateralDistance;
     private double verticalDistance;
+    private double lastN1 = 0;
+    private double lastN2 = 0;
+    private double lastN3 = 0;
 
     /**
      * Initializes values so that we don't get nulls
      */
-    public Localizer(double lateralDistance, double verticalDistance) {
+    public LocalizerInput(double lateralDistance, double verticalDistance) {
         this.lateralDistance = lateralDistance;
         this.verticalDistance = verticalDistance;
     }
@@ -25,7 +28,7 @@ public class Localizer implements IInput {
     /**
      * Constructor that uses default distances
      */
-    public Localizer() {
+    public LocalizerInput() {
         this(1, 1);
     }
 
@@ -58,9 +61,14 @@ public class Localizer implements IInput {
         }
 
         //gets delta distance
-        double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);
-        double dn2 = state.getValue(StateKeys.DELTA_RIGHT_DIST);
-        double dn3 = state.getValue(StateKeys.DELTA_BACK_DIST);
+        double dn1 = state.getValue(StateKeys.LEFT_ENCODER_DIST) - this.lastN1;
+        double dn2 = state.getValue(StateKeys.RIGHT_ENCODER_DIST) - this.lastN2;
+        double dn3 = state.getValue(StateKeys.BACK_ENCODER_DIST) - this.lastN3;
+
+        //set new last positions
+        this.lastN1 = dn1;
+        this.lastN2 = dn2;
+        this.lastN3 = dn3;
 
         //calculates movements in robot centric POV
         double rTheta = (dn2 - dn1) / lateralDistance;

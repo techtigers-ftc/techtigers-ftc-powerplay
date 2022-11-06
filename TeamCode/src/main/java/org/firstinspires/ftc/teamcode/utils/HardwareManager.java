@@ -2,15 +2,10 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-
-import team.techtigers.ftc.core.State;
 
 /**
  * This class stores instances of all the hardware on the robot
@@ -20,8 +15,10 @@ public class HardwareManager {
     private DcMotor rightFront;
     private DcMotor leftBack;
     private DcMotor rightBack;
-    private DcMotor leftSlide;
-    private DcMotor rightSlide;
+    private DcMotor leftDropperSlide;
+    private DcMotor rightDropperSlide;
+    private DcMotor leftIntakeSlide;
+    private DcMotor rightIntakeSlide;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
     private static HardwareManager instance;
@@ -48,11 +45,14 @@ public class HardwareManager {
         rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
         rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        leftSlide = hardwareMap.get(DcMotor.class, "left_slide");
-        rightSlide = hardwareMap.get(DcMotor.class, "right_slide");
+        leftDropperSlide = hardwareMap.get(DcMotor.class, "left_slide");
+        rightDropperSlide = hardwareMap.get(DcMotor.class, "right_slide");
 
-        leftSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        leftDropperSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightDropperSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        leftIntakeSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightIntakeSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
@@ -138,12 +138,20 @@ public class HardwareManager {
         return rightBack;
     }
 
-    public DcMotor getLeftSlide() {
-        return leftSlide;
+    public DcMotor getLeftDropperSlide() {
+        return leftDropperSlide;
     }
 
-    public DcMotor getRightSlide() {
-        return rightSlide;
+    public DcMotor getRightDropperSlide() {
+        return rightDropperSlide;
+    }
+
+    public DcMotor getLeftIntakeSlide() {
+        return leftIntakeSlide;
+    }
+
+    public DcMotor getRightIntakeSlide() {
+        return rightIntakeSlide;
     }
 
     public Gamepad getGamepad1() {
