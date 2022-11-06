@@ -2,15 +2,15 @@ package team.techtigers.ftc.core.motion;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import team.techtigers.ftc.core.utils.Pid;
+
 /**
  * Will calculate the error of a linear motion from the robot compared to a given motion profile
  */
 public class MotionTracker {
-    private ElapsedTime elapsedTime;
+    private ElapsedTime runTime;
     private MotionProfile profile;
-    private double kp;
-    private double ki;
-    private double kd;
+    private Pid pid;
 
     /**
      * Initializes the basic values of the tracker
@@ -21,27 +21,27 @@ public class MotionTracker {
      * @param kd      The derivative constant for the PID
      */
     public MotionTracker(MotionProfile profile, double kp, double ki, double kd) {
+        this.runTime = new ElapsedTime();
         this.profile = profile;
-        this.kp = kp;
-        this.ki = ki;
-        this.kd = kd;
+        this.pid = new Pid(kp, ki, kd);
     }
 
     /**
      * Resets the timer (Run when starting MotionProfile cycle)
      */
     public void init() {
-        elapsedTime.reset();
+        runTime.reset();
+        pid.reset();
     }
 
     /**
      * Runs PID calculations on the robot's position and the given position from the MotionProfile
      *
-     * @param actualPosition The actual position of the robot
+     * @param actualPose The actual position of the robot
      * @return The power that should be given to a robot output
      */
-    public double update(MotionState actualPosition) {
-        // TODO: Implement this to compare target and actual and return a motor power through PIDs
-        return 0.0;
+    public double calculateOutput(MotionState actualPose) {
+        double error = this.profile.getMotionState(runTime.milliseconds()).position - actualPose.position;
+        return this.pid.calculateOutput(error, actualPose.velocity);
     }
 }

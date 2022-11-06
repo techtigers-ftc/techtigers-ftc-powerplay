@@ -26,7 +26,7 @@ public class SlidesManipulator implements IOutput<SlidesInstructions> {
 
     @Override
     public void update(SlidesInstructions instructions) throws StatePropertyNotFoundException {
-        leftSlide.setPower(instructions.slidePower);
-        rightSlide.setPower(-instructions.slidePower);
+        leftSlide.setPower(-instructions.slidePower);
+        rightSlide.setPower(instructions.slidePower);
     }
 }

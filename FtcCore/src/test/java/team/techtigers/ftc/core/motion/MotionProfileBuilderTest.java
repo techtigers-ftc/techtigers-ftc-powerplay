@@ -5,28 +5,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
+import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
+
 public class MotionProfileBuilderTest {
-    double simpsonApproximation(MotionProfile m, double scale) {
-        double t = 0;
-        double integrated = 0;
-        double midpointRule;
-        double trapRule;
-        double simpsonApproximation;
-        while (t < m.duration - scale) {
-            midpointRule = scale * m.getMotionState(t + scale / 2).VELOCITY;
-            trapRule = scale * (m.getMotionState(t).VELOCITY + m.getMotionState(t + scale).VELOCITY) / 2;
-            simpsonApproximation = (2 * midpointRule + trapRule) / 3;
-            integrated += simpsonApproximation;
-            t += scale;
-        }
-        return integrated;
-    }
 
     @Test
-    public void testMotionProfileBuilder() {
-        MotionProfileBuilder m1 = new MotionProfileBuilder(200, 300, 200, 1000, 50);
-        // to prove that motion profile is "good enough"
-        assertTrue(Math.abs((this.simpsonApproximation(m1.build(), 0.001)) - 200) < 3);
+    public void testMotionProfileBuilder() throws InvalidMotionProfileCalculationException {
+        MotionProfile m1 = MotionProfileBuilder.build(20, 10, 3, 1000);
+        // 1/2 * (2T - 2ta) * Vmax
+        double m1Approx = 0.5* (10.0 + (10.0 - 20.0/3.0)) * 3.0;
+
+        assertEquals(20.0, m1Approx);
     }
 }
 

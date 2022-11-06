@@ -1,16 +1,13 @@
 package team.techtigers.ftc.core.motion;
 
-/**
- * A brick containing data about position, velocity, and acceleration
- */
 public class MotionState {
-    public final double POSITION;
-    public final double VELOCITY;
-    public final double ACCELERATION;
+    public final double velocity;
+    public final double acceleration;
+    public final double position;
 
-    public MotionState(double acceleration, double velocity, double position) {
-        this.POSITION = position;
-        this.VELOCITY = velocity;
-        this.ACCELERATION = acceleration;
+    public MotionState(double velocity, double acceleration, double position) {
+        this.velocity = velocity;
+        this.acceleration = acceleration;
+        this.position = position;
     }
 }
