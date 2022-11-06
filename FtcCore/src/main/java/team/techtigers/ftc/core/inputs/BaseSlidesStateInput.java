@@ -5,7 +5,10 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-abstract class BaseSlidesStateInput implements IInput {
+/**
+ * Base slides input that is used for both Horizontal and Vertical slides
+ */
+public class BaseSlidesStateInput implements IInput {
     StateKeys slidePosition, slideVelocity, slideAcceleration;
     double lastPosition = 0;
     double position = 0;
