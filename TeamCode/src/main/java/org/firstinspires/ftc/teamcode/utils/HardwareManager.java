@@ -47,6 +47,7 @@ public class HardwareManager {
             rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
+            leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
             rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
 
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
