@@ -1,11 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.InputSet;
-import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.inputs.AccelerationInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
@@ -15,7 +11,6 @@ import team.techtigers.ftc.core.inputs.DriverInput;
 import team.techtigers.ftc.core.inputs.MotorVelocityInput;
 import team.techtigers.ftc.core.inputs.VelocityInput;
 import team.techtigers.ftc.core.inputs.SlidesInput;
-import team.techtigers.ftc.core.inputs.VelocityInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 
 public class InputBuilder {
@@ -37,8 +32,8 @@ public class InputBuilder {
         IInput acceleration = new AccelerationInput();
         IInput slides = new SlidesInput(hwManager.getGamepad1());
 
-        IInput leftSlide = new MotorVelocityInput(hwManager.getLeftSlide(), StateKeys.LEFT_SLIDE_SPEED);
-        IInput rightSlide = new MotorVelocityInput(hwManager.getRightSlide(), StateKeys.RIGHT_SLIDE_SPEED);
+        IInput leftSlide = new MotorVelocityInput(hwManager.getLeftHorizontalSlide(), StateKeys.LEFT_SLIDE_SPEED);
+        IInput rightSlide = new MotorVelocityInput(hwManager.getRightHorizontalSlide(), StateKeys.RIGHT_SLIDE_SPEED);
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, driver, slides,
                 time, leftSlide, rightSlide});

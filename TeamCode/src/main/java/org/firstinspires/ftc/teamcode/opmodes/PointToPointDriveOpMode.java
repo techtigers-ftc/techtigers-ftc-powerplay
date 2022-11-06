@@ -36,7 +36,7 @@ public class PointToPointDriveOpMode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager hwManager = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager hwManager = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         hwManager.resetEncoders();
         State state = State.getInstance();
         DebugServer server = new DebugServer(state);

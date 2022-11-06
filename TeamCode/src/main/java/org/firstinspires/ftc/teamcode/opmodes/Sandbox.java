@@ -29,7 +29,7 @@ public class Sandbox extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         HardwareManager hwManager = HardwareManager.getInstance();
 
         hwManager.resetEncoders();

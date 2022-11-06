@@ -81,8 +81,8 @@ public class SlidesCalculator {
             return;
         }
         HardwareManager hwManager = HardwareManager.getInstance();
-        double avgSlidePosition = (hwManager.getLeftSlide().getCurrentPosition() +
-                hwManager.getRightSlide().getCurrentPosition())/2;
+        double avgSlidePosition = (hwManager.getLeftHorizontalSlide().getCurrentPosition() +
+                hwManager.getRightHorizontalSlide().getCurrentPosition())/2;
         double avgSlideVelocity = (state.getValue(StateKeys.LEFT_SLIDE_SPEED) +
                 state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2);
         MotionState motionState = new MotionState(avgSlideVelocity, 0, avgSlidePosition);
