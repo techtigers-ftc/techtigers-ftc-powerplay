@@ -65,16 +65,9 @@ public class CommandCentralOpMode extends LinearOpMode {
                 root.update(state);
                 maestro.process();
 
-                telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
-                telemetry.addData("RobotY: ", state.getValue(StateKeys.ROBOT_Y));
-                telemetry.addData("RobotHeading: ", state.getValue(StateKeys.ROBOT_HEADING)*180/Math.PI);
-
-                telemetry.addData("Raw X1:  ", hwManager.getX1Encoder().getCurrentPosition());
-                telemetry.addData("Raw X2: ", hwManager.getX2Encoder().getCurrentPosition());
-                telemetry.addData("Raw Y: ", hwManager.getYEncoder().getCurrentPosition());
+                telemetry.addData("Slide Position", hwManager.getRightSlide().getCurrentPosition());
 
                 telemetry.update();
-
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("Opmode values invalid");
             }

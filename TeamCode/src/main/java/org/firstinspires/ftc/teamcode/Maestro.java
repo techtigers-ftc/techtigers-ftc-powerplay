@@ -68,19 +68,28 @@ public class Maestro {
         if (hwManager.getGamepad1().a) {
             // TODO: Convert motor velocity from ticks/second to cm/seconds
             // TUNE THESE VALUES. They are in ticks per seconds, and need to be changed
-            slidesCalculator.reset(1000, 2000, 500, 500, false);
+
+            /* TEST CONVERSIONS
+            1 inch = 119 ticks, 1 cm = 47 ticks. Retest for more accurate conversions.
+             */
+            slidesCalculator.reset(1500, 2000, 500, 500, false);
+        } else if (hwManager.getGamepad1().b) {
+            slidesCalculator.reset(-1000, 2000, 500, 500, false);
         } else {
             baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
         }
 
         slidesCalculator.process(state, baseInstructions);
 
+        hwManager.getTelemetry().addData("left slide", hwManager.getLeftSlide().getCurrentPosition());
+        hwManager.getTelemetry().addData("right slide", hwManager.getRightSlide().getCurrentPosition());
+
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
         this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
         this.intakeSlidesInstructions = Translator.getIntakeSlidesInstructions(baseInstructions);
         this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
 
-        updateOutput(driver, driveInstructions);
+//        updateOutput(driver, driveInstructions);
         updateOutput(slidesManipulator, slidesInstructions);
 //        updateOutput(intakeSlidesManipulator, intakeSlidesInstructions);
 //        updateOutput(dropper, dropperInstructions);

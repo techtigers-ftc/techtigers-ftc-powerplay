@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.Instructions;
@@ -13,25 +14,29 @@ import team.techtigers.ftc.core.motion.MotionProfile;
 import team.techtigers.ftc.core.motion.MotionProfileBuilder;
 import team.techtigers.ftc.core.motion.MotionState;
 import team.techtigers.ftc.core.motion.MotionTracker;
+import team.techtigers.ftc.core.utils.Pid;
 
 public class SlidesCalculator {
-    private MotionProfile profile;
+    private Pid pid;
     private MotionTracker tracker;
     private boolean isRunning;
     private ElapsedTime elapsedTime;
     private Boolean brakeAtEnd;
+    private double finalPosition;
+    private double duration;
 
-    private final double KP = 0.1;
-    private final double KI = 0.1;
-    private final double KD = 0.1;
+    private final double KP = 0.0002;
+    private final double KI = 0;
+    private final double KD = 0;
     private final double BRAKE_POWER = 0.25;
 
     public SlidesCalculator() {
-       profile = null;
+       pid = new Pid(KP, KI, KD);
        tracker = null;
        isRunning = false;
        elapsedTime = new ElapsedTime();
        brakeAtEnd = false;
+       finalPosition = 0.0;
     }
 
     /**
@@ -45,18 +50,14 @@ public class SlidesCalculator {
      */
     public void reset(double distance, double duration, double maxVelocity, double maxAcceleration,
                       boolean brake) {
-        try {
-            this.profile = MotionProfileBuilder.build(distance, duration, maxVelocity,
-                            maxAcceleration);
-        } catch (InvalidMotionProfileCalculationException e) {
-            e.printStackTrace();
-            throw new IllegalArgumentException("Bad values given to create motion profiles");
-        }
+        HardwareManager hwManager = HardwareManager.getInstance();
+        double avgSlidePosition = hwManager.getRightSlide().getCurrentPosition();
 
-        this.tracker = new MotionTracker(this.profile, KP, KI, KD);
-        this.tracker.init();
-
+        pid.reset();
+        finalPosition = avgSlidePosition + distance;
+        this.duration = duration;
         elapsedTime.reset();
+
         this.isRunning = true;
         this.brakeAtEnd = brake;
     }
@@ -74,20 +75,30 @@ public class SlidesCalculator {
             }
             return;
         }
+//        if (elapsedTime.milliseconds() > duration) {
+//            instructions.setValue("slidePower", 0);
+//            isRunning = false;
+//            return;
+//        }
 
-        if (elapsedTime.milliseconds() > profile.duration) {
+        HardwareManager hwManager = HardwareManager.getInstance();
+//        double avgSlidePosition = (hwManager.getLeftSlide().getCurrentPosition() +
+//                hwManager.getRightSlide().getCurrentPosition())/2.0;
+
+        double avgSlidePosition = hwManager.getRightSlide().getCurrentPosition();
+
+        if (Math.abs(finalPosition - avgSlidePosition) < 50) {
             instructions.setValue("slidePower", 0);
             isRunning = false;
+//            System.out.println("Position: " + finalPosition);
+            hwManager.getTelemetry().addLine("Position: " + avgSlidePosition);
             return;
         }
-        HardwareManager hwManager = HardwareManager.getInstance();
-        double avgSlidePosition = (hwManager.getLeftSlide().getCurrentPosition() +
-                hwManager.getRightSlide().getCurrentPosition())/2.0;
-        double avgSlideVelocity = (state.getValue(StateKeys.LEFT_SLIDE_SPEED) +
-                state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2.0);
-        MotionState motionState = new MotionState(avgSlideVelocity, 0, avgSlidePosition);
+        hwManager.getTelemetry().addLine("Test");
 
+        hwManager.getTelemetry().addData("Error", finalPosition - avgSlidePosition);
+        hwManager.getTelemetry().update();
 
-        instructions.setValue("slidePower", tracker.calculateOutput(motionState));
+        instructions.setValue("slidePower", pid.calculateOutput(finalPosition - avgSlidePosition));
     }
 }
