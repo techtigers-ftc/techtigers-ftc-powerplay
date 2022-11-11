@@ -117,6 +117,7 @@ public class Maestro {
 //    }
     public void setIntake(IOutput intake) {
         this.intake = intake;
+    }
 
     public void setIntakeSlidesManipulator(IOutput intakeSlidesManipulator) {
         this.intakeSlidesManipulator = intakeSlidesManipulator;
