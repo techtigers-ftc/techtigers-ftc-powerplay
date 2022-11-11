@@ -28,14 +28,12 @@ public class Sandbox extends LinearOpMode {
     public void runOpMode() {
 
         Servo Servo1 = hardwareMap.get(Servo.class, "s1");
-        Servo Servo2 = hardwareMap.get(Servo.class, "s2");
 
         waitForStart();
 
         while(opModeIsActive()){
 
             Servo1.setPosition(0.5);
-            Servo2.setPosition(0.5);
 
             telemetry.update();
         }

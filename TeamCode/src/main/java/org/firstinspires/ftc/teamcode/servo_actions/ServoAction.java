@@ -14,7 +14,6 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  * allows a servo to reach a final position in a set ammout of time
  */
 public class ServoAction implements IAction {
-    private Servo servo;
     private double linkSize;
     private double initialServoPos;
     private long duration;
@@ -37,10 +36,6 @@ public class ServoAction implements IAction {
      */
 
     public ServoAction(double expectedServoPos, long duration, double initialServoPos, HashMap<String, Double> outputPowers, String key) {
-
-        if (servo == null) {
-            throw new IllegalArgumentException("Invalid servo (arg #1)");
-        }
         if (duration < 0) {
             throw new IllegalArgumentException("Invalid duration (arg #3)");
         }
@@ -77,8 +72,8 @@ public class ServoAction implements IAction {
         if (this.isFinished) {
             currentExpectedPosition = expectedServoPos;
         }
-
         outputPowers.put(key, currentExpectedPosition);
+
     }
 
     /**

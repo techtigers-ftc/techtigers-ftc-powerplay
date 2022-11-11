@@ -1,11 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 
-import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
+import org.firstinspires.ftc.teamcode.output_instructions.ServoTestInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
-import org.firstinspires.ftc.teamcode.subprocessors.IntakeSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocessors.ServoTestSubprocessor;
 
 import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.IOutput;
@@ -25,7 +25,8 @@ public class Maestro {
     private DriveInstructions driveInstructions;
     private SlidesInstructions slidesInstructions;
     private DropperInstructions dropperInstructions;
-    private IntakeInstructions intakeInstructions;
+    private ServoTestInstructions servoTestInstructions;
+    private ServoTestSubprocessor servoTestSubprocessor;
 
     /**
      * Initialize state
@@ -34,6 +35,7 @@ public class Maestro {
      */
     public Maestro(State state) {
         this.state = state;
+        this.servoTestSubprocessor = new ServoTestSubprocessor();
     }
 
     private void updateOutput(IOutput output, Object instructions) {
@@ -43,6 +45,7 @@ public class Maestro {
             e.printStackTrace();
             throw new IllegalArgumentException("Output: " + output + "is not initialized");
         }
+
     }
 
     /**
@@ -50,7 +53,7 @@ public class Maestro {
      */
     public void process() throws StatePropertyNotFoundException {
         Instructions baseInstructions = new Instructions();
-        IntakeSubprocessor intakeSubprocessor = new IntakeSubprocessor();
+
 
         baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
         baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
@@ -65,14 +68,14 @@ public class Maestro {
         baseInstructions.setValue("isXButtonPressed", state.getValue(StateKeys.X_BUTTON_PRESSED));
         baseInstructions.setValue("isYButtonPressed", state.getValue(StateKeys.Y_BUTTON_PRESSED));
 
-        baseInstructions.setValue("intakeServoPosition", state.getValue(StateKeys.INTAKE_SERVO_POSITION));
+        baseInstructions.setValue("intakeServoPosition",0);
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
         this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
 //        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
-        this.intakeInstructions = intakeSubprocessor.getIntakeInstructions(baseInstructions);
+        this.servoTestInstructions = servoTestSubprocessor.getIntakeInstructions(baseInstructions);
 
-        updateOutput(intake, intakeInstructions);
+        updateOutput(intake, servoTestInstructions);
         updateOutput(driver, driveInstructions);
         updateOutput(slidesManipulator, slidesInstructions);
 //        updateOutput(dropper, dropperInstructions);

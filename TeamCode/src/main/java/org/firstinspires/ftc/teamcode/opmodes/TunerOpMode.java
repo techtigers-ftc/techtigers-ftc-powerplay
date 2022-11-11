@@ -36,7 +36,7 @@ public class TunerOpMode extends LinearOpMode {
         double currentTime = 0;
         double lastTime = 0;
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         HardwareManager hwManager = HardwareManager.getInstance();
         hwManager.resetEncoders();
         InputBuilder builder = new InputBuilder();

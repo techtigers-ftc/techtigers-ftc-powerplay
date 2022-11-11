@@ -1,13 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import org.firstinspires.ftc.teamcode.outputs.IntakeManipulator;
-
-import java.util.HashMap;
-import java.util.Map;
-
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.InputSet;
-import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.inputs.AccelerationInput;
 import team.techtigers.ftc.core.inputs.ButtonInput;

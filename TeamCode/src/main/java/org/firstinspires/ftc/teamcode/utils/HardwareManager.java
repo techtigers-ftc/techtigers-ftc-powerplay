@@ -16,16 +16,14 @@ public class HardwareManager {
     private DcMotor rightFront;
     private DcMotor leftBack;
     private DcMotor rightBack;
-    private DcMotor leftVertSlide;
-    private DcMotor rightVertSlide;
     private DcMotor leftHorizontalSlide;
     private DcMotor rightHorizontalSlide;
+    private DcMotor leftVerticalSlide;
+    private DcMotor rightVerticalSlide;
     private Gamepad gamepad1;
-
     private Gamepad gamepad2;
     private static HardwareManager instance;
-
-    private Servo intakeServo;
+    private Servo testServo;
 
     /**
      * Initialize motors in HardwareManager
@@ -34,31 +32,39 @@ public class HardwareManager {
      * @param telemetry   The Telemetry object from the OpMode
      */
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry,
-                            Gamepad gamepad1, Gamepad gamepad2) {
-        leftFront = hardwareMap.get(DcMotor.class, "left_front");
-        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        rightFront = hardwareMap.get(DcMotor.class, "right_front");
-        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        leftBack = hardwareMap.get(DcMotor.class, "left_back");
-        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        rightBack = hardwareMap.get(DcMotor.class, "right_back");
-        rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                            Gamepad gamepad1, Gamepad gamepad2, String config) {
+        if (config == "default") {
+            leftFront = hardwareMap.get(DcMotor.class, "left_front");
+            leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            rightFront = hardwareMap.get(DcMotor.class, "right_front");
+            rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            leftBack = hardwareMap.get(DcMotor.class, "left_back");
+            leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            rightBack = hardwareMap.get(DcMotor.class, "right_back");
+            rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
-        leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
-        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
+            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
+            rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
+            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        leftVertSlide = hardwareMap.get(DcMotor.class, "left_vert_slide");
-        rightVertSlide = hardwareMap.get(DcMotor.class, "right_vert_slide");
+            leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
+            rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
 
-        leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
-        rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
+            leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        intakeServo = hardwareMap.get(Servo.class, "s1");
+            leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
+            rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
 
-        this.gamepad1 = gamepad1;
-        this.gamepad2 = gamepad2;
+            leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+            testServo = hardwareMap.get(Servo.class, "s1");
+
+            this.gamepad1 = gamepad1;
+            this.gamepad2 = gamepad2;
+        }
     }
 
     /**
@@ -71,9 +77,9 @@ public class HardwareManager {
      * @return A new or already existing HardwareManager instance
      */
     public static HardwareManager initialize(HardwareMap hardwareMap, Telemetry telemetry,
-                                  Gamepad gamepad1, Gamepad gamepad2) {
+                                             Gamepad gamepad1, Gamepad gamepad2, String config) {
         if (instance == null) {
-            instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2);
+            instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2, config);
         }
         return instance;
     }
@@ -142,14 +148,6 @@ public class HardwareManager {
         return rightBack;
     }
 
-    public DcMotor getLeftVertSlide() {
-        return leftVertSlide;
-    }
-
-    public DcMotor getRightVertSlide() {
-        return rightVertSlide;
-    }
-
     public DcMotor getLeftHorizontalSlide() {
         return leftHorizontalSlide;
     }
@@ -157,6 +155,12 @@ public class HardwareManager {
     public DcMotor getRightHorizontalSlide() {
         return rightHorizontalSlide;
     }
+
+    public DcMotor getLeftVerticalSlide() {
+        return leftVerticalSlide;
+    }
+
+    public DcMotor getRightVerticalSlide() { return rightVerticalSlide; }
 
     public Gamepad getGamepad1() {
         return gamepad1;
@@ -166,5 +170,7 @@ public class HardwareManager {
         return gamepad2;
     }
 
-    public Servo getIntakeServo() {return intakeServo;}
+    public Servo getTestServo(){
+        return testServo;
+    }
 }
