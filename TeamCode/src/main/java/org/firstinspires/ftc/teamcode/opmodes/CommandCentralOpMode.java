@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 
 /**
@@ -28,9 +28,8 @@ public class CommandCentralOpMode extends LinearOpMode {
         State.reset();
 
 
-        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         // Initialize HardwareManager
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
         // Initialize State
@@ -51,7 +50,7 @@ public class CommandCentralOpMode extends LinearOpMode {
         // Initialize Outputs
         MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftDropperSlide(), hwManager.getRightDropperSlide());
+        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftHorizontalSlide(), hwManager.getRightHorizontalSlide());
 
         // Set Outputs in Maestro
         maestro.setDriver(driver);
