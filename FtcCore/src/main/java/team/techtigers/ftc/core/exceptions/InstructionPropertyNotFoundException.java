@@ -1,4 +1,4 @@
-package team.techtigers.ftc.core;
+package team.techtigers.ftc.core.exceptions;
 
 public class InstructionPropertyNotFoundException extends Exception {
     public InstructionPropertyNotFoundException(String field) {

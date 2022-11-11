@@ -72,6 +72,8 @@ public class TunerOpMode extends LinearOpMode {
             currentTime = time.milliseconds();
             try {
                 root.update(state);
+
+
             } catch (StatePropertyNotFoundException e) {
                 e.printStackTrace();
             }

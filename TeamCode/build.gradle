@@ -30,6 +30,7 @@ dependencies {
     implementation project(':FtcCore')
     implementation 'org.tinylog:tinylog-impl:2.4.1'
     annotationProcessor files('lib/OpModeAnnotationProcessor.jar')
+    implementation 'org.openftc:easyopencv:1.5.2'
 
     testImplementation 'junit:junit:4.12'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'

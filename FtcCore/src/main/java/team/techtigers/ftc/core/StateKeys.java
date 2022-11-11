@@ -110,6 +110,20 @@ public enum StateKeys {
     SLIDE_POWER,
 
     /**
+     * The speed of the left slide
+     */
+    LEFT_SLIDE_SPEED,
+
+    /**
+     * The speed of the right slide
+     */
+    RIGHT_SLIDE_SPEED,
+    /**
+     * The power given to the intake slides.
+     */
+
+    INTAKE_SLIDE_POWER,
+    /**
      * Slide KP used for tuning
      */
     DEBUG_SLIDE_KP,
@@ -134,5 +148,25 @@ public enum StateKeys {
     A_BUTTON_PRESSED,
     X_BUTTON_PRESSED,
     Y_BUTTON_PRESSED,
-    B_BUTTON_PRESSED;
+    B_BUTTON_PRESSED,
+    /**
+     * Intake Slide KP used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KP,
+    /**
+     * Intake Slide KI used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KI,
+    /**
+     * Intake Slide KD used for tuning
+     */
+    DEBUG_INTAKE_SLIDE_KD,
+    /**
+     * Tells whether the intake slide motion profile should run or stop
+     */
+    DEBUG_INTAKE_SLIDE_RUN,
+    /**
+     * Tells whether the slide motion profile should pause or play
+     */
+    DEBUG_INTAKE_SLIDE_PAUSE,
 }

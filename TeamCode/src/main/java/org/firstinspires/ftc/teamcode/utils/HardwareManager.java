@@ -4,7 +4,6 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -77,7 +76,7 @@ public class HardwareManager {
      * @return A new or already existing HardwareManager instance
      */
     public static HardwareManager initialize(HardwareMap hardwareMap, Telemetry telemetry,
-                                             Gamepad gamepad1, Gamepad gamepad2, String config) {
+                                  Gamepad gamepad1, Gamepad gamepad2, String config) {
         if (instance == null) {
             instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2, config);
         }

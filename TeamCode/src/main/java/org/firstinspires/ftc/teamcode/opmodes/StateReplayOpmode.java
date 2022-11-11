@@ -31,10 +31,13 @@ public class StateReplayOpmode extends LinearOpMode {
         HardwareManager.reset();
         State.reset();
 
+        State state = State.getInstance();
 
         HardwareManager hwManager = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         hwManager.resetEncoders();
 
+        DebugServer server = new DebugServer(state);
+        server.start();
 
         IInput x1Encoder = new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder(), 3, 8192);
         IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(), 3, 8192);
@@ -65,7 +68,6 @@ public class StateReplayOpmode extends LinearOpMode {
 
         //InputBuilder builder = new InputBuilder();
 
-        State state = State.getInstance();
         root.init(state);
 
         Maestro maestro = new Maestro(state);

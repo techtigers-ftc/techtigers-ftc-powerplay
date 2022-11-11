@@ -59,7 +59,6 @@ public class CommandCentralOpMode extends LinearOpMode {
         // Set Outputs in Maestro
         maestro.setDriver(driver);
         maestro.setSlidesManipulator(slidesManipulator);
-        maestro.setIntake(servoTestManipulator);
 
         waitForStart();
 
