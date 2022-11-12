@@ -20,6 +20,7 @@ apply from: '../build.dependencies.gradle'
  Gradle run task
  */
 android.testOptions {
+    namespace = 'org.firstinspires.ftc.teamcode'
     unitTests.all {
         useJUnitPlatform()
     }
