@@ -156,7 +156,9 @@ public class HardwareManager {
         return leftVerticalSlide;
     }
 
-    public DcMotor getRightVerticalSlide() { return rightVerticalSlide; }
+    public DcMotor getRightVerticalSlide() {
+        return rightVerticalSlide;
+    }
 
     public Gamepad getGamepad1() {
         return gamepad1;

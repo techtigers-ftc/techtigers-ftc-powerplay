@@ -39,9 +39,9 @@ public class StateReplayOpmode extends LinearOpMode {
         DebugServer server = new DebugServer(state);
         server.start();
 
-        IInput x1Encoder = new EncoderInput(StateKeys.LEFT_ENCODER_DIST, StateKeys.LEFT_ENCODER_VELOCITY, StateKeys.LEFT_ENCODER_ACCELERATION, hwManager.getX1Encoder(), 3, 8192);
-        IInput x2Encoder = new EncoderInput(StateKeys.RIGHT_ENCODER_DIST, StateKeys.RIGHT_ENCODER_VELOCITY, StateKeys.RIGHT_ENCODER_ACCELERATION, hwManager.getX2Encoder(), 3, 8192);
-        IInput yEncoder = new EncoderInput(StateKeys.BACK_ENCODER_DIST, StateKeys.BACK_ENCODER_VELOCITY, StateKeys.BACK_ENCODER_ACCELERATION, hwManager.getYEncoder(), 3, 8192);
+        IInput x1Encoder = new EncoderInput(StateKeys.LEFT_ENCODER_POSITION, StateKeys.LEFT_ENCODER_VELOCITY, StateKeys.LEFT_ENCODER_ACCELERATION, hwManager.getX1Encoder(), 3, 8192);
+        IInput x2Encoder = new EncoderInput(StateKeys.RIGHT_ENCODER_POSITION, StateKeys.RIGHT_ENCODER_VELOCITY, StateKeys.RIGHT_ENCODER_ACCELERATION, hwManager.getX2Encoder(), 3, 8192);
+        IInput yEncoder = new EncoderInput(StateKeys.BACK_ENCODER_POSITION, StateKeys.BACK_ENCODER_VELOCITY, StateKeys.BACK_ENCODER_ACCELERATION, hwManager.getYEncoder(), 3, 8192);
         IInput localizer = new LocalizerInput(41, 6);
         IInput driverInput = new DriverInput(gamepad1);
 

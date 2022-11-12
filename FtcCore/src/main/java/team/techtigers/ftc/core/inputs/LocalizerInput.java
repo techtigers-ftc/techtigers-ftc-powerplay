@@ -61,9 +61,9 @@ public class LocalizerInput implements IInput {
         }
 
         //gets delta distance
-        double dn1 = state.getValue(StateKeys.LEFT_ENCODER_DIST) - this.lastN1;
-        double dn2 = state.getValue(StateKeys.RIGHT_ENCODER_DIST) - this.lastN2;
-        double dn3 = state.getValue(StateKeys.BACK_ENCODER_DIST) - this.lastN3;
+        double dn1 = state.getValue(StateKeys.LEFT_ENCODER_POSITION) - this.lastN1;
+        double dn2 = state.getValue(StateKeys.RIGHT_ENCODER_POSITION) - this.lastN2;
+        double dn3 = state.getValue(StateKeys.BACK_ENCODER_POSITION) - this.lastN3;
 
         //set new last positions
         this.lastN1 = dn1;

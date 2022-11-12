@@ -36,9 +36,9 @@ public class LocalizerInputTest {
     public void testLocalization(String title, Inputs inputs, Outputs outputs) throws StatePropertyNotFoundException {
         State state = State.getInstance();
         DecimalFormat df = new DecimalFormat("###.###");
-        state.setValue(StateKeys.RIGHT_ENCODER_DIST, inputs.rightDist);
-        state.setValue(StateKeys.LEFT_ENCODER_DIST, inputs.leftDist);
-        state.setValue(StateKeys.BACK_ENCODER_DIST, inputs.backDist);
+        state.setValue(StateKeys.RIGHT_ENCODER_POSITION, inputs.rightDist);
+        state.setValue(StateKeys.LEFT_ENCODER_POSITION, inputs.leftDist);
+        state.setValue(StateKeys.BACK_ENCODER_POSITION, inputs.backDist);
         IInput localization = new LocalizerInput();
         localization.init(state);
         localization.update(state);

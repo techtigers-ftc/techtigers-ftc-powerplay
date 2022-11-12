@@ -48,7 +48,7 @@ public enum StateKeys {
     /**
      * The position of the left encoder (X1)
      */
-    LEFT_ENCODER_DIST,
+    LEFT_ENCODER_POSITION,
 
     /**
      * The velocity of the left encoder (X1)
@@ -63,7 +63,7 @@ public enum StateKeys {
     /**
      * The position of the right encoder (X2)
      */
-    RIGHT_ENCODER_DIST,
+    RIGHT_ENCODER_POSITION,
 
     /**
      * The velocity of the right encoder (X2)
@@ -78,7 +78,7 @@ public enum StateKeys {
     /**
      * The position of the back encoder (Y)
      */
-    BACK_ENCODER_DIST,
+    BACK_ENCODER_POSITION,
 
     /**
      * The velocity of the back encoder (Y)

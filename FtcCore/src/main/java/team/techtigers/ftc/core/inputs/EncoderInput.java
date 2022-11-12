@@ -98,7 +98,7 @@ public class EncoderInput implements IInput {
 
         this.lastPosition = this.position;
         this.position = -this.encoder.getCurrentPosition();
-        if (this.positionKey == StateKeys.RIGHT_ENCODER_DIST) {
+        if (this.positionKey == StateKeys.RIGHT_ENCODER_POSITION) {
             this.position = -this.position;
         }
         state.setValue(this.positionKey, this.position * this.cmPerTick);
