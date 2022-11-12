@@ -36,7 +36,7 @@ public class InputBuilder {
         IInput rightSlide = new MotorVelocityInput(hwManager.getRightHorizontalSlide(), StateKeys.RIGHT_SLIDE_SPEED);
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, driver, slides,
-                time, leftSlide, rightSlide});
+                time, leftSlide, rightSlide, intakeSlides});
         IInput level2 = new InputSet(new IInput[]{localizer});
         IInput level3 = new InputSet(new IInput[]{velocity});
         IInput level4 = new InputSet(new IInput[]{acceleration});

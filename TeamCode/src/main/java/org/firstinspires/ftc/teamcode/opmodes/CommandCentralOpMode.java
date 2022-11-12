@@ -74,6 +74,7 @@ public class CommandCentralOpMode extends LinearOpMode {
                 telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {
+                System.out.println(e.getMessage());
                 throw new IllegalArgumentException("Opmode values invalid");
             }
         }
