@@ -61,9 +61,9 @@ public class Maestro {
         baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
         baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
         baseInstructions.setValue("intakeSlidePower", state.getValue(StateKeys.INTAKE_SLIDE_POWER));
-        baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
-        baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
-        baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
+//        baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
+//        baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
+//        baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
 
         if (hwManager.getGamepad1().a) {
             // TODO: Convert motor velocity from ticks/second to cm/seconds
@@ -77,13 +77,13 @@ public class Maestro {
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
         this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
-        this.intakeSlidesInstructions = Translator.getIntakeSlidesInstructions(baseInstructions);
-        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
+//        this.intakeSlidesInstructions = Translator.getIntakeSlidesInstructions(baseInstructions);
+//        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
 
         updateOutput(driver, driveInstructions);
         updateOutput(slidesManipulator, slidesInstructions);
-        updateOutput(intakeSlidesManipulator, intakeSlidesInstructions);
-        updateOutput(driver, dropperInstructions);
+//        updateOutput(intakeSlidesManipulator, intakeSlidesInstructions);
+//        updateOutput(dropper, dropperInstructions);
     }
 
     public void setDriver(IOutput driver) {
