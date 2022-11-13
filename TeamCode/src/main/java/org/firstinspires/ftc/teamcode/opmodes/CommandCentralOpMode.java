@@ -43,13 +43,10 @@ public class CommandCentralOpMode extends LinearOpMode {
         root.init(state);
 
         // Initialize Maestro
-        Maestro maestro = new Maestro();
+        Maestro maestro = new Maestro(hwManager);
 
         // Initialize Outputs
-        maestro.initializeOutputs(hwManager);
 
-        // Initialize Subprocessors
-        maestro.initializeSubsystems();
 
         waitForStart();
 

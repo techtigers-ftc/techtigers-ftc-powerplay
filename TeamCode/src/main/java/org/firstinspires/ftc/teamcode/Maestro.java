@@ -4,6 +4,7 @@ import org.firstinspires.ftc.teamcode.output_instructions.IntakeSlidesInstructio
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputs.DropperOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
@@ -33,12 +34,9 @@ public class Maestro {
     private IOutput dropperOutput;
 
     /**
-     * Initialize maestro
-     *
-     * @param state The state
+     * Initialize output systems and sub processors controlled by the maestro.
      */
-
-    public void initializeOutputs(HardwareManager hwManager){
+    public  Maestro(HardwareManager hwManager){
         this.driverOutput = new MecanumDriver(
                 hwManager.getLeftFront(),
                 hwManager.getLeftBack(),
@@ -53,16 +51,18 @@ public class Maestro {
                 hwManager.getLeftVerticalSlide(),
                 hwManager.getRightVerticalSlide()
         );
-    }
+        //TODO:FIX Number of servos is not aligned with number of servo on actual robot
+        //this.dropperOutput = new DropperOutput();
 
-    public void initializeSubsystems(){
         this.intakeSubprocessor = new SlidesCalculator();
         this.driverSubprocessor = new DriverSubprocessor();
         this.dropperSubprocessor = new DropperSubprocessor();
     }
 
     /**
-     * Generate a set of instructions
+     * Orchestrate the behavior of the robot based on user and environmental inputs.
+     *
+     * @param state current state of the robot
      */
     public void process(State state) throws StatePropertyNotFoundException {
         Instructions intakeInstructions = intakeSubprocessor.process(state);

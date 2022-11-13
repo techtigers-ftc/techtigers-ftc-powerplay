@@ -2,28 +2,18 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
-import java.io.IOException;
-
 import team.techtigers.ftc.core.IInput;
-import team.techtigers.ftc.core.InputSet;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
-import team.techtigers.ftc.core.inputs.EncoderInput;
-import team.techtigers.ftc.core.inputs.Localizer;
-
-import org.tinylog.Logger;
 
 
 @TeleOp(name = "Logger", group = "Logger")
@@ -58,9 +48,8 @@ public class TunerOpMode extends LinearOpMode {
         DebugServer server = new DebugServer(state);
         server.start();
 
-        Maestro maestro = new Maestro();
-        maestro.initializeOutputs(hwManager);
-        maestro.initializeSubsystems();
+        Maestro maestro = new Maestro(hwManager);
+
 
         state.setValue(StateKeys.DEBUG_SLIDE_KP, 0);
         state.setValue(StateKeys.DEBUG_SLIDE_KI, 0);
