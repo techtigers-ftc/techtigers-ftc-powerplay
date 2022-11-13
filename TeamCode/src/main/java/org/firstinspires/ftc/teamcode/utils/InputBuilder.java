@@ -1,14 +1,9 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.InputSet;
-import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.inputs.AccelerationInput;
-import team.techtigers.ftc.core.inputs.DropperInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IntakeSlidesInput;
 import team.techtigers.ftc.core.inputs.Localizer;
@@ -16,7 +11,6 @@ import team.techtigers.ftc.core.inputs.DriverInput;
 import team.techtigers.ftc.core.inputs.MotorVelocityInput;
 import team.techtigers.ftc.core.inputs.VelocityInput;
 import team.techtigers.ftc.core.inputs.SlidesInput;
-import team.techtigers.ftc.core.inputs.VelocityInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 
 public class InputBuilder {
@@ -32,18 +26,17 @@ public class InputBuilder {
         IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(), 3, 8192);
         IInput localizer = new Localizer(41, 6);
         IInput driver = new DriverInput(hwManager.getGamepad1());
-        IInput dropper = new DropperInput(hwManager.getGamepad1());
         IInput time = new TimeInput();
         IInput velocity = new VelocityInput();
-        IInput intakeSlides = new IntakeSlidesInput(hwManager.getGamepad1());
+        IInput intakeSlideUser = new IntakeSlidesInput(hwManager.getGamepad1());
         IInput acceleration = new AccelerationInput();
         IInput slides = new SlidesInput(hwManager.getGamepad1());
 
-        IInput leftSlide = new MotorVelocityInput(hwManager.getLeftSlide(), StateKeys.LEFT_SLIDE_SPEED);
-        IInput rightSlide = new MotorVelocityInput(hwManager.getRightSlide(), StateKeys.RIGHT_SLIDE_SPEED);
+        IInput leftHorizontalSlide = new MotorVelocityInput(hwManager.getLeftHorizontalSlide(), StateKeys.LEFT_SLIDE_SPEED);
+        IInput rightHorizontalSlide = new MotorVelocityInput(hwManager.getRightHorizontalSlide(), StateKeys.RIGHT_SLIDE_SPEED);
 
         IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, driver, slides,
-                time, leftSlide, rightSlide, intakeSlides, dropper});
+                time, leftHorizontalSlide, rightHorizontalSlide, intakeSlideUser});
         IInput level2 = new InputSet(new IInput[]{localizer});
         IInput level3 = new InputSet(new IInput[]{velocity});
         IInput level4 = new InputSet(new IInput[]{acceleration});

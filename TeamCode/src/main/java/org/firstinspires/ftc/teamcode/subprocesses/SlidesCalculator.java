@@ -2,9 +2,10 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.ISubprocessor;
 import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
 import team.techtigers.ftc.core.State;
@@ -16,14 +17,13 @@ import team.techtigers.ftc.core.motion.MotionState;
 import team.techtigers.ftc.core.motion.MotionTracker;
 import team.techtigers.ftc.core.utils.Pid;
 
-public class SlidesCalculator {
+public class SlidesCalculator implements ISubprocessor<Instructions> {
     private Pid pid;
+    private MotionProfile profile;
     private MotionTracker tracker;
     private boolean isRunning;
     private ElapsedTime elapsedTime;
     private Boolean brakeAtEnd;
-    private double finalPosition;
-    private double duration;
 
     private final double KP = 0.0002;
     private final double KI = 0;
@@ -66,14 +66,11 @@ public class SlidesCalculator {
      * Performs the subprocess' task every cycle
      *
      * @param state The state object used to get the slide motor velocities
-     * @param instructions The instructions that the pid output values will be set in
      */
-    public void process(State state, Instructions instructions) throws StatePropertyNotFoundException {
+    public Instructions process(State state) throws StatePropertyNotFoundException{
+        Instructions instructions = new Instructions();
         if (!isRunning) {
-            if (brakeAtEnd) {
-                instructions.setValue("slidePower", BRAKE_POWER);
-            }
-            return;
+            throw new StatePropertyNotFoundException(StateKeys.ENCODER_Y);
         }
 //        if (elapsedTime.milliseconds() > duration) {
 //            instructions.setValue("slidePower", 0);
@@ -92,13 +89,21 @@ public class SlidesCalculator {
             isRunning = false;
 //            System.out.println("Position: " + finalPosition);
             hwManager.getTelemetry().addLine("Position: " + avgSlidePosition);
-            return;
+            return instructions;
         }
         hwManager.getTelemetry().addLine("Test");
+        HardwareManager hwManager = HardwareManager.getInstance();
+        double avgSlidePosition = (hwManager.getLeftHorizontalSlide().getCurrentPosition() +
+                hwManager.getRightHorizontalSlide().getCurrentPosition())/2;
+        double avgSlideVelocity = (state.getValue(StateKeys.LEFT_SLIDE_SPEED) +
+                state.getValue(StateKeys.RIGHT_SLIDE_SPEED)/2);
+        MotionState motionState = new MotionState(avgSlideVelocity, 0, avgSlidePosition);
 
         hwManager.getTelemetry().addData("Error", finalPosition - avgSlidePosition);
         hwManager.getTelemetry().update();
 
         instructions.setValue("slidePower", pid.calculateOutput(finalPosition - avgSlidePosition));
+        instructions.setValue("slidePower", tracker.calculateOutput(motionState));
+        return instructions;
     }
 }

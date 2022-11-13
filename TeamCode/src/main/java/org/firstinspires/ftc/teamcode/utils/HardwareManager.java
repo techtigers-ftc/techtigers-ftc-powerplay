@@ -2,15 +2,11 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-
-import team.techtigers.ftc.core.State;
 
 /**
  * This class stores instances of all the hardware on the robot
@@ -20,8 +16,10 @@ public class HardwareManager {
     private DcMotor rightFront;
     private DcMotor leftBack;
     private DcMotor rightBack;
-    private DcMotor leftSlide;
-    private DcMotor rightSlide;
+    private DcMotor leftHorizontalSlide;
+    private DcMotor rightHorizontalSlide;
+    private DcMotor leftVerticalSlide;
+    private DcMotor rightVerticalSlide;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
     private Telemetry telemetry;
@@ -34,31 +32,40 @@ public class HardwareManager {
      * @param telemetry   The Telemetry object from the OpMode
      */
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry,
-                            Gamepad gamepad1, Gamepad gamepad2) {
-        leftFront = hardwareMap.get(DcMotor.class, "left_front");
-        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        rightFront = hardwareMap.get(DcMotor.class, "right_front");
-        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        leftBack = hardwareMap.get(DcMotor.class, "left_back");
-        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        rightBack = hardwareMap.get(DcMotor.class, "right_back");
-        rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                            Gamepad gamepad1, Gamepad gamepad2, String config) {
+        if (config == "default") {
+            leftFront = hardwareMap.get(DcMotor.class, "left_front");
+            leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            rightFront = hardwareMap.get(DcMotor.class, "right_front");
+            rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            leftBack = hardwareMap.get(DcMotor.class, "left_back");
+            leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            rightBack = hardwareMap.get(DcMotor.class, "right_back");
+            rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
-        leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
-        rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-        rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
+            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
+            rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
+            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        leftSlide = hardwareMap.get(DcMotor.class, "left_slide");
-        rightSlide = hardwareMap.get(DcMotor.class, "right_slide");
+            leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
+            leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
+            rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
 
-        leftSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        this.telemetry = telemetry;
+            leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
+            rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
 
-        this.gamepad1 = gamepad1;
-        this.gamepad2 = gamepad2;
+            leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+            this.telemetry = telemetry;
+
+            this.gamepad1 = gamepad1;
+            this.gamepad2 = gamepad2;
+        }
     }
 
     /**
@@ -71,9 +78,9 @@ public class HardwareManager {
      * @return A new or already existing HardwareManager instance
      */
     public static HardwareManager initialize(HardwareMap hardwareMap, Telemetry telemetry,
-                                  Gamepad gamepad1, Gamepad gamepad2) {
+                                  Gamepad gamepad1, Gamepad gamepad2, String config) {
         if (instance == null) {
-            instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2);
+            instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2, config);
         }
         return instance;
     }
@@ -108,11 +115,11 @@ public class HardwareManager {
         leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        leftSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
-        leftSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        rightSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     /**
@@ -148,13 +155,19 @@ public class HardwareManager {
         return rightBack;
     }
 
-    public DcMotor getLeftSlide() {
-        return leftSlide;
+    public DcMotor getLeftHorizontalSlide() {
+        return leftHorizontalSlide;
     }
 
-    public DcMotor getRightSlide() {
-        return rightSlide;
+    public DcMotor getRightHorizontalSlide() {
+        return rightHorizontalSlide;
     }
+
+    public DcMotor getLeftVerticalSlide() {
+        return leftVerticalSlide;
+    }
+
+    public DcMotor getRightVerticalSlide() { return rightVerticalSlide; }
 
     public Gamepad getGamepad1() {
         return gamepad1;
@@ -163,6 +176,7 @@ public class HardwareManager {
     public Gamepad getGamepad2() {
         return gamepad2;
     }
+
     public Telemetry getTelemetry() {
         return telemetry;
     }

@@ -4,7 +4,10 @@ import org.firstinspires.ftc.teamcode.output_instructions.IntakeSlidesInstructio
 import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
+import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.DropperSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.SlidesCalculator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
@@ -20,94 +23,54 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  * This is the Maestro, which gives tasks to the Outputs
  */
 public class Maestro {
-    public State state;
-    private SlidesCalculator slidesCalculator;
-    private IOutput driver;
-    private IOutput slidesManipulator;
-    private IOutput intakeSlidesManipulator;
-    private IOutput dropper;
-    private DriveInstructions driveInstructions;
-    private SlidesInstructions slidesInstructions;
-    private IntakeSlidesInstructions intakeSlidesInstructions;
-    private DropperInstructions dropperInstructions;
+    private SlidesCalculator intakeSubprocessor;
+    private DriverSubprocessor driverSubprocessor;
+    private DropperSubprocessor dropperSubprocessor;
+
+    private IOutput driverOutput;
+    private IOutput verticalSlidesOutput;
+    private IOutput horizontalSlidesOutput;
+    private IOutput dropperOutput;
 
     /**
-     * Initialize state
+     * Initialize maestro
      *
      * @param state The state
      */
-    public Maestro(State state) {
-        this.state = state;
-        this.slidesCalculator = new SlidesCalculator();
+
+    public void initializeOutputs(HardwareManager hwManager){
+        this.driverOutput = new MecanumDriver(
+                hwManager.getLeftFront(),
+                hwManager.getLeftBack(),
+                hwManager.getRightFront(),
+                hwManager.getRightBack()
+        );
+        this.horizontalSlidesOutput = new SlidesManipulator(
+                hwManager.getLeftHorizontalSlide(),
+                hwManager.getRightHorizontalSlide()
+        );
+        this.verticalSlidesOutput = new SlidesManipulator(
+                hwManager.getLeftVerticalSlide(),
+                hwManager.getRightVerticalSlide()
+        );
     }
 
-    private void updateOutput(IOutput output, Object instructions) {
-        try {
-            output.update(instructions);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Output: " + output + "is not initialized");
-        }
+    public void initializeSubsystems(){
+        this.intakeSubprocessor = new SlidesCalculator();
+        this.driverSubprocessor = new DriverSubprocessor();
+        this.dropperSubprocessor = new DropperSubprocessor();
     }
 
     /**
      * Generate a set of instructions
      */
-    public void process() throws StatePropertyNotFoundException {
-        Instructions baseInstructions = new Instructions();
-        HardwareManager hwManager = HardwareManager.getInstance();
+    public void process(State state) throws StatePropertyNotFoundException {
+        Instructions intakeInstructions = intakeSubprocessor.process(state);
+        DriveInstructions driveInstructions = driverSubprocessor.process(state);
+        DropperInstructions dropperInstructions = dropperSubprocessor.process(state);
 
-        baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
-        baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
-        baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
-        baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
-        baseInstructions.setValue("intakeSlidePower", state.getValue(StateKeys.INTAKE_SLIDE_POWER));
-        baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
-        baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
-        baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
-
-        if (hwManager.getGamepad1().a) {
-            // TODO: Convert motor velocity from ticks/second to cm/seconds
-            // TUNE THESE VALUES. They are in ticks per seconds, and need to be changed
-
-            /* TEST CONVERSIONS
-            1 inch = 119 ticks, 1 cm = 47 ticks. Retest for more accurate conversions.
-             */
-            slidesCalculator.reset(1500, 2000, 500, 500, false);
-        } else if (hwManager.getGamepad1().b) {
-            slidesCalculator.reset(-1000, 2000, 500, 500, false);
-        } else {
-            baseInstructions.setValue("slidePower", state.getValue(StateKeys.SLIDE_POWER));
-        }
-
-        slidesCalculator.process(state, baseInstructions);
-
-        hwManager.getTelemetry().addData("left slide", hwManager.getLeftSlide().getCurrentPosition());
-        hwManager.getTelemetry().addData("right slide", hwManager.getRightSlide().getCurrentPosition());
-
-        this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
-        this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
-        this.intakeSlidesInstructions = Translator.getIntakeSlidesInstructions(baseInstructions);
-        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
-
-//        updateOutput(driver, driveInstructions);
-        updateOutput(slidesManipulator, slidesInstructions);
-//        updateOutput(intakeSlidesManipulator, intakeSlidesInstructions);
-//        updateOutput(dropper, dropperInstructions);
-    }
-
-    public void setDriver(IOutput driver) {
-        this.driver = driver;
-    }
-
-    public void setSlidesManipulator(IOutput slidesManipulator) {
-        this.slidesManipulator = slidesManipulator;
-    }
-
-    public void setIntakeSlidesManipulator(IOutput intakeSlidesManipulator) {
-        this.intakeSlidesManipulator = intakeSlidesManipulator;
-    }
-
-    public void setDropper(IOutput dropper) {
-        this.dropper = dropper;
+        horizontalSlidesOutput.update(intakeInstructions);
+        verticalSlidesOutput.update(dropperInstructions);
+        driverOutput.update(driveInstructions);
     }
 }

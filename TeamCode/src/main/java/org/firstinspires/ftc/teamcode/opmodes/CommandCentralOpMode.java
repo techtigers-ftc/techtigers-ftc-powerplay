@@ -4,9 +4,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Maestro;
-import org.firstinspires.ftc.teamcode.outputs.IntakeSlidesManipulator;
-import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
-import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
@@ -29,9 +26,8 @@ public class CommandCentralOpMode extends LinearOpMode {
         State.reset();
 
 
-        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         // Initialize HardwareManager
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
         // Initialize State
@@ -47,28 +43,29 @@ public class CommandCentralOpMode extends LinearOpMode {
         root.init(state);
 
         // Initialize Maestro
-        Maestro maestro = new Maestro(state);
+        Maestro maestro = new Maestro();
 
         // Initialize Outputs
-        MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
-                hwManager.getRightFront(), hwManager.getRightBack());
-        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftSlide(), hwManager.getRightSlide());
+        maestro.initializeOutputs(hwManager);
 
-        // Set Outputs in Maestro
-        maestro.setDriver(driver);
-        maestro.setSlidesManipulator(slidesManipulator);
+        // Initialize Subprocessors
+        maestro.initializeSubsystems();
 
         waitForStart();
 
         while (opModeIsActive()) {
             try {
                 root.update(state);
-                maestro.process();
+                maestro.process(state);
 
-                telemetry.addData("Slide Position", hwManager.getRightSlide().getCurrentPosition());
+                telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
+                telemetry.addData("RobotY: ", state.getValue(StateKeys.ROBOT_Y));
+                telemetry.addData("RobotHeading: ", state.getValue(StateKeys.ROBOT_HEADING)*180/Math.PI);
 
                 telemetry.update();
+
             } catch (StatePropertyNotFoundException e) {
+                e.printStackTrace();
                 throw new IllegalArgumentException("Opmode values invalid");
             }
         }
