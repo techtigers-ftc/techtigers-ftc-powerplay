@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -23,6 +24,7 @@ public class HardwareManager {
     private Gamepad gamepad2;
     private Telemetry telemetry;
     private static HardwareManager instance;
+    private Servo testServo;
 
     /**
      * Initialize motors in HardwareManager
@@ -59,6 +61,8 @@ public class HardwareManager {
 
             leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+            testServo = hardwareMap.get(Servo.class, "s1");
 
             this.telemetry = telemetry;
 
@@ -168,6 +172,10 @@ public class HardwareManager {
 
     public Gamepad getGamepad2() {
         return gamepad2;
+    }
+
+    public Servo getTestServo(){
+        return testServo;
     }
 
     public Telemetry getTelemetry() {
