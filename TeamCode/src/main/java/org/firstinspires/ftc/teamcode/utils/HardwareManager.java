@@ -147,9 +147,9 @@ public class HardwareManager {
         return rightSlide;
     }
 
-    public DcMotor getLeftIntakeSlide(){return leftIntakeSlide;}
+    public DcMotor getLeftIntakeSlide(){return this.leftIntakeSlide;}
 
-    public DcMotor getRightIntakeSlide(){return rightIntakeSlide;}
+    public DcMotor getRightIntakeSlide(){return this.rightIntakeSlide;}
 
     public Gamepad getGamepad1() {
         return gamepad1;
