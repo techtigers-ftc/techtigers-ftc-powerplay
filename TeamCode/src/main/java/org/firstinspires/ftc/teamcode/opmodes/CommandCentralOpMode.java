@@ -4,7 +4,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Maestro;
-import org.firstinspires.ftc.teamcode.outputs.IntakeSlidesManipulator;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -29,9 +28,8 @@ public class CommandCentralOpMode extends LinearOpMode {
         State.reset();
 
 
-        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         // Initialize HardwareManager
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
         hwManager.resetEncoders();
 
         // Initialize State
@@ -52,13 +50,11 @@ public class CommandCentralOpMode extends LinearOpMode {
         // Initialize Outputs
         MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftSlide(), hwManager.getRightSlide());
-        IntakeSlidesManipulator intakeSlidesManipulator = new IntakeSlidesManipulator((hwManager.getLeftIntakeSlide()), (hwManager.getRightIntakeSlide()));
+        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftHorizontalSlide(), hwManager.getRightHorizontalSlide());
 
         // Set Outputs in Maestro
         maestro.setDriver(driver);
         maestro.setSlidesManipulator(slidesManipulator);
-        maestro.setIntakeSlidesManipulator(intakeSlidesManipulator);
 
         waitForStart();
 
@@ -78,6 +74,7 @@ public class CommandCentralOpMode extends LinearOpMode {
                 telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {
+                System.out.println(e.getMessage());
                 throw new IllegalArgumentException("Opmode values invalid");
             }
         }

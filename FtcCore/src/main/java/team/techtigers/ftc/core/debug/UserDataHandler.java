@@ -28,8 +28,6 @@ public class UserDataHandler {
 
                 case "opmodeRun":
                     state.setValue(StateKeys.DEBUG_SLIDE_RUN, Integer.parseInt(obj.getString("run")));
-
-
             }
 
         } catch (JSONException e) {
