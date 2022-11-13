@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.subprocessors;
+package org.firstinspires.ftc.teamcode.subprocesses;
 
 import org.firstinspires.ftc.teamcode.output_instructions.ServoTestInstructions;
 import org.firstinspires.ftc.teamcode.servo_actions.IAction;

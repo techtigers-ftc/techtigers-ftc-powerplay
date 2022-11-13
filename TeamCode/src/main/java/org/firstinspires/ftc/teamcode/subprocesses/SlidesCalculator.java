@@ -2,8 +2,10 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.ISubprocessor;
 import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
 import team.techtigers.ftc.core.State;
@@ -14,7 +16,7 @@ import team.techtigers.ftc.core.motion.MotionProfileBuilder;
 import team.techtigers.ftc.core.motion.MotionState;
 import team.techtigers.ftc.core.motion.MotionTracker;
 
-public class SlidesCalculator {
+public class SlidesCalculator implements ISubprocessor<Instructions> {
     private MotionProfile profile;
     private MotionTracker tracker;
     private boolean isRunning;
@@ -65,20 +67,17 @@ public class SlidesCalculator {
      * Performs the subprocess' task every cycle
      *
      * @param state The state object used to get the slide motor velocities
-     * @param instructions The instructions that the pid output values will be set in
      */
-    public void process(State state, Instructions instructions) throws StatePropertyNotFoundException {
+    public Instructions process(State state) throws StatePropertyNotFoundException{
+        Instructions instructions = new Instructions();
         if (!isRunning) {
-            if (brakeAtEnd) {
-                instructions.setValue("slidePower", BRAKE_POWER);
-            }
-            return;
+            throw new StatePropertyNotFoundException(StateKeys.ENCODER_Y);
         }
 
         if (elapsedTime.milliseconds() > profile.duration) {
             instructions.setValue("slidePower", 0);
             isRunning = false;
-            return;
+            return instructions;
         }
         HardwareManager hwManager = HardwareManager.getInstance();
         double avgSlidePosition = (hwManager.getLeftHorizontalSlide().getCurrentPosition() +
@@ -89,5 +88,6 @@ public class SlidesCalculator {
 
 
         instructions.setValue("slidePower", tracker.calculateOutput(motionState));
+        return instructions;
     }
 }

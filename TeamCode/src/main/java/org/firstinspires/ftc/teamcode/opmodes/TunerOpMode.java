@@ -58,8 +58,9 @@ public class TunerOpMode extends LinearOpMode {
         DebugServer server = new DebugServer(state);
         server.start();
 
-        Maestro maestro = new Maestro(state);
-        maestro.setDriver(driver);
+        Maestro maestro = new Maestro();
+        maestro.initializeOutputs(hwManager);
+        maestro.initializeSubsystems();
 
         state.setValue(StateKeys.DEBUG_SLIDE_KP, 0);
         state.setValue(StateKeys.DEBUG_SLIDE_KI, 0);
@@ -69,6 +70,11 @@ public class TunerOpMode extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
+            try {
+                maestro.process(state);
+            } catch (StatePropertyNotFoundException e) {
+                e.printStackTrace();
+            }
             currentTime = time.milliseconds();
             try {
                 root.update(state);
