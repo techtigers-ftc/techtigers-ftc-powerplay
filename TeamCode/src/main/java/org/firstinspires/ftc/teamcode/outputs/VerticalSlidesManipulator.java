@@ -12,7 +12,7 @@ import team.techtigers.ftc.core.IOutput;
  * Controls the horizontal slides on the robot
  */
 
-public class IntakeSlidesManipulator implements IOutput<IntakeSlidesInstructions>{
+public class VerticalSlidesManipulator implements IOutput<IntakeSlidesInstructions>{
     private DcMotor leftIntakeSlide;
     private DcMotor rightIntakeSlide;
 
@@ -21,7 +21,7 @@ public class IntakeSlidesManipulator implements IOutput<IntakeSlidesInstructions
      * @param leftIntakeSlide The left slide motor
      * @param rightIntakeSlide The right slide motor
      */
-    public IntakeSlidesManipulator(DcMotor leftIntakeSlide, DcMotor rightIntakeSlide){
+    public VerticalSlidesManipulator(DcMotor leftIntakeSlide, DcMotor rightIntakeSlide){
         this.leftIntakeSlide = leftIntakeSlide;
         this.rightIntakeSlide = rightIntakeSlide;
     }

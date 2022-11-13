@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.output_instructions;
 
-import team.techtigers.ftc.core.inputs.IntakeSlidesInput;
-
 /**
  * Contains the instructions for the intake slides
  */

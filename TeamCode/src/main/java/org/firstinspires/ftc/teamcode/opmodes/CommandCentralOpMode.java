@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Maestro;
+import org.firstinspires.ftc.teamcode.outputs.VerticalSlidesManipulator;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -19,6 +20,7 @@ import team.techtigers.ftc.core.debug.DebugServer;
  * This is the base OpMode that will run
  */
 @TeleOp(name = "Command Central", group = "Govind bad")
+
 public class CommandCentralOpMode extends LinearOpMode {
 
     @Override
@@ -51,10 +53,12 @@ public class CommandCentralOpMode extends LinearOpMode {
         MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
         SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftHorizontalSlide(), hwManager.getRightHorizontalSlide());
+        VerticalSlidesManipulator verticalSlidesManipulator = new VerticalSlidesManipulator((hwManager.getLeftVerticalSlide()), (hwManager.getLeftVerticalSlide()));
 
         // Set Outputs in Maestro
         maestro.setDriver(driver);
         maestro.setSlidesManipulator(slidesManipulator);
+        maestro.setIntakeSlidesManipulator(verticalSlidesManipulator);
 
         waitForStart();
 

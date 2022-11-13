@@ -10,10 +10,10 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 /**
  * Input for the intake slides
  */
-public class IntakeSlidesInput implements IInput {
+public class VerticalSlidesInput implements IInput {
     private Gamepad gamepad;
 
-    public IntakeSlidesInput(Gamepad gamepad){
+    public VerticalSlidesInput(Gamepad gamepad){
         this.gamepad = gamepad;
     }
     @Override
