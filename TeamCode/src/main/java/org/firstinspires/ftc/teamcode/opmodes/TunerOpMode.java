@@ -16,77 +16,61 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 
 
-@TeleOp(name = "Logger", group = "Logger")
+@TeleOp(name = "PID Tuner", group = "Test")
 public class TunerOpMode extends LinearOpMode {
     @Override
-    public void runOpMode() {
+    public void runOpMode() { // add throws InstructionPropertyNotFoundException
+        // Reset singletons
         HardwareManager.reset();
         State.reset();
 
-        double currentTime = 0;
-        double lastTime = 0;
+        HardwareManager hwManager =  HardwareManager.initialize(
+                hardwareMap,
+                telemetry,
+                gamepad1,
+                gamepad2,
+                "default"
+        );
 
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
-        HardwareManager hwManager = HardwareManager.getInstance();
+        // Initialize HardwareManager
         hwManager.resetEncoders();
-        InputBuilder builder = new InputBuilder();
 
-
-        IInput root = builder.createInputs();
+        // Initialize State
         State state = State.getInstance();
 
-        ElapsedTime time = new ElapsedTime();
-
-        telemetry.addLine("Waiting For Start");
-        telemetry.update();
-
-        MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
-                hwManager.getRightFront(), hwManager.getRightBack());
-
-        root.init(state);
-
+        // Initialize Debug server
         DebugServer server = new DebugServer(state);
         server.start();
 
+        // Initialize InputBuilder and root InputSet
+        InputBuilder builder = new InputBuilder();
+        IInput rootInput = builder.createInputs();
+        rootInput.init(state);
+
+        // Initialize Maestro
         Maestro maestro = new Maestro(hwManager);
 
-
-        state.setValue(StateKeys.DEBUG_SLIDE_KP, 0);
-        state.setValue(StateKeys.DEBUG_SLIDE_KI, 0);
-        state.setValue(StateKeys.DEBUG_SLIDE_KD, 0);
-        state.setValue(StateKeys.DEBUG_SLIDE_PAUSE, 0);
-        state.setValue(StateKeys.DEBUG_SLIDE_RUN, 0);
-
         waitForStart();
+
+        ElapsedTime time = new ElapsedTime();
+        double lastTime = time.milliseconds();
         while (opModeIsActive()) {
+            double delta = lastTime - time.milliseconds();
+            lastTime = time.milliseconds();
             try {
+                rootInput.update(state);
                 maestro.process(state);
-            } catch (StatePropertyNotFoundException e) {
-                e.printStackTrace();
-            }
-            currentTime = time.milliseconds();
-            try {
-                root.update(state);
 
+                telemetry.addData("Update Frequency (ms)", Math.round(delta*1000.0)/1000.0);
+                telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
+                telemetry.addData("RobotY: ", state.getValue(StateKeys.ROBOT_Y));
+                telemetry.addData("RobotHeading: ", state.getValue(StateKeys.ROBOT_HEADING)*180/Math.PI);
 
-            } catch (StatePropertyNotFoundException e) {
-                e.printStackTrace();
-            }
-
-            telemetry.addData("Time delta: ",currentTime - lastTime );
-            try {
-                telemetry.addData("PID",
-                        "P:" + state.getValue(StateKeys.DEBUG_SLIDE_KP) +
-                        " I:" +  state.getValue(StateKeys.DEBUG_SLIDE_KI)+
-                        " D:" + state.getValue(StateKeys.DEBUG_SLIDE_KD));
-                telemetry.addData("pause", state.getValue(StateKeys.DEBUG_SLIDE_PAUSE));
-                telemetry.addData("run", state.getValue(StateKeys.DEBUG_SLIDE_RUN));
+                telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {
-                e.printStackTrace();
+                throw new IllegalArgumentException("Error reading state property: " + e.getMessage());
             }
-            lastTime = currentTime;
-            telemetry.update();
         }
     }
 }
