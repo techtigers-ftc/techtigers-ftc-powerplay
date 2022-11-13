@@ -31,7 +31,6 @@ public class CommandCentralOpMode extends LinearOpMode {
 
         HardwareManager hwManager =  HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         // Initialize HardwareManager
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
         hwManager.resetEncoders();
 
         // Initialize State
@@ -52,9 +51,7 @@ public class CommandCentralOpMode extends LinearOpMode {
         // Initialize Outputs
         MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftVerticalSlide(), hwManager.getRightVerticalSlide());
-
-        ServoTestManipulator servoTestManipulator = new ServoTestManipulator(hwManager.getLeftHorizontalSlide(), hwManager.getLeftHorizontalSlide(), hwManager.getTestServo(), state);
+        SlidesManipulator slidesManipulator = new SlidesManipulator(hwManager.getLeftHorizontalSlide(), hwManager.getRightHorizontalSlide());
 
         // Set Outputs in Maestro
         maestro.setDriver(driver);

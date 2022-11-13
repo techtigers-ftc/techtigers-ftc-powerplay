@@ -28,13 +28,10 @@ public class Maestro {
     private IOutput slidesManipulator;
     private IOutput intakeSlidesManipulator;
     private IOutput dropper;
-    private IOutput intake;
     private DriveInstructions driveInstructions;
     private SlidesInstructions slidesInstructions;
     private IntakeSlidesInstructions intakeSlidesInstructions;
     private DropperInstructions dropperInstructions;
-    private ServoTestInstructions servoTestInstructions;
-    private ServoTestSubprocessor servoTestSubprocessor;
 
     /**
      * Initialize state
@@ -44,7 +41,6 @@ public class Maestro {
     public Maestro(State state) {
         this.state = state;
         this.slidesCalculator = new SlidesCalculator();
-        this.servoTestSubprocessor = new ServoTestSubprocessor();
     }
 
     private void updateOutput(IOutput output, Object instructions) {
@@ -63,7 +59,6 @@ public class Maestro {
         Instructions baseInstructions = new Instructions();
         HardwareManager hwManager = HardwareManager.getInstance();
 
-
         baseInstructions.setValue("drivePowerX", state.getValue(StateKeys.DRIVE_POWER_X));
         baseInstructions.setValue("drivePowerY", state.getValue(StateKeys.DRIVE_POWER_Y));
         baseInstructions.setValue("turnPower", state.getValue(StateKeys.TURN_POWER));
@@ -79,9 +74,9 @@ public class Maestro {
 
         baseInstructions.setValue("intakeServoPosition",0);
         baseInstructions.setValue("intakeSlidePower", state.getValue(StateKeys.INTAKE_SLIDE_POWER));
-        baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
-        baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
-        baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
+//        baseInstructions.setValue("dropperRotation", state.getValue(StateKeys.DROPPER_ROTATION));
+//        baseInstructions.setValue("dropperExtension", state.getValue(StateKeys.DROPPER_EXTENSION));
+//        baseInstructions.setValue("dropperClaw", state.getValue(StateKeys.DROPPER_CLAW));
 
         if (hwManager.getGamepad1().a) {
             // TODO: Convert motor velocity from ticks/second to cm/seconds
@@ -95,14 +90,13 @@ public class Maestro {
 
         this.driveInstructions = Translator.getDriveInstructions(baseInstructions);
         this.slidesInstructions = Translator.getSlidesInstructions(baseInstructions);
-//        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
-        this.servoTestInstructions = servoTestSubprocessor.getIntakeInstructions(baseInstructions);
         this.intakeSlidesInstructions = Translator.getIntakeSlidesInstructions(baseInstructions);
-        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
+//        this.dropperInstructions = Translator.getDropperInstructions(baseInstructions);
 
         updateOutput(driver, driveInstructions);
-        updateOutput(slidesManipulator, slidesInstructions);
+//        updateOutput(slidesManipulator, slidesInstructions);
 //        updateOutput(dropper, dropperInstructions);
+
     }
 
     public void setDriver(IOutput driver) {
@@ -115,9 +109,9 @@ public class Maestro {
 //    public void setDropper(IOutput dropper) {
 //        this.dropper = dropper;
 //    }
-    public void setIntake(IOutput intake) {
-        this.intake = intake;
-    }
+//    public void setIntake(IOutput intake) {
+//        this.intake = intake;
+//    }
 
     public void setIntakeSlidesManipulator(IOutput intakeSlidesManipulator) {
         this.intakeSlidesManipulator = intakeSlidesManipulator;

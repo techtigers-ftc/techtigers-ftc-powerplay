@@ -22,6 +22,7 @@ public class HardwareManager {
     private DcMotor rightVerticalSlide;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
+    private Telemetry telemetry;
     private static HardwareManager instance;
     private Servo testServo;
 
@@ -49,6 +50,7 @@ public class HardwareManager {
             rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
+            leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
             rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
 
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -61,6 +63,8 @@ public class HardwareManager {
             rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
             testServo = hardwareMap.get(Servo.class, "s1");
+
+            this.telemetry = telemetry;
 
             this.gamepad1 = gamepad1;
             this.gamepad2 = gamepad2;
@@ -172,5 +176,9 @@ public class HardwareManager {
 
     public Servo getTestServo(){
         return testServo;
+    }
+
+    public Telemetry getTelemetry() {
+        return telemetry;
     }
 }
