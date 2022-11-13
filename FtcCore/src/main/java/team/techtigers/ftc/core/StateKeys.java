@@ -144,10 +144,25 @@ public enum StateKeys {
      */
     DEBUG_SLIDE_PAUSE,
 
+    /**
+     * Current position of the intake servo
+     */
     INTAKE_SERVO_POSITION,
+    /**
+     * True when A button pressed
+     */
     A_BUTTON_PRESSED,
+    /**
+     * True when X button pressed
+     */
     X_BUTTON_PRESSED,
+    /**
+     * True when Y button pressed
+     */
     Y_BUTTON_PRESSED,
+    /**
+     * True when B button pressed
+     */
     B_BUTTON_PRESSED,
     /**
      * Intake Slide KP used for tuning

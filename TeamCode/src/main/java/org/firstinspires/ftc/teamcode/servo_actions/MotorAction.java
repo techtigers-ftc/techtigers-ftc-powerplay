@@ -10,7 +10,6 @@ import java.util.HashMap;
  * Allows a motor to run for a certain amount of time
  */
 public class MotorAction implements IAction {
-    private DcMotor motor;
     private long duration;
     private ElapsedTime time;
     private double speed;
@@ -19,16 +18,11 @@ public class MotorAction implements IAction {
     String key;
     /**
      * Initializes all values as well as throws exceptions for invalid inputs
-     * @param motor DcMotor object
      * @param speed speed and direction motor runs
      * @param duration time for the motor to run
      */
 
-    public MotorAction(DcMotor motor, double speed, long duration,HashMap<String, Double> outputPowers, String key) {
-
-        if (motor == null) {
-            throw new IllegalArgumentException("Invalid motor (arg #1)");
-        }
+    public MotorAction(double speed, long duration,HashMap<String, Double> outputPowers, String key) {
         if (duration < 0) {
             throw new IllegalArgumentException("Invalid duration (arg #3)");
         }
@@ -36,7 +30,6 @@ public class MotorAction implements IAction {
             throw new IllegalArgumentException("Invalid speed (arg #2)");
         }
 
-        this.motor = motor;
         this.duration = duration;
         this.speed = speed;
 

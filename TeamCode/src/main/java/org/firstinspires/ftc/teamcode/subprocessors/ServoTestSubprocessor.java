@@ -9,6 +9,10 @@ import java.util.HashMap;
 
 import team.techtigers.ftc.core.Instructions;
 
+/**
+ * Model class used to test servo actions
+ */
+
 public class ServoTestSubprocessor {
     boolean isRunning = false;
     IAction currentAction = null;

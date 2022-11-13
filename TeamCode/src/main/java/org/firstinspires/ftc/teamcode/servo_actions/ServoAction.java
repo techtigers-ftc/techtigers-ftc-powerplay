@@ -73,7 +73,6 @@ public class ServoAction implements IAction {
             currentExpectedPosition = expectedServoPos;
         }
         outputPowers.put(key, currentExpectedPosition);
-
     }
 
     /**
