@@ -28,7 +28,7 @@ public class IntakeSlidesManipulator implements IOutput<IntakeInstructions>{
 
     @Override
     public void update(IntakeInstructions instructions) throws StatePropertyNotFoundException{
-        leftIntakeSlide.setPower(instructions.slidePower);
-        rightIntakeSlide.setPower(-instructions.slidePower);
+        leftIntakeSlide.setPower(instructions.getSlidePower());
+        rightIntakeSlide.setPower(-instructions.getSlidePower());
     }
 }
