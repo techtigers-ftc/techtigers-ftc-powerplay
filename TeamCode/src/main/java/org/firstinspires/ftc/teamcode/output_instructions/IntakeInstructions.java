@@ -3,9 +3,9 @@ package org.firstinspires.ftc.teamcode.output_instructions;
 /**
  * Contains the instructions for the intake system
  */
-public class IntakeInstructions {
-    public final double slidePower;
-    public final double spinnerPower;
+public class IntakeInstructions implements ISlidesInstructions {
+    private final double slidePower;
+    private final double spinnerPower;
 
     /**
      * Initializes the Intake Instructions
@@ -16,5 +16,17 @@ public class IntakeInstructions {
     public IntakeInstructions(double slidePower, double spinnerPower){
         this.slidePower = slidePower;
         this.spinnerPower = spinnerPower;
+    }
+
+    @Override
+    public double getSlidePower() {
+        return slidePower;
+    }
+
+    /**
+     * @return Power to be applied to the intake spinners
+     */
+    public double getSpinnerPower() {
+        return spinnerPower;
     }
 }
