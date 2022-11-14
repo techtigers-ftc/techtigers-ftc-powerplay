@@ -35,8 +35,10 @@ public class Maestro {
 
     /**
      * Initialize output systems and sub processors controlled by the maestro.
+     *
+     * @param hwManager A reference to the HardwareManager for outputs to be initialized
      */
-    public  Maestro(HardwareManager hwManager){
+    public Maestro(HardwareManager hwManager){
         this.driverOutput = new MecanumDriver(
                 hwManager.getLeftFront(),
                 hwManager.getLeftBack(),
