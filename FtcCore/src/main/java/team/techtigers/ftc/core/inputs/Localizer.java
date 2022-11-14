@@ -15,7 +15,7 @@ public class Localizer implements IInput {
     private double verticalDistance;
 
     /**
-     * Initializes values so that we don't get nulls
+     * Initializes values so that we don't get null values
      */
     public Localizer(double lateralDistance, double verticalDistance) {
         this.lateralDistance = lateralDistance;
@@ -26,6 +26,7 @@ public class Localizer implements IInput {
      * Constructor that uses default distances
      */
     public Localizer() {
+        // TODO: Tune these values
         this(1, 1);
     }
 
@@ -81,4 +82,3 @@ public class Localizer implements IInput {
         Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":" + fH + "}");
     }
 }
-

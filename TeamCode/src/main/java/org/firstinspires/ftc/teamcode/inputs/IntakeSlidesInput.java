@@ -1,29 +1,31 @@
-package team.techtigers.ftc.core.inputs;
+package org.firstinspires.ftc.teamcode.inputs;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-public class SlidesInput implements IInput {
+/**
+ * Input for the intake slides
+ */
+public class IntakeSlidesInput implements IInput {
     private Gamepad gamepad;
 
-    public SlidesInput(Gamepad gamepad) {
+    public IntakeSlidesInput(Gamepad gamepad){
         this.gamepad = gamepad;
     }
-
     @Override
     public void init(State state) {
-        State.getInstance().setValue(StateKeys.SLIDE_POWER, 0);
+        State.getInstance().setValue(StateKeys.INTAKE_SLIDE_POWER,0);
+
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        double power = -gamepad.left_trigger + gamepad.right_trigger;
+        double power = (gamepad.right_bumper ? (1) : (0)) + (gamepad.left_bumper ? (-1) : (0));
 
-        State.getInstance().setValue(StateKeys.SLIDE_POWER, power);
+        State.getInstance().setValue(StateKeys.INTAKE_SLIDE_POWER,power);
     }
 }

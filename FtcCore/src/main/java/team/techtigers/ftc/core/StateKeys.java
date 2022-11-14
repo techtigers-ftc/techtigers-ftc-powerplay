@@ -118,15 +118,21 @@ public enum StateKeys {
      * The speed of the right slide
      */
     RIGHT_SLIDE_SPEED,
+
     /**
      * The power given to the intake slides.
      */
-
     INTAKE_SLIDE_POWER,
+
+    /**
+     * If the intake should go to position 1
+     */
+    INTAKE_GOTO_POS_1,
     /**
      * Slide KP used for tuning
      */
     DEBUG_SLIDE_KP,
+
     /**
      * Slide KI used for tuning
      */

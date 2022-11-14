@@ -16,7 +16,6 @@ public class VelocityInput implements IInput {
         state.setValue(StateKeys.VELOCITY_Y, 0);
     }
 
-
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
         double currTime = state.getValue(StateKeys.TIME);
