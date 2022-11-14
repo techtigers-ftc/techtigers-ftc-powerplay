@@ -1,37 +1,33 @@
 package org.firstinspires.ftc.teamcode;
 
-import org.firstinspires.ftc.teamcode.output_instructions.IntakeSlidesInstructions;
-import org.firstinspires.ftc.teamcode.output_instructions.SlidesInstructions;
+import android.os.DropBoxManager;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.outputs.DropperOutput;
+import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.DropperSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.SlidesCalculator;
+import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 
-import team.techtigers.ftc.core.Instructions;
 import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
  * This is the Maestro, which gives tasks to the Outputs
  */
 public class Maestro {
-    private SlidesCalculator intakeSubprocessor;
-    private DriverSubprocessor driverSubprocessor;
-    private DropperSubprocessor dropperSubprocessor;
+    private final IntakeSubprocessor intakeSubprocessor;
+    private final DriverSubprocessor driverSubprocessor;
+    private final DropperSubprocessor dropperSubprocessor;
 
-    private IOutput driverOutput;
-    private IOutput verticalSlidesOutput;
-    private IOutput horizontalSlidesOutput;
-    private IOutput dropperOutput;
+    private final MecanumDriver driverOutput;
+    private final SlidesManipulator verticalSlidesOutput;
+    private final SlidesManipulator horizontalSlidesOutput;
 
     /**
      * Initialize output systems and sub processors controlled by the maestro.
@@ -56,7 +52,7 @@ public class Maestro {
         //TODO:FIX Number of servos is not aligned with number of servo on actual robot
         //this.dropperOutput = new DropperOutput();
 
-        this.intakeSubprocessor = new SlidesCalculator();
+        this.intakeSubprocessor = new IntakeSubprocessor();
         this.driverSubprocessor = new DriverSubprocessor();
         this.dropperSubprocessor = new DropperSubprocessor();
     }
@@ -67,7 +63,7 @@ public class Maestro {
      * @param state current state of the robot
      */
     public void process(State state) throws StatePropertyNotFoundException {
-        Instructions intakeInstructions = intakeSubprocessor.process(state);
+        IntakeInstructions intakeInstructions = intakeSubprocessor.process(state);
         DriveInstructions driveInstructions = driverSubprocessor.process(state);
         DropperInstructions dropperInstructions = dropperSubprocessor.process(state);
 

@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.outputs;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-import org.firstinspires.ftc.teamcode.output_instructions.IntakeSlidesInstructions;
+import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
 
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
@@ -12,9 +12,9 @@ import team.techtigers.ftc.core.IOutput;
  * Controls the horizontal slides on the robot
  */
 
-public class IntakeSlidesManipulator implements IOutput<IntakeSlidesInstructions>{
-    private DcMotor leftIntakeSlide;
-    private DcMotor rightIntakeSlide;
+public class IntakeSlidesManipulator implements IOutput<IntakeInstructions>{
+    private final DcMotor leftIntakeSlide;
+    private final DcMotor rightIntakeSlide;
 
     /**
      * Initializes slide motors
@@ -27,8 +27,8 @@ public class IntakeSlidesManipulator implements IOutput<IntakeSlidesInstructions
     }
 
     @Override
-    public void update(IntakeSlidesInstructions instructions) throws StatePropertyNotFoundException{
-        leftIntakeSlide.setPower(instructions.intakeSlidesPower);
-        rightIntakeSlide.setPower(-instructions.intakeSlidesPower);
+    public void update(IntakeInstructions instructions) throws StatePropertyNotFoundException{
+        leftIntakeSlide.setPower(instructions.slidePower);
+        rightIntakeSlide.setPower(-instructions.slidePower);
     }
 }
