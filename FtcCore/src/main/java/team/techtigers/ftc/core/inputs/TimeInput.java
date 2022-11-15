@@ -1,13 +1,17 @@
 package team.techtigers.ftc.core.inputs;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 public class TimeInput implements IInput {
     ElapsedTime time;
+
+    public TimeInput() {
+        time = new ElapsedTime();
+        time.reset();
+    }
 
     @Override
     public void init(State state) {
@@ -16,7 +20,6 @@ public class TimeInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        this.time = new ElapsedTime();
         state.setValue(StateKeys.TIME, time.milliseconds());
     }
 }

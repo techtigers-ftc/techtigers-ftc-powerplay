@@ -13,6 +13,7 @@ import static org.mockito.Mockito.verify;
 import java.text.DecimalFormat;
 import java.util.stream.Stream;
 
+import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.Localizer;
 
 public class LocalizerTest {

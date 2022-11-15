@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 
-import team.techtigers.ftc.core.IOutput;
+import team.techtigers.ftc.core.outputs.IOutput;
 
 public class MecanumDriver implements IOutput<DriveInstructions> {
     private final DcMotor leftFront;
