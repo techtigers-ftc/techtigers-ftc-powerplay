@@ -49,9 +49,9 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
         if (!isInAutoMode) {
             if (state.getValue(StateKeys.INTAKE_GOTO_POS_1) == 0) {
                 // TODO: Implement Spinner power
-                return new IntakeInstructions (state.getValue(StateKeys.SLIDE_POWER), 0);
+                return new IntakeInstructions (state.getValue(StateKeys.INTAKE_SLIDE_POWER), 0);
             }
-            startTracker(0.5, 1.5);
+            startTracker(50, 1.5);
             isInAutoMode = true;
         }
 
@@ -60,14 +60,8 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
             return new IntakeInstructions(0, 0);
         }
 
-        // TODO: Create and use inputs from state
-        HardwareManager hwManager = HardwareManager.getInstance();
-        // Convert to meters
-        double slidePosition = hwManager.getRightHorizontalSlide().getCurrentPosition() / 4724.0;
-
-        // TODO: Create input to calculate motor velocity in m/s
-        double slideVelocity = state.getValue(StateKeys.RIGHT_SLIDE_SPEED) * 1000;
-
+        double slidePosition = state.getValue(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS);
+        double slideVelocity = state.getValue(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY);
         MotionState currentState = new MotionState(slideVelocity, 0, slidePosition);
 
         // TODO: Implement Spinner power
