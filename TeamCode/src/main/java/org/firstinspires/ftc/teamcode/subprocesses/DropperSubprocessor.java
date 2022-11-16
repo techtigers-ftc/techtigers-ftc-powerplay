@@ -13,6 +13,6 @@ public class DropperSubprocessor implements ISubprocessor<DropperInstructions> {
      */
     @Override
     public DropperInstructions process(State state) {
-        return null;
+        return new DropperInstructions(0, 0, 0, 0, 0);
     }
 }
