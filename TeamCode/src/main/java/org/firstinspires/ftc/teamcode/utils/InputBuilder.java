@@ -6,7 +6,7 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.inputs.AccelerationInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import org.firstinspires.ftc.teamcode.inputs.IntakeSlidesInput;
-import team.techtigers.ftc.core.inputs.Localizer;
+import team.techtigers.ftc.core.inputs.LocalizerInput;
 import team.techtigers.ftc.core.inputs.VelocityInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 
@@ -22,7 +22,7 @@ public class InputBuilder {
         IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(), 3, 8192);
         IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(), 3, 8192);
 
-        IInput localizer = new Localizer(41, 6);
+        IInput localizer = new LocalizerInput(41, 6);
 
         IInput driver = new DriverInput(hwManager.getGamepad1());
         IInput time = new TimeInput();

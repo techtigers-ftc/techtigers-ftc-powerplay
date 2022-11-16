@@ -1,10 +1,7 @@
 package team.techtigers.ftc.core.inputs;
 
-import android.util.Half;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
 import team.techtigers.ftc.core.IInput;
@@ -21,6 +18,11 @@ public class EncoderInput implements IInput {
     private StateKeys name;
     private TaggedLogger logger;
     private double cmPerTick;
+    private StateKeys velocityKey;
+    private StateKeys accelerationKey;
+    private double prevTime;
+    private double prevVelocity;
+
 
     /**
      * Initializes the last position and sets class variables
@@ -45,6 +47,10 @@ public class EncoderInput implements IInput {
         this.lastPos = 0;
         this.name = name;
         this.cmPerTick = 2 * Math.PI * wheelRadius / encoderTicks;
+        this.velocityKey = null;
+        this.accelerationKey = null;
+        this.prevTime = 0;
+        this.prevVelocity = 0;
     }
 
     /**
@@ -73,15 +79,43 @@ public class EncoderInput implements IInput {
      * Calculates delta ticks since last call and sets a property in state accordingly
      */
     @Override
-    public void update(State state) {
+    public void update(State state) throws StatePropertyNotFoundException {
         if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
-        int position = -encoder.getCurrentPosition();
-        if (name == StateKeys.DELTA_RIGHT_DIST) {
-            position = -position;
-        }
-        state.setValue(name, (position - lastPos) * cmPerTick);
+        int position = encoder.getCurrentPosition();
+        double deltaDist = (position - lastPos) * cmPerTick;
+        state.setValue(name, deltaDist);
         lastPos = position;
+
+        if (velocityKey != null){
+            double currTime = state.getValue(StateKeys.TIME);
+            double deltaTime =  currTime - this.prevTime;
+            double velocity = deltaDist / deltaTime;
+            state.setValue(velocityKey, velocity);
+
+            if (accelerationKey != null){
+                double deltaVelocity = velocity - prevVelocity;
+                double acceleration = deltaVelocity / deltaTime;
+                state.setValue(accelerationKey, acceleration);
+                prevVelocity = velocity;
+            }
+        }
+
+
+
+
+
+
+
+    }
+
+    public EncoderInput captureVelocity(StateKeys velocityKey){
+        this.velocityKey = velocityKey;
+        return this;
+    }
+    public EncoderInput captureAcceleration(StateKeys accelerationKey){
+        this.accelerationKey = accelerationKey;
+        return this;
     }
 }

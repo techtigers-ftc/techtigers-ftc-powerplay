@@ -10,14 +10,14 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
-public class Localizer implements IInput {
+public class LocalizerInput implements IInput {
     private double lateralDistance;
     private double verticalDistance;
 
     /**
      * Initializes values so that we don't get null values
      */
-    public Localizer(double lateralDistance, double verticalDistance) {
+    public LocalizerInput(double lateralDistance, double verticalDistance) {
         this.lateralDistance = lateralDistance;
         this.verticalDistance = verticalDistance;
     }
@@ -25,7 +25,7 @@ public class Localizer implements IInput {
     /**
      * Constructor that uses default distances
      */
-    public Localizer() {
+    public LocalizerInput() {
         // TODO: Tune these values
         this(1, 1);
     }
@@ -59,9 +59,9 @@ public class Localizer implements IInput {
         }
 
         //gets delta distance
-        double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);
+        double dn1 = -state.getValue(StateKeys.DELTA_LEFT_DIST);
         double dn2 = state.getValue(StateKeys.DELTA_RIGHT_DIST);
-        double dn3 = state.getValue(StateKeys.DELTA_BACK_DIST);
+        double dn3 = -state.getValue(StateKeys.DELTA_BACK_DIST);
 
         //calculates movements in robot centric POV
         double rTheta = (dn2 - dn1) / lateralDistance;

@@ -13,9 +13,9 @@ import static org.mockito.Mockito.verify;
 import java.text.DecimalFormat;
 import java.util.stream.Stream;
 
-import team.techtigers.ftc.core.inputs.Localizer;
+import team.techtigers.ftc.core.inputs.LocalizerInput;
 
-public class LocalizerTest {
+public class LocalizerInputTest {
 
     private static Stream<Arguments> providesParametersForLocalization() {
 
@@ -38,7 +38,7 @@ public class LocalizerTest {
         state.setValue(StateKeys.DELTA_RIGHT_DIST, inputs.rightDist);
         state.setValue(StateKeys.DELTA_LEFT_DIST, inputs.leftDist);
         state.setValue(StateKeys.DELTA_BACK_DIST, inputs.backDist);
-        IInput localization = new Localizer();
+        IInput localization = new LocalizerInput();
         localization.init(state);
         localization.update(state);
 
