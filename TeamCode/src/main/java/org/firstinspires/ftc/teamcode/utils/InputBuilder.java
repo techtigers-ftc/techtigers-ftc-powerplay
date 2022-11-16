@@ -8,7 +8,7 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 
-import team.techtigers.ftc.core.inputs.Localizer;
+import team.techtigers.ftc.core.inputs.LocalizerInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 
 public class InputBuilder {
@@ -29,10 +29,14 @@ public class InputBuilder {
                 new EncoderInput(StateKeys.ENCODER_X_1, hwManager.getX1Encoder()),
                 new EncoderInput(StateKeys.ENCODER_X_2, hwManager.getX2Encoder()),
                 new EncoderInput(StateKeys.ENCODER_Y, hwManager.getYEncoder()),
+
+                new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
+                        .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
+                        .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION),
         });
 
         InputSet level2 = new InputSet(new IInput[]{
-                new Localizer(),
+                new LocalizerInput(),
         });
 
         return new InputSet(new IInput[]{level1, level2});

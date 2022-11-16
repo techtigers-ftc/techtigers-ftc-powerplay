@@ -51,14 +51,14 @@ public class TunerOpMode extends LinearOpMode {
 
         waitForStart();
 
-        ElapsedTime time = new ElapsedTime();
-        double lastTime = time.milliseconds();
+        double lastTime = 0;
         while (opModeIsActive()) {
-            double delta = lastTime - time.milliseconds();
-            lastTime = time.milliseconds();
             try {
                 rootInput.update(state);
                 maestro.process(state);
+
+                double delta = lastTime - state.getValue(StateKeys.TIME);
+                lastTime = state.getValue(StateKeys.TIME);
 
                 telemetry.addData("Update Frequency (ms)", Math.round(delta*1000.0)/1000.0);
                 telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
