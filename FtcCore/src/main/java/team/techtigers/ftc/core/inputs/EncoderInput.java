@@ -6,9 +6,10 @@ import org.tinylog.TaggedLogger;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
- * Takes inputs from encoders and calculates the delta ticks since last update
+ * Takes inputs from encoders and calculates the delta ticks, encoder velocity, and encoder acceleration
  */
 public class EncoderInput implements IInput {
     private double lastPos;
@@ -87,31 +88,36 @@ public class EncoderInput implements IInput {
         lastPos = position;
 
         if (velocityKey != null){
+            // compute velocity
             double currTime = state.getValue(StateKeys.TIME);
             double deltaTime =  currTime - this.prevTime;
             double velocity = deltaDist / deltaTime;
             state.setValue(velocityKey, velocity);
 
             if (accelerationKey != null){
+                // compute acceleration
                 double deltaVelocity = velocity - prevVelocity;
                 double acceleration = deltaVelocity / deltaTime;
                 state.setValue(accelerationKey, acceleration);
                 prevVelocity = velocity;
             }
         }
-
-
-
-
-
-
-
     }
 
+    /**
+     * Enables the class to record the velocity of the robot
+     * @param velocityKey the StateKey of the velocity for the encoder
+     * @return this so that it is stackable
+     */
     public EncoderInput captureVelocity(StateKeys velocityKey){
         this.velocityKey = velocityKey;
         return this;
     }
+    /**
+     * Enables the class to record the acceleration of the robot
+     * @param accelerationKey the StateKey of the acceleration for the encoder
+     * @return this so that it is stackable
+     */
     public EncoderInput captureAcceleration(StateKeys accelerationKey){
         this.accelerationKey = accelerationKey;
         return this;
