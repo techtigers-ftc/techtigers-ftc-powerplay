@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.servo_actions;
+package org.firstinspires.ftc.teamcode.servoactions;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -8,18 +8,17 @@ import java.util.HashMap;
  * allows a servo to reach a final position in a set ammout of time
  */
 public class ServoAction implements IAction {
-    private double linkSize;
-    private double initialServoPos;
-    private long duration;
-    private ElapsedTime time;
-    private double currentLink;
-    private double actualDistance;
-    private double expectedServoPos;
-    private boolean isFinished;
-    private double currentExpectedPosition;
+    private final double initialServoPos;
+    private final long duration;
+    private final ElapsedTime time;
+    private final double expectedServoPos;
 
-    private HashMap<String, Double> outputPowers;
-    String key;
+    private double currentLink;
+    private double linkSize;
+    private boolean isFinished;
+
+    private final HashMap<String, Double> outputPowers;
+    private final String key;
 
     private final double INTERVAL = 25;
 
@@ -51,7 +50,7 @@ public class ServoAction implements IAction {
     @Override
     public void start(){
         this.time.reset();
-        this.actualDistance = this.expectedServoPos - this.initialServoPos;
+        double actualDistance = this.expectedServoPos - this.initialServoPos;
         this.linkSize = actualDistance / (this.duration / INTERVAL);
     }
 
@@ -60,7 +59,7 @@ public class ServoAction implements IAction {
         if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
             this.currentLink++;
         }
-        this.currentExpectedPosition = this.initialServoPos + (this.currentLink * this.linkSize);
+        double currentExpectedPosition = this.initialServoPos + (this.currentLink * this.linkSize);
         this.isFinished = this.time.milliseconds() >= this.duration;
 
         if (this.isFinished) {

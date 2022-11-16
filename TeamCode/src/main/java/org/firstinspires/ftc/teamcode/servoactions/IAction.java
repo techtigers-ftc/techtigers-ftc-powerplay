@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.servo_actions;
+package org.firstinspires.ftc.teamcode.servoactions;
 
 /**
  * Interface for an action

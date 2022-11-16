@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.outputs;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
 import team.techtigers.ftc.core.outputs.IOutput;
 

@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
-import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
 import team.techtigers.ftc.core.ISubprocessor;
 import team.techtigers.ftc.core.State;

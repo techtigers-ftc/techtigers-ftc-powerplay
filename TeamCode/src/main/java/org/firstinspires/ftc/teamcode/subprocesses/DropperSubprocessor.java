@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
-import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DropperInstructions;
 
 import team.techtigers.ftc.core.ISubprocessor;
 import team.techtigers.ftc.core.State;
