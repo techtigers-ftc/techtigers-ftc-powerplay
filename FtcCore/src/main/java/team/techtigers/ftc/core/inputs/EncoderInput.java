@@ -4,10 +4,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.tinylog.TaggedLogger;
 
-import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
  * Takes inputs from encoders and calculates the delta ticks since last update

@@ -2,7 +2,6 @@ package team.techtigers.ftc.core.inputs;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.utils.PlaybackState;

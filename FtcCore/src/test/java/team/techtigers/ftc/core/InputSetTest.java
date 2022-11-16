@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
+import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.inputs.InputSet;
+
 public class InputSetTest {
     @Test
     @DisplayName("Null Inputs")

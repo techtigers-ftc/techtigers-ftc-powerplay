@@ -1,14 +1,8 @@
 package org.firstinspires.ftc.teamcode.servo_actions;
 
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import java.util.HashMap;
-
-import team.techtigers.ftc.core.IOutput;
-import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
  * allows a servo to reach a final position in a set ammout of time

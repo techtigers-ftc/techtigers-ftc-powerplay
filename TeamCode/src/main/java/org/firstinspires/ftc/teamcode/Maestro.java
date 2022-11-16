@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import android.os.DropBoxManager;
-
 import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
@@ -13,7 +11,6 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
 
-import team.techtigers.ftc.core.IOutput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 

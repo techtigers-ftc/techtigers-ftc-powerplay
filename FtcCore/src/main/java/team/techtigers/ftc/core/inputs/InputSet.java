@@ -1,4 +1,7 @@
-package team.techtigers.ftc.core;
+package team.techtigers.ftc.core.inputs;
+
+import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
  * Class that will update the values of all the inputs

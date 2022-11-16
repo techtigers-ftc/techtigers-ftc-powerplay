@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
 
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
-import team.techtigers.ftc.core.IOutput;
+import team.techtigers.ftc.core.outputs.IOutput;
 
 /**
  * Controls the horizontal slides on the robot
