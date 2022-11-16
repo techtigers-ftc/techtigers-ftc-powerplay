@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.outputs;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-import org.firstinspires.ftc.teamcode.output_instructions.ISlidesInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.ISlidesInstructions;
 
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;

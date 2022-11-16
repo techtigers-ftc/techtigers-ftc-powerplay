@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.output_instructions;
+package org.firstinspires.ftc.teamcode.outputinstructions;
 
 /**
  * Contains the instructions for the slides

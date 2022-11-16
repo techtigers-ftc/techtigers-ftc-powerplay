@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
-import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.ISubprocessor;
@@ -49,8 +47,7 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
      */
     public IntakeInstructions process(State state) throws StatePropertyNotFoundException{
         if (!isInAutoMode) {
-            // TODO: Implement Statekey to start auto mode
-            if (state.getValue(StateKeys.A_BUTTON_PRESSED) == 0) {
+            if (state.getValue(StateKeys.INTAKE_GOTO_POS_1) == 0) {
                 // TODO: Implement Spinner power
                 return new IntakeInstructions (state.getValue(StateKeys.SLIDE_POWER), 0);
             }

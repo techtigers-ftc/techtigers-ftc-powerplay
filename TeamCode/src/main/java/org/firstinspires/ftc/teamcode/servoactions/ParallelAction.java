@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode.servo_actions;
+package org.firstinspires.ftc.teamcode.servoactions;
 
 /**
  * Allows multiple servo actions to be performed at once
  */
 public class ParallelAction implements IAction {
-    private IAction[] actions;
+    private final IAction[] actions;
 
     /**
      * Initializes all of the values

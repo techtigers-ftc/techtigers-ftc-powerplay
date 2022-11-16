@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.servo_actions;
+package org.firstinspires.ftc.teamcode.servoactions;
 
 public class SerialAction implements IAction{
     IAction[] actions;
@@ -40,11 +40,7 @@ public class SerialAction implements IAction{
      */
     @Override
     public boolean isFinished() {
-        if (index == actions.length){
-            return true;
-        } else{
-            return false;
-        }
+        return index == actions.length;
     }
 
     /**

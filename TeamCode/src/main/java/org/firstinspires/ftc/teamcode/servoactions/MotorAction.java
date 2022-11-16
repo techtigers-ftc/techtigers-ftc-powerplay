@@ -1,7 +1,5 @@
-package org.firstinspires.ftc.teamcode.servo_actions;
+package org.firstinspires.ftc.teamcode.servoactions;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import java.util.HashMap;
@@ -10,11 +8,11 @@ import java.util.HashMap;
  * Allows a motor to run for a certain amount of time
  */
 public class MotorAction implements IAction {
-    private long duration;
-    private ElapsedTime time;
-    private double speed;
+    private final long duration;
+    private final ElapsedTime time;
+    private final double speed;
 
-    private HashMap<String, Double> outputPowers;
+    private final HashMap<String, Double> outputPowers;
     String key;
     /**
      * Initializes all values as well as throws exceptions for invalid inputs

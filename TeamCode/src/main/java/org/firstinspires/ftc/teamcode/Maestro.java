@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
-import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.output_instructions.IntakeInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.subprocesses.DropperSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
-import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DropperInstructions;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
