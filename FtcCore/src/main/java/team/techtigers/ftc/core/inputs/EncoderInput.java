@@ -75,7 +75,7 @@ public class EncoderInput implements IInput {
 
 
     /**
-     * Calculates delta ticks since last call and sets a property in state accordingly
+     * Calculates delta position, velocity, and acceleration
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
