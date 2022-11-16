@@ -20,6 +20,6 @@ public class TimeInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        state.setValue(StateKeys.TIME, time.milliseconds());
+        state.setValue(StateKeys.TIME, time.seconds());
     }
 }

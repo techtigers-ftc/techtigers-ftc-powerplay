@@ -12,6 +12,15 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 public class LocalizerInput implements IInput {
     private double lateralDistance;
     private double verticalDistance;
+    private double prevX = 0;
+    private double prevY = 0;
+    private double prevVelocityX = 0;
+    private double prevVelocityY = 0;
+    private double prevTime = 0;
+    private StateKeys velocityKeyX;
+    private StateKeys velocityKeyY;
+    private StateKeys accelerationKeyX;
+    private StateKeys accelerationKeyY;
 
     /**
      * Initializes values so that we don't get null values
@@ -79,5 +88,53 @@ public class LocalizerInput implements IInput {
         state.setValue(StateKeys.ROBOT_HEADING, fH);
 
         Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":" + fH + "}");
+
+
+        if (velocityKeyX != null) {
+            double currTime = state.getValue(StateKeys.TIME);
+            double elapsedTime = currTime - this.prevTime;
+            double currX = state.getValue(StateKeys.ROBOT_X);
+            double currY = state.getValue(StateKeys.ROBOT_Y);
+
+            double currVelocityX = (currX - this.prevX) / elapsedTime;
+            double currVelocityY = (currY - this.prevY) / elapsedTime;
+
+            state.setValue(velocityKeyX, currVelocityX);
+            state.setValue(velocityKeyY, currVelocityY);
+
+            this.prevX = currX;
+            this.prevY = currY;
+            this.prevTime = currTime;
+
+            if (accelerationKeyX != null){
+                elapsedTime =  currTime - this.prevTime;
+
+                state.setValue(StateKeys.ROBOT_ACCELERATION_X, (currVelocityX - prevVelocityY)/elapsedTime);
+                state.setValue(StateKeys.ROBOT_ACCELERATION_Y, (currVelocityY - prevVelocityY)/elapsedTime);
+                this.prevVelocityX = currVelocityX;
+                this.prevVelocityY = currVelocityY;
+            }
+
+        }
+    }
+    /**
+     * Enables the class to record the velocity of the robot
+     * @param velocityKeyX the StateKey of the velocity for the robot
+     * @return this so that it is stackable
+     */
+    public LocalizerInput captureVelocity(StateKeys velocityKeyX, StateKeys velocityKeyY){
+        this.velocityKeyX = velocityKeyX;
+        this.velocityKeyY = velocityKeyY;
+        return this;
+    }
+    /**
+     * Enables the class to record the acceleration of the robot
+     * @param accelerationKeyX the StateKey of the acceleration for the robot
+     * @return this so that it is stackable
+     */
+    public LocalizerInput captureAcceleration(StateKeys accelerationKeyX, StateKeys accelerationKeyY){
+        this.accelerationKeyX = accelerationKeyX;
+        this.accelerationKeyY = accelerationKeyY;
+        return this;
     }
 }

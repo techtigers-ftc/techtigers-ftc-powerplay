@@ -71,6 +71,12 @@ public class EncoderInput implements IInput {
             throw new IllegalArgumentException("state is null");
         }
         state.setValue(name, encoder.getCurrentPosition() * cmPerTick);
+        if (velocityKey != null){
+            state.setValue(velocityKey, 0);
+        }
+        if (accelerationKey != null){
+            state.setValue(accelerationKey, 0);
+        }
     }
 
 
