@@ -10,8 +10,7 @@ public class StateTest {
     @Test
     @DisplayName("Throw error if key is null for setValue")
     public void testSetNullKey() {
-        State.reset();
-        State state = State.getInstance();
+        State state = new State();
 
         assertThrows(IllegalArgumentException.class, () -> state.setValue(null, 0));
     }
@@ -19,8 +18,7 @@ public class StateTest {
     @Test
     @DisplayName("Store state value")
     public void testValidKey() {
-        State.reset();
-        State state = State.getInstance();
+        State state = new State();
 
         state.setValue(StateKeys.ROBOT_HEADING, 0);
     }
@@ -28,8 +26,7 @@ public class StateTest {
     @Test
     @DisplayName("Throw error if key is null for getValue")
     public void testGetNullKey() {
-        State.reset();
-        State state = State.getInstance();
+        State state = new State();
 
         assertThrows(IllegalArgumentException.class, () -> state.getValue(null));
     }
@@ -37,8 +34,7 @@ public class StateTest {
     @Test
     @DisplayName("Throw error if key doesn't exist")
     public void testNoInputInState() {
-        State.reset();
-        State state = State.getInstance();
+        State state = new State();
 
         assertThrows(StatePropertyNotFoundException.class, () -> state.getValue(StateKeys.ROBOT_HEADING));
     }
@@ -46,8 +42,7 @@ public class StateTest {
     @Test
     @DisplayName("Return value if key exists")
     public void testSetValue() throws StatePropertyNotFoundException {
-        State.reset();
-        State state = State.getInstance();
+        State state = new State();
 
         for (int i = 0; i < 10; i++) {
             double value = Math.random();

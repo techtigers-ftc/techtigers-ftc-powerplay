@@ -1,18 +1,14 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import team.techtigers.ftc.core.IInput;
-import team.techtigers.ftc.core.InputSet;
+import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.inputs.AccelerationInput;
-import team.techtigers.ftc.core.inputs.ButtonInput;
-import team.techtigers.ftc.core.inputs.DropperInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
-import team.techtigers.ftc.core.inputs.IntakeSlidesInput;
-import team.techtigers.ftc.core.inputs.Localizer;
-import team.techtigers.ftc.core.inputs.DriverInput;
-import team.techtigers.ftc.core.inputs.MotorVelocityInput;
-import team.techtigers.ftc.core.inputs.VelocityInput;
-import team.techtigers.ftc.core.inputs.SlidesInput;
+
+import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
+import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
+
+import team.techtigers.ftc.core.inputs.LocalizerInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 
 public class InputBuilder {
@@ -23,29 +19,26 @@ public class InputBuilder {
      */
     public IInput createInputs() {
         HardwareManager hwManager = HardwareManager.getInstance();
-        IInput x1Encoder = new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder(), 3, 8192);
-        IInput x2Encoder = new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder(), 3, 8192);
-        IInput yEncoder = new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder(), 3, 8192);
-        IInput localizer = new Localizer(41, 6);
-        IInput driver = new DriverInput(hwManager.getGamepad1());
-        IInput time = new TimeInput();
-        IInput velocity = new VelocityInput();
-        IInput intakeSlides = new IntakeSlidesInput(hwManager.getGamepad1());
-        IInput acceleration = new AccelerationInput();
-    //    IInput dropper = new DropperInput(HardwareManager.getInstance().getGamepad1());
-        IInput buttonInput = new ButtonInput(hwManager.getGamepad1());
-        IInput slides = new SlidesInput(hwManager.getGamepad1());
 
-        IInput leftSlide = new MotorVelocityInput(hwManager.getLeftHorizontalSlide(), StateKeys.LEFT_SLIDE_SPEED);
-        IInput rightSlide = new MotorVelocityInput(hwManager.getRightHorizontalSlide(), StateKeys.RIGHT_SLIDE_SPEED);
+        InputSet level1 = new InputSet(new IInput[]{
+                new TimeInput(),
 
-        IInput level1 = new InputSet(new IInput[]{x1Encoder, x2Encoder, yEncoder, driver, slides,
-                time, leftSlide, rightSlide, buttonInput, intakeSlides});
+                new DriverGamepadInput(),
+                new ManipulatorGamepadInput(),
 
-        IInput level2 = new InputSet(new IInput[]{localizer});
-        IInput level3 = new InputSet(new IInput[]{velocity});
-        IInput level4 = new InputSet(new IInput[]{acceleration});
+                new EncoderInput(StateKeys.ENCODER_X_1, hwManager.getX1Encoder()),
+                new EncoderInput(StateKeys.ENCODER_X_2, hwManager.getX2Encoder()),
+                new EncoderInput(StateKeys.ENCODER_Y, hwManager.getYEncoder()),
 
-        return new InputSet(new IInput[]{level1, level2, level3, level4});
+                new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
+                        .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
+                        .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION),
+        });
+
+        InputSet level2 = new InputSet(new IInput[]{
+                new LocalizerInput(),
+        });
+
+        return new InputSet(new IInput[]{level1, level2});
     }
 }

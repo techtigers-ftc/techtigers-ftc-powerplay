@@ -24,7 +24,6 @@ public class HardwareManager {
     private Gamepad gamepad2;
     private Telemetry telemetry;
     private static HardwareManager instance;
-    private Servo testServo;
 
     /**
      * Initialize motors in HardwareManager
@@ -34,7 +33,7 @@ public class HardwareManager {
      */
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry,
                             Gamepad gamepad1, Gamepad gamepad2, String config) {
-        if (config == "default") {
+        if (config.equals("default")) {
             leftFront = hardwareMap.get(DcMotor.class, "left_front");
             leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             rightFront = hardwareMap.get(DcMotor.class, "right_front");
@@ -52,17 +51,16 @@ public class HardwareManager {
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
             leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
             rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
+            rightHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-            leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
-            rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
+            leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
+            rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
 
             leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-            testServo = hardwareMap.get(Servo.class, "s1");
 
             this.telemetry = telemetry;
 
@@ -94,13 +92,6 @@ public class HardwareManager {
         return instance;
     }
 
-
-    /**
-     * Initialize hardware manager object
-     *
-     * @return A new or already existing HardwareManager instance
-     */
-
     /**
      * Resets the instance. Used to prevent instances carrying over OpModes.
      */
@@ -117,6 +108,12 @@ public class HardwareManager {
 
         leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     /**
@@ -172,10 +169,6 @@ public class HardwareManager {
 
     public Gamepad getGamepad2() {
         return gamepad2;
-    }
-
-    public Servo getTestServo(){
-        return testServo;
     }
 
     public Telemetry getTelemetry() {

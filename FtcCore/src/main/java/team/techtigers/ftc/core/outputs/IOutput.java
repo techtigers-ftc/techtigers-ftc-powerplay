@@ -1,4 +1,6 @@
-package team.techtigers.ftc.core;
+package team.techtigers.ftc.core.outputs;
+
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 /**
  * This is the output, which will execute tasks given a set of instructions

@@ -2,12 +2,9 @@ package team.techtigers.ftc.core.inputs;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import java.util.HashMap;
-
-import team.techtigers.ftc.core.IInput;
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.utils.PlaybackState;
 
 public class ReplayInput implements IInput {
     ElapsedTime time = new ElapsedTime();
@@ -21,6 +18,7 @@ public class ReplayInput implements IInput {
     public ReplayInput(PlaybackState[] states){
         this.states = states;
     }
+
     /**
      * Used to initialize values in the State object for each input
      *
@@ -40,7 +38,7 @@ public class ReplayInput implements IInput {
     public void update(State state) throws StatePropertyNotFoundException {
         double elapsedTime = 0;
 
-        for ( PlaybackState playbackState :states) {
+        for (PlaybackState playbackState :states) {
             if (elapsedTime + playbackState.getDuration() > time.milliseconds()){
                 playbackState.apply(state);
                 return;

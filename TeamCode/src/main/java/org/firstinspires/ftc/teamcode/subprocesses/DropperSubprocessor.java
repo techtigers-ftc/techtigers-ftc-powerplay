@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
-import org.firstinspires.ftc.teamcode.output_instructions.DropperInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DropperInstructions;
 
 import team.techtigers.ftc.core.ISubprocessor;
 import team.techtigers.ftc.core.State;
@@ -13,6 +13,6 @@ public class DropperSubprocessor implements ISubprocessor<DropperInstructions> {
      */
     @Override
     public DropperInstructions process(State state) {
-        return null;
+        return new DropperInstructions(0, 0, 0, 0, 0);
     }
 }

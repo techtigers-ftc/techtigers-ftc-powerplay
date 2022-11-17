@@ -29,7 +29,7 @@ class MotorOutput {
     }
 }
 
-public class MecanumDriverTest {
+public class MecanumDriverOutputTest {
     private static Stream<Arguments> providesParametersForDrive() {
         return Stream.of(
                 Arguments.of(

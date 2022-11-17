@@ -1,0 +1,44 @@
+package org.firstinspires.ftc.teamcode.outputinstructions;
+
+/**
+ * Contains the instructions for the driver
+ */
+public class DriveInstructions {
+    private final double drivePowerX;
+    private final double drivePowerY;
+    private final double turnPower;
+
+    /**
+     * Initializes the drive values
+     *
+     * @param drivePowerX How much power the robot drives in the X direction
+     * @param drivePowerY How much power the robot drives in the Y direction
+     * @param turnPower   How much power the robot uses to turn
+     */
+    public DriveInstructions(double drivePowerX, double drivePowerY, double turnPower) {
+        this.drivePowerX = drivePowerX;
+        this.drivePowerY = drivePowerY;
+        this.turnPower = turnPower;
+    }
+
+    /**
+     * @return The power applied to the robot in the x direction
+     */
+    public double getDrivePowerX() {
+        return drivePowerX;
+    }
+
+    /**
+     * @return The power applied to the robot in the y direction
+     */
+    public double getDrivePowerY() {
+        return drivePowerY;
+    }
+
+    /**
+     * @return The power applied to the robot to turn
+     */
+    public double getTurnPower() {
+        return turnPower;
+    }
+}

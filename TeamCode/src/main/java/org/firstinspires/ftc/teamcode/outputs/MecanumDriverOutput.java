@@ -3,18 +3,18 @@ package org.firstinspires.ftc.teamcode.outputs;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
-import team.techtigers.ftc.core.IOutput;
+import team.techtigers.ftc.core.outputs.IOutput;
 
-public class MecanumDriver implements IOutput<DriveInstructions> {
-    private DcMotor leftFront;
-    private DcMotor leftBack;
-    private DcMotor rightFront;
-    private DcMotor rightBack;
+public class MecanumDriverOutput implements IOutput<DriveInstructions> {
+    private final DcMotor leftFront;
+    private final DcMotor leftBack;
+    private final DcMotor rightFront;
+    private final DcMotor rightBack;
 
 
-    public MecanumDriver(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
+    public MecanumDriverOutput(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
         this.leftFront = leftFront;
         this.leftBack = leftBack;
         this.rightFront = rightFront;
@@ -83,9 +83,9 @@ public class MecanumDriver implements IOutput<DriveInstructions> {
      * @param instructions this is the instruction
      */
     public void update(DriveInstructions instructions) {
-        double xPower = instructions.drivePowerX;
-        double yPower = instructions.drivePowerY;
-        double turnPower = instructions.turnPower;
+        double xPower = instructions.getDrivePowerX();
+        double yPower = instructions.getDrivePowerY();
+        double turnPower = instructions.getTurnPower();
         double[] motorPowers = this.computeDrive(xPower, yPower);
 //        double magnitude = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
         motorPowers = this.computeTurn(motorPowers, turnPower);

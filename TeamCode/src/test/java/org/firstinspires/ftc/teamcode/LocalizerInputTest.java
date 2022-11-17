@@ -1,4 +1,4 @@
-package team.techtigers.ftc.core;
+package org.firstinspires.ftc.teamcode;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -13,9 +13,13 @@ import static org.mockito.Mockito.verify;
 import java.text.DecimalFormat;
 import java.util.stream.Stream;
 
-import team.techtigers.ftc.core.inputs.Localizer;
+import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.inputs.LocalizerInput;
 
-public class LocalizerTest {
+public class LocalizerInputTest {
 
     private static Stream<Arguments> providesParametersForLocalization() {
 
@@ -33,12 +37,12 @@ public class LocalizerTest {
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("providesParametersForLocalization")
     public void testLocalization(String title, Inputs inputs, Outputs outputs) throws StatePropertyNotFoundException {
-        State state = State.getInstance();
+        State state = new State();
         DecimalFormat df = new DecimalFormat("###.###");
         state.setValue(StateKeys.DELTA_RIGHT_DIST, inputs.rightDist);
         state.setValue(StateKeys.DELTA_LEFT_DIST, inputs.leftDist);
         state.setValue(StateKeys.DELTA_BACK_DIST, inputs.backDist);
-        IInput localization = new Localizer();
+        IInput localization = new LocalizerInput();
         localization.init(state);
         localization.update(state);
 

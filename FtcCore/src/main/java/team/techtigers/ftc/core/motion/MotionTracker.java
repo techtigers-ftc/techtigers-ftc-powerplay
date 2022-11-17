@@ -8,9 +8,9 @@ import team.techtigers.ftc.core.utils.Pid;
  * Will calculate the error of a linear motion from the robot compared to a given motion profile
  */
 public class MotionTracker {
-    private ElapsedTime runTime;
-    private MotionProfile profile;
-    private Pid pid;
+    private final ElapsedTime runTime;
+    private final MotionProfile profile;
+    private final Pid pid;
 
     /**
      * Initializes the basic values of the tracker
@@ -35,13 +35,21 @@ public class MotionTracker {
     }
 
     /**
+     * Returns if the tracker has reached the profile duration
+     * @return True if tracking is complete, false otherwise
+     */
+    public boolean isFinished(){
+        return runTime.seconds() > profile.duration;
+    }
+
+    /**
      * Runs PID calculations on the robot's position and the given position from the MotionProfile
      *
      * @param actualPose The actual position of the robot
      * @return The power that should be given to a robot output
      */
     public double calculateOutput(MotionState actualPose) {
-        double error = this.profile.getMotionState(runTime.milliseconds()).position - actualPose.position;
+        double error = this.profile.getMotionState(runTime.seconds()).position - actualPose.position;
         return this.pid.calculateOutput(error, actualPose.velocity);
     }
 }

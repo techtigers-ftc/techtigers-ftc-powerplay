@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
+import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.inputs.InputSet;
+
 public class InputSetTest {
     @Test
     @DisplayName("Null Inputs")
@@ -36,7 +39,7 @@ public class InputSetTest {
     @Test
     @DisplayName("Init test")
     public void testInitTest() {
-        State state = State.getInstance();
+        State state = new State();
 
         IInput input1 = mock(IInput.class);
         IInput input2 = mock(IInput.class);
@@ -59,7 +62,7 @@ public class InputSetTest {
     @Test
     @DisplayName("Update test")
     public void testUpdateTest() throws StatePropertyNotFoundException {
-        State state = State.getInstance();
+        State state = new State();
 
         IInput input1 = mock(IInput.class);
         IInput input2 = mock(IInput.class);

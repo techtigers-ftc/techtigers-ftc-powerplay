@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
-import org.firstinspires.ftc.teamcode.output_instructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
 import team.techtigers.ftc.core.ISubprocessor;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
 public class DriverSubprocessor implements ISubprocessor<DriveInstructions> {
 
@@ -13,7 +15,11 @@ public class DriverSubprocessor implements ISubprocessor<DriveInstructions> {
      * @param state object that represents current status of the robot
      */
     @Override
-    public DriveInstructions process(State state) {
-        return null;
+    public DriveInstructions process(State state) throws StatePropertyNotFoundException {
+        return new DriveInstructions(
+                state.getValue(StateKeys.DRIVE_POWER_X),
+                state.getValue(StateKeys.DRIVE_POWER_Y),
+                state.getValue(StateKeys.TURN_POWER)
+        );
     }
 }
