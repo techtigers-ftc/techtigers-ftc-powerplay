@@ -7,14 +7,14 @@ import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
 import team.techtigers.ftc.core.outputs.IOutput;
 
-public class MecanumDriver implements IOutput<DriveInstructions> {
+public class MecanumDriverOutput implements IOutput<DriveInstructions> {
     private final DcMotor leftFront;
     private final DcMotor leftBack;
     private final DcMotor rightFront;
     private final DcMotor rightBack;
 
 
-    public MecanumDriver(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
+    public MecanumDriverOutput(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
         this.leftFront = leftFront;
         this.leftBack = leftBack;
         this.rightFront = rightFront;

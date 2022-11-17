@@ -10,7 +10,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 /**
  * Controls the vertical slides on the robot
  */
-public class SlidesManipulator implements IOutput<ISlidesInstructions> {
+public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
     private final DcMotor leftSlide;
     private final DcMotor rightSlide;
 
@@ -19,7 +19,7 @@ public class SlidesManipulator implements IOutput<ISlidesInstructions> {
      * @param leftSlide The left slide motor
      * @param rightSlide The right slide motor
      */
-    public SlidesManipulator(DcMotor leftSlide, DcMotor rightSlide){
+    public SlidesManipulatorOutput(DcMotor leftSlide, DcMotor rightSlide){
         this.leftSlide = leftSlide;
         this.rightSlide = rightSlide;
     }

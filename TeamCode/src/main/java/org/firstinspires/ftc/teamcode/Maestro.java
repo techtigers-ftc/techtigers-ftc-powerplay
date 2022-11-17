@@ -2,8 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
-import org.firstinspires.ftc.teamcode.outputs.MecanumDriver;
-import org.firstinspires.ftc.teamcode.outputs.SlidesManipulator;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.DropperSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
@@ -22,9 +22,9 @@ public class Maestro {
     private final DriverSubprocessor driverSubprocessor;
     private final DropperSubprocessor dropperSubprocessor;
 
-    private final MecanumDriver driverOutput;
-    private final SlidesManipulator verticalSlidesOutput;
-    private final SlidesManipulator horizontalSlidesOutput;
+    private final MecanumDriverOutput driverOutput;
+    private final SlidesManipulatorOutput verticalSlidesOutput;
+    private final SlidesManipulatorOutput horizontalSlidesOutput;
 
     /**
      * Initialize output systems and sub processors controlled by the maestro.
@@ -32,17 +32,17 @@ public class Maestro {
      * @param hwManager A reference to the HardwareManager for outputs to be initialized
      */
     public Maestro(HardwareManager hwManager){
-        this.driverOutput = new MecanumDriver(
+        this.driverOutput = new MecanumDriverOutput(
                 hwManager.getLeftFront(),
                 hwManager.getLeftBack(),
                 hwManager.getRightFront(),
                 hwManager.getRightBack()
         );
-        this.horizontalSlidesOutput = new SlidesManipulator(
+        this.horizontalSlidesOutput = new SlidesManipulatorOutput(
                 hwManager.getLeftHorizontalSlide(),
                 hwManager.getRightHorizontalSlide()
         );
-        this.verticalSlidesOutput = new SlidesManipulator(
+        this.verticalSlidesOutput = new SlidesManipulatorOutput(
                 hwManager.getLeftVerticalSlide(),
                 hwManager.getRightVerticalSlide()
         );

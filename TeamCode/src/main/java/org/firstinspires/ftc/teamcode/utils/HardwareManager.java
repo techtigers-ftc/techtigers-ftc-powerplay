@@ -92,8 +92,6 @@ public class HardwareManager {
         return instance;
     }
 
-
-
     /**
      * Resets the instance. Used to prevent instances carrying over OpModes.
      */
