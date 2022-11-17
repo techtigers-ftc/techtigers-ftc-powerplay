@@ -10,8 +10,8 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
 public class LocalizerInput implements IInput {
-    private double lateralDistance;
-    private double verticalDistance;
+    private final double lateralDistance;
+    private final double verticalDistance;
     private double prevX = 0;
     private double prevY = 0;
     private double prevVelocityX = 0;
@@ -67,9 +67,14 @@ public class LocalizerInput implements IInput {
         }
 
         //gets delta distance
-        double dn1 = -state.getValue(StateKeys.DELTA_LEFT_DIST);
-        double dn2 = state.getValue(StateKeys.DELTA_RIGHT_DIST);
-        double dn3 = -state.getValue(StateKeys.DELTA_BACK_DIST);
+//        double dn1 = -state.getValue(StateKeys.ENCODER_X_1);
+//        double dn2 = -state.getValue(StateKeys.ENCODER_X_2);
+//        double dn3 = state.getValue(StateKeys.ENCODER_Y);
+
+        //TODO: Fix the delta distance calcs
+        double dn1 = 0;
+        double dn2 = 0;
+        double dn3 = 0;
 
         //calculates movements in robot centric POV
         double rTheta = (dn2 - dn1) / lateralDistance;
@@ -109,7 +114,7 @@ public class LocalizerInput implements IInput {
             if (accelerationKeyX != null){
                 elapsedTime =  currTime - this.prevTime;
 
-                state.setValue(StateKeys.ROBOT_ACCELERATION_X, (currVelocityX - prevVelocityY)/elapsedTime);
+                state.setValue(StateKeys.ROBOT_ACCELERATION_X, (currVelocityX - prevVelocityX)/elapsedTime);
                 state.setValue(StateKeys.ROBOT_ACCELERATION_Y, (currVelocityY - prevVelocityY)/elapsedTime);
                 this.prevVelocityX = currVelocityX;
                 this.prevVelocityY = currVelocityY;

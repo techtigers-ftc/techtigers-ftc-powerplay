@@ -14,31 +14,17 @@ import org.tinylog.TaggedLogger;
  * Singleton class that stores inputs, which are accessible from any area of the code
  */
 public class State {
-    private HashMap<StateKeys, Double> state;
-    private TaggedLogger logger;
+    private final HashMap<StateKeys, Double> state;
+    private final TaggedLogger logger;
     private static State instance;
 
     /**
      * Initializes an empty state that can hold double values
      */
-    private State() {
+    public State() {
         // Initializes the Hashmap for where all inputs are stored
         state = new HashMap<>();
         logger = Logger.tag("state");
-    }
-
-    public static State getInstance() {
-        if (instance == null) {
-            instance = new State();
-        }
-        return instance;
-    }
-
-    /**
-     * Resets the instance. Used to prevent instances carrying over OpModes.
-     */
-    public static void reset() {
-        instance = null;
     }
 
     /**

@@ -21,7 +21,6 @@ public class TunerOpMode extends LinearOpMode {
     public void runOpMode() { // add throws InstructionPropertyNotFoundException
         // Reset singletons
         HardwareManager.reset();
-        State.reset();
 
         HardwareManager hwManager =  HardwareManager.initialize(
                 hardwareMap,
@@ -35,7 +34,7 @@ public class TunerOpMode extends LinearOpMode {
         hwManager.resetEncoders();
 
         // Initialize State
-        State state = State.getInstance();
+        State state = new State();
 
         // Initialize Debug server
         DebugServer server = new DebugServer(state);

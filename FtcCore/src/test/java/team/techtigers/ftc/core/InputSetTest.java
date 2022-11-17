@@ -39,7 +39,7 @@ public class InputSetTest {
     @Test
     @DisplayName("Init test")
     public void testInitTest() {
-        State state = State.getInstance();
+        State state = new State();
 
         IInput input1 = mock(IInput.class);
         IInput input2 = mock(IInput.class);
@@ -62,7 +62,7 @@ public class InputSetTest {
     @Test
     @DisplayName("Update test")
     public void testUpdateTest() throws StatePropertyNotFoundException {
-        State state = State.getInstance();
+        State state = new State();
 
         IInput input1 = mock(IInput.class);
         IInput input2 = mock(IInput.class);
