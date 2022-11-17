@@ -60,13 +60,11 @@ public class CommandCentralOpMode extends LinearOpMode {
                 rootInput.update(state);
                 maestro.process(state);
 
-                double delta = lastTime - state.getValue(StateKeys.TIME);
+                double delta = state.getValue(StateKeys.TIME) - lastTime;
                 lastTime = state.getValue(StateKeys.TIME);
 
                 telemetry.addData("Update Frequency (ms)", Math.round(delta*1000.0)/1000.0);
-                telemetry.addData("RobotX: ", state.getValue(StateKeys.ROBOT_X));
-                telemetry.addData("RobotY: ", state.getValue(StateKeys.ROBOT_Y));
-                telemetry.addData("RobotHeading: ", state.getValue(StateKeys.ROBOT_HEADING)*180/Math.PI);
+                telemetry.addData("SLide Power", state.getValue(StateKeys.INTAKE_SLIDE_POWER));
 
                 telemetry.update();
 
