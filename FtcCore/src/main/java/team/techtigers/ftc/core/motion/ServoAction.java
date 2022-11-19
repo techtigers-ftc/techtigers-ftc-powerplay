@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.servoactions;
+package team.techtigers.ftc.core.motion;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -7,7 +7,7 @@ import java.util.HashMap;
 /**
  * allows a servo to reach a final position in a set ammout of time
  */
-public class ServoAction implements IAction {
+public class ServoAction implements IServoAction {
     private final double initialServoPos;
     private final long duration;
     private final ElapsedTime time;
@@ -47,14 +47,12 @@ public class ServoAction implements IAction {
         this.key = key;
     }
 
-    @Override
     public void start(){
         this.time.reset();
         double actualDistance = this.expectedServoPos - this.initialServoPos;
         this.linkSize = actualDistance / (this.duration / INTERVAL);
     }
 
-    @Override
     public void update() {
         if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
             this.currentLink++;
@@ -73,7 +71,6 @@ public class ServoAction implements IAction {
      *
      * @return if the servo has finished going to its position
      */
-    @Override
     public boolean isFinished() {
         return isFinished;
     }
