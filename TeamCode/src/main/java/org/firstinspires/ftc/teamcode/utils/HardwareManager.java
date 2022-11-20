@@ -74,6 +74,7 @@ public class HardwareManager {
             clawServo = hardwareMap.get(Servo.class, "claw");
 
             leftBaseServo.setDirection(Servo.Direction.REVERSE);
+//            jointServo.setDirection(Servo.Direction.REVERSE);
         }
 
         if (config.equals("servos")) {
