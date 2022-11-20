@@ -27,11 +27,18 @@ public class ManipulatorGamepadInput implements IInput {
     public void init(State state) {
         state.setValue(StateKeys.INTAKE_SLIDE_POWER, 0);
         state.setValue(StateKeys.INTAKE_GOTO_POS_1, 0);
+        state.setValue(StateKeys.TEST_ARTICULATION, 0);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
         state.setValue(StateKeys.INTAKE_SLIDE_POWER, -gamepad.left_trigger + gamepad.right_trigger);
         state.setValue(StateKeys.INTAKE_GOTO_POS_1, gamepad.a? 1: 0);
+
+        if (gamepad.a){
+            state.setValue(StateKeys.TEST_ARTICULATION, 1);
+        } else {
+            state.setValue(StateKeys.TEST_ARTICULATION, 0);
+        }
     }
 }

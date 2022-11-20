@@ -1,77 +1,65 @@
 package team.techtigers.ftc.core.motion;
 
-import com.qualcomm.robotcore.util.ElapsedTime;
-
 import java.util.HashMap;
 
 /**
- * allows a servo to reach a final position in a set ammout of time
+ * Allows a servo to reach a final position in a set amount of time
  */
 public class ServoAction implements IServoAction {
-    private final double initialServoPos;
-    private final long duration;
-    private final ElapsedTime time;
-    private final double expectedServoPos;
-
-    private double currentLink;
-    private double linkSize;
-    private boolean isFinished;
-
-    private final HashMap<String, Double> outputPowers;
-    private final String key;
-
+    private double duration;
+    private double targetPosition;
+    private final double initialPosition;
     private final double INTERVAL = 25;
+    private double linkSize;
+    private String key;
 
     /**
-     * Initializes all values as well as throws exeptions for invalid inputs
-     * @param expectedServoPos servo final position
-     * @param duration time for the servo to move over
-     */
-
-    public ServoAction(double expectedServoPos, long duration, double initialServoPos, HashMap<String, Double> outputPowers, String key) {
-        if (duration < 0) {
-            throw new IllegalArgumentException("Invalid duration (arg #3)");
-        }
-        if (expectedServoPos > 1 || expectedServoPos < 0) {
-            throw new IllegalArgumentException("Invalid position (arg #2)");
-        }
-
-        this.expectedServoPos = expectedServoPos;
-        this.initialServoPos = initialServoPos;
-        this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
-
-        this.time = new ElapsedTime();
-        this.currentLink = 1;
-        this.isFinished = false;
-        this.outputPowers = outputPowers;
-        this.key = key;
-    }
-
-    public void start(){
-        this.time.reset();
-        double actualDistance = this.expectedServoPos - this.initialServoPos;
-        this.linkSize = actualDistance / (this.duration / INTERVAL);
-    }
-
-    public void update() {
-        if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
-            this.currentLink++;
-        }
-        double currentExpectedPosition = this.initialServoPos + (this.currentLink * this.linkSize);
-        this.isFinished = this.time.milliseconds() >= this.duration;
-
-        if (this.isFinished) {
-            currentExpectedPosition = expectedServoPos;
-        }
-        outputPowers.put(key, currentExpectedPosition);
-    }
-
-    /**
-     * Returns whether the motor or servo is done with the action
+     * Initializes values for servo action (Will default initial position to 0)
      *
-     * @return if the servo has finished going to its position
+     * @param targetPosition Target position of the servo
+     * @param duration       Duration that the servo should rotate over
      */
-    public boolean isFinished() {
-        return isFinished;
+    public ServoAction(double targetPosition, double duration, String key) {
+        this(targetPosition, duration, 0, key);
+    }
+
+    /**
+     * Initializes values for servo action
+     *
+     * @param targetPosition Target position of the servo
+     * @param duration       Duration that the servo should rotate over
+     * @param initialPosition Initial postition of the servo
+     */
+    public ServoAction(double targetPosition, double duration, double initialPosition, String key) {
+        this.targetPosition = targetPosition;
+        this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
+        this.initialPosition = initialPosition;
+        double actualDistance = targetPosition - this.initialPosition;
+        this.linkSize = actualDistance / (this.duration / INTERVAL);
+        this.key = key;
+
+    }
+
+    /**
+     * Calculates the position of the servo at a given time
+     *
+     * @param time current time
+     * @return Servo Position
+     */
+    @Override
+    public void update(double time, HashMap<String, Double> outputPowers) {
+        double currentLink = Math.floor(time/ INTERVAL);
+        double position = Math.min(this.initialPosition + (currentLink * this.linkSize), targetPosition);
+        outputPowers.put(key, position);
+    }
+
+    /**
+     * Returns duration
+     *
+     * @return If the servo is finished
+     */
+    @Override
+    public double getDuration() {
+        return duration;
     }
 }

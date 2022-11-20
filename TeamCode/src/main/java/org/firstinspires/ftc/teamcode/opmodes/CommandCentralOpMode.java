@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
+import team.techtigers.ftc.core.ArticulationProfileBuilderException;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -49,7 +50,12 @@ public class CommandCentralOpMode extends LinearOpMode {
         rootInput.init(state);
 
         // Initialize Maestro
-        Maestro maestro = new Maestro(hwManager);
+        Maestro maestro = null;
+        try {
+            maestro = new Maestro(hwManager);
+        } catch (ArticulationProfileBuilderException e) {
+            e.printStackTrace();
+        }
 
         waitForStart();
 
