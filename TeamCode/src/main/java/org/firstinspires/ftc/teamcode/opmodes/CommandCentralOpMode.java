@@ -2,13 +2,11 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
-import team.techtigers.ftc.core.ArticulationProfileBuilderException;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -51,11 +49,7 @@ public class CommandCentralOpMode extends LinearOpMode {
 
         // Initialize Maestro
         Maestro maestro = null;
-        try {
-            maestro = new Maestro(hwManager);
-        } catch (ArticulationProfileBuilderException e) {
-            e.printStackTrace();
-        }
+        maestro = new Maestro(hwManager);
 
         waitForStart();
 

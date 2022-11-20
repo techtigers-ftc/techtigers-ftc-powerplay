@@ -5,30 +5,34 @@ package team.techtigers.ftc.core;
  */
 public enum StateKeys {
     /**
+     * The change in the left encoder (X1)
+     */
+    DELTA_LEFT_DIST,
+
+    /**
+     * The change in the right encoder (X2)
+     */
+    DELTA_RIGHT_DIST,
+
+    /**
+     * The change in the back encoder (Y)
+     */
+    DELTA_BACK_DIST,
+
+    /**
      * X-Coordinate of Robot
      */
     ROBOT_X,
+
     /**
      * Y-Coordinate of Robot
      */
     ROBOT_Y,
+
     /**
      * Orientation of Robot
      */
     ROBOT_HEADING,
-    /**
-     * Reading of X-Value Encoder 1 (Left)
-     */
-    ENCODER_X_1,
-
-    /**
-     * Reading of X-Value Encoder 2 (Right)
-     */
-    ENCODER_X_2,
-    /**
-     * Reading of Y-Value Encoder
-     */
-    ENCODER_Y,
 
     /**
      * Drive Power in X-Direction
@@ -46,39 +50,24 @@ public enum StateKeys {
     TURN_POWER,
 
     /**
-     * The change in the left encoder (X1)
-     */
-    DELTA_LEFT_DIST,
-
-    /**
-     * The change in the right encoder (X2)
-     */
-    DELTA_RIGHT_DIST,
-
-    /**
-     * The change in the back encoder (Y)
-     */
-    DELTA_BACK_DIST,
-
-    /**
      * The power given to the dropper rotation servo
      */
     DROPPER_ROTATION,
 
     /**
-     * The power given to the dropper extension servo
+     * The power given to the dropper base servos
      */
-    DROPPER_EXTENSION,
+    DROPPER_BASE,
+
+    /**
+     * The power given to the dropper joint servo
+     */
+    DROPPER_JOINT,
 
     /**
      * The power given to the dropper claw servo
      */
     DROPPER_CLAW,
-
-    /**
-     * The speed of the robot
-     */
-    ROBOT_SPEED,
 
     /**
      * The X-component of the acceleration of the robot
@@ -96,26 +85,15 @@ public enum StateKeys {
     TIME,
 
     /**
-     * The X of the velocity of the robot
-     */
-    VELOCITY_X,
-
-    /**
-     * The Y of the velocity of the robot
-     */
-    VELOCITY_Y,
-    /**
-     * The power given to the vertical slides
-     */
-    SLIDE_POWER,
-    /**
      * The position of the right intake slide
      */
     RIGHT_HORIZONTAL_SLIDE_POS,
+
     /**
      * The velocity of the right intake slide
      */
     RIGHT_HORIZONTAL_SLIDE_VELOCITY,
+
     /**
      * The acceleration of the right intake slide
      */
@@ -130,48 +108,41 @@ public enum StateKeys {
      * If the intake should go to position 1
      */
     INTAKE_GOTO_POS_1,
-    /**
-     * Slide KP used for tuning
-     */
-    DEBUG_SLIDE_KP,
 
     /**
-     * Slide KI used for tuning
+     * If the arm should go to receive position
      */
-    DEBUG_SLIDE_KI,
-    /**
-     * Slide KD used for tuning
-     */
-    DEBUG_SLIDE_KD,
-    /**
-     * Tells whether the slide motion profile should run or stop
-     */
-    DEBUG_SLIDE_RUN,
-    /**
-     * Tells whether the slide motion profile should pause or play
-     */
-    DEBUG_SLIDE_PAUSE,
+    ARM_GOTO_POS_RECEIVE,
 
     /**
-     * Current position of the intake servo
+     * If the arm should go to drop on a high pole
      */
-    INTAKE_SERVO_POSITION,
+    ARM_GOTO_POS_DROP_HIGH,
+
+    // -------------------------------------- TO BE RENAMED -------------------------------------
     /**
-     * True when A button pressed
+     * The power given to the vertical slides
      */
-    A_BUTTON_PRESSED,
+    SLIDE_POWER,
     /**
-     * True when X button pressed
+     * The X of the velocity of the robot
      */
-    X_BUTTON_PRESSED,
+    VELOCITY_X,
+
     /**
-     * True when Y button pressed
+     * The Y of the velocity of the robot
      */
-    Y_BUTTON_PRESSED,
+    VELOCITY_Y,
+    // -------------------------------------- TO BE DELETED -------------------------------------
     /**
-     * True when B button pressed
+     * Reading of X-Value Encoder 1 (Left)
      */
-    B_BUTTON_PRESSED,
+    ENCODER_X_1,
+
+    /**
+     * Reading of X-Value Encoder 2 (Right)
+     */
+    ENCODER_X_2,
     /**
      * Intake Slide KP used for tuning
      */
@@ -192,4 +163,57 @@ public enum StateKeys {
      * Tells whether the slide motion profile should pause or play
      */
     DEBUG_INTAKE_SLIDE_PAUSE,
+
+    /**
+     * The speed of the robot
+     */
+    ROBOT_SPEED,
+    /**
+     * Slide KP used for tuning
+     */
+    DEBUG_SLIDE_KP,
+
+    /**
+     * Slide KI used for tuning
+     */
+    DEBUG_SLIDE_KI,
+
+    /**
+     * Slide KD used for tuning
+     */
+    DEBUG_SLIDE_KD,
+    /**
+     * Tells whether the slide motion profile should run or stop
+     */
+    DEBUG_SLIDE_RUN,
+    /**
+     * Tells whether the slide motion profile should pause or play
+     */
+    DEBUG_SLIDE_PAUSE,
+    /**
+     * Current position of the intake servo
+     */
+    INTAKE_SERVO_POSITION,
+
+    /**
+     * True when A button pressed
+     */
+    A_BUTTON_PRESSED,
+    /**
+     * True when X button pressed
+     */
+    X_BUTTON_PRESSED,
+    /**
+     * True when Y button pressed
+     */
+    Y_BUTTON_PRESSED,
+    /**
+     * True when B button pressed
+     */
+    B_BUTTON_PRESSED,
+    /**
+     * Reading of Y-Value Encoder
+     */
+    ENCODER_Y,
+
 }

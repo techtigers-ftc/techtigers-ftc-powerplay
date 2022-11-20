@@ -1,0 +1,41 @@
+package org.firstinspires.ftc.teamcode.utils;
+
+import team.techtigers.ftc.core.motion.ArticulationProfile;
+import team.techtigers.ftc.core.motion.IServoAction;
+import team.techtigers.ftc.core.motion.ParallelAction;
+import team.techtigers.ftc.core.motion.SerialAction;
+import team.techtigers.ftc.core.motion.ServoAction;
+
+/**
+ * Creates Articulation Profiles to perform tasks on the robot
+ */
+public class ArmProfileBuilder {
+    /**
+     * Returns a profile based on the name of the profile
+     * @param profile The name of the profile
+     * @return A profile that moves the arm
+     */
+    public static ArticulationProfile createProfile(String profile) {
+        switch (profile) {
+            case "receive":
+                return new ArticulationProfile(
+                        new SerialAction( new IServoAction[]{
+                                new ServoAction(0,2, "rotation"),
+                                new ParallelAction( new IServoAction[]{
+                                        new ServoAction(0, 2, "base"),
+                                        new ServoAction(0, 2, "claw"),
+                                        new ServoAction(0, 2, "joint"),
+                                }),
+                        }));
+            case "drop_high":
+                return new ArticulationProfile(
+                        new SerialAction(new IServoAction[] {
+                                new ServoAction(0.5, 1, "joint"),
+                                new ServoAction(1, 1, "claw")
+                        })
+                );
+            default:
+                throw new IllegalArgumentException("Unknown profile: " + profile);
+        }
+    }
+}

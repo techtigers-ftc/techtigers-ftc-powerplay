@@ -75,9 +75,7 @@ public class HardwareManager {
 
             leftBaseServo.setDirection(Servo.Direction.REVERSE);
 //            jointServo.setDirection(Servo.Direction.REVERSE);
-        }
-
-        if (config.equals("servos")) {
+        } else if (config.equals("servos")) {
             rotationServo = hardwareMap.get(Servo.class, "rotation");
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");
             rightBaseServo = hardwareMap.get(Servo.class, "right_base");

@@ -9,15 +9,15 @@ public class ServoAction implements IServoAction {
     private double duration;
     private double targetPosition;
     private final double initialPosition;
-    private final double INTERVAL = 25;
-    private double linkSize;
+    private final double INTERVAL = 0.025;
+    private double stepSize;
     private String key;
 
     /**
      * Initializes values for servo action (Will default initial position to 0)
      *
      * @param targetPosition Target position of the servo
-     * @param duration       Duration that the servo should rotate over
+     * @param duration       Duration that the servo should rotate over in seconds
      */
     public ServoAction(double targetPosition, double duration, String key) {
         this(targetPosition, duration, 0, key);
@@ -27,7 +27,7 @@ public class ServoAction implements IServoAction {
      * Initializes values for servo action
      *
      * @param targetPosition Target position of the servo
-     * @param duration       Duration that the servo should rotate over
+     * @param duration       Duration that the servo should rotate over in seconds
      * @param initialPosition Initial postition of the servo
      */
     public ServoAction(double targetPosition, double duration, double initialPosition, String key) {
@@ -35,28 +35,27 @@ public class ServoAction implements IServoAction {
         this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
         this.initialPosition = initialPosition;
         double actualDistance = targetPosition - this.initialPosition;
-        this.linkSize = actualDistance / (this.duration / INTERVAL);
+        this.stepSize = actualDistance / (this.duration / INTERVAL);
         this.key = key;
-
     }
 
     /**
      * Calculates the position of the servo at a given time
      *
-     * @param time current time
+     * @param time Current time in seconds
      * @return Servo Position
      */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
-        double currentLink = Math.floor(time/ INTERVAL);
-        double position = Math.min(this.initialPosition + (currentLink * this.linkSize), targetPosition);
+        double currentStep = Math.floor(time/ INTERVAL);
+        double position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
         outputPowers.put(key, position);
     }
 
     /**
-     * Returns duration
+     * Returns duration for action in seconds
      *
-     * @return If the servo is finished
+     * @return The total duration of the action
      */
     @Override
     public double getDuration() {

@@ -1,18 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 
-import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
-import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
-import org.firstinspires.ftc.teamcode.outputs.DropperOutput;
-import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
-import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
-import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.DropperSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
+import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
-import org.firstinspires.ftc.teamcode.outputinstructions.DropperInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
-import team.techtigers.ftc.core.ArticulationProfileBuilderException;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
@@ -22,19 +15,19 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 public class Maestro {
 //    private final IntakeSubprocessor intakeSubprocessor;
 //    private final DriverSubprocessor driverSubprocessor;
-    private final DropperSubprocessor dropperSubprocessor;
+    private final ArmSubprocessor armSubprocessor;
 
 //    private final MecanumDriverOutput driverOutput;
 //    private final SlidesManipulatorOutput verticalSlidesOutput;
 //    private final SlidesManipulatorOutput horizontalSlidesOutput;
-    private final DropperOutput dropperOutput;
+    private final ArmOutput armOutput;
 
     /**
      * Initialize output systems and sub processors controlled by the maestro.
      *
      * @param hwManager A reference to the HardwareManager for outputs to be initialized
      */
-    public Maestro(HardwareManager hwManager) throws ArticulationProfileBuilderException {
+    public Maestro(HardwareManager hwManager) {
         // TODO: Add remaining outputs for the robot
 //        this.driverOutput = new MecanumDriverOutput(
 //                hwManager.getLeftFront(),
@@ -51,7 +44,7 @@ public class Maestro {
 //                hwManager.getRightVerticalSlide()
 //        );
 
-        this.dropperOutput = new DropperOutput(
+        this.armOutput = new ArmOutput(
                 hwManager.getRotationServo(),
                 hwManager.getLeftBaseServo(),
                 hwManager.getRightBaseServo(),
@@ -60,11 +53,11 @@ public class Maestro {
         );
 
         //TODO:FIX Number of servos is not aligned with number of servo on actual robot
-        //this.dropperOutput = new DropperOutput();
+        //this.dropperOutput = new ArmOutput();
 
 //        this.intakeSubprocessor = new IntakeSubprocessor();
 //        this.driverSubprocessor = new DriverSubprocessor();
-        this.dropperSubprocessor = new DropperSubprocessor();
+        this.armSubprocessor = new ArmSubprocessor();
     }
 
     /**
@@ -74,11 +67,11 @@ public class Maestro {
      */
     public void process(State state){
 
-        DropperInstructions dropperInstructions = null;
+        ArmInstructions armInstructions = null;
         try {
             //IntakeInstructions intakeInstructions = intakeSubprocessor.process(state);
 //        DriveInstructions driveInstructions = driverSubprocessor.process(state);
-            dropperInstructions = dropperSubprocessor.process(state);
+            armInstructions = armSubprocessor.process(state);
         } catch (StatePropertyNotFoundException e) {
             e.printStackTrace();
         }
@@ -86,9 +79,9 @@ public class Maestro {
 
         try {
             //        horizontalSlidesOutput.update(intakeInstructions);
-//        verticalSlidesOutput.update(dropperInstructions);
+//        verticalSlidesOutput.update(armInstructions);
 //        driverOutput.update(driveInstructions);
-            dropperOutput.update(dropperInstructions);
+            armOutput.update(armInstructions);
         } catch (StatePropertyNotFoundException e) {
             e.printStackTrace();
         }
