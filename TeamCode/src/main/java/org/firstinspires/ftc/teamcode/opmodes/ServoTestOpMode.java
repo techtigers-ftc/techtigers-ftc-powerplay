@@ -40,7 +40,6 @@ public class ServoTestOpMode extends LinearOpMode {
         InputBuilder builder = new InputBuilder();
 //        IInput rootInput = builder.createInputs();
 //        rootInput.init(state);
-
         // Initialize Maestro
         Maestro maestro = null;
         try {
