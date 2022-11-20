@@ -10,7 +10,8 @@ import team.techtigers.ftc.core.ArticulationProfileBuilderException;
 public class ArticulationProfileBuilder {
     private HashMap<String, ArticulationProfile> profiles;
     private final String[] keys = new String[] {
-            "testAction"
+            "testAction",
+            "default"
     };
     private final ArticulationProfile[] values = new ArticulationProfile[] {
             new ArticulationProfile(
@@ -22,7 +23,17 @@ public class ArticulationProfileBuilder {
                                     new ServoAction(0.5, 2000, "joint"),
                             }),
 
-                    }))
+                    })),
+
+            new ArticulationProfile(
+                    new SerialAction(
+                        new IServoAction[]{
+                                new ServoAction(0, 200, "base"),
+                                new ServoAction(0, 200, "claw"),
+                                new ServoAction(0, 200, "rotation"),
+                                new ServoAction(0, 200, "joint")
+
+                        }))
     };
 
     public ArticulationProfileBuilder() throws ArticulationProfileBuilderException {

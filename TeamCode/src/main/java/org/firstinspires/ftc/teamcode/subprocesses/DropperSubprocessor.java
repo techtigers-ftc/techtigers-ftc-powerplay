@@ -25,7 +25,7 @@ public class DropperSubprocessor implements ISubprocessor<DropperInstructions> {
         profileBuilder = new ArticulationProfileBuilder();
         isActionRunning = false;
         this.timer = new ElapsedTime();
-        profile = profileBuilder.getProfile("test");
+        profile = profileBuilder.getProfile("default");
         outputPowers = profile.getOutputPowers(0);
     }
 
