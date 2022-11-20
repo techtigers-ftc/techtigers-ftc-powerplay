@@ -73,11 +73,21 @@ public class HardwareManager {
             jointServo = hardwareMap.get(Servo.class, "joint");
             clawServo = hardwareMap.get(Servo.class, "claw");
 
-            this.telemetry = telemetry;
-
-            this.gamepad1 = gamepad1;
-            this.gamepad2 = gamepad2;
+            leftBaseServo.setDirection(Servo.Direction.REVERSE);
         }
+
+        if (config.equals("servos")) {
+            rotationServo = hardwareMap.get(Servo.class, "rotation");
+            leftBaseServo = hardwareMap.get(Servo.class, "left_base");
+            rightBaseServo = hardwareMap.get(Servo.class, "right_base");
+            jointServo = hardwareMap.get(Servo.class, "joint");
+            clawServo = hardwareMap.get(Servo.class, "claw");
+        }
+
+        this.telemetry = telemetry;
+
+        this.gamepad1 = gamepad1;
+        this.gamepad2 = gamepad2;
     }
 
     /**
