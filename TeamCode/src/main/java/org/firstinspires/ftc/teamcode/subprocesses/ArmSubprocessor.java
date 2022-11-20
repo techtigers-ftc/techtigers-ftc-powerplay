@@ -1,5 +1,9 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
+import android.os.Build;
+
+import androidx.annotation.RequiresApi;
+
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
@@ -51,10 +55,10 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             isInAutoMode = false;
         } else {
             HashMap<String, Double> profileState = profile.getOutputPowers(timer.seconds());
-            outputValues[0] = profileState.get("rotation");
-            outputValues[1] = profileState.get("base");
-            outputValues[2] = profileState.get("joint");
-            outputValues[3] = profileState.get("claw");
+            outputValues[0] = profileState.containsKey("rotation")? profileState.get("rotation"): outputValues[0];
+            outputValues[1] = profileState.containsKey("base")? profileState.get("base"): outputValues[1];
+            outputValues[2] = profileState.containsKey("joint")? profileState.get("joint"): outputValues[2];
+            outputValues[3] = profileState.containsKey("claw")? profileState.get("claw"): outputValues[3];
         }
 
         return new ArmInstructions(outputValues);
