@@ -27,4 +27,8 @@ public class ArticulationProfile {
         servoAction.update(time, outputPowers);
         return outputPowers;
     }
+
+    public double getDuration(){
+        return servoAction.getDuration();
+    }
 }

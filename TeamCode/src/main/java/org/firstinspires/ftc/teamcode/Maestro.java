@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.DropperInstructions;
 
+import team.techtigers.ftc.core.ArticulationProfileBuilderException;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 
@@ -33,7 +34,7 @@ public class Maestro {
      *
      * @param hwManager A reference to the HardwareManager for outputs to be initialized
      */
-    public Maestro(HardwareManager hwManager){
+    public Maestro(HardwareManager hwManager) throws ArticulationProfileBuilderException {
         // TODO: Add remaining outputs for the robot
 //        this.driverOutput = new MecanumDriverOutput(
 //                hwManager.getLeftFront(),
@@ -71,14 +72,25 @@ public class Maestro {
      *
      * @param state current state of the robot
      */
-    public void process(State state) throws StatePropertyNotFoundException {
-//        IntakeInstructions intakeInstructions = intakeSubprocessor.process(state);
-//        DriveInstructions driveInstructions = driverSubprocessor.process(state);
-        DropperInstructions dropperInstructions = dropperSubprocessor.process(state);
+    public void process(State state){
 
-//        horizontalSlidesOutput.update(intakeInstructions);
+        DropperInstructions dropperInstructions = null;
+        try {
+            //IntakeInstructions intakeInstructions = intakeSubprocessor.process(state);
+//        DriveInstructions driveInstructions = driverSubprocessor.process(state);
+            dropperInstructions = dropperSubprocessor.process(state);
+        } catch (StatePropertyNotFoundException e) {
+            e.printStackTrace();
+        }
+
+
+        try {
+            //        horizontalSlidesOutput.update(intakeInstructions);
 //        verticalSlidesOutput.update(dropperInstructions);
 //        driverOutput.update(driveInstructions);
-        dropperOutput.update(dropperInstructions);
+            dropperOutput.update(dropperInstructions);
+        } catch (StatePropertyNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 }

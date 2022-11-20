@@ -8,12 +8,21 @@ import team.techtigers.ftc.core.ArticulationProfileBuilderException;
  * Creates Articulation Profiles to perform tasks on the robot
  */
 public class ArticulationProfileBuilder {
-    private HashMap<String, IArticulationProfile> profiles;
+    private HashMap<String, ArticulationProfile> profiles;
     private final String[] keys = new String[] {
-            // TODO: Add options for Articulation Profile keys
+            "testAction"
     };
-    private final IArticulationProfile[] values = new IArticulationProfile[] {
-            // TODO: Add options for Articulation Profiles
+    private final ArticulationProfile[] values = new ArticulationProfile[] {
+            new ArticulationProfile(
+                    new SerialAction( new IServoAction[]{
+                            new ServoAction(0.5,5000, "rotation"),
+                            new ParallelAction( new IServoAction[]{
+                                    new ServoAction(0.5, 2000, "base"),
+                                    new ServoAction(-0.5, 2000, "claw"),
+                                    new ServoAction(0.5, 2000, "joint"),
+                            }),
+
+                    }))
     };
 
     public ArticulationProfileBuilder() throws ArticulationProfileBuilderException {
@@ -25,7 +34,7 @@ public class ArticulationProfileBuilder {
         }
     }
 
-    public IArticulationProfile getProfile(String profile) throws ArticulationProfileBuilderException {
+    public ArticulationProfile getProfile(String profile) throws ArticulationProfileBuilderException {
         if (!profiles.containsKey(profile)) {
             throw new ArticulationProfileBuilderException("Profile parameter doesn't exist");
         }
