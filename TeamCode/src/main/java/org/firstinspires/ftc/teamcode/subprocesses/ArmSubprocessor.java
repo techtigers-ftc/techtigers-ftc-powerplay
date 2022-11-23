@@ -48,12 +48,16 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startProfile("receive");
             } else if (state.getValue(StateKeys.ARM_GOTO_POS_DROP_HIGH) == 1) {
                 startProfile("drop_high");
+            } else if (state.getValue(StateKeys.ARM_DROP) == 1) {
+                startProfile("drop_element");
             } else {
                 // TODO: Handle manual controls for arm servos
             }
         } else if (timer.seconds() > profile.getDuration()) {
             isInAutoMode = false;
         } else {
+//            System.out.println("-----------------------------------------------");
+
             HashMap<String, Double> profileState = profile.getOutputPowers(timer.seconds());
             outputValues[0] = profileState.containsKey("rotation")? profileState.get("rotation"): outputValues[0];
             outputValues[1] = profileState.containsKey("base")? profileState.get("base"): outputValues[1];

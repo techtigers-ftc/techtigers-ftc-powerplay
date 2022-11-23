@@ -29,6 +29,7 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_GOTO_POS_1, 0);
         state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 0);
         state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, 0);
+        state.setValue(StateKeys.ARM_DROP, 0);
     }
 
     @Override
@@ -37,5 +38,6 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_GOTO_POS_1, gamepad.dpad_down? 1: 0);
         state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, gamepad.a? 1: 0);
         state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, gamepad.b? 1: 0);
+        state.setValue(StateKeys.ARM_DROP, gamepad.x? 1: 0);
     }
 }

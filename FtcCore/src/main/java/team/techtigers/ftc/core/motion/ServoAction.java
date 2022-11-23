@@ -32,7 +32,7 @@ public class ServoAction implements IServoAction {
      */
     public ServoAction(double targetPosition, double duration, double initialPosition, String key) {
         this.targetPosition = targetPosition;
-        this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
+        this.duration = (INTERVAL * (int) (duration / INTERVAL));
         this.initialPosition = initialPosition;
         double actualDistance = targetPosition - this.initialPosition;
         this.stepSize = actualDistance / (this.duration / INTERVAL);

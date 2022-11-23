@@ -27,8 +27,8 @@ public class SerialAction implements IServoAction {
     public void update(double time, HashMap<String, Double> outputPowers) {
         double pointer = time;
         for (IServoAction action : this.actions) {
-            if (time < action.getDuration()) {
-                action.update(time - pointer, outputPowers);
+            if (pointer < action.getDuration()) {
+                action.update(pointer, outputPowers);
                 return;
             }
             pointer = pointer - action.getDuration();

@@ -20,8 +20,8 @@ public class ArmProfileBuilder {
             case "receive":
                 return new ArticulationProfile(
                         new SerialAction( new IServoAction[]{
-                                new ServoAction(0,2, "rotation"),
                                 new ParallelAction( new IServoAction[]{
+                                        new ServoAction(0,2, "rotation"),
                                         new ServoAction(0, 2, "base"),
                                         new ServoAction(0, 2, "claw"),
                                         new ServoAction(0, 2, "joint"),
@@ -30,9 +30,16 @@ public class ArmProfileBuilder {
             case "drop_high":
                 return new ArticulationProfile(
                         new SerialAction(new IServoAction[] {
-                                new ServoAction(0.5, 1, "joint"),
-                                new ServoAction(1, 1, "claw")
+                                new ServoAction(1, 0.5, "claw"),
+                                new ParallelAction(new IServoAction[] {
+                                        new ServoAction(0.5, 2, "joint"),
+                                        new ServoAction(0.1, 2, "rotation"),
+                                }),
                         })
+                );
+            case "drop_element":
+                return new ArticulationProfile(
+                        new ServoAction(0, 0.5, "claw")
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);

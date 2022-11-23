@@ -119,6 +119,11 @@ public enum StateKeys {
      */
     ARM_GOTO_POS_DROP_HIGH,
 
+    /**
+     * Determines if the arm should drop the element
+     */
+    ARM_DROP,
+
     // -------------------------------------- TO BE RENAMED -------------------------------------
     /**
      * The power given to the vertical slides
