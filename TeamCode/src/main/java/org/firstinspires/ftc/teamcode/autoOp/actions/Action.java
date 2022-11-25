@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.autoOp;
+package org.firstinspires.ftc.teamcode.autoOp.actions;
 
 import team.techtigers.ftc.core.State;
 
