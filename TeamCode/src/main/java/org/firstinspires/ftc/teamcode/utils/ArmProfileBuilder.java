@@ -17,6 +17,9 @@ public class ArmProfileBuilder {
      */
     public static ArticulationProfile createProfile(String profile) {
         switch (profile) {
+            /*
+             * Moves the arm to the position to receive cones from the intake
+             */
             case "receive":
                 return new ArticulationProfile(
                         new SerialAction( new IServoAction[]{
@@ -27,6 +30,9 @@ public class ArmProfileBuilder {
                                         new ServoAction(0, 2, "joint"),
                                 }),
                         }));
+            /*
+             * Moves the arm to a position to drop on a high pole
+             */
             case "drop_high":
                 return new ArticulationProfile(
                         new SerialAction(new IServoAction[] {
@@ -37,6 +43,9 @@ public class ArmProfileBuilder {
                                 }),
                         })
                 );
+            /*
+             * Drops the element
+             */
             case "drop_element":
                 return new ArticulationProfile(
                         new ServoAction(0, 0.5, "claw")
