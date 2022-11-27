@@ -1,22 +1,22 @@
 package org.firstinspires.ftc.teamcode.autoOp;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad2;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Maestro;
-import org.firstinspires.ftc.teamcode.autoOp.actions.Action;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
+import java.util.HashMap;
+
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.motion.IAction;
 
-public class BaseOp {
-    private Action[] actions;
+public class BaseOpMode extends LinearOpMode {
+    private IAction[] actions;
     private HardwareManager hwManager;
     private State state;
     private DebugServer server;
@@ -59,20 +59,26 @@ public class BaseOp {
         this.maestro = new Maestro(hwManager);
     }
 
-    public BaseOp(Action[] actions) {
+    public BaseOpMode(IAction[] actions) {
         this.actions = actions;
     }
 
     /**
      * Runs the OpMode with the given actions
-     * @throws StatePropertyNotFoundException
      */
-    public void run() throws StatePropertyNotFoundException {
-        for (Action a : this.actions) {
-            while(!a.ended()) {
-                a.setStateValues(state);
-                this.rootInput.update(state);
-                this.maestro.process(state);
+    public void runOpMode()  {
+        HashMap<String, Double> outputPowers = new HashMap<>();
+        while (opModeIsActive()) {
+            for (IAction a : this.actions) {
+                while (!a.ended()) {
+                    try {
+                        this.rootInput.update(state);
+                        this.maestro.process(state);
+                        a.update(state.getValue(StateKeys.TIME), outputPowers);
+                    } catch (StatePropertyNotFoundException e) {
+                        e.printStackTrace();
+                    }
+                }
             }
         }
     }

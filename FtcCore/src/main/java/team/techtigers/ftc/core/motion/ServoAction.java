@@ -5,13 +5,16 @@ import java.util.HashMap;
 /**
  * Allows a servo to reach a final position in a set amount of time
  */
-public class ServoAction implements IServoAction {
+public class ServoAction implements IAction {
     private double duration;
+    private boolean ended = false;
     private double targetPosition;
     private final double initialPosition;
     private final double INTERVAL = 25;
     private double linkSize;
+    private double threshold;
     private String key;
+
 
     /**
      * Initializes values for servo action (Will default initial position to 0)
@@ -19,8 +22,8 @@ public class ServoAction implements IServoAction {
      * @param targetPosition Target position of the servo
      * @param duration       Duration that the servo should rotate over
      */
-    public ServoAction(double targetPosition, double duration, String key) {
-        this(targetPosition, duration, 0, key);
+    public ServoAction(double targetPosition, double duration, double threshold, String key) {
+        this(targetPosition, duration, 0, threshold, key);
     }
 
     /**
@@ -28,15 +31,16 @@ public class ServoAction implements IServoAction {
      *
      * @param targetPosition Target position of the servo
      * @param duration       Duration that the servo should rotate over
-     * @param initialPosition Initial postition of the servo
+     * @param initialPosition Initial position of the servo
      */
-    public ServoAction(double targetPosition, double duration, double initialPosition, String key) {
+    public ServoAction(double targetPosition, double duration, double initialPosition, double threshold, String key) {
         this.targetPosition = targetPosition;
         this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
         this.initialPosition = initialPosition;
         double actualDistance = targetPosition - this.initialPosition;
         this.linkSize = actualDistance / (this.duration / INTERVAL);
         this.key = key;
+        this.threshold = threshold;
     }
 
     /**
@@ -50,6 +54,8 @@ public class ServoAction implements IServoAction {
         double currentLink = Math.floor(time/ INTERVAL);
         double position = Math.min(this.initialPosition + (currentLink * this.linkSize), targetPosition);
         outputPowers.put(key, position);
+        // probably change this later to use motion profiles
+        this.ended = Math.abs(position - this.targetPosition) < threshold;
     }
 
     /**
@@ -60,5 +66,10 @@ public class ServoAction implements IServoAction {
     @Override
     public double getDuration() {
         return duration;
+    }
+
+    @Override
+    public boolean ended() {
+        return this.ended;
     }
 }

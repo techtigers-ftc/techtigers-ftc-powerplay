@@ -5,18 +5,19 @@ import java.util.HashMap;
 /**
  * Executes an array of actions parallelly
  */
-public class ParallelAction implements IServoAction{
-    private IServoAction[] actions;
+public class ParallelAction implements IAction {
+    private IAction[] actions;
     private double duration;
+    private boolean ended = false;
 
     /**
      * Initializes values
      * @param actions Array of actions for the robot to complete
      */
-    public ParallelAction(IServoAction[] actions){
+    public ParallelAction(IAction[] actions){
         this.actions = actions;
         duration = 0;
-        for(IServoAction action:actions){
+        for(IAction action:actions){
             duration = Math.max(duration, action.getDuration());
         }
     }
@@ -28,10 +29,11 @@ public class ParallelAction implements IServoAction{
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
         if (time < duration){
-            for(IServoAction action:actions){
+            for(IAction action:actions){
                 action.update(time, outputPowers);
             }
         }
+        this.ended = true;
     }
 
     /**
@@ -41,5 +43,10 @@ public class ParallelAction implements IServoAction{
     @Override
     public double getDuration() {
         return duration;
+    }
+
+    @Override
+    public boolean ended() {
+        return false;
     }
 }

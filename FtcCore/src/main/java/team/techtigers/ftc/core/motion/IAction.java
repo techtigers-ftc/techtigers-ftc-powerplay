@@ -5,9 +5,9 @@ import java.util.HashMap;
 /**
  * Common interface for all servo Actions
  */
-public interface IServoAction {
+public interface IAction {
     /**
-     *Updates the output powers of the servos
+     * Updates the output powers of the servos
      * @param time Current time
      */
     void update(double time, HashMap<String, Double> outputPowers);
@@ -17,4 +17,10 @@ public interface IServoAction {
      * @return Duration
      */
     double getDuration();
+
+    /**
+     * Checks if the action is completed
+     * @return Is the action completed
+     */
+    boolean ended();
 }
