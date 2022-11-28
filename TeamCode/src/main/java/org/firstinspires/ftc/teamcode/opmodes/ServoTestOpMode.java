@@ -42,8 +42,7 @@ public class ServoTestOpMode extends LinearOpMode {
         rootInput.init(state);
 
         // Initialize Maestro
-        Maestro maestro = null;
-        maestro = new Maestro(hwManager);
+        Maestro maestro = new Maestro(hwManager);
 
         waitForStart();
 
