@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.outputinstructions;
 
+import org.checkerframework.checker.units.qual.A;
+
 /**
  * Contains the instructions for the driver
  */
-public class DropperInstructions implements ISlidesInstructions {
+public class ArmInstructions implements ISlidesInstructions {
     private final double rotationPosition;
     private final double basePosition;
     private final double jointPosition;
@@ -18,14 +20,22 @@ public class DropperInstructions implements ISlidesInstructions {
      * @param clawPosition Position of claw servo
      * @param slidePower Power applied to vertical slides
      */
-    public DropperInstructions(double rotationPosition, double basePosition, double jointPosition,
-                               double clawPosition, double slidePower) {
+    public ArmInstructions(double rotationPosition, double basePosition, double jointPosition,
+                           double clawPosition, double slidePower) {
 
         this.rotationPosition = rotationPosition;
         this.basePosition = basePosition;
         this.jointPosition = jointPosition;
         this.clawPosition = clawPosition;
         this.slidePower = slidePower;
+    }
+
+    /**
+     * Utility constructor to initialize positions using an array
+     * @param values An array of values with defined positions for each output
+     */
+    public ArmInstructions(double[] values) {
+        this(values[0], values[1], values[2], values[3], values[4]);
     }
 
     @Override
