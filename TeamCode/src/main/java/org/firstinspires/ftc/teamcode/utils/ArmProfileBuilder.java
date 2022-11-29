@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import com.qualcomm.robotcore.hardware.Servo;
+
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 import team.techtigers.ftc.core.motion.IServoAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
@@ -16,6 +18,13 @@ public class ArmProfileBuilder {
      * @return A profile that moves the arm
      */
     public static ArticulationProfile createProfile(String profile) {
+        HardwareManager hwManager = HardwareManager.getInstance();
+
+        Servo rotation = hwManager.getRotationServo();
+        Servo base = hwManager.getLeftBaseServo();
+        Servo joint = hwManager.getJointServo();
+        Servo claw = hwManager.getClawServo();
+
         switch (profile) {
             /*
              * Moves the arm to the position to receive cones from the intake
@@ -23,11 +32,11 @@ public class ArmProfileBuilder {
             case "receive":
                 return new ArticulationProfile(
                         new SerialAction( new IServoAction[]{
+                                new ServoAction(0.5,0.5, rotation.getPosition(), "rotation"),
                                 new ParallelAction( new IServoAction[]{
-                                        new ServoAction(0,2, "rotation"),
-                                        new ServoAction(0, 2, "base"),
-                                        new ServoAction(0, 2, "claw"),
-                                        new ServoAction(0, 2, "joint"),
+                                        new ServoAction(0, 2, base.getPosition(), "base"),
+                                        new ServoAction(0, 2, joint.getPosition(), "joint"),
+                                        new ServoAction(0, 2, claw.getPosition(), "claw"),
                                 }),
                         }));
             /*
@@ -36,11 +45,9 @@ public class ArmProfileBuilder {
             case "drop_high":
                 return new ArticulationProfile(
                         new SerialAction(new IServoAction[] {
-                                new ServoAction(1, 0.5, "claw"),
-                                new ParallelAction(new IServoAction[] {
-                                        new ServoAction(0.5, 2, "joint"),
-                                        new ServoAction(0.1, 2, "rotation"),
-                                }),
+                                new ServoAction(1, 0.5, claw.getPosition(), "claw"),
+                                new ServoAction(0.5, 1, joint.getPosition(), "joint"),
+                                new ServoAction(1, 0.5, rotation.getPosition(), "rotation"),
                         })
                 );
             /*
@@ -48,7 +55,7 @@ public class ArmProfileBuilder {
              */
             case "drop_element":
                 return new ArticulationProfile(
-                        new ServoAction(0, 0.5, "claw")
+                        new ServoAction(0, 0.5, claw.getPosition(), "claw")
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);
