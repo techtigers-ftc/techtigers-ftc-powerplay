@@ -1,9 +1,5 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
-import android.os.Build;
-
-import androidx.annotation.RequiresApi;
-
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
@@ -63,6 +59,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[1] = profileState.containsKey("base")? profileState.get("base"): outputValues[1];
             outputValues[2] = profileState.containsKey("joint")? profileState.get("joint"): outputValues[2];
             outputValues[3] = profileState.containsKey("claw")? profileState.get("claw"): outputValues[3];
+            outputValues[4] = state.getValue(StateKeys.VERTICAL_SLIDE_POWER);
         }
 
         return new ArmInstructions(outputValues);

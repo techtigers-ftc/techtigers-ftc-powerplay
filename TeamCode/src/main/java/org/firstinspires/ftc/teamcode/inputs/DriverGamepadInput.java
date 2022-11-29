@@ -25,6 +25,7 @@ public class DriverGamepadInput implements IInput {
 
     @Override
     public void init(State state) {
+        state.setValue(StateKeys.VERTICAL_SLIDE_POWER, 0);
         state.setValue(StateKeys.DRIVE_POWER_X, 0);
         state.setValue(StateKeys.DRIVE_POWER_Y, 0);
         state.setValue(StateKeys.TURN_POWER, 0);
@@ -32,6 +33,7 @@ public class DriverGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
+        state.setValue(StateKeys.VERTICAL_SLIDE_POWER, -gamepad.left_trigger + gamepad.right_trigger);
         state.setValue(StateKeys.DRIVE_POWER_X, gamepad.left_stick_x);
         state.setValue(StateKeys.DRIVE_POWER_Y, gamepad.left_stick_y);
         state.setValue(StateKeys.TURN_POWER, -gamepad.right_stick_x);
