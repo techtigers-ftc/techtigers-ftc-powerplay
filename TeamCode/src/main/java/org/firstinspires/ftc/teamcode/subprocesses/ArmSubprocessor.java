@@ -57,15 +57,15 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                     return new ArmInstructions(outputValues);
                 }
                 double rotationPos = state.getValue(StateKeys.ARM_ROTATION_POS);
-                double basePos = state.getValue(StateKeys.ARM_EXTENSION_POS);
-//                double jointPos = state.getValue(StateKeys.ARM_EXTENSION_POS);
+                double basePos = state.getValue(StateKeys.ARM_EXTENSION_POS) / 2;
+                double jointPos = Math.min(state.getValue(StateKeys.ARM_EXTENSION_POS) * 2, 1);
                 double clawPos = state.getValue(StateKeys.ARM_CLAW_POS);
 
                 System.out.println(basePos);
-//                System.out.println(jointPos);
+                System.out.println(jointPos);
                 System.out.println("--------------------------------------------");
 
-                return new ArmInstructions(rotationPos, basePos, 0, clawPos, 0);
+                return new ArmInstructions(rotationPos, basePos, jointPos, clawPos, 0);
             }
         } else if (timer.seconds() > profile.getDuration()) {
             isInAutoMode = false;

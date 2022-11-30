@@ -38,7 +38,7 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, gamepad.dpad_up? 1: 0);
 
         state.setValue(StateKeys.ARM_ROTATION_POS, 0.5 + gamepad.right_stick_x/2);
-        state.setValue(StateKeys.ARM_EXTENSION_POS, gamepad.left_stick_y);
+        state.setValue(StateKeys.ARM_EXTENSION_POS, -gamepad.left_stick_y);
 
         if (gamepad.a) {
             state.setValue(StateKeys.ARM_CLAW_POS, 1);
