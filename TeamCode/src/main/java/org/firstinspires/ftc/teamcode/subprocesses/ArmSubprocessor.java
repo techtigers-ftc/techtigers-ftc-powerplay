@@ -53,19 +53,21 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startProfile("drop_high");
             } else {
                 // TODO: Handle manual controls for arm servos
-                if (!lastPos.equals("receive")) {
-                    return new ArmInstructions(outputValues);
-                }
-                double rotationPos = state.getValue(StateKeys.ARM_ROTATION_POS);
-                double basePos = state.getValue(StateKeys.ARM_EXTENSION_POS) / 2;
-                double jointPos = Math.min(state.getValue(StateKeys.ARM_EXTENSION_POS) * 2, 1);
                 double clawPos = state.getValue(StateKeys.ARM_CLAW_POS);
 
-                System.out.println(basePos);
-                System.out.println(jointPos);
-                System.out.println("--------------------------------------------");
+//                if (!lastPos.equals("receive")) {
+//                    return new ArmInstructions(outputValues);
+//                }
+                double rotationAdd = state.getValue(StateKeys.ARM_ROTATION_POS)/50;
+//                double baseAdd = state.getValue(StateKeys.ARM_EXTENSION_POS) / 2;
+//                double jointAdd = Math.min(state.getValue(StateKeys.ARM_EXTENSION_POS) * 2, 1);
 
-                return new ArmInstructions(rotationPos, basePos, jointPos, clawPos, 0);
+                outputValues[0] = Math.max(Math.min(outputValues[0] + rotationAdd, 1), 0);
+                outputValues[3] = clawPos;
+
+                System.out.println(outputValues[0]);
+
+                return new ArmInstructions(outputValues);
             }
         } else if (timer.seconds() > profile.getDuration()) {
             isInAutoMode = false;
