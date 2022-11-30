@@ -120,9 +120,19 @@ public enum StateKeys {
     ARM_GOTO_POS_DROP_HIGH,
 
     /**
-     * Determines if the arm should drop the element
+     * User controlled rotation servo position
      */
-    ARM_DROP,
+    ARM_ROTATION_POS,
+
+    /**
+     * User controlled extension of the servos (base and joint combined)
+     */
+    ARM_EXTENSION_POS,
+
+    /**
+     * User controlled position of the claw
+     */
+    ARM_CLAW_POS,
 
     // -------------------------------------- TO BE RENAMED -------------------------------------
     /**

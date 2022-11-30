@@ -22,16 +22,19 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
     private ElapsedTime timer;
     private ArticulationProfile profile;
+    private String lastPos;
     private double[] outputValues;
 
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
         outputValues = new double[]{0.5, 0, 0, 0, 0};
+        lastPos = "receive";
     }
 
     private void startProfile(String profileName) {
         profile = ArmProfileBuilder.createProfile(profileName);
+        lastPos = profileName;
         timer.reset();
         isInAutoMode = true;
     }
@@ -48,10 +51,21 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startProfile("receive");
             } else if (state.getValue(StateKeys.ARM_GOTO_POS_DROP_HIGH) == 1) {
                 startProfile("drop_high");
-            } else if (state.getValue(StateKeys.ARM_DROP) == 1) {
-                startProfile("drop_element");
             } else {
                 // TODO: Handle manual controls for arm servos
+                if (!lastPos.equals("receive")) {
+                    return new ArmInstructions(outputValues);
+                }
+                double rotationPos = state.getValue(StateKeys.ARM_ROTATION_POS);
+                double basePos = state.getValue(StateKeys.ARM_EXTENSION_POS);
+//                double jointPos = state.getValue(StateKeys.ARM_EXTENSION_POS);
+                double clawPos = state.getValue(StateKeys.ARM_CLAW_POS);
+
+                System.out.println(basePos);
+//                System.out.println(jointPos);
+                System.out.println("--------------------------------------------");
+
+                return new ArmInstructions(rotationPos, basePos, 0, clawPos, 0);
             }
         } else if (timer.seconds() > profile.getDuration()) {
             isInAutoMode = false;

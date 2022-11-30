@@ -25,19 +25,25 @@ public class ManipulatorGamepadInput implements IInput {
 
     @Override
     public void init(State state) {
-        state.setValue(StateKeys.INTAKE_SLIDE_POWER, 0);
-        state.setValue(StateKeys.INTAKE_GOTO_POS_1, 0);
         state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 0);
         state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, 0);
-        state.setValue(StateKeys.ARM_DROP, 0);
+        state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
+        state.setValue(StateKeys.ARM_EXTENSION_POS, 0);
+        state.setValue(StateKeys.ARM_CLAW_POS, 0);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        state.setValue(StateKeys.INTAKE_SLIDE_POWER, -gamepad.left_trigger + gamepad.right_trigger);
-        state.setValue(StateKeys.INTAKE_GOTO_POS_1, gamepad.dpad_down? 1: 0);
-        state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, gamepad.a? 1: 0);
-        state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, gamepad.b? 1: 0);
-        state.setValue(StateKeys.ARM_DROP, gamepad.x? 1: 0);
+        state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, gamepad.dpad_down? 1: 0);
+        state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, gamepad.dpad_up? 1: 0);
+
+        state.setValue(StateKeys.ARM_ROTATION_POS, 0.5 + gamepad.right_stick_x/2);
+        state.setValue(StateKeys.ARM_EXTENSION_POS, gamepad.left_stick_y);
+
+        if (gamepad.a) {
+            state.setValue(StateKeys.ARM_CLAW_POS, 1);
+        } else if (gamepad.b) {
+            state.setValue(StateKeys.ARM_CLAW_POS, 0);
+        }
     }
 }
