@@ -47,23 +47,18 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     @Override
     public ArmInstructions process(State state) throws StatePropertyNotFoundException {
         if (!isInAutoMode) {
+            outputValues[3] = state.getValue(StateKeys.ARM_CLAW_POS);
+
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 startProfile("receive");
             } else if (state.getValue(StateKeys.ARM_GOTO_POS_DROP_HIGH) == 1) {
                 startProfile("drop_high");
+            } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
+                startProfile("manual_rotation_right");
+            } else if (state.getValue(StateKeys.ARM_ROTATION_POS) < 0) {
+                startProfile("manual_rotation_left");
             } else {
                 // TODO: Handle manual controls for arm servos
-                double clawPos = state.getValue(StateKeys.ARM_CLAW_POS);
-
-//                if (!lastPos.equals("receive")) {
-//                    return new ArmInstructions(outputValues);
-//                }
-                double rotationAdd = state.getValue(StateKeys.ARM_ROTATION_POS)/50;
-//                double baseAdd = state.getValue(StateKeys.ARM_EXTENSION_POS) / 2;
-//                double jointAdd = Math.min(state.getValue(StateKeys.ARM_EXTENSION_POS) * 2, 1);
-
-                outputValues[0] = Math.max(Math.min(outputValues[0] + rotationAdd, 1), 0);
-                outputValues[3] = clawPos;
 
                 System.out.println(outputValues[0]);
 

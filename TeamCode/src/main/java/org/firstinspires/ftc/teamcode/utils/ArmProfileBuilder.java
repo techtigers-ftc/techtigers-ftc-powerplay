@@ -20,6 +20,8 @@ public class ArmProfileBuilder {
     public static ArticulationProfile createProfile(String profile) {
         HardwareManager hwManager = HardwareManager.getInstance();
 
+        final double TORQUE_SECONDS_PER_DEGREE = 0.006;
+
         Servo rotation = hwManager.getRotationServo();
         Servo base = hwManager.getLeftBaseServo();
         Servo joint = hwManager.getJointServo();
@@ -56,6 +58,22 @@ public class ArmProfileBuilder {
             case "drop_element":
                 return new ArticulationProfile(
                         new ServoAction(0, 0.5, claw.getPosition(), "claw")
+                );
+            /*
+             * Used to manually rotate the arm to the right
+             */
+            case "manual_rotation_right":
+                return new ArticulationProfile(
+                        new ServoAction(Math.min(rotation.getPosition() + 0.037, 1),
+                                TORQUE_SECONDS_PER_DEGREE * 10, rotation.getPosition(), "rotation")
+                );
+            /*
+             * Used to manually rotate the arm to the left
+             */
+            case "manual_rotation_left":
+                return new ArticulationProfile(
+                        new ServoAction(Math.max(rotation.getPosition() - 0.037, 0),
+                                TORQUE_SECONDS_PER_DEGREE * 10, rotation.getPosition(), "rotation")
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);
