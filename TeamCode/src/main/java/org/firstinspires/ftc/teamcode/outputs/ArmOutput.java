@@ -39,7 +39,7 @@ public class ArmOutput implements IOutput<ArmInstructions> {
         this.rotation.setPosition(instructions.getRotationPosition());
         this.leftBase.setPosition(instructions.getBasePosition());
         this.rightBase.setPosition(instructions.getBasePosition());
-        this.joint.setPosition(1 - instructions.getJointPosition());
+        this.joint.setPosition(instructions.getJointPosition());
         this.claw.setPosition(instructions.getClawPosition());
     }
 }

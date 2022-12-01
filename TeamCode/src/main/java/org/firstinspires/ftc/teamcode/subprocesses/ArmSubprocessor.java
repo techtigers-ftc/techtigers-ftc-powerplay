@@ -49,18 +49,29 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         if (!isInAutoMode) {
             outputValues[3] = state.getValue(StateKeys.ARM_CLAW_POS);
 
+            System.out.println(state.getValue(StateKeys.ARM_EXTENSION_POS));
+            System.out.println("-----------------------------------------------");
+
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 startProfile("receive");
             } else if (state.getValue(StateKeys.ARM_GOTO_POS_DROP_HIGH) == 1) {
                 startProfile("drop_high");
+
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
                 startProfile("manual_rotation_right");
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) < 0) {
                 startProfile("manual_rotation_left");
+
+            } else if (state.getValue(StateKeys.ARM_EXTENSION_POS) > 0) {
+                startProfile("manual_extension_forward");
+            } else if (state.getValue(StateKeys.ARM_EXTENSION_POS) < 0) {
+                startProfile("manual_extension_backward");
+
             } else {
                 // TODO: Handle manual controls for arm servos
 
-                System.out.println(outputValues[0]);
+//                System.out.println(outputValues[1]);
+//                System.out.println(outputValues[2]);
 
                 return new ArmInstructions(outputValues);
             }

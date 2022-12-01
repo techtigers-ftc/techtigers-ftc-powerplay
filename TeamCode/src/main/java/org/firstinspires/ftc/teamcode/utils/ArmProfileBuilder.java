@@ -20,7 +20,7 @@ public class ArmProfileBuilder {
     public static ArticulationProfile createProfile(String profile) {
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        final double TORQUE_SECONDS_PER_DEGREE = 0.006;
+        final double TORQUE_SECONDS_PER_DEGREE = 0.012;
 
         Servo rotation = hwManager.getRotationServo();
         Servo base = hwManager.getLeftBaseServo();
@@ -64,16 +64,40 @@ public class ArmProfileBuilder {
              */
             case "manual_rotation_right":
                 return new ArticulationProfile(
-                        new ServoAction(Math.min(rotation.getPosition() + 0.037, 1),
-                                TORQUE_SECONDS_PER_DEGREE * 10, rotation.getPosition(), "rotation")
+                        new ServoAction(Math.min(rotation.getPosition() + 0.019, 1),
+                                TORQUE_SECONDS_PER_DEGREE * 5, rotation.getPosition(), "rotation")
                 );
             /*
              * Used to manually rotate the arm to the left
              */
             case "manual_rotation_left":
                 return new ArticulationProfile(
-                        new ServoAction(Math.max(rotation.getPosition() - 0.037, 0),
-                                TORQUE_SECONDS_PER_DEGREE * 10, rotation.getPosition(), "rotation")
+                        new ServoAction(Math.max(rotation.getPosition() - 0.019, 0),
+                                TORQUE_SECONDS_PER_DEGREE * 5, rotation.getPosition(), "rotation")
+                );
+            /*
+             * Used to manually extend the arm forwards
+             */
+            case "manual_extension_forward":
+                return new ArticulationProfile(
+                        new ParallelAction(new IServoAction[] {
+//                            new ServoAction(Math.min(base.getPosition() + 0.019, 1),
+//                                    TORQUE_SECONDS_PER_DEGREE * 5, base.getPosition(), "base"),
+                            new ServoAction(Math.max(joint.getPosition() - (0.019) * 3, 0),
+                                    TORQUE_SECONDS_PER_DEGREE * 10, joint.getPosition(), "joint")
+                        })
+                );
+            /*
+             * Used to manually extend the arm backwards
+             */
+            case "manual_extension_backward":
+                return new ArticulationProfile(
+                        new ParallelAction(new IServoAction[] {
+//                                new ServoAction(Math.max(base.getPosition() - 0.019, 0),
+//                                        TORQUE_SECONDS_PER_DEGREE * 5, base.getPosition(), "base"),
+                                new ServoAction(Math.min(joint.getPosition() + (0.019) * 3, 1),
+                                        TORQUE_SECONDS_PER_DEGREE * 5, joint.getPosition(), "joint")
+                        })
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);
