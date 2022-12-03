@@ -24,11 +24,12 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private ArticulationProfile profile;
     private String lastPos;
     private double[] outputValues;
+    private final double SLIDE_HOLD_POSITION = 0.0005;
 
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
-        outputValues = new double[]{0.5, 0, 0, 0, 0.1};
+        outputValues = new double[]{0.5, 0, 0, 0, 0};
         lastPos = "receive";
     }
 
@@ -87,9 +88,11 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[2] = profileState.containsKey("joint")? profileState.get("joint"): outputValues[2];
             outputValues[3] = profileState.containsKey("claw")? profileState.get("claw"): outputValues[3];
         }
-
-        if (outputValues[4] < 0) {
-            outputValues[4] = outputValues[4]/10.0;
+//&& state.getValue(StateKeys.RIGHT_ARM_SLIDE_POS)*3 > 3
+        if (state.getValue(StateKeys.ARM_SLIDE_POWER) == 0) {
+            outputValues[4] = SLIDE_HOLD_POSITION;
+        } else if (outputValues[4] < 0) {
+            outputValues[4] = outputValues[4]/5.0;
         }
         return new ArmInstructions(outputValues);
     }

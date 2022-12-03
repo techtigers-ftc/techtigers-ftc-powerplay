@@ -100,6 +100,21 @@ public enum StateKeys {
     RIGHT_HORIZONTAL_SLIDE_ACCELERATION,
 
     /**
+     * The position of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_POS,
+
+    /**
+     * The velocity of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_VELOCITY,
+
+    /**
+     * The acceleration of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_ACCELERATION,
+
+    /**
      * The power given to the intake slides.
      */
     INTAKE_SLIDE_POWER,

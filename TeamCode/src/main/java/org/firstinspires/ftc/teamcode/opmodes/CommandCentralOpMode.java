@@ -61,6 +61,8 @@ public class CommandCentralOpMode extends LinearOpMode {
                 double delta = state.getValue(StateKeys.TIME) - lastTime;
                 lastTime = state.getValue(StateKeys.TIME);
 
+                telemetry.addData("Right Slide Pos",state.getValue(StateKeys.RIGHT_ARM_SLIDE_POS));
+                telemetry.addData("Right Slide Raw Pos",hwManager.getRightVerticalSlide().getCurrentPosition());
                 telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {

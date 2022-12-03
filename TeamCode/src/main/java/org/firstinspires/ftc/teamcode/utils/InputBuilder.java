@@ -26,13 +26,18 @@ public class InputBuilder {
                 new DriverGamepadInput(),
                 new ManipulatorGamepadInput(),
 
+                // TODO: Change these encoders to take absolute position, and track in localizer input
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder()),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder()),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder()),
 
-                new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
+                new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide(), 0.087)
                         .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
                         .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION),
+
+                new EncoderInput(StateKeys.RIGHT_ARM_SLIDE_POS, hwManager.getRightVerticalSlide(), 0.087)
+                        .captureVelocity(StateKeys.RIGHT_ARM_SLIDE_VELOCITY)
+                        .captureAcceleration(StateKeys.RIGHT_ARM_SLIDE_ACCELERATION),
         });
 
         InputSet level2 = new InputSet(new IInput[]{

@@ -133,9 +133,13 @@ public class HardwareManager {
 
         leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        leftVerticalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightVerticalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     /**

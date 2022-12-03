@@ -29,23 +29,20 @@ public class EncoderInput implements IInput {
      * @param name    Name of the encoder
      * @param encoder Encoder object
      */
-    public EncoderInput(StateKeys name, DcMotor encoder, double wheelRadius, double encoderTicks) {
+    public EncoderInput(StateKeys name, DcMotor encoder, double cmPerTick) {
         if (encoder == null) {
             throw new IllegalArgumentException("Encoder Is null");
         }
         if (name == null) {
             throw new IllegalArgumentException("Name Is null");
         }
-        if (wheelRadius <= 0) {
-            throw new IllegalArgumentException("Illegal wheel radius");
-        }
-        if (encoderTicks <= 0) {
-            throw new IllegalArgumentException("Illegal encoder ticks");
+        if (cmPerTick <= 0) {
+            throw new IllegalArgumentException("Illegal cmPerTick value");
         }
         this.encoder = encoder;
         this.lastPos = 0;
         this.name = name;
-        this.cmPerTick = 2 * Math.PI * wheelRadius / encoderTicks;
+        this.cmPerTick = cmPerTick;
         this.velocityKey = null;
         this.accelerationKey = null;
         this.prevTime = 0;
@@ -59,7 +56,7 @@ public class EncoderInput implements IInput {
      * @param encoder Encoder object
      */
     public EncoderInput(StateKeys name, DcMotor encoder) {
-        this(name, encoder, 3, 8192);
+        this(name, encoder, 0.0023);
     }
 
     /**
@@ -88,9 +85,9 @@ public class EncoderInput implements IInput {
         if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
-        int position = encoder.getCurrentPosition();
-        double deltaDist = (position - lastPos) * cmPerTick;
-        state.setValue(name, deltaDist);
+        double position = encoder.getCurrentPosition() * cmPerTick;
+        double deltaDist = (position - lastPos);
+        state.setValue(name, position);
         lastPos = position;
 
         if (velocityKey != null){
