@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.utils;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import team.techtigers.ftc.core.motion.ArticulationProfile;
-import team.techtigers.ftc.core.motion.IServoAction;
+import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
 import team.techtigers.ftc.core.motion.ServoAction;
@@ -33,9 +33,9 @@ public class ArmProfileBuilder {
              */
             case "receive":
                 return new ArticulationProfile(
-                        new SerialAction( new IServoAction[]{
+                        new SerialAction( new IAction[]{
                                 new ServoAction(0.5,0.5, rotation.getPosition(), "rotation"),
-                                new ParallelAction( new IServoAction[]{
+                                new ParallelAction( new IAction[]{
                                         new ServoAction(0, 2, base.getPosition(), "base"),
                                         new ServoAction(0, 2, joint.getPosition(), "joint"),
                                         new ServoAction(0, 2, claw.getPosition(), "claw"),
@@ -46,7 +46,7 @@ public class ArmProfileBuilder {
              */
             case "drop_high":
                 return new ArticulationProfile(
-                        new SerialAction(new IServoAction[] {
+                        new SerialAction(new IAction[] {
                                 new ServoAction(1, 0.5, claw.getPosition(), "claw"),
                                 new ServoAction(0.5, 1, joint.getPosition(), "joint"),
                                 new ServoAction(1, 0.5, rotation.getPosition(), "rotation"),
@@ -80,7 +80,7 @@ public class ArmProfileBuilder {
              */
             case "manual_extension_forward":
                 return new ArticulationProfile(
-                        new ParallelAction(new IServoAction[] {
+                        new ParallelAction(new IAction[] {
 //                            new ServoAction(Math.min(base.getPosition() + 0.019, 1),
 //                                    TORQUE_SECONDS_PER_DEGREE * 5, base.getPosition(), "base"),
                             new ServoAction(Math.max(joint.getPosition() - (0.019) * 3, 0),
@@ -92,7 +92,7 @@ public class ArmProfileBuilder {
              */
             case "manual_extension_backward":
                 return new ArticulationProfile(
-                        new ParallelAction(new IServoAction[] {
+                        new ParallelAction(new IAction[] {
 //                                new ServoAction(Math.max(base.getPosition() - 0.019, 0),
 //                                        TORQUE_SECONDS_PER_DEGREE * 5, base.getPosition(), "base"),
                                 new ServoAction(Math.min(joint.getPosition() + (0.019) * 3, 1),
