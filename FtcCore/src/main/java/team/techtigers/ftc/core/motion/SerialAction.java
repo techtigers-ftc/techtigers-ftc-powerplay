@@ -5,15 +5,15 @@ import java.util.HashMap;
 /**
  * Serially executes an array of actions
  */
-public class SerialAction implements IServoAction {
-    private IServoAction[] actions;
+public class SerialAction implements IAction {
+    private IAction[] actions;
 
     private double duration;
 
-    public SerialAction(IServoAction[] actions) {
+    public SerialAction(IAction[] actions) {
         this.actions = actions;
         duration = 0;
-        for (IServoAction action : this.actions) {
+        for (IAction action : this.actions) {
             this.duration = duration + action.getDuration();
         }
     }
@@ -26,7 +26,7 @@ public class SerialAction implements IServoAction {
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
         double pointer = time;
-        for (IServoAction action : this.actions) {
+        for (IAction action : this.actions) {
             if (pointer < action.getDuration()) {
                 action.update(pointer, outputPowers);
                 return;

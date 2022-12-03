@@ -5,7 +5,7 @@ import java.util.HashMap;
 /**
  * Common interface for all servo Actions
  */
-public interface IServoAction {
+public interface IAction {
     /**
      *Updates the output powers of the servos
      * @param time Current time

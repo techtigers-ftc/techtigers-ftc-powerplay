@@ -5,7 +5,7 @@ import java.util.HashMap;
 /**
  * Allows a servo to reach a final position in a set amount of time
  */
-public class ServoAction implements IServoAction {
+public class ServoAction implements IAction {
     private double duration;
     private double targetPosition;
     private final double initialPosition;
