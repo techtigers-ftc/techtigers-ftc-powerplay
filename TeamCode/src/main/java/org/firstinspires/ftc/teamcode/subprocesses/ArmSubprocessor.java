@@ -48,6 +48,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     public ArmInstructions process(State state) throws StatePropertyNotFoundException {
         if (!isInAutoMode) {
             outputValues[3] = state.getValue(StateKeys.ARM_CLAW_POS);
+            outputValues[4] = state.getValue(StateKeys.ARM_SLIDE_POWER);
 
             System.out.println(state.getValue(StateKeys.ARM_EXTENSION_POS));
             System.out.println("-----------------------------------------------");
@@ -73,7 +74,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 //                System.out.println(outputValues[1]);
 //                System.out.println(outputValues[2]);
 
-                return new ArmInstructions(outputValues);
+//                return new ArmInstructions(outputValues);
             }
         } else if (timer.seconds() > profile.getDuration()) {
             isInAutoMode = false;
@@ -87,6 +88,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[3] = profileState.containsKey("claw")? profileState.get("claw"): outputValues[3];
         }
 
+        if (outputValues[4] < 0) {
+            outputValues[4] = outputValues[4]/10.0;
+        }
         return new ArmInstructions(outputValues);
     }
 }

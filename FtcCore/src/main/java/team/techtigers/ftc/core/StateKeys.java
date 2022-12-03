@@ -105,6 +105,11 @@ public enum StateKeys {
     INTAKE_SLIDE_POWER,
 
     /**
+     * The power given to the arm slides.
+     */
+    ARM_SLIDE_POWER,
+
+    /**
      * If the intake should go to position 1
      */
     INTAKE_GOTO_POS_1,
