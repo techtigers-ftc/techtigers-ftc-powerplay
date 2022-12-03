@@ -1,4 +1,4 @@
-package team.techtigers.ftc.core.autoOpStructure.steps;
+package team.techtigers.ftc.core.opmodes.steps;
 
 import team.techtigers.ftc.core.State;
 
@@ -7,9 +7,10 @@ import team.techtigers.ftc.core.State;
  */
 public interface IStep {
     /**
-     * Initialize the step
+     * Initialize the step and values in state
+     * @param state The state
      */
-    void init();
+    void init(State state);
 
     /**
      * Update the state
