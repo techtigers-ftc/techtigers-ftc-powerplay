@@ -28,7 +28,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
-        outputValues = new double[]{0.5, 0, 0, 0, 0};
+        outputValues = new double[]{0.5, 0, 0, 0, 0.1};
         lastPos = "receive";
     }
 
