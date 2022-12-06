@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.outputinstructions;
 /**
  * Contains the instructions for the slides
  */
-public interface ISlidesInstructions {
+public interface ISlidesInstructions extends IInstructions{
     /**
      * @return The power to be applied to the slide motors
      */
