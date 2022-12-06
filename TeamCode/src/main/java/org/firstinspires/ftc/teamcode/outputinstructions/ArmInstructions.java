@@ -11,7 +11,30 @@ public class ArmInstructions implements ISlidesInstructions {
     private final double jointPosition;
     private final double clawPosition;
     private final double slidePower;
+    private final double slidePosition;
+    private String command;
 
+
+    /**
+     * Constructor used when slides are in auto mode
+     *
+     * @param rotationPosition Position of rotation servo
+     * @param basePosition Position of base servos
+     * @param jointPosition Position of joint servo
+     * @param clawPosition Position of claw servo
+     * @param slidePower Power applied to vertical slides
+     * @param slidePosition Position given for the vertical slides
+     */
+    public ArmInstructions(double rotationPosition, double basePosition, double jointPosition,
+                           double clawPosition, double slidePower, double slidePosition) {
+
+        this.rotationPosition = rotationPosition;
+        this.basePosition = basePosition;
+        this.jointPosition = jointPosition;
+        this.clawPosition = clawPosition;
+        this.slidePower = slidePower;
+        this.slidePosition = slidePosition;
+    }
 
     /**
      * @param rotationPosition Position of rotation servo
@@ -23,11 +46,13 @@ public class ArmInstructions implements ISlidesInstructions {
     public ArmInstructions(double rotationPosition, double basePosition, double jointPosition,
                            double clawPosition, double slidePower) {
 
-        this.rotationPosition = rotationPosition;
-        this.basePosition = basePosition;
-        this.jointPosition = jointPosition;
-        this.clawPosition = clawPosition;
-        this.slidePower = slidePower;
+        this(rotationPosition, basePosition, jointPosition, clawPosition, slidePower, 0);
+    }
+
+    public static ArmInstructions createToggleModeInstruction() {
+        ArmInstructions inst = new ArmInstructions(0, 0, 0, 0, 0);
+        inst.command = "TOGGLE";
+        return inst;
     }
 
     /**
@@ -39,8 +64,20 @@ public class ArmInstructions implements ISlidesInstructions {
     }
 
     @Override
+    public String getCommand() {
+        return command;
+    }
+
+    @Override
     public double getSlidePower() {
         return slidePower;
+    }
+
+    /**
+     * @return The targeted position of the vertical slides
+     */
+    public double getSlidePosition() {
+        return slidePosition;
     }
 
     /**
