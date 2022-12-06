@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -28,59 +29,64 @@ public class TestOpMode extends LinearOpMode {
         leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        leftVerticalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        rightVerticalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        leftVerticalSlide.setTargetPosition(0);
+        rightVerticalSlide.setTargetPosition(0);
 
-        double slidePower;
+        leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+        double slidePower = 0.5;
         double targetPosition = 0;
-        String mode = "use_encoder";
+        String mode = "to_position";
         double buttonPower;
+
+        ElapsedTime debounceTime = new ElapsedTime();
 
         waitForStart();
 
         while (opModeIsActive()) {
-            buttonPower = -gamepad1.left_trigger + gamepad1.right_trigger;
 
-            if (gamepad1.a) {
-                mode = "to_position";
-
-                leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            } else if (gamepad1.b) {
-                mode = "use_encoder";
-
-                leftVerticalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                rightVerticalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            }
-
-
-            if (mode == "use_encoder") {
-                slidePower = buttonPower;
-            } else {
-
-                slidePower = (buttonPower)/ Math.abs(buttonPower) * 0.5;
-
-                slidePower = (buttonPower == 0)? 0.5: slidePower;
-
-                targetPosition += (buttonPower) * 10;
-                targetPosition = Math.max(targetPosition, 0);
-
-                if (gamepad1.x) {
-                    targetPosition = 0;
+            if (debounceTime.seconds() > 0.3) {
+                if (gamepad1.dpad_down) {
+                    targetPosition -= 50;
+                    debounceTime.reset();
+                } else if (gamepad1.dpad_up) {
+                    targetPosition += 50;
+                    debounceTime.reset();
                 }
 
-                telemetry.addData("Target Pos", targetPosition);
+                if (gamepad1.dpad_left) {
+                    slidePower -= 0.05;
+                    debounceTime.reset();
+                } else if (gamepad1.dpad_right) {
+                    slidePower += 0.05;
+                    debounceTime.reset();
+                }
+            }
+
+            if (gamepad1.x) {
+                targetPosition = 0;
+                slidePower = 0.5;
+            }
+
+            if (gamepad1.y) {
+                targetPosition = 1100;
+                slidePower = 0.5;
+            }
+
+            if (gamepad1.a) {
+                leftVerticalSlide.setTargetPosition((int) targetPosition);
+                rightVerticalSlide.setTargetPosition((int) targetPosition);
+
+                leftVerticalSlide.setPower(slidePower);
+                rightVerticalSlide.setPower(slidePower);
+
+                debounceTime.reset();
             }
 
 
-            leftVerticalSlide.setPower(slidePower);
-            rightVerticalSlide.setPower(slidePower);
-
-            leftVerticalSlide.setTargetPosition((int) targetPosition);
-            rightVerticalSlide.setTargetPosition((int) targetPosition);
-
-            telemetry.addData("Mode", mode);
             telemetry.addData("Power", slidePower);
+            telemetry.addData("Target Pos", targetPosition);
 
             telemetry.update();
         }
