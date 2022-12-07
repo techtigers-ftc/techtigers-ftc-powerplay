@@ -13,10 +13,10 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.inputs.IInput;
-import team.techtigers.ftc.core.motion.IAction;
+import team.techtigers.ftc.core.motion.IServoAction;
 
 public class BaseOpMode extends LinearOpMode {
-    private IAction[] actions;
+    private IServoAction[] actions;
     private HardwareManager hwManager;
     private State state;
     private DebugServer server;
@@ -59,7 +59,7 @@ public class BaseOpMode extends LinearOpMode {
         this.maestro = new Maestro(hwManager);
     }
 
-    public BaseOpMode(IAction[] actions) {
+    public BaseOpMode(IServoAction[] actions) {
         this.actions = actions;
     }
 
@@ -69,7 +69,7 @@ public class BaseOpMode extends LinearOpMode {
     public void runOpMode()  {
         HashMap<String, Double> outputPowers = new HashMap<>();
         while (opModeIsActive()) {
-            for (IAction a : this.actions) {
+            for (IServoAction a : this.actions) {
                 while (!a.ended()) {
                     try {
                         this.rootInput.update(state);
