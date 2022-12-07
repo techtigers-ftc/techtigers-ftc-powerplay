@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -61,9 +60,6 @@ public class CommandCentralOpMode extends LinearOpMode {
 
                 double delta = state.getValue(StateKeys.TIME) - lastTime;
                 lastTime = state.getValue(StateKeys.TIME);
-
-                telemetry.addData("Update Frequency (ms)", Math.round(delta*1000.0)/1000.0);
-                telemetry.addData("SLide Power", state.getValue(StateKeys.INTAKE_SLIDE_POWER));
 
                 telemetry.update();
 

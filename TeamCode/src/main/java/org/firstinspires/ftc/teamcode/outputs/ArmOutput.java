@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.outputs;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.outputinstructions.DropperInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
@@ -10,7 +10,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
 /**
  * Controls the dropper on the robot
  */
-public class DropperOutput implements IOutput<DropperInstructions> {
+public class ArmOutput implements IOutput<ArmInstructions> {
     private final Servo rotation;
     private final Servo leftBase;
     private final Servo rightBase;
@@ -26,7 +26,7 @@ public class DropperOutput implements IOutput<DropperInstructions> {
      * @param joint The servo that controls the dropper joint
      * @param claw The servo that controls the dropper claw
      */
-    public DropperOutput(Servo rotation, Servo leftBase, Servo rightBase, Servo joint, Servo claw) {
+    public ArmOutput(Servo rotation, Servo leftBase, Servo rightBase, Servo joint, Servo claw) {
         this.rotation = rotation;
         this.leftBase = leftBase;
         this.rightBase = rightBase;
@@ -35,11 +35,11 @@ public class DropperOutput implements IOutput<DropperInstructions> {
     }
 
     @Override
-    public void update(DropperInstructions instructions) throws StatePropertyNotFoundException {
+    public void update(ArmInstructions instructions) throws StatePropertyNotFoundException {
         this.rotation.setPosition(instructions.getRotationPosition());
         this.leftBase.setPosition(instructions.getBasePosition());
         this.rightBase.setPosition(instructions.getBasePosition());
-        this.joint.setPosition(instructions.getJointPosition());
+        this.joint.setPosition(1 - instructions.getJointPosition());
         this.claw.setPosition(instructions.getClawPosition());
     }
 }
