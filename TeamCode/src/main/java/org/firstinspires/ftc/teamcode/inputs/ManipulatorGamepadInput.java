@@ -38,8 +38,9 @@ public class ManipulatorGamepadInput implements IInput {
     public void update(State state) throws StatePropertyNotFoundException {
         state.setValue(StateKeys.ARM_ROTATION_POS, gamepad.right_stick_x);
         state.setValue(StateKeys.ARM_EXTENSION_POS, -gamepad.left_stick_y);
-        state.setValue(StateKeys.ARM_SLIDE_POSITION,
-                (-gamepad.left_trigger + gamepad.right_trigger) * 10 + armSlidePos);
+
+        armSlidePos += (-gamepad.left_trigger + gamepad.right_trigger) * 10;
+        state.setValue(StateKeys.ARM_SLIDE_POSITION, armSlidePos);
 
         if (gamepad.a) {
             state.setValue(StateKeys.ARM_CLAW_POS, 1);

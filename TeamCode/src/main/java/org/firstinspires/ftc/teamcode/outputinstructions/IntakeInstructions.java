@@ -5,16 +5,19 @@ package org.firstinspires.ftc.teamcode.outputinstructions;
  */
 public class IntakeInstructions implements ISlidesInstructions {
     private final double slidePower;
+    private final double slidePosition;
     private final double spinnerPower;
 
     /**
      * Initializes the Intake Instructions
      *
      * @param slidePower How much power the horizontal slides are given
+     * @param slidePosition What position the slides are told to go to
      * @param spinnerPower How much power the intake spinners are given
      */
-    public IntakeInstructions(double slidePower, double spinnerPower){
+    public IntakeInstructions(double slidePower, double slidePosition, double spinnerPower){
         this.slidePower = slidePower;
+        this.slidePosition = slidePosition;
         this.spinnerPower = spinnerPower;
     }
 
@@ -25,7 +28,7 @@ public class IntakeInstructions implements ISlidesInstructions {
 
     @Override
     public double getSlidePosition() {
-        return 0;
+        return slidePosition;
     }
 
     /**

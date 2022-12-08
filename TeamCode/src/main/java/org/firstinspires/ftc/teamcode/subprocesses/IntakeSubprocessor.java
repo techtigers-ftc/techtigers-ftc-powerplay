@@ -23,6 +23,8 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
     private static final double MAX_VELOCITY = 0.5;
     private static final double MAX_ACCELERATION = 8;
 
+    private final double SLIDE_POWER = 0.5;
+
     public IntakeSubprocessor() {
        tracker = null;
        isInAutoMode = false;
@@ -49,7 +51,7 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
         if (!isInAutoMode) {
             if (state.getValue(StateKeys.INTAKE_GOTO_POS_1) == 0) {
                 // TODO: Implement Spinner power
-                return new IntakeInstructions (state.getValue(StateKeys.INTAKE_SLIDE_POWER), 0);
+                return new IntakeInstructions (SLIDE_POWER, state.getValue(StateKeys.INTAKE_SLIDE_POSITION), 0);
             }
             startTracker(50, 1.5);
             isInAutoMode = true;
@@ -57,7 +59,7 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
 
         if (tracker.isFinished()){
             isInAutoMode = false;
-            return new IntakeInstructions(0, 0);
+            return new IntakeInstructions(0, 0, 0);
         }
 
         double slidePosition = state.getValue(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS);
@@ -65,6 +67,6 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
         MotionState currentState = new MotionState(slideVelocity, 0, slidePosition);
 
         // TODO: Implement Spinner power
-        return new IntakeInstructions(tracker.calculateOutput(currentState), 0);
+        return new IntakeInstructions(tracker.calculateOutput(currentState), 0, 0);
     }
 }
