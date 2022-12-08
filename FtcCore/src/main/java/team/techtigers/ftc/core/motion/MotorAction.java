@@ -3,39 +3,53 @@ package team.techtigers.ftc.core.motion;
 import java.util.HashMap;
 
 /**
- * Allows a motor to move to a certain position using a motion profile
+ * Allows a servo to reach a final position in a set amount of time
  */
 public class MotorAction implements IAction {
-//    private
+    private final double duration;
+    private final double targetPosition;
+    private final double initialPosition;
+    private final double INTERVAL = 0.025;
+    private final double stepSize;
+    private final String key;
 
     /**
-     * Initializes values for motion profile (Using default limit velocity and acceleration)
+     * Initializes values for servo action (Will default initial position to 0)
      *
-     * @param distance The distance the profile will go
-     * @param duration Duration that the profile will run
+     * @param targetPosition Target position of the servo
+     * @param duration       Duration that the servo should rotate over in seconds
      */
-    public MotorAction(double distance, double duration) {
-        this(distance, duration, 0.5, 8);
+    public MotorAction(double targetPosition, double duration, String key) {
+        this(targetPosition, duration, 0, key);
     }
 
     /**
      * Initializes values for servo action
+     *
+     * @param targetPosition Target position of the servo
+     * @param duration       Duration that the servo should rotate over in seconds
+     * @param initialPosition Initial postition of the servo
      */
-    public MotorAction(double distance, double duration, double limitVelocity, double limitAcceleration) {
-
+    public MotorAction(double targetPosition, double duration, double initialPosition, String key) {
+        this.targetPosition = targetPosition;
+        this.duration = (INTERVAL * (int) (duration / INTERVAL));
+        this.initialPosition = initialPosition;
+        double actualDistance = targetPosition - this.initialPosition;
+        this.stepSize = actualDistance / (this.duration / INTERVAL);
+        this.key = key;
     }
 
     /**
      * Calculates the position of the servo at a given time
      *
      * @param time Current time in seconds
-     * @return Servo Position
+     * @param outputPowers The hashmap that the action sets powers in
      */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
-//        double currentStep = Math.floor(time/ INTERVAL);
-//        double position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
-//        outServoActionputPowers.put(key, position);
+        double currentStep = Math.floor(time/ INTERVAL);
+        double position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
+        outputPowers.put(key, position);
     }
 
     /**
@@ -45,6 +59,6 @@ public class MotorAction implements IAction {
      */
     @Override
     public double getDuration() {
-        return 0;
+        return duration;
     }
 }

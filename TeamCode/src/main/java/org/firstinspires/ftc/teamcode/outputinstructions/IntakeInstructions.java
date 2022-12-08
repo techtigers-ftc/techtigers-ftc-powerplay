@@ -21,6 +21,14 @@ public class IntakeInstructions implements ISlidesInstructions {
         this.spinnerPower = spinnerPower;
     }
 
+    /**
+     * Utility constructor to take an array of powers
+     * @param powers The array containing the powers for the intake
+     */
+    public IntakeInstructions (double[] powers) {
+        this(powers[0], powers[1], powers[2]);
+    }
+
     @Override
     public double getSlidePower() {
         return slidePower;
