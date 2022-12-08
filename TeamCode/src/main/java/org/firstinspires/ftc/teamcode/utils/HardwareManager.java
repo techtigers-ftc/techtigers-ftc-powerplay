@@ -53,20 +53,33 @@ public class HardwareManager {
             rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
             rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
+            // Horizontal slides
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
             leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
+
             rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
             rightHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 
+            // Vertical slides
+            leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
+
+            rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
+
+            // Brake behavior
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-            leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
-            rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
 
             leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+            // Mode setting
+            leftVerticalSlide.setTargetPosition(0);
+            rightVerticalSlide.setTargetPosition(0);
+
+            leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            // Servos
             rotationServo = hardwareMap.get(Servo.class, "rotation");
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");
             rightBaseServo = hardwareMap.get(Servo.class, "right_base");

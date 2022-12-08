@@ -14,6 +14,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class ManipulatorGamepadInput implements IInput {
     private Gamepad gamepad;
+    private double armSlidePos;
 
     /**
      * Initialize driver input using HardwareManager
@@ -21,6 +22,7 @@ public class ManipulatorGamepadInput implements IInput {
     public ManipulatorGamepadInput(){
         HardwareManager hwManager = HardwareManager.getInstance();
         this.gamepad = hwManager.getGamepad2();
+        this.armSlidePos = 0;
     }
 
     @Override
@@ -36,7 +38,8 @@ public class ManipulatorGamepadInput implements IInput {
     public void update(State state) throws StatePropertyNotFoundException {
         state.setValue(StateKeys.ARM_ROTATION_POS, gamepad.right_stick_x);
         state.setValue(StateKeys.ARM_EXTENSION_POS, -gamepad.left_stick_y);
-        state.setValue(StateKeys.ARM_SLIDE_POWER, -gamepad.left_trigger + gamepad.right_trigger);
+        state.setValue(StateKeys.ARM_SLIDE_POSITION,
+                (-gamepad.left_trigger + gamepad.right_trigger) * 10 + armSlidePos);
 
         if (gamepad.a) {
             state.setValue(StateKeys.ARM_CLAW_POS, 1);

@@ -23,6 +23,11 @@ public class IntakeInstructions implements ISlidesInstructions {
         return slidePower;
     }
 
+    @Override
+    public double getSlidePosition() {
+        return 0;
+    }
+
     /**
      * @return Power to be applied to the intake spinners
      */

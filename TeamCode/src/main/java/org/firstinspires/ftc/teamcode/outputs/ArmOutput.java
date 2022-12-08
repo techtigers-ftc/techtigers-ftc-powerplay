@@ -42,4 +42,6 @@ public class ArmOutput implements IOutput<ArmInstructions> {
         this.joint.setPosition(instructions.getJointPosition());
         this.claw.setPosition(instructions.getClawPosition());
     }
+
+
 }
