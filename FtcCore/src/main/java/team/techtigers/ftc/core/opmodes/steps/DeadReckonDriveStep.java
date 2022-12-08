@@ -5,6 +5,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 
+/**
+ * A dead reckon drive step (does not use sensors)
+ */
 public class DeadReckonDriveStep implements IStep {
     double time, xVel, yVel;
     ElapsedTime currTime;

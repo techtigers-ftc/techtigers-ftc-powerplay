@@ -11,11 +11,13 @@ import team.techtigers.ftc.core.inputs.IInput;
 public class AutoOpInput implements IInput {
     IStep[] steps;
     int currentIndex;
+    boolean isFinished = true;
 
+    /**
+     * Initialize autoOpMode input using list of ISteps
+     * @param steps
+     */
     public AutoOpInput(IStep[] steps) {
-        if (steps.length == 0) {
-            throw new IllegalArgumentException("AutoOpInput received steps of length 0");
-        }
         this.steps = steps;
         this.currentIndex = 0;
     }
@@ -31,7 +33,8 @@ public class AutoOpInput implements IInput {
             return;
         }
         IStep currStep = this.steps[this.currentIndex];
-        if (currStep.isFinished()) {
+        if (this.isFinished) {
+            this.isFinished = currStep.isFinished();
             this.currentIndex += 1;
             currStep = this.steps[this.currentIndex];
             currStep.init(state);

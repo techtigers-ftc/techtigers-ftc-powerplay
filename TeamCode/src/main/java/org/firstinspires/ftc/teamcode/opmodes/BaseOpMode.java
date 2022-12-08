@@ -28,6 +28,8 @@ public abstract class BaseOpMode extends LinearOpMode {
 
     protected abstract IInput createInputs();
 
+    protected abstract Boolean isUsingDebug();
+
     @Override
     public void runOpMode() { // add throws InstructionPropertyNotFoundException
         // Reset singletons
@@ -48,8 +50,10 @@ public abstract class BaseOpMode extends LinearOpMode {
         State state = new State();
 
         // Initialize Debug server
-        DebugServer server = new DebugServer(state);
-        server.start();
+        if (this.isUsingDebug()) {
+            DebugServer server = new DebugServer(state);
+            server.start();
+        }
 
         // Initialize InputBuilder and root InputSet
         IInput rootInput = this.createInputs();
