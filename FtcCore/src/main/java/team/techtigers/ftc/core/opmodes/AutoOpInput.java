@@ -4,42 +4,42 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 
 /**
  * The AutoOpInput, which puts values into state to simulate inputs
  */
 public class AutoOpInput implements IInput {
-    IStep[] steps;
-    int currentIndex;
-    boolean isFinished = true;
+    private IStep[] steps;
+    private int currentIndex;
+    private IStep currentStep;
 
     /**
      * Initialize autoOpMode input using list of ISteps
+     *
      * @param steps
      */
     public AutoOpInput(IStep[] steps) {
         this.steps = steps;
-        this.currentIndex = 0;
+        this.currentIndex = -1;
     }
 
     @Override
     public void init(State state) {
-        return;
+        goToNextStep(state);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        if (currentIndex >= this.steps.length) {
-            return;
+        if (currentStep.isFinished()) {
+            goToNextStep(state);
         }
-        IStep currStep = this.steps[this.currentIndex];
-        if (this.isFinished) {
-            this.isFinished = currStep.isFinished();
-            this.currentIndex += 1;
-            currStep = this.steps[this.currentIndex];
-            currStep.init(state);
-        }
+        currentStep.update(state);
+    }
 
-        currStep.update(state);
+    private void goToNextStep(State state) {
+        this.currentIndex += 1;
+        this.currentStep = currentIndex >= this.steps.length ? new NoOpStep() : this.steps[this.currentIndex];
+        this.currentStep.init(state);
     }
 }

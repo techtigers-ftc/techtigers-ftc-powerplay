@@ -39,6 +39,6 @@ public class DeadReckonDriveStep implements IStep {
 
     @Override
     public boolean isFinished() {
-        return this.currTime.seconds() >= this.time;
+        return this.currTime.milliseconds() >= this.time;
     }
 }

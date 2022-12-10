@@ -17,7 +17,7 @@ import team.techtigers.ftc.core.debug.DebugServer;
  * This is the base OpMode that will run
  */
 @TeleOp(name = "Command Central", group = "Test")
-public abstract class CommandCentralOpMode extends BaseOpMode {
+public class CommandCentralOpMode extends BaseOpMode {
 
     @Override
     protected String getHardwareConfig() {
@@ -27,5 +27,10 @@ public abstract class CommandCentralOpMode extends BaseOpMode {
     @Override
     protected IInput createInputs() {
         return InputBuilder.createInputs();
+    }
+
+    @Override
+    protected Boolean isUsingDebug() {
+        return false;
     }
 }
