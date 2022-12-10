@@ -57,9 +57,11 @@ public class CommandCentralOpMode extends LinearOpMode {
                 rootInput.update(state);
                 maestro.process(state);
 
-                telemetry.addData("Intake Pos ctrl", state.getValue(StateKeys.INTAKE_SLIDE_POSITION));
-                telemetry.addData("Target right slide pos", hwManager.getRightVerticalSlide().getTargetPosition());
-                telemetry.addData("Target left slide pos", hwManager.getLeftVerticalSlide().getTargetPosition());
+                telemetry.addData("Rotation", hwManager.getRotationServo().getPosition());
+                telemetry.addData("Base", hwManager.getLeftBaseServo().getPosition());
+                telemetry.addData("Joint", hwManager.getJointServo().getPosition());
+                telemetry.addData("Claw", hwManager.getClawServo().getPosition());
+                telemetry.addData("Vertical Slide Pos", hwManager.getLeftVerticalSlide().getCurrentPosition());
                 telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {

@@ -39,7 +39,7 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_ROTATION_POS, gamepad.right_stick_x);
         state.setValue(StateKeys.ARM_EXTENSION_POS, -gamepad.left_stick_y);
 
-        armSlidePos += (-gamepad.left_trigger + gamepad.right_trigger) * 40;
+        armSlidePos += (-gamepad.left_trigger + gamepad.right_trigger) * 20;
         armSlidePos = Math.max(armSlidePos, 0);
         armSlidePos = Math.min(armSlidePos, 1200);
 

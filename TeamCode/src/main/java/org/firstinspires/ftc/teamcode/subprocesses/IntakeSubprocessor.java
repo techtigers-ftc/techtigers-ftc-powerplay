@@ -18,6 +18,7 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
     private final ElapsedTime timer;
     private boolean isInAutoMode;
     private final double[] outputPowers;
+    private String profileName;
 
     private final double SLIDE_POWER = 0.5;
 
@@ -26,11 +27,13 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
         profile = null;
         isInAutoMode = false;
         outputPowers = new double[] {SLIDE_POWER, 0, 0};
+        profileName = "none";
     }
 
     private void startProfile(String profileName) {
         profile = IntakeProfileBuilder.createProfile(profileName);
         timer.reset();
+        this.profileName = profileName;
         isInAutoMode = true;
     }
 
@@ -44,12 +47,16 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
             // TODO: Implement Spinner power
             outputPowers[0] = SLIDE_POWER;
             outputPowers[1] = state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
+            if (profileName.equals("receive")) {
+                outputPowers[2] = 1;
+            }
 
             if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
                 startProfile("transfer");
             } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1){
                 startProfile("receive");
             }
+
         } else if (timer.seconds() > profile.getDuration()) {
             isInAutoMode = false;
         } else {
