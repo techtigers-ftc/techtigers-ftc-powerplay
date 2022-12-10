@@ -100,14 +100,49 @@ public enum StateKeys {
     RIGHT_HORIZONTAL_SLIDE_ACCELERATION,
 
     /**
+     * The position of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_POS,
+
+    /**
+     * The velocity of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_VELOCITY,
+
+    /**
+     * The acceleration of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_ACCELERATION,
+
+    /**
      * The power given to the intake slides.
      */
     INTAKE_SLIDE_POWER,
 
     /**
-     * If the intake should go to position 1
+     * The target position given to the intake slides.
      */
-    INTAKE_GOTO_POS_1,
+    INTAKE_SLIDE_POSITION,
+
+    /**
+     * The power given to the arm slides.
+     */
+    ARM_SLIDE_POWER,
+
+    /**
+     * The target position given to the arm slides.
+     */
+    ARM_SLIDE_POSITION,
+
+    /**
+     * If the intake should go to the position to transfer the cone to the arm (Fully retracted)
+     */
+    INTAKE_GOTO_TRANSFER,
+
+    /**
+     * If the intake should go to the position to receive cones (Fully extended)
+     */
+    INTAKE_GOTO_RECEIVE,
 
     /**
      * If the arm should go to receive position
@@ -120,9 +155,19 @@ public enum StateKeys {
     ARM_GOTO_POS_DROP_HIGH,
 
     /**
-     * Determines if the arm should drop the element
+     * User controlled rotation servo position
      */
-    ARM_DROP,
+    ARM_ROTATION_POS,
+
+    /**
+     * User controlled extension of the servos (base and joint combined)
+     */
+    ARM_EXTENSION_POS,
+
+    /**
+     * User controlled position of the claw
+     */
+    ARM_CLAW_POS,
 
     // -------------------------------------- TO BE RENAMED -------------------------------------
     /**

@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.outputinstructions;
 /**
  * Contains the instructions for the driver
  */
-public class DriveInstructions {
+public class DriveInstructions implements IInstructions {
     private final double drivePowerX;
     private final double drivePowerY;
     private final double turnPower;
@@ -40,5 +40,10 @@ public class DriveInstructions {
      */
     public double getTurnPower() {
         return turnPower;
+    }
+
+    @Override
+    public String getCommand() {
+        return null;
     }
 }

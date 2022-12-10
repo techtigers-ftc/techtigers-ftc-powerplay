@@ -1,46 +1,52 @@
 package org.firstinspires.ftc.teamcode.outputinstructions;
 
-import org.checkerframework.checker.units.qual.A;
-
 /**
  * Contains the instructions for the driver
  */
 public class ArmInstructions implements ISlidesInstructions {
-    private final double rotationPosition;
-    private final double basePosition;
-    private final double jointPosition;
-    private final double clawPosition;
-    private final double slidePower;
-
+    private double rotationPosition;
+    private double basePosition;
+    private double jointPosition;
+    private double clawPosition;
+    private double slidePower;
+    private double slidePosition;
+    private String command;
 
     /**
-     * @param rotationPosition Position of rotation servo
-     * @param basePosition Position of base servos
-     * @param jointPosition Position of joint servo
-     * @param clawPosition Position of claw servo
-     * @param slidePower Power applied to vertical slides
+     * Constructor to only pass command to output
      */
-    public ArmInstructions(double rotationPosition, double basePosition, double jointPosition,
-                           double clawPosition, double slidePower) {
-
-        this.rotationPosition = rotationPosition;
-        this.basePosition = basePosition;
-        this.jointPosition = jointPosition;
-        this.clawPosition = clawPosition;
-        this.slidePower = slidePower;
+    private ArmInstructions() {
+        this.command = command;
     }
 
     /**
-     * Utility constructor to initialize positions using an array
-     * @param values An array of values with defined positions for each output
+     * Returns the servo and motor powers from an array of powers
+     * @param powers An array of values with defined positions for each output
      */
-    public ArmInstructions(double[] values) {
-        this(values[0], values[1], values[2], values[3], values[4]);
+    public static ArmInstructions createSetPowerInstructions(double[] powers) {
+        ArmInstructions inst = new ArmInstructions();
+        inst.rotationPosition = powers[0];
+        inst.basePosition = powers[1];
+        inst.jointPosition =  powers[2];
+        inst.clawPosition =  powers[3];
+        inst.slidePower = powers[4];
+        inst.slidePosition = powers[5];
+        return inst;
+    }
+
+    @Override
+    public String getCommand() {
+        return command;
     }
 
     @Override
     public double getSlidePower() {
         return slidePower;
+    }
+
+    @Override
+    public double getSlidePosition() {
+        return slidePosition;
     }
 
     /**

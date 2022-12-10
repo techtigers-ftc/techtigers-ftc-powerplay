@@ -14,6 +14,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class ManipulatorGamepadInput implements IInput {
     private Gamepad gamepad;
+    private double armSlidePos;
 
     /**
      * Initialize driver input using HardwareManager
@@ -21,23 +22,44 @@ public class ManipulatorGamepadInput implements IInput {
     public ManipulatorGamepadInput(){
         HardwareManager hwManager = HardwareManager.getInstance();
         this.gamepad = hwManager.getGamepad2();
+        this.armSlidePos = 0;
     }
 
     @Override
     public void init(State state) {
-        state.setValue(StateKeys.INTAKE_SLIDE_POWER, 0);
-        state.setValue(StateKeys.INTAKE_GOTO_POS_1, 0);
         state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 0);
         state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, 0);
-        state.setValue(StateKeys.ARM_DROP, 0);
+        state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
+        state.setValue(StateKeys.ARM_EXTENSION_POS, 0);
+        state.setValue(StateKeys.ARM_CLAW_POS, 0);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        state.setValue(StateKeys.VERTICAL_SLIDE_POWER, -gamepad.left_trigger + gamepad.right_trigger);
-        state.setValue(StateKeys.INTAKE_GOTO_POS_1, gamepad.dpad_down? 1: 0);
-        state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, gamepad.a? 1: 0);
-        state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, gamepad.b? 1: 0);
-        state.setValue(StateKeys.ARM_DROP, gamepad.x? 1: 0);
+        state.setValue(StateKeys.ARM_ROTATION_POS, gamepad.right_stick_x);
+        state.setValue(StateKeys.ARM_EXTENSION_POS, -gamepad.left_stick_y);
+
+        armSlidePos += (-gamepad.left_trigger + gamepad.right_trigger) * 10;
+        state.setValue(StateKeys.ARM_SLIDE_POSITION, armSlidePos);
+
+        if (gamepad.a) {
+            state.setValue(StateKeys.ARM_CLAW_POS, 1);
+        } else if (gamepad.b) {
+            state.setValue(StateKeys.ARM_CLAW_POS, 0);
+        }
+
+        if (gamepad.dpad_down) {
+            state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 1);
+            state.setValue(StateKeys.ARM_CLAW_POS, 0);
+        } else {
+            state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 0);
+        }
+
+        if (gamepad.dpad_up) {
+            state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, 1);
+            state.setValue(StateKeys.ARM_CLAW_POS, 1);
+        } else {
+            state.setValue(StateKeys.ARM_GOTO_POS_DROP_HIGH, 0);
+        }
     }
 }

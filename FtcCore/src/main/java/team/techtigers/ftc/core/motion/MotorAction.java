@@ -5,13 +5,13 @@ import java.util.HashMap;
 /**
  * Allows a servo to reach a final position in a set amount of time
  */
-public class ServoAction implements IServoAction {
-    private double duration;
-    private double targetPosition;
+public class MotorAction implements IAction {
+    private final double duration;
+    private final double targetPosition;
     private final double initialPosition;
     private final double INTERVAL = 0.025;
-    private double stepSize;
-    private String key;
+    private final double stepSize;
+    private final String key;
 
     /**
      * Initializes values for servo action (Will default initial position to 0)
@@ -19,7 +19,7 @@ public class ServoAction implements IServoAction {
      * @param targetPosition Target position of the servo
      * @param duration       Duration that the servo should rotate over in seconds
      */
-    public ServoAction(double targetPosition, double duration, String key) {
+    public MotorAction(double targetPosition, double duration, String key) {
         this(targetPosition, duration, 0, key);
     }
 
@@ -30,7 +30,7 @@ public class ServoAction implements IServoAction {
      * @param duration       Duration that the servo should rotate over in seconds
      * @param initialPosition Initial postition of the servo
      */
-    public ServoAction(double targetPosition, double duration, double initialPosition, String key) {
+    public MotorAction(double targetPosition, double duration, double initialPosition, String key) {
         this.targetPosition = targetPosition;
         this.duration = (INTERVAL * (int) (duration / INTERVAL));
         this.initialPosition = initialPosition;
@@ -43,7 +43,7 @@ public class ServoAction implements IServoAction {
      * Calculates the position of the servo at a given time
      *
      * @param time Current time in seconds
-     * @return Servo Position
+     * @param outputPowers The hashmap that the action sets powers in
      */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {

@@ -18,16 +18,20 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
     private ElapsedTime timer;
     private ArticulationProfile profile;
+    private String lastPos;
     private double[] outputValues;
+    private final double SLIDE_POWER = 0.2;
 
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
-        outputValues = new double[]{0.5, 0, 0, 0, 0};
+        outputValues = new double[]{0.5, 0, 0, SLIDE_POWER, 0};
+        lastPos = "receive";
     }
 
     private void startProfile(String profileName) {
         profile = ArmProfileBuilder.createProfile(profileName);
+        lastPos = profileName;
         timer.reset();
         isInAutoMode = true;
     }
@@ -40,28 +44,38 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     @Override
     public ArmInstructions process(State state) throws StatePropertyNotFoundException {
         if (!isInAutoMode) {
+            outputValues[3] = state.getValue(StateKeys.ARM_CLAW_POS);
+            outputValues[5] = state.getValue(StateKeys.ARM_SLIDE_POSITION);
+            //TODO: Implement manual extension of arm
+
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 startProfile("receive");
             } else if (state.getValue(StateKeys.ARM_GOTO_POS_DROP_HIGH) == 1) {
                 startProfile("drop_high");
-            } else if (state.getValue(StateKeys.ARM_DROP) == 1) {
-                startProfile("drop_element");
-            } else {
-                // TODO: Handle manual controls for arm servos
-                outputValues[4] = state.getValue(StateKeys.VERTICAL_SLIDE_POWER);
+            } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
+                startProfile("manual_rotation_right");
+            } else if (state.getValue(StateKeys.ARM_ROTATION_POS) < 0) {
+                startProfile("manual_rotation_left");
+
+            } else if (state.getValue(StateKeys.ARM_EXTENSION_POS) > 0) {
+                startProfile("manual_extension_forward");
+            } else if (state.getValue(StateKeys.ARM_EXTENSION_POS) < 0) {
+                startProfile("manual_extension_backward");
             }
+
         } else if (timer.seconds() > profile.getDuration()) {
             isInAutoMode = false;
         } else {
-//            System.out.println("-----------------------------------------------");
-
             HashMap<String, Double> profileState = profile.getOutputPowers(timer.seconds());
+
             outputValues[0] = profileState.containsKey("rotation")? profileState.get("rotation"): outputValues[0];
             outputValues[1] = profileState.containsKey("base")? profileState.get("base"): outputValues[1];
             outputValues[2] = profileState.containsKey("joint")? profileState.get("joint"): outputValues[2];
             outputValues[3] = profileState.containsKey("claw")? profileState.get("claw"): outputValues[3];
+            outputValues[4] = profileState.containsKey("slidePower")? profileState.get("slidePower"): outputValues[4];
+            outputValues[5] = profileState.containsKey("slidePosition")? profileState.get("slidePosition"): outputValues[5];
         }
 
-        return new ArmInstructions(outputValues);
+        return ArmInstructions.createSetPowerInstructions(outputValues);
     }
 }
