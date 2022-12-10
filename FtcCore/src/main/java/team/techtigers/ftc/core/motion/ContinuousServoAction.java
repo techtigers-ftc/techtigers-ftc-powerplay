@@ -3,27 +3,25 @@ package team.techtigers.ftc.core.motion;
 import java.util.HashMap;
 
 /**
- * Allows a motor to move to a certain position using a motion profile
+ * Allows a continuous servo to move for a certain time at a given power
  */
 public class ContinuousServoAction implements IAction {
-//    private
+    private final double power;
+    private final double duration;
+    private final String servoName;
 
     /**
-     * Initializes values for motion profile (Using default limit velocity and acceleration)
+     * Initializes values for the continuous servo action
      *
-     * @param distance The distance the profile will go
-     * @param duration Duration that the profile will run
+     * @param power The power the servo will run at
+     * @param duration Duration that the servo will run
      */
-    public ContinuousServoAction(double distance, double duration) {
-        this(distance, duration, 0.5, 8);
+    public ContinuousServoAction(double power, double duration, String servoName) {
+        this.power = power;
+        this.duration = duration;
+        this.servoName = servoName;
     }
 
-    /**
-     * Initializes values for servo action
-     */
-    public ContinuousServoAction(double distance, double duration, double limitVelocity, double limitAcceleration) {
-
-    }
 
     /**
      * Calculates the position of the servo at a given time
@@ -33,9 +31,11 @@ public class ContinuousServoAction implements IAction {
      */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
-//        double currentStep = Math.floor(time/ INTERVAL);
-//        double position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
-//        outServoActionputPowers.put(key, position);
+        if (time < duration) {
+            return;
+        }
+
+        outputPowers.put(servoName, power);
     }
 
     /**
@@ -45,6 +45,6 @@ public class ContinuousServoAction implements IAction {
      */
     @Override
     public double getDuration() {
-        return 0;
+        return duration;
     }
 }

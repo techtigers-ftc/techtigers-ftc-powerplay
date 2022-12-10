@@ -69,19 +69,14 @@ public class Maestro {
      *
      * @param state current state of the robot
      */
-    public void process(State state){
+    public void process(State state) throws StatePropertyNotFoundException {
+        IntakeInstructions intakeInstructions = intakeSubprocessor.process(state);
+        DriveInstructions driveInstructions = driverSubprocessor.process(state);
+        ArmInstructions armInstructions = armSubprocessor.process(state);
 
-        try {
-            IntakeInstructions intakeInstructions = intakeSubprocessor.process(state);
-            DriveInstructions driveInstructions = driverSubprocessor.process(state);
-            ArmInstructions armInstructions = armSubprocessor.process(state);
-
-            horizontalSlidesOutput.update(intakeInstructions);
-            verticalSlidesOutput.update(armInstructions);
-            driverOutput.update(driveInstructions);
-            armOutput.update(armInstructions);
-        } catch (StatePropertyNotFoundException e) {
-            e.printStackTrace();
-        }
+        horizontalSlidesOutput.update(intakeInstructions);
+        verticalSlidesOutput.update(armInstructions);
+        driverOutput.update(driveInstructions);
+        armOutput.update(armInstructions);
     }
 }

@@ -62,8 +62,10 @@ public class HardwareManager {
 
             // Vertical slides
             leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
+            leftVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 
             rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
+            rightVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 
             // Brake behavior
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -79,8 +81,10 @@ public class HardwareManager {
             jointServo = hardwareMap.get(Servo.class, "joint");
             clawServo = hardwareMap.get(Servo.class, "claw");
 
-            rightBaseServo.setDirection(Servo.Direction.REVERSE);
+            rightBaseServo.setDirection(Servo.Direction.FORWARD);
+            leftBaseServo.setDirection(Servo.Direction.REVERSE);
             jointServo.setDirection(Servo.Direction.FORWARD);
+            rotationServo.setDirection(Servo.Direction.REVERSE);
 
             clawServo.scaleRange(0, 0.4);
         } else if (config.equals("servos")) {
@@ -137,15 +141,15 @@ public class HardwareManager {
         leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
+        leftHorizontalSlide.setTargetPosition(0);
+        rightHorizontalSlide.setTargetPosition(0);
+        leftVerticalSlide.setTargetPosition(0);
+        rightVerticalSlide.setTargetPosition(0);
+        
         leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         leftVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-
-        leftVerticalSlide.setTargetPosition(0);
-        rightVerticalSlide.setTargetPosition(0);
-        leftVerticalSlide.setTargetPosition(0);
-        rightVerticalSlide.setTargetPosition(0);
 
         leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);

@@ -48,11 +48,11 @@ public class ServoTestOpMode extends LinearOpMode {
 
         while (opModeIsActive()) {
             try {
+                maestro.process(state);
                 rootInput.update(state);
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("BREAK");
             }
-            maestro.process(state);
 
             telemetry.update();
 
