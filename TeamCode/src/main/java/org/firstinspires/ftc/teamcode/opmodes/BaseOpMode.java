@@ -24,10 +24,22 @@ public abstract class BaseOpMode extends LinearOpMode {
     String inputBuilderConfig;
     IStep[] steps = new IStep[] {};
 
+    /**
+     * Get the hardware config that will be used
+     * @return The hardware config
+     */
     protected abstract String getHardwareConfig();
 
+    /**
+     * Get the inputs that will be used
+     * @return The inputs
+     */
     protected abstract IInput createInputs();
 
+    /**
+     * Get whether a debug server should be running
+     * @return A boolean representing whether a debug server should be running
+     */
     protected abstract Boolean isUsingDebug();
 
     @Override
