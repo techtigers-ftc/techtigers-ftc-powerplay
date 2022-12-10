@@ -24,73 +24,30 @@ public class TestOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() { // add throws InstructionPropertyNotFoundException
-        DcMotor leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
-        DcMotor rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
+        DcMotor leftSlide = hardwareMap.dcMotor.get("left_horizontal_slide");
+        DcMotor rightSlide = hardwareMap.dcMotor.get("right_horizontal_slide");
 
-        leftVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
-        rightVerticalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftSlide.setDirection(DcMotorSimple.Direction.REVERSE);
+        rightSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 
-        leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        leftSlide.setTargetPosition(0);
+        rightSlide.setTargetPosition(0);
 
-        leftVerticalSlide.setTargetPosition(0);
-        rightVerticalSlide.setTargetPosition(0);
+        leftSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        rightSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-        leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-
-        double slidePower = 0.5;
-        double targetPosition = 0;
-        String mode = "to_position";
-        double buttonPower;
-
-        ElapsedTime debounceTime = new ElapsedTime();
-
+        double pos = 0;
         waitForStart();
 
         while (opModeIsActive()) {
 
-            if (debounceTime.seconds() > 0.3) {
-                if (gamepad1.dpad_down) {
-                    targetPosition -= 50;
-                    debounceTime.reset();
-                } else if (gamepad1.dpad_up) {
-                    targetPosition += 50;
-                    debounceTime.reset();
-                }
+            leftSlide.setPower(0.5);
+            rightSlide.setPower(0.5);
 
-                if (gamepad1.dpad_left) {
-                    slidePower -= 0.05;
-                    debounceTime.reset();
-                } else if (gamepad1.dpad_right) {
-                    slidePower += 0.05;
-                    debounceTime.reset();
-                }
-            }
+            pos += (-gamepad1.left_trigger + gamepad1.right_trigger) * 10;
+            leftSlide.setTargetPosition((int) pos);
+            rightSlide.setTargetPosition((int) pos);
 
-            if (gamepad1.x) {
-                targetPosition = 0;
-                slidePower = 0.5;
-            }
-
-            if (gamepad1.y) {
-                targetPosition = 1100;
-                slidePower = 0.5;
-            }
-
-            if (gamepad1.a) {
-                leftVerticalSlide.setTargetPosition((int) targetPosition);
-                rightVerticalSlide.setTargetPosition((int) targetPosition);
-
-                leftVerticalSlide.setPower(slidePower);
-                rightVerticalSlide.setPower(slidePower);
-
-                debounceTime.reset();
-            }
-
-
-            telemetry.addData("Power", slidePower);
-            telemetry.addData("Target Pos", targetPosition);
 
             telemetry.update();
         }

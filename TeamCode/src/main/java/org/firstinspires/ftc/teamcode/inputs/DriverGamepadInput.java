@@ -37,7 +37,9 @@ public class DriverGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        intakeSlidePos += (-gamepad.left_trigger + gamepad.right_trigger) * 10;
+        intakeSlidePos += (-gamepad.left_trigger + gamepad.right_trigger) * 40;
+        intakeSlidePos = Math.max(intakeSlidePos, 0);
+        intakeSlidePos = Math.min(intakeSlidePos, 4400);
 
         state.setValue(StateKeys.INTAKE_SLIDE_POSITION, intakeSlidePos);
 
@@ -46,6 +48,6 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.TURN_POWER, -gamepad.right_stick_x);
 
         state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, gamepad.dpad_down? 1: 0);
-        state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, gamepad.dpad_up? 1: 0);
+        state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, gamepad.dpad_up? 1: 0);
     }
 }
