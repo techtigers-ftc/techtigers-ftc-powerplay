@@ -17,55 +17,15 @@ import team.techtigers.ftc.core.debug.DebugServer;
  * This is the base OpMode that will run
  */
 @TeleOp(name = "Command Central", group = "Test")
-public class CommandCentralOpMode extends LinearOpMode {
+public abstract class CommandCentralOpMode extends BaseOpMode {
 
     @Override
-    public void runOpMode() { // add throws InstructionPropertyNotFoundException
-        // Reset singletons
-        HardwareManager.reset();
+    protected String getHardwareConfig() {
+        return "default";
+    }
 
-        HardwareManager hwManager =  HardwareManager.initialize(
-                hardwareMap,
-                telemetry,
-                gamepad1,
-                gamepad2,
-                "default"
-        );
-
-        // Initialize HardwareManager
-        hwManager.resetEncoders();
-
-        // Initialize State
-        State state = new State();
-
-        // Initialize Debug server
-        DebugServer server = new DebugServer(state);
-        server.start();
-
-        // Initialize InputBuilder and root InputSet
-        InputBuilder builder = new InputBuilder();
-        IInput rootInput = builder.createInputs();
-        rootInput.init(state);
-
-        // Initialize Maestro
-        Maestro maestro = new Maestro(hwManager);
-
-        waitForStart();
-
-        double lastTime = 0;
-        while (opModeIsActive()) {
-            try {
-                rootInput.update(state);
-                maestro.process(state);
-
-                double delta = state.getValue(StateKeys.TIME) - lastTime;
-                lastTime = state.getValue(StateKeys.TIME);
-
-                telemetry.update();
-
-            } catch (StatePropertyNotFoundException e) {
-                throw new IllegalArgumentException("Error reading state property: " + e.getMessage());
-            }
-        }
+    @Override
+    protected IInput createInputs() {
+        return InputBuilder.createInputs();
     }
 }

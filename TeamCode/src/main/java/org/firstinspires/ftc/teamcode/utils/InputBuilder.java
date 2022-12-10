@@ -10,30 +10,39 @@ import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 
 import team.techtigers.ftc.core.inputs.LocalizerInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
+import team.techtigers.ftc.core.opmodes.AutoOpInput;
+import team.techtigers.ftc.core.opmodes.steps.IStep;
 
+/**
+ * Create the inputs used in the robot
+ */
 public class InputBuilder {
+    static HardwareManager hwManager = HardwareManager.getInstance();
+
+    public static IInput[] getBaselevel1() {
+        return new IInput[]{
+                        new TimeInput(),
+
+                        new DriverGamepadInput(),
+                        new ManipulatorGamepadInput(),
+
+                        new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder()),
+                        new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder()),
+                        new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder()),
+
+                        new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
+                                .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
+                                .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION)
+        };
+    }
+
     /**
      * Construct a tree-like structure for all IInputs
      *
      * @return the root node, which is an IInput
      */
-    public IInput createInputs() {
-        HardwareManager hwManager = HardwareManager.getInstance();
-
-        InputSet level1 = new InputSet(new IInput[]{
-                new TimeInput(),
-
-                new DriverGamepadInput(),
-                new ManipulatorGamepadInput(),
-
-                new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder()),
-                new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder()),
-                new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder()),
-
-                new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
-                        .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
-                        .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION),
-        });
+    public static IInput createAutoOpInputs(IStep[] steps) {
+        InputSet level1 = new InputSet(push(getBaselevel1(), new AutoOpInput(steps)));
 
         InputSet level2 = new InputSet(new IInput[]{
                 new LocalizerInput(),
@@ -41,4 +50,22 @@ public class InputBuilder {
 
         return new InputSet(new IInput[]{level1, level2});
     }
+
+    public static IInput createInputs() {
+        InputSet level1 = new InputSet(getBaselevel1());
+
+        InputSet level2 = new InputSet(new IInput[]{
+                new LocalizerInput(),
+        });
+
+        return new InputSet(new IInput[]{level1, level2});
+    }
+
+    private static IInput[] push(IInput[] array, IInput push) {
+        IInput[] longer = new IInput[array.length + 1];
+        System.arraycopy(array, 0, longer, 0, array.length);
+        longer[array.length] = push;
+        return longer;
+    }
 }
+
