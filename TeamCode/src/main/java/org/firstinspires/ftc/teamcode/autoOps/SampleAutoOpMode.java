@@ -9,6 +9,7 @@ import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
+import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
 /**
  * A sample auto op
@@ -33,13 +34,33 @@ public class SampleAutoOpMode extends BaseOpMode {
 
     /**
      * Generate steps
+     *
      * @return The steps
      */
     private static IStep[] createSteps() {
-        return new IStep[] {
+        return new IStep[]{
                 new NoOpStep(true),
-                new DeadReckonDriveStep(3000, 0, 0.5),
-                new DeadReckonDriveStep(3000, 0, -0.5),
+                getParkingMovement(1),
         };
+    }
+
+    private static IStep getParkingMovement(int pos) {
+        if (pos == 1) {
+            return new SerialStep(new IStep[]{
+                    new DeadReckonDriveStep(1000, 0, -0.5)
+            });
+        } else if (pos == 2) {
+            return new SerialStep(new IStep[]{
+                    new DeadReckonDriveStep(1000, 0, -0.5)
+            });
+        } else if (pos == 3) {
+            return new SerialStep(new IStep[]{
+                    new DeadReckonDriveStep(1000, 0, -0.5)
+            });
+        } else {
+            return new SerialStep(new IStep[]{
+                    new DeadReckonDriveStep(1000, 0, -0.5)
+            });
+        }
     }
 }
