@@ -62,8 +62,10 @@ public class HardwareManager {
 
             // Vertical slides
             leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
+            leftVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 
             rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
+            rightVerticalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
 
             // Brake behavior
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

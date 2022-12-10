@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Maestro;
@@ -25,6 +26,9 @@ public class TestOpMode extends LinearOpMode {
     public void runOpMode() { // add throws InstructionPropertyNotFoundException
         DcMotor leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
         DcMotor rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
+
+        leftVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
+        rightVerticalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
 
         leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
