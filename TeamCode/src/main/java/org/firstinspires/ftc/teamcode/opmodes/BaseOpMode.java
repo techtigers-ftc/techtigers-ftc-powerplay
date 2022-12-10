@@ -54,7 +54,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 gamepad2,
                 this.getHardwareConfig()
         );
-
+        System.out.println("HW initizlied");
         // Initialize HardwareManager
         hwManager.resetEncoders();
 
@@ -70,11 +70,14 @@ public abstract class BaseOpMode extends LinearOpMode {
         // Initialize InputBuilder and root InputSet
         IInput rootInput = this.createInputs();
         rootInput.init(state);
+        System.out.println("inputs initialied");
 
         // Initialize Maestro
         Maestro maestro = new Maestro(hwManager);
 
         waitForStart();
+
+        System.out.println("WE ARE STARTED");
 
         double lastTime = 0;
         while (opModeIsActive()) {

@@ -1,9 +1,5 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
-import android.os.Build;
-
-import androidx.annotation.RequiresApi;
-
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
@@ -52,6 +48,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startProfile("drop_element");
             } else {
                 // TODO: Handle manual controls for arm servos
+                outputValues[4] = state.getValue(StateKeys.VERTICAL_SLIDE_POWER);
             }
         } else if (timer.seconds() > profile.getDuration()) {
             isInAutoMode = false;
