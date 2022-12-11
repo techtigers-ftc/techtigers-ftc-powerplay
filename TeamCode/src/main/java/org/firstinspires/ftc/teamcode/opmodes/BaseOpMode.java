@@ -88,6 +88,8 @@ public abstract class BaseOpMode extends LinearOpMode {
                 double delta = state.getValue(StateKeys.TIME) - lastTime;
                 lastTime = state.getValue(StateKeys.TIME);
 
+                telemetry.addData("Left Servo Pos", hwManager.getLeftBaseServo().getPosition());
+                telemetry.addData("Right Servo Pos", hwManager.getRightBaseServo().getPosition());
                 telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {

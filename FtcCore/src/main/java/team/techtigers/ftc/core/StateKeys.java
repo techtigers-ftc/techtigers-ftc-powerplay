@@ -185,9 +185,14 @@ public enum StateKeys {
     ARM_ROTATION_POS,
 
     /**
-     * User controlled extension of the servos (base and joint combined)
+     * User controlled base servos position
      */
-    ARM_EXTENSION_POS,
+    ARM_BASE_POS,
+
+    /**
+     * User controlled joint servo position
+     */
+    ARM_JOINT_POS,
 
     /**
      * User controlled position of the claw

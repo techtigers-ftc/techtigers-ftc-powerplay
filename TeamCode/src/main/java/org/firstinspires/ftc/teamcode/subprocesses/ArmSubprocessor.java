@@ -52,15 +52,21 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startProfile("receive");
             } else if (state.getValue(StateKeys.ARM_DROP_BOTTOM_RIGHT_HIGH) == 1) {
                 startProfile("drop_high");
+
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
                 startProfile("manual_rotation_right");
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) < 0) {
                 startProfile("manual_rotation_left");
 
-            } else if (state.getValue(StateKeys.ARM_EXTENSION_POS) > 0) {
-                startProfile("manual_extension_forward");
-            } else if (state.getValue(StateKeys.ARM_EXTENSION_POS) < 0) {
-                startProfile("manual_extension_backward");
+            } else if (state.getValue(StateKeys.ARM_BASE_POS) > 0) {
+                startProfile("manual_base_forward");
+            } else if (state.getValue(StateKeys.ARM_BASE_POS) < 0) {
+                startProfile("manual_base_backward");
+
+            } else if (state.getValue(StateKeys.ARM_JOINT_POS) > 0) {
+                startProfile("manual_joint_forward");
+            } else if (state.getValue(StateKeys.ARM_JOINT_POS) < 0) {
+                startProfile("manual_joint_backward");
             }
 
         } else if (timer.seconds() > profile.getDuration()) {

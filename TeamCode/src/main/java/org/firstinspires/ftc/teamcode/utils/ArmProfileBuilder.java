@@ -76,28 +76,36 @@ public class ArmProfileBuilder {
                                 TORQUE_SECONDS_PER_DEGREE * 5, rotation.getPosition(), "rotation")
                 );
             /*
-             * Used to manually extend the arm forwards
+             * Used to manually move the base servo forwards
              */
-            case "manual_extension_forward":
+            case "manual_base_forward":
                 return new ArticulationProfile(
-                        new ParallelAction(new IAction[] {
-//                            new MotorAction(Math.min(base.getPosition() + 0.019, 1),
-//                                    TORQUE_SECONDS_PER_DEGREE * 5, base.getPosition(), "base"),
-                            new MotorAction(Math.max(joint.getPosition() - (0.019) * 3, 0),
-                                    TORQUE_SECONDS_PER_DEGREE * 10, joint.getPosition(), "joint")
-                        })
+                    new MotorAction(Math.min(base.getPosition() - 0.019, 1),
+                            TORQUE_SECONDS_PER_DEGREE * 5, base.getPosition(), "base")
                 );
             /*
-             * Used to manually extend the arm backwards
+             * Used to manually move the base servo backwards
              */
-            case "manual_extension_backward":
+            case "manual_base_backward":
                 return new ArticulationProfile(
-                        new ParallelAction(new IAction[] {
-//                                new MotorAction(Math.max(base.getPosition() - 0.019, 0),
-//                                        TORQUE_SECONDS_PER_DEGREE * 5, base.getPosition(), "base"),
-                                new MotorAction(Math.min(joint.getPosition() + (0.019) * 3, 1),
-                                        TORQUE_SECONDS_PER_DEGREE * 5, joint.getPosition(), "joint")
-                        })
+                    new MotorAction(Math.max(base.getPosition() + 0.019, 0),
+                            TORQUE_SECONDS_PER_DEGREE * 5, base.getPosition(), "base")
+                );
+            /*
+             * Used to manually move the joint servo forwards
+             */
+            case "manual_joint_forward":
+                return new ArticulationProfile(
+                        new MotorAction(Math.min(joint.getPosition() + (0.019) * 3, 1),
+                                TORQUE_SECONDS_PER_DEGREE * 5, joint.getPosition(), "joint")
+                );
+            /*
+             * Used to manually move the joint servo backwards
+             */
+            case "manual_joint_backward":
+                return new ArticulationProfile(
+                        new MotorAction(Math.min(joint.getPosition() - (0.019) * 3, 1),
+                                TORQUE_SECONDS_PER_DEGREE * 5, joint.getPosition(), "joint")
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);
