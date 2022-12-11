@@ -25,22 +25,30 @@ public class TestOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() { // add throws InstructionPropertyNotFoundException
-        HardwareManager hwManager = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
-        Servo leftBase = HardwareManager.getInstance().getLeftBaseServo();
-        Servo rightBase = HardwareManager.getInstance().getRightBaseServo();
+        DcMotor leftBase = hardwareMap.dcMotor.get("left_horizontal_slide");
+        DcMotor rightBase = hardwareMap.dcMotor.get("right_horizontal_slide");
 
-        leftBase.setDirection(Servo.Direction.FORWARD);
-        rightBase.setDirection(Servo.Direction.REVERSE);
+        leftBase.setDirection(DcMotor.Direction.REVERSE);
+        rightBase.setDirection(DcMotor.Direction.FORWARD);
 
-        leftBase.setPosition(0);
-        rightBase.setPosition(0);
+        leftBase.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightBase.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        leftBase.setTargetPosition(0);
+        rightBase.setTargetPosition(0);
+
+        leftBase.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        rightBase.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
         waitForStart();
 
         while (opModeIsActive()) {
 
-            leftBase.setPosition(gamepad1.right_trigger);
-            rightBase.setPosition(gamepad1.right_trigger);
+            leftBase.setPower(1);
+            rightBase.setPower(1);
+
+            leftBase.setTargetPosition((int) (leftBase.getTargetPosition() + (-gamepad1.left_trigger  + gamepad1.right_trigger)*20));
+            rightBase.setTargetPosition((int) (rightBase.getTargetPosition() + (-gamepad1.left_trigger  + gamepad1.right_trigger)*20));
 
             telemetry.update();
         }

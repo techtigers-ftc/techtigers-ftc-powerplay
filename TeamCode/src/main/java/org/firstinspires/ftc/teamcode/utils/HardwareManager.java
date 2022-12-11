@@ -65,7 +65,7 @@ public class HardwareManager {
             leftVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 
             rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
-            rightVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
+            rightVerticalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
 
             // Brake behavior
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -82,11 +82,11 @@ public class HardwareManager {
             clawServo = hardwareMap.get(Servo.class, "claw");
 
             rightBaseServo.setDirection(Servo.Direction.FORWARD);
-            leftBaseServo.setDirection(Servo.Direction.REVERSE);
+            leftBaseServo.setDirection(Servo.Direction.FORWARD);
             jointServo.setDirection(Servo.Direction.FORWARD);
             rotationServo.setDirection(Servo.Direction.REVERSE);
 
-            clawServo.scaleRange(0, 0.4);
+            clawServo.scaleRange(0, 0.45);
         } else if (config.equals("servos")) {
             rotationServo = hardwareMap.get(Servo.class, "rotation");
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");
