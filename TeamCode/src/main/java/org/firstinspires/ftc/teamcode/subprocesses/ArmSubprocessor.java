@@ -50,7 +50,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 startProfile("receive");
-            } else if (state.getValue(StateKeys.ARM_GOTO_POS_DROP_HIGH) == 1) {
+            } else if (state.getValue(StateKeys.ARM_DROP_BOTTOM_RIGHT_HIGH) == 1) {
                 startProfile("drop_high");
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
                 startProfile("manual_rotation_right");
