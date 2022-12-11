@@ -83,7 +83,7 @@ public class HardwareManager {
 
             rightBaseServo.setDirection(Servo.Direction.FORWARD);
             leftBaseServo.setDirection(Servo.Direction.FORWARD);
-            jointServo.setDirection(Servo.Direction.FORWARD);
+            jointServo.setDirection(Servo.Direction.REVERSE);
             rotationServo.setDirection(Servo.Direction.REVERSE);
 
             clawServo.scaleRange(0, 0.45);
