@@ -152,32 +152,32 @@ public enum StateKeys {
     /**
      * Drops the element on the bottom right high pole (Config 1)
      */
-    ARM_DROP_BOTTOM_RIGHT_HIGH,
+    ARM_GOTO_BOTTOM_RIGHT_HIGH,
 
     /**
      * Drops the element on the top left high pole (Config 1)
      */
-    ARM_DROP_TOP_LEFT_HIGH,
+    ARM_GOTO_TOP_LEFT_HIGH,
 
     /**
      * Drops the element on the top right medium pole (Config 1)
      */
-    ARM_DROP_TOP_RIGHT_MEDIUM,
+    ARM_GOTO_TOP_RIGHT_MEDIUM,
 
      /**
      * Drops the element on the top right high pole (Config 2)
      */
-    ARM_DROP_TOP_RIGHT_HIGH,
+    ARM_GOTO_TOP_RIGHT_HIGH,
 
      /**
      * Drops the element on the bottom left high pole (Config 2)
      */
-    ARM_DROP_BOTTOM_LEFT_HIGH,
+    ARM_GOTO_BOTTOM_LEFT_HIGH,
 
     /**
      * Drops the element on the top left medium pole (Config 2)
      */
-    ARM_DROP_TOP_LEFT_MEDIUM,
+    ARM_GOTO_TOP_LEFT_MEDIUM,
 
     /**
      * User controlled rotation servo position

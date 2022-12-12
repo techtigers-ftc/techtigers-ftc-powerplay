@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import team.techtigers.ftc.core.motion.ArticulationProfile;
@@ -22,6 +23,7 @@ public class ArmProfileBuilder {
 
         final double TORQUE_SECONDS_PER_DEGREE = 0.012;
 
+        DcMotor slide = hwManager.getLeftVerticalSlide();
         Servo rotation = hwManager.getRotationServo();
         Servo base = hwManager.getLeftBaseServo();
         Servo joint = hwManager.getJointServo();
@@ -34,11 +36,15 @@ public class ArmProfileBuilder {
             case "receive":
                 return new ArticulationProfile(
                         new SerialAction( new IAction[]{
+                                new MotorAction(slide.getCurrentPosition() - 100, 1, slide.getCurrentPosition(), "slidePosition"),
+                                new MotorAction(0, 2, claw.getPosition(), "claw"),
+                                new MotorAction(slide.getCurrentPosition() + 100, 1, slide.getCurrentPosition(), "slidePosition"),
                                 new MotorAction(0.5,0.5, rotation.getPosition(), "rotation"),
                                 new ParallelAction( new IAction[]{
-                                        new MotorAction(0, 2, base.getPosition(), "base"),
-                                        new MotorAction(0, 2, joint.getPosition(), "joint"),
+                                        new MotorAction(0.12, 2, base.getPosition(), "base"),
+                                        new MotorAction(0.09, 2, joint.getPosition(), "joint"),
                                         new MotorAction(0, 2, claw.getPosition(), "claw"),
+                                        new MotorAction(0, 2, slide.getCurrentPosition(), "slidePosition"),
                                 }),
                         }));
             /*
@@ -51,6 +57,20 @@ public class ArmProfileBuilder {
                                 new MotorAction(0.5, 1, joint.getPosition(), "joint"),
                                 new MotorAction(1, 0.5, rotation.getPosition(), "rotation"),
                         })
+                );
+            /*
+             * Moves the arm to a position to drop on top right medium pole
+             */
+            case "top_right_medium":
+                return new ArticulationProfile(
+                    new SerialAction(new IAction[] {
+                        new ParallelAction(new IAction[] {
+                                new MotorAction(850, 2, slide.getCurrentPosition(), "slidePosition"),
+                                new MotorAction(0, 2, base.getPosition(), "base"),
+                                new MotorAction(0.2, 2, joint.getPosition(), "joint")
+                        }),
+                       new MotorAction(0.596, 2, rotation.getPosition(), "rotation")
+                    })
                 );
             /*
              * Drops the element

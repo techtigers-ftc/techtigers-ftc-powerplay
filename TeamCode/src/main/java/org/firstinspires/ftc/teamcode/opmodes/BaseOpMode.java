@@ -34,7 +34,7 @@ public abstract class BaseOpMode extends LinearOpMode {
      * Get the inputs that will be used
      * @return The inputs
      */
-    protected abstract IInput createInputs();
+    protected abstract IInput createInputs(String config);
 
     /**
      * Get whether a debug server should be running
@@ -54,7 +54,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 gamepad2,
                 this.getHardwareConfig()
         );
-        System.out.println("HW initizlied");
+        System.out.println("HW initialized");
         // Initialize HardwareManager
         hwManager.resetEncoders();
 
@@ -67,13 +67,47 @@ public abstract class BaseOpMode extends LinearOpMode {
             server.start();
         }
 
+//        String color = null;
+//
+//        telemetry.addLine("CHOOSE COLOR YOU ARE ON");
+//        telemetry.addLine("X for blue, B for red");
+//        telemetry.update();
+//
+//        while (color == null) {
+//            if (gamepad1.x || gamepad2.x) {
+//                color = "blue";
+//            } else if (gamepad1.b || gamepad2.b) {
+//                color = "red";
+//            }
+//        }
+//
+//        String side = null;
+//
+//        telemetry.addLine("CHOOSE SIDE YOU ARE ON");
+//        telemetry.addLine("Left D-Pad for left, Right D-Pad for right");
+//        telemetry.update();
+//
+//        while (side == null) {
+//            if (gamepad1.dpad_left || gamepad2.dpad_right) {
+//                side = "left";
+//            } else if (gamepad1.dpad_right || gamepad2.dpad_right) {
+//                side = "right";
+//            }
+//        }
+
+//        String config = String.join("_", new String[] {color, side});
+        String config = "red_left";
+
         // Initialize InputBuilder and root InputSet
-        IInput rootInput = this.createInputs();
+        IInput rootInput = this.createInputs(config);
         rootInput.init(state);
-        System.out.println("inputs initialied");
+        System.out.println("Inputs initialized");
 
         // Initialize Maestro
         Maestro maestro = new Maestro(hwManager);
+
+        telemetry.addLine("Press Play");
+        telemetry.update();
 
         waitForStart();
 
@@ -88,8 +122,12 @@ public abstract class BaseOpMode extends LinearOpMode {
                 double delta = state.getValue(StateKeys.TIME) - lastTime;
                 lastTime = state.getValue(StateKeys.TIME);
 
-                telemetry.addData("Left Servo Pos", hwManager.getLeftBaseServo().getPosition());
-                telemetry.addData("Right Servo Pos", hwManager.getRightBaseServo().getPosition());
+                telemetry.addData("Rotation", hwManager.getRotationServo().getPosition());
+                telemetry.addData("Left Base", hwManager.getLeftBaseServo().getPosition());
+                telemetry.addData("Right Base", hwManager.getRightBaseServo().getPosition());
+                telemetry.addData("Joint", hwManager.getJointServo().getPosition());
+                telemetry.addData("Claw", hwManager.getClawServo().getPosition());
+                telemetry.addData("Vertical Slide Pos", hwManager.getLeftVerticalSlide().getCurrentPosition());
                 telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {

@@ -14,21 +14,46 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class ManipulatorGamepadInput implements IInput {
     private Gamepad gamepad;
+    private final StateKeys[] config1 = new StateKeys[]{
+            StateKeys.ARM_GOTO_BOTTOM_RIGHT_HIGH,
+            StateKeys.ARM_GOTO_TOP_RIGHT_MEDIUM,
+            StateKeys.ARM_GOTO_TOP_LEFT_HIGH
+    };
+    private final StateKeys[] config2 = new StateKeys[]{
+            StateKeys.ARM_GOTO_BOTTOM_LEFT_HIGH,
+            StateKeys.ARM_GOTO_TOP_RIGHT_HIGH,
+            StateKeys.ARM_GOTO_TOP_LEFT_MEDIUM
+    };
+    private StateKeys[] currentConfig;
     private double armSlidePos;
 
     /**
      * Initialize driver input using HardwareManager
      */
-    public ManipulatorGamepadInput(){
+    public ManipulatorGamepadInput(String config){
         HardwareManager hwManager = HardwareManager.getInstance();
         this.gamepad = hwManager.getGamepad2();
         this.armSlidePos = 0;
+
+        if (config.equals("red_left") || config.equals("blue_right")) {
+            this.currentConfig = config1;
+        } else if (config.equals("red_right") || config.equals("blue_left")) {
+            this.currentConfig = config2;
+        } else {
+            throw new IllegalArgumentException("Config is not valid");
+        }
     }
 
     @Override
     public void init(State state) {
         state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 0);
-        state.setValue(StateKeys.ARM_DROP_BOTTOM_RIGHT_HIGH, 0);
+        state.setValue(StateKeys.ARM_GOTO_BOTTOM_RIGHT_HIGH, 0);
+        state.setValue(StateKeys.ARM_GOTO_BOTTOM_LEFT_HIGH, 0);
+        state.setValue(StateKeys.ARM_GOTO_TOP_LEFT_HIGH, 0);
+        state.setValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH, 0);
+        state.setValue(StateKeys.ARM_GOTO_TOP_RIGHT_MEDIUM, 0);
+        state.setValue(StateKeys.ARM_GOTO_TOP_LEFT_MEDIUM, 0);
+
         state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
         state.setValue(StateKeys.ARM_BASE_POS, 0);
         state.setValue(StateKeys.ARM_JOINT_POS, 0);
@@ -47,30 +72,31 @@ public class ManipulatorGamepadInput implements IInput {
             state.setValue(StateKeys.ARM_JOINT_POS, 0);
         }
 
-        armSlidePos += (-gamepad.left_trigger + gamepad.right_trigger) * 20;
-        armSlidePos = Math.max(armSlidePos, 0);
-        armSlidePos = Math.min(armSlidePos, 1000);
+        armSlidePos = (-gamepad.left_trigger + gamepad.right_trigger) * 20;
 
         state.setValue(StateKeys.ARM_SLIDE_POSITION, armSlidePos);
 
         if (gamepad.a) {
             state.setValue(StateKeys.ARM_CLAW_POS, 1);
         } else if (gamepad.b) {
+            state.setValue(StateKeys.ARM_CLAW_POS, -1);
+        } else {
             state.setValue(StateKeys.ARM_CLAW_POS, 0);
         }
 
         if (gamepad.dpad_down) {
             state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 1);
-            state.setValue(StateKeys.ARM_CLAW_POS, 0);
+        } else if (gamepad.dpad_up) {
+            state.setValue(currentConfig[0], 1);
+        } else if (gamepad.dpad_left) {
+            state.setValue(currentConfig[1], 1);
+        } else if (gamepad.dpad_right) {
+            state.setValue(currentConfig[2], 1);
         } else {
             state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 0);
-        }
-
-        if (gamepad.dpad_up) {
-            state.setValue(StateKeys.ARM_DROP_BOTTOM_RIGHT_HIGH, 1);
-            state.setValue(StateKeys.ARM_CLAW_POS, 1);
-        } else {
-            state.setValue(StateKeys.ARM_DROP_BOTTOM_RIGHT_HIGH, 0);
+            state.setValue(currentConfig[0], 0);
+            state.setValue(currentConfig[1], 0);
+            state.setValue(currentConfig[2], 0);
         }
     }
 }

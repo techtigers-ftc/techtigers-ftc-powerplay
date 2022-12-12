@@ -36,7 +36,7 @@ public class ServoTestOpMode extends LinearOpMode {
         State state = new State();
 
         InputSet rootInput = new InputSet(new IInput[]{
-                new ManipulatorGamepadInput(),
+                new ManipulatorGamepadInput("red_left"),
                 new TimeInput()
         });
         rootInput.init(state);

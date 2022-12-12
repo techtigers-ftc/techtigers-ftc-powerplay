@@ -40,7 +40,7 @@ public class TunerOpMode extends LinearOpMode {
         server.start();
 
         // Initialize InputBuilder and root InputSet
-        IInput rootInput = InputBuilder.createInputs();
+        IInput rootInput = InputBuilder.createInputs("red_left");
         rootInput.init(state);
 
         // Initialize Maestro

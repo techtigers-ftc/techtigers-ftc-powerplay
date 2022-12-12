@@ -23,7 +23,7 @@ public class SampleAutoOpMode extends BaseOpMode {
     }
 
     @Override
-    protected IInput createInputs() {
+    protected IInput createInputs(String config) {
         return InputBuilder.createAutoOpInputs(createSteps());
     }
 

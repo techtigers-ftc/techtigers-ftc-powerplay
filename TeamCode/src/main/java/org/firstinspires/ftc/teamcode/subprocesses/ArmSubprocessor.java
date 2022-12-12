@@ -25,7 +25,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
-        outputValues = new double[]{0.5, 0, 0, 0, SLIDE_POWER, 0};
+        outputValues = new double[]{0.5, 0.12, 0.09, 0, SLIDE_POWER, 0};
         lastPos = "receive";
     }
 
@@ -44,14 +44,17 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     @Override
     public ArmInstructions process(State state) throws StatePropertyNotFoundException {
         if (!isInAutoMode) {
-            outputValues[3] = state.getValue(StateKeys.ARM_CLAW_POS);
-            outputValues[5] = state.getValue(StateKeys.ARM_SLIDE_POSITION);
-            //TODO: Implement manual extension of arm
+            outputValues[3] += state.getValue(StateKeys.ARM_CLAW_POS);
+            outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION);
+
+            // TODO: Implement min and max values as constants
+            outputValues[5] = Math.max(outputValues[5], 0);
+            outputValues[5] = Math.min(outputValues[5], 1000);
 
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 startProfile("receive");
-            } else if (state.getValue(StateKeys.ARM_DROP_BOTTOM_RIGHT_HIGH) == 1) {
-                startProfile("drop_high");
+            } else if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_MEDIUM) == 1) {
+                startProfile("top_right_medium");
 
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
                 startProfile("manual_rotation_right");

@@ -25,12 +25,12 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 public class InputBuilder {
     static HardwareManager hwManager = HardwareManager.getInstance();
 
-    public static IInput[] getBaselevel1() {
+    public static IInput[] getBaselevel1(String config) {
         return new IInput[]{
                         new TimeInput(),
 
                         new DriverGamepadInput(),
-                        new ManipulatorGamepadInput(),
+                        new ManipulatorGamepadInput(config),
 
                         new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder()),
                         new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder()),
@@ -48,7 +48,7 @@ public class InputBuilder {
      * @return the root node, which is an IInput
      */
     public static IInput createAutoOpInputs(IStep[] steps) {
-        InputSet level1 = new InputSet(push(getBaselevel1(), new AutoOpInput(steps)));
+        InputSet level1 = new InputSet(push(getBaselevel1("red_left"), new AutoOpInput(steps)));
 
         InputSet level2 = new InputSet(new IInput[]{
                 new LocalizerInput(),
@@ -57,8 +57,8 @@ public class InputBuilder {
         return new InputSet(new IInput[]{level1, level2});
     }
 
-    public static IInput createInputs() {
-        InputSet level1 = new InputSet(getBaselevel1());
+    public static IInput createInputs(String config) {
+        InputSet level1 = new InputSet(getBaselevel1(config));
 
         InputSet level2 = new InputSet(new IInput[]{
                 new LocalizerInput(),

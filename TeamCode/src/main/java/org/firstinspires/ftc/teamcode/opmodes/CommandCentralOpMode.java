@@ -25,8 +25,8 @@ public class CommandCentralOpMode extends BaseOpMode {
     }
 
     @Override
-    protected IInput createInputs() {
-        return InputBuilder.createInputs();
+    protected IInput createInputs(String config) {
+        return InputBuilder.createInputs(config);
     }
 
     @Override
