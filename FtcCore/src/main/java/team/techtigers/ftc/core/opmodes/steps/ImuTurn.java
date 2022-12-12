@@ -21,7 +21,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 
 public class ImuTurn implements IStep {
     private Pid pid;
-    private BNO055IMU imu;
     private double targetAngle;
     private double tolerance;
     private double turnPower;
@@ -97,7 +96,6 @@ public class ImuTurn implements IStep {
     public boolean isFinished() {
         return this.isFinished;
     }
-
 
     /**
      * Returns the target power at which the robot will turn.
