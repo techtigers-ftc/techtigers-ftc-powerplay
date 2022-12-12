@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
+import team.techtigers.ftc.core.motion.NothingAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
 
@@ -36,28 +37,32 @@ public class ArmProfileBuilder {
             case "receive":
                 return new ArticulationProfile(
                         new SerialAction( new IAction[]{
-                                new MotorAction(slide.getCurrentPosition() - 100, 1, slide.getCurrentPosition(), "slidePosition"),
-                                new MotorAction(0, 2, claw.getPosition(), "claw"),
-                                new MotorAction(slide.getCurrentPosition() + 100, 1, slide.getCurrentPosition(), "slidePosition"),
+                                new MotorAction(slide.getCurrentPosition() - 100, 0.5, slide.getCurrentPosition(), "slidePosition"),
+                                new MotorAction(0, 0.5, claw.getPosition(), "claw"),
                                 new MotorAction(0.5,0.5, rotation.getPosition(), "rotation"),
                                 new ParallelAction( new IAction[]{
-                                        new MotorAction(0.12, 2, base.getPosition(), "base"),
-                                        new MotorAction(0.09, 2, joint.getPosition(), "joint"),
-                                        new MotorAction(0, 2, claw.getPosition(), "claw"),
-                                        new MotorAction(0, 2, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.12, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.09, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(0, 1, claw.getPosition(), "claw"),
+                                        new MotorAction(0, 1, slide.getCurrentPosition(), "slidePosition"),
                                 }),
                         }));
             /*
-             * Moves the arm to a position to drop on a high pole
+             * Moves the arm to the position to receive cones from the intake from the farthest position
              */
-            case "drop_high":
+            case "long_receive":
                 return new ArticulationProfile(
-                        new SerialAction(new IAction[] {
-                                new MotorAction(1, 0.5, claw.getPosition(), "claw"),
-                                new MotorAction(0.5, 1, joint.getPosition(), "joint"),
-                                new MotorAction(1, 0.5, rotation.getPosition(), "rotation"),
-                        })
-                );
+                        new SerialAction( new IAction[]{
+                                new MotorAction(slide.getCurrentPosition() - 100, 0.5, slide.getCurrentPosition(), "slidePosition"),
+                                new MotorAction(0, 0.25, claw.getPosition(), "claw"),
+                                new MotorAction(0.5,2, rotation.getPosition(), "rotation"),
+                                new ParallelAction( new IAction[]{
+                                        new MotorAction(0.12, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.09, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(0, 1, claw.getPosition(), "claw"),
+                                        new MotorAction(0, 1, slide.getCurrentPosition(), "slidePosition"),
+                                }),
+                        }));
             /*
              * Moves the arm to a position to drop on top right medium pole
              */
@@ -65,12 +70,29 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(
                     new SerialAction(new IAction[] {
                         new ParallelAction(new IAction[] {
-                                new MotorAction(850, 2, slide.getCurrentPosition(), "slidePosition"),
-                                new MotorAction(0, 2, base.getPosition(), "base"),
-                                new MotorAction(0.2, 2, joint.getPosition(), "joint")
+                                new MotorAction(900, 1, slide.getCurrentPosition(), "slidePosition"),
+                                new MotorAction(0, 1, base.getPosition(), "base"),
+                                new MotorAction(0.2, 1, joint.getPosition(), "joint"),
+                                new SerialAction(new IAction[] {
+                                        new NothingAction(0.5),
+                                        new MotorAction(0.596, 0.5, rotation.getPosition(), "rotation")
+                                })
                         }),
-                       new MotorAction(0.596, 2, rotation.getPosition(), "rotation")
                     })
+                );
+            /*
+             * Moves the arm to a position to drop on bottom right high pole
+             */
+            case "bottom_right_high":
+                return new ArticulationProfile(
+                        new SerialAction(new IAction[] {
+                                new ParallelAction(new IAction[] {
+                                        new MotorAction(1000, 1.5, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.1, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.43, 1, joint.getPosition(), "joint"),
+                                }),
+                                new MotorAction(0.715, 2, rotation.getPosition(), "rotation")
+                        })
                 );
             /*
              * Drops the element

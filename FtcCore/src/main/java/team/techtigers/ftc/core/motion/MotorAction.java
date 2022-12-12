@@ -6,7 +6,7 @@ import java.util.HashMap;
  * Allows a servo to reach a final position in a set amount of time
  */
 public class MotorAction implements IAction {
-    private final double duration;
+    private double duration;
     private final double targetPosition;
     private final double initialPosition;
     private final double INTERVAL = 0.025;
@@ -33,6 +33,9 @@ public class MotorAction implements IAction {
     public MotorAction(double targetPosition, double duration, double initialPosition, String key) {
         this.targetPosition = targetPosition;
         this.duration = (INTERVAL * (int) (duration / INTERVAL));
+        if (this.duration == 0) {
+            this.duration = duration;
+        }
         this.initialPosition = initialPosition;
         double actualDistance = targetPosition - this.initialPosition;
         this.stepSize = actualDistance / (this.duration / INTERVAL);

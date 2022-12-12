@@ -20,7 +20,7 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
     private final double[] outputPowers;
     private String profileName;
 
-    private final double SLIDE_POWER = 0.5;
+    private final double SLIDE_POWER = 0.8;
 
     public IntakeSubprocessor() {
         timer = new ElapsedTime();

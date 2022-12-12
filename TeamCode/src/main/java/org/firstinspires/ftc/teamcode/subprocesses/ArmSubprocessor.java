@@ -20,7 +20,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private ArticulationProfile profile;
     private String lastPos;
     private double[] outputValues;
-    private final double SLIDE_POWER = 0.2;
+    private final double SLIDE_POWER = 0.8;
 
     public ArmSubprocessor() {
         isInAutoMode = false;
@@ -52,9 +52,15 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[5] = Math.min(outputValues[5], 1000);
 
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
-                startProfile("receive");
+                if (lastPos == "bottom_right_high" || lastPos == "bottom_right_high") {
+                    startProfile("long_receive");
+                } else {
+                    startProfile("receive");
+                }
             } else if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_MEDIUM) == 1) {
                 startProfile("top_right_medium");
+            } else if (state.getValue(StateKeys.ARM_GOTO_BOTTOM_RIGHT_HIGH) == 1) {
+                startProfile("bottom_right_high");
 
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
                 startProfile("manual_rotation_right");
