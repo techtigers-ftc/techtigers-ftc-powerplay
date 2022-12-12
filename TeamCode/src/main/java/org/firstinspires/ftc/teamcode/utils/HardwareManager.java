@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -29,6 +30,7 @@ public class HardwareManager {
     private Gamepad gamepad2;
     private Telemetry telemetry;
     private static HardwareManager instance;
+    private BNO055IMU imu;
 
     /**
      * Initialize motors in HardwareManager
@@ -83,6 +85,17 @@ public class HardwareManager {
             jointServo.setDirection(Servo.Direction.FORWARD);
 
             clawServo.scaleRange(0, 0.4);
+
+            // Imu
+            BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
+            parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;
+            parameters.accelUnit = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
+            parameters.calibrationDataFile = "AdafruitIMUCalibration.json";
+            parameters.loggingEnabled = true;
+            parameters.loggingTag = "IMU";
+            this.imu = hardwareMap.get(BNO055IMU.class, "imu");
+            this.imu.initialize(parameters);
+
         } else if (config.equals("servos")) {
             rotationServo = hardwareMap.get(Servo.class, "rotation");
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");
@@ -231,4 +244,6 @@ public class HardwareManager {
     public Servo getClawServo() {
         return clawServo;
     }
+
+    public BNO055IMU getImu() {return imu;}
 }
