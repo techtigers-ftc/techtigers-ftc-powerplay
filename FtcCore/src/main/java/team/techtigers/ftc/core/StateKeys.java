@@ -295,5 +295,9 @@ public enum StateKeys {
      * Reading of Y-Value Encoder
      */
     ENCODER_Y,
+    /**
+     * Heading of the robot according to the IMU
+     */
+    IMU_ROBOT_HEADING,
 
 }
