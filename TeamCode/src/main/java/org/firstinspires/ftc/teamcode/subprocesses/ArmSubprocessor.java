@@ -44,8 +44,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     @Override
     public ArmInstructions process(State state) throws StatePropertyNotFoundException {
         if (!isInAutoMode) {
-            outputValues[3] += state.getValue(StateKeys.ARM_CLAW_POS);
-            outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION);
+            outputValues[3] += state.getValue(StateKeys.ARM_CLAW_POS_CHANGE);
+            outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 
             // TODO: Implement min and max values as constants
             outputValues[5] = Math.max(outputValues[5], 0);

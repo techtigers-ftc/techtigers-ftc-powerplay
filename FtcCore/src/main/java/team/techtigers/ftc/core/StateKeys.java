@@ -130,9 +130,9 @@ public enum StateKeys {
     ARM_SLIDE_POWER,
 
     /**
-     * The target position given to the arm slides.
+     * The target position change given to the arm slides.
      */
-    ARM_SLIDE_POSITION,
+    ARM_SLIDE_POSITION_CHANGE,
 
     /**
      * If the intake should go to the position to transfer the cone to the arm (Fully retracted)
@@ -195,9 +195,9 @@ public enum StateKeys {
     ARM_JOINT_POS,
 
     /**
-     * User controlled position of the claw
+     * User controlled change in position of the claw
      */
-    ARM_CLAW_POS,
+    ARM_CLAW_POS_CHANGE,
 
     // -------------------------------------- TO BE RENAMED -------------------------------------
     /**

@@ -57,7 +57,7 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
         state.setValue(StateKeys.ARM_BASE_POS, 0);
         state.setValue(StateKeys.ARM_JOINT_POS, 0);
-        state.setValue(StateKeys.ARM_CLAW_POS, 0);
+        state.setValue(StateKeys.ARM_CLAW_POS_CHANGE, 0);
     }
 
     @Override
@@ -74,14 +74,14 @@ public class ManipulatorGamepadInput implements IInput {
 
         armSlidePos = (-gamepad.left_trigger + gamepad.right_trigger) * 20;
 
-        state.setValue(StateKeys.ARM_SLIDE_POSITION, armSlidePos);
+        state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, armSlidePos);
 
         if (gamepad.a) {
-            state.setValue(StateKeys.ARM_CLAW_POS, 1);
+            state.setValue(StateKeys.ARM_CLAW_POS_CHANGE, 1);
         } else if (gamepad.b) {
-            state.setValue(StateKeys.ARM_CLAW_POS, -1);
+            state.setValue(StateKeys.ARM_CLAW_POS_CHANGE, -1);
         } else {
-            state.setValue(StateKeys.ARM_CLAW_POS, 0);
+            state.setValue(StateKeys.ARM_CLAW_POS_CHANGE, 0);
         }
 
         if (gamepad.dpad_down) {
