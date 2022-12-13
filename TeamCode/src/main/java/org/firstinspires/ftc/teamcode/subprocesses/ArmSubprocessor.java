@@ -49,7 +49,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 
             // TODO: Implement min and max values as constants
             outputValues[5] = Math.max(outputValues[5], 0);
-            outputValues[5] = Math.min(outputValues[5], 1000);
+            outputValues[5] = Math.min(outputValues[5], 1050);
 
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 if (lastPos == "bottom_right_high" || lastPos == "bottom_right_high") {
@@ -61,6 +61,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startProfile("top_right_medium");
             } else if (state.getValue(StateKeys.ARM_GOTO_BOTTOM_RIGHT_HIGH) == 1) {
                 startProfile("bottom_right_high");
+            } else if (state.getValue(StateKeys.ARM_GOTO_TOP_LEFT_HIGH) == 1) {
+                startProfile("top_left_high");
 
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
                 startProfile("manual_rotation_right");
