@@ -26,6 +26,8 @@ public class HardwareManager {
     private Servo rightBaseServo;
     private Servo jointServo;
     private Servo clawServo;
+    private Servo leftIntakeServo;
+    private Servo rightIntakeServo;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
     private Telemetry telemetry;
@@ -102,6 +104,12 @@ public class HardwareManager {
             rotationServo.setDirection(Servo.Direction.REVERSE);
 
             clawServo.scaleRange(0, 0.45);
+
+            leftIntakeServo = hardwareMap.get(Servo.class, "left_intake_servo");
+            rightIntakeServo = hardwareMap.get(Servo.class, "right_intake_servo");
+
+            leftIntakeServo.setDirection(Servo.Direction.FORWARD);
+            rightIntakeServo.setDirection(Servo.Direction.REVERSE);
 
             // Imu
             BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
@@ -245,6 +253,14 @@ public class HardwareManager {
 
     public Servo getClawServo() {
         return clawServo;
+    }
+
+    public Servo getLeftIntakeServo() {
+        return leftIntakeServo;
+    }
+
+    public Servo getRightIntakeServo() {
+        return rightIntakeServo;
     }
 
     public BNO055IMU getImu() {return imu;}

@@ -57,8 +57,8 @@ public class ArmProfileBuilder {
                                 new MotorAction(0, 0.25, claw.getPosition(), "claw"),
                                 new MotorAction(0.5,2, rotation.getPosition(), "rotation"),
                                 new ParallelAction( new IAction[]{
-                                        new MotorAction(0.12, 1, base.getPosition(), "base"),
-                                        new MotorAction(0.09, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(0.18, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.06, 1, joint.getPosition(), "joint"),
                                         new MotorAction(0, 1, claw.getPosition(), "claw"),
                                         new MotorAction(0, 1, slide.getCurrentPosition(), "slidePosition"),
                                 }),
@@ -106,7 +106,7 @@ public class ArmProfileBuilder {
              */
             case "manual_rotation_right":
                 return new ArticulationProfile(
-                        new MotorAction(Math.min(rotation.getPosition() + 0.019, 1),
+                        new MotorAction(Math.min(rotation.getPosition() + 0.0095, 1),
                                 TORQUE_SECONDS_PER_DEGREE * 5, rotation.getPosition(), "rotation")
                 );
             /*
@@ -114,7 +114,7 @@ public class ArmProfileBuilder {
              */
             case "manual_rotation_left":
                 return new ArticulationProfile(
-                        new MotorAction(Math.max(rotation.getPosition() - 0.019, 0),
+                        new MotorAction(Math.max(rotation.getPosition() - 0.0095, 0),
                                 TORQUE_SECONDS_PER_DEGREE * 5, rotation.getPosition(), "rotation")
                 );
             /*

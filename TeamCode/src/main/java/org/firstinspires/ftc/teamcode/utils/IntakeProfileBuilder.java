@@ -3,7 +3,10 @@ package org.firstinspires.ftc.teamcode.utils;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import team.techtigers.ftc.core.motion.ArticulationProfile;
+import team.techtigers.ftc.core.motion.ContinuousServoAction;
+import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
+import team.techtigers.ftc.core.motion.ParallelAction;
 
 /**
  * Creates Articulation Profiles to perform tasks on the intake
@@ -18,7 +21,7 @@ public class IntakeProfileBuilder {
     public static ArticulationProfile createProfile(String profile) {
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        DcMotor rightSlide = hwManager.getRightHorizontalSlide();
+        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
 
         switch (profile) {
             /*
@@ -27,14 +30,20 @@ public class IntakeProfileBuilder {
              */
             case "transfer":
                 return new ArticulationProfile(
-                        new MotorAction(293, 0.5, rightSlide.getCurrentPosition(), "slides")
+                        new ParallelAction(new IAction[] {
+                                new ContinuousServoAction(0.5, 100, "spinner"),
+                                new MotorAction(293, 3, leftSlide.getCurrentPosition(), "slides")
+                        })
                 );
             /*
              * Moves the intake to a position to intake cones. This is the slides fully extended.
              */
             case "receive":
                 return new ArticulationProfile(
-                        new MotorAction(500, 0.5, rightSlide.getCurrentPosition(), "slides")
+                        new ParallelAction(new IAction[] {
+                                new ContinuousServoAction(0, 100, "spinner"),
+                                new MotorAction(4000, 3, leftSlide.getCurrentPosition(), "slides")
+                        })
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);

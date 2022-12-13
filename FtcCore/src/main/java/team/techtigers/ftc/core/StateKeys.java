@@ -125,6 +125,11 @@ public enum StateKeys {
     INTAKE_SLIDE_POSITION,
 
     /**
+     * The power given to the spinner servos
+     */
+    INTAKE_SPINNER_POWER,
+
+    /**
      * The power given to the arm slides.
      */
     ARM_SLIDE_POWER,

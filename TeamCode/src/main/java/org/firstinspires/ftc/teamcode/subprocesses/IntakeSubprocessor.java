@@ -50,8 +50,10 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
             outputPowers[1] = Math.max(outputPowers[1], 0);
             outputPowers[1] = Math.min(outputPowers[1], 4400);
 
+            outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
+
             if (profileName.equals("receive")) {
-                outputPowers[2] = 1;
+                outputPowers[2] = 0;
             }
 
             if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {

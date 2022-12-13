@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
@@ -28,6 +29,7 @@ public class Maestro {
     private final SlidesManipulatorOutput verticalSlidesOutput;
     private final SlidesManipulatorOutput horizontalSlidesOutput;
     private final ArmOutput armOutput;
+    private final IntakeOutput intakeOutput;
 
     /**
      * Initialize output systems and sub processors controlled by the maestro.
@@ -58,6 +60,10 @@ public class Maestro {
                 hwManager.getJointServo(),
                 hwManager.getClawServo()
         );
+        this.intakeOutput = new IntakeOutput(
+                hwManager.getLeftIntakeServo(),
+                hwManager.getRightIntakeServo()
+        );
 
         this.intakeSubprocessor = new IntakeSubprocessor();
         this.driverSubprocessor = new DriverSubprocessor();
@@ -78,5 +84,6 @@ public class Maestro {
         verticalSlidesOutput.update(armInstructions);
         driverOutput.update(driveInstructions);
         armOutput.update(armInstructions);
+        intakeOutput.update(intakeInstructions);
     }
 }

@@ -51,7 +51,13 @@ public class MotorAction implements IAction {
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
         double currentStep = Math.floor(time/ INTERVAL);
-        double position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
+
+        double position;
+        if (stepSize < 0) {
+            position = Math.max(this.initialPosition + (currentStep * this.stepSize), targetPosition);
+        } else {
+            position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
+        }
         outputPowers.put(key, position);
     }
 
