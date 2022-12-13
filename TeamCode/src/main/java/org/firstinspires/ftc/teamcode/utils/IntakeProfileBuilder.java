@@ -27,7 +27,7 @@ public class IntakeProfileBuilder {
              */
             case "transfer":
                 return new ArticulationProfile(
-                        new MotorAction(0, 0.5, rightSlide.getCurrentPosition(), "slides")
+                        new MotorAction(293, 0.5, rightSlide.getCurrentPosition(), "slides")
                 );
             /*
              * Moves the intake to a position to intake cones. This is the slides fully extended.

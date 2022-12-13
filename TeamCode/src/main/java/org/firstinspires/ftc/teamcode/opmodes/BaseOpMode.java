@@ -128,6 +128,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 telemetry.addData("Joint", hwManager.getJointServo().getPosition());
                 telemetry.addData("Claw", hwManager.getClawServo().getPosition());
                 telemetry.addData("Vertical Slide Pos", hwManager.getLeftVerticalSlide().getCurrentPosition());
+                telemetry.addData("Intake Slide Pos", hwManager.getLeftHorizontalSlide().getCurrentPosition());
                 telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {

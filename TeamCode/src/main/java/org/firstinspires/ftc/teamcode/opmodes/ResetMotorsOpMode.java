@@ -25,6 +25,12 @@ public class ResetMotorsOpMode extends LinearOpMode {
             hwManager.getLeftVerticalSlide().setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             hwManager.getRightVerticalSlide().setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
+            hwManager.getRotationServo().setPosition(0.5);
+            hwManager.getLeftBaseServo().setPosition(0);
+            hwManager.getRightBaseServo().setPosition(0);
+            hwManager.getJointServo().setPosition(0);
+            hwManager.getClawServo().setPosition(0);
+
             telemetry.addLine("Motors reset to zero!");
             telemetry.update();
         }

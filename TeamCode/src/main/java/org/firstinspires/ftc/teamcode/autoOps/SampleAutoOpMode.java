@@ -8,8 +8,10 @@ import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
+import team.techtigers.ftc.core.opmodes.steps.ImuTurn;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
+import team.techtigers.ftc.core.utils.Pid;
 
 /**
  * A sample auto op
@@ -47,7 +49,8 @@ public class SampleAutoOpMode extends BaseOpMode {
     private static IStep getParkingMovement(int pos) {
         if (pos == 1) {
             return new SerialStep(new IStep[]{
-                    new DeadReckonDriveStep(1000, 0, -0.5)
+//                    new DeadReckonDriveStep(1000, 0, -0.5),
+                    new ImuTurn(new Pid(0.1, 0,8), 0, 1)
             });
         } else if (pos == 2) {
             return new SerialStep(new IStep[]{

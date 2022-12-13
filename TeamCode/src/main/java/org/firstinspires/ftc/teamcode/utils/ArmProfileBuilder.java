@@ -41,8 +41,8 @@ public class ArmProfileBuilder {
                                 new MotorAction(0, 0.5, claw.getPosition(), "claw"),
                                 new MotorAction(0.5,0.5, rotation.getPosition(), "rotation"),
                                 new ParallelAction( new IAction[]{
-                                        new MotorAction(0.12, 1, base.getPosition(), "base"),
-                                        new MotorAction(0.09, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(0.18, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.06, 1, joint.getPosition(), "joint"),
                                         new MotorAction(0, 1, claw.getPosition(), "claw"),
                                         new MotorAction(0, 1, slide.getCurrentPosition(), "slidePosition"),
                                 }),

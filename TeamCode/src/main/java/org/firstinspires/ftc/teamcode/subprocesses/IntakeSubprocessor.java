@@ -46,7 +46,10 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
         if (!isInAutoMode) {
             // TODO: Implement Spinner power
             outputPowers[0] = SLIDE_POWER;
-            outputPowers[1] = state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
+            outputPowers[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
+            outputPowers[1] = Math.max(outputPowers[1], 0);
+            outputPowers[1] = Math.min(outputPowers[1], 4400);
+
             if (profileName.equals("receive")) {
                 outputPowers[2] = 1;
             }
