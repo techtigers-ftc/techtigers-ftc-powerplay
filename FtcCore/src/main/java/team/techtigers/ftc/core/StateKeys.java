@@ -220,5 +220,9 @@ public enum StateKeys {
      * Reading of Y-Value Encoder
      */
     ENCODER_Y,
+    /**
+     * The position of the cone
+     */
+    CONE_POSITION
 
 }

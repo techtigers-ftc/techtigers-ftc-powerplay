@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.cv.ConePipeline;
+import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.StateKeys;
@@ -38,7 +40,8 @@ public class InputBuilder {
 
                         new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
                                 .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
-                                .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION)
+                                .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION),
+                        new CameraInput(new ConePipeline(), StateKeys.CONE_POSITION)
         };
     }
 
