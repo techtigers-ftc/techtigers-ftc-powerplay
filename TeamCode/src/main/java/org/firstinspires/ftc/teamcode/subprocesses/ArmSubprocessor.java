@@ -25,7 +25,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
-        outputValues = new double[]{0.5, 0.18, 0.06, 0, SLIDE_POWER, 0};
+        outputValues = new double[]{0.5, 0.18, 0.125, 0, SLIDE_POWER, 20};
         lastPos = "receive";
     }
 
@@ -47,9 +47,6 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[3] += state.getValue(StateKeys.ARM_CLAW_POS_CHANGE);
             outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 
-            // TODO: Implement min and max values as constants
-            outputValues[5] = Math.max(outputValues[5], 0);
-            outputValues[5] = Math.min(outputValues[5], 1050);
 
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 if (lastPos == "bottom_right_high" || lastPos == "bottom_right_high") {
@@ -92,6 +89,10 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[4] = profileState.containsKey("slidePower")? profileState.get("slidePower"): outputValues[4];
             outputValues[5] = profileState.containsKey("slidePosition")? profileState.get("slidePosition"): outputValues[5];
         }
+
+        // TODO: Implement min and max values as constants
+        outputValues[5] = Math.max(outputValues[5], 0);
+        outputValues[5] = Math.min(outputValues[5], 1050);
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }
