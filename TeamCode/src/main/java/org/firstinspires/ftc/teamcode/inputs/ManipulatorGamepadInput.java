@@ -63,7 +63,6 @@ public class ManipulatorGamepadInput implements IInput {
 
         state.setValue(StateKeys.ARM_CLAW_CLOSE, 0);
         state.setValue(StateKeys.ARM_CLAW_OPEN, 0);
-        state.setValue(StateKeys.ARM_CLAW_FLEX, 0);
     }
 
     @Override
@@ -86,12 +85,9 @@ public class ManipulatorGamepadInput implements IInput {
             state.setValue(StateKeys.ARM_CLAW_CLOSE, 1);
         } else if (gamepad.b) {
             state.setValue(StateKeys.ARM_CLAW_OPEN, 1);
-        } else if (gamepad.y) {
-            state.setValue(StateKeys.ARM_CLAW_FLEX, 1);
         } else {
             state.setValue(StateKeys.ARM_CLAW_CLOSE, 0);
             state.setValue(StateKeys.ARM_CLAW_OPEN, 0);
-            state.setValue(StateKeys.ARM_CLAW_FLEX, 0);
         }
 
         if (gamepad.dpad_down) {
@@ -109,11 +105,16 @@ public class ManipulatorGamepadInput implements IInput {
             state.setValue(currentConfig[2], 0);
         }
 
-        if (gamepad.x) {
+        if (gamepad.x && time.seconds() > 0.5) {
             currentConfig = currentConfig==config1? config2: config1;
+            time.reset();
         }
 
-        HardwareManager.getInstance().getTelemetry().addData("Config", currentConfig);
+        if (currentConfig == config1) {
+            HardwareManager.getInstance().getTelemetry().addLine("Config is red left/ blue right");
+        } else {
+            HardwareManager.getInstance().getTelemetry().addLine("Config is red right/ blue left");
+        }
 //        HardwareManager.getInstance().getTelemetry().update();
     }
 }

@@ -96,7 +96,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 //        }
 
 //        String config = String.join("_", new String[] {color, side});
-        String config = "red_left";
+        String config = "red_right";
 
         // Initialize InputBuilder and root InputSet
         IInput rootInput = this.createInputs(config);
