@@ -28,6 +28,19 @@ public class ArticulationProfile {
         return outputPowers;
     }
 
+    /**
+     * Gets the output powers for the robot
+     * @return Hashmap of the current servo and motor positions
+     */
+    public HashMap<String,Double> getFinalPosition(){
+        servoAction.setFinalPosition(outputPowers);
+        return outputPowers;
+    }
+
+    /**
+     * Returns the total duration of the profile
+     * @return The duration of the profile
+     */
     public double getDuration(){
         return servoAction.getDuration();
     }

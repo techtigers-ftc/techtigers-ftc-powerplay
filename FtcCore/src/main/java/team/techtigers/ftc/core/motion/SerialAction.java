@@ -43,4 +43,11 @@ public class SerialAction implements IAction {
     public double getDuration() {
         return duration;
     }
+
+    @Override
+    public void setFinalPosition(HashMap<String, Double> outputPowers) {
+        for (IAction action: actions) {
+            action.setFinalPosition(outputPowers);
+        }
+    }
 }

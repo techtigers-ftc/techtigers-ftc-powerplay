@@ -70,4 +70,9 @@ public class MotorAction implements IAction {
     public double getDuration() {
         return duration;
     }
+
+    @Override
+    public void setFinalPosition(HashMap<String, Double> outputPowers) {
+        outputPowers.put(key, targetPosition);
+    }
 }

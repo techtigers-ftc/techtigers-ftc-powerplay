@@ -61,11 +61,14 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
             } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1){
                 startProfile("receive");
             }
-
-        } else if (timer.seconds() > profile.getDuration()) {
-            isInAutoMode = false;
         } else {
-            HashMap<String, Double> profileState = profile.getOutputPowers(timer.seconds());
+            HashMap<String, Double> profileState;
+            if (timer.seconds() > profile.getDuration()) {
+                isInAutoMode = false;
+                profileState = profile.getFinalPosition();
+            } else {
+                profileState = profile.getOutputPowers(timer.seconds());
+            }
 
             outputPowers[0] = SLIDE_POWER;
             outputPowers[1] = profileState.containsKey("slides")? profileState.get("slides"): outputPowers[1];

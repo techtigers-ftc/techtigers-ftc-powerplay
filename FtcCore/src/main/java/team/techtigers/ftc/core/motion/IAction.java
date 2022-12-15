@@ -17,4 +17,9 @@ public interface IAction {
      * @return Duration
      */
     double getDuration();
+
+    /**
+     * Sets the final position of the action
+     */
+    void setFinalPosition(HashMap<String, Double> outputPowers);
 }

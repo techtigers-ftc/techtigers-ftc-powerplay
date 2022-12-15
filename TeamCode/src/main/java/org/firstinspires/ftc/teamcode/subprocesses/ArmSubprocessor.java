@@ -25,7 +25,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
-        outputValues = new double[]{0.5, 0.18, 0.125, 0, SLIDE_POWER, 20};
+        outputValues = new double[]{0.5, 0.18, 0.125, 0, SLIDE_POWER, 0};
         lastPos = "receive";
     }
 
@@ -47,11 +47,11 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 
             if (state.getValue(StateKeys.ARM_CLAW_OPEN) == 1) {
-                outputValues[3] = 0;
+                outputValues[3] = 0.2;
             } else if (state.getValue(StateKeys.ARM_CLAW_CLOSE) == 1) {
-                outputValues[3] = 0.41;
+                outputValues[3] = 0.4;
             } else if (state.getValue(StateKeys.ARM_CLAW_FLEX) == 1) {
-                outputValues[3] = 1;
+                outputValues[3] = 0.45;
             }
 
         if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
@@ -82,11 +82,15 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             } else if (state.getValue(StateKeys.ARM_JOINT_POS) < 0) {
                 startProfile("manual_joint_backward");
             }
-
-        } else if (timer.seconds() > profile.getDuration()) {
-            isInAutoMode = false;
         } else {
-            HashMap<String, Double> profileState = profile.getOutputPowers(timer.seconds());
+            HashMap<String, Double> profileState;
+
+            if (timer.seconds() > profile.getDuration()) {
+                isInAutoMode = false;
+                profileState = profile.getFinalPosition();
+            } else {
+                profileState = profile.getOutputPowers(timer.seconds());
+            }
 
             outputValues[0] = profileState.containsKey("rotation")? profileState.get("rotation"): outputValues[0];
             outputValues[1] = profileState.containsKey("base")? profileState.get("base"): outputValues[1];
