@@ -200,10 +200,19 @@ public enum StateKeys {
     ARM_JOINT_POS,
 
     /**
-     * User controlled change in position of the claw
+     * Makes the claw open
      */
-    ARM_CLAW_POS_CHANGE,
+    ARM_CLAW_OPEN,
 
+    /**
+     * Makes the claw close
+     */
+    ARM_CLAW_CLOSE,
+
+    /**
+     * Makes the claw flex
+     */
+    ARM_CLAW_FLEX,
     // -------------------------------------- TO BE RENAMED -------------------------------------
     /**
      * The power given to the vertical slides

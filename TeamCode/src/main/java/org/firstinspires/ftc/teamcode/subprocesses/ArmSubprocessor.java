@@ -44,11 +44,17 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     @Override
     public ArmInstructions process(State state) throws StatePropertyNotFoundException {
         if (!isInAutoMode) {
-            outputValues[3] += state.getValue(StateKeys.ARM_CLAW_POS_CHANGE);
             outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 
+            if (state.getValue(StateKeys.ARM_CLAW_OPEN) == 1) {
+                outputValues[3] = 0;
+            } else if (state.getValue(StateKeys.ARM_CLAW_CLOSE) == 1) {
+                outputValues[3] = 0.41;
+            } else if (state.getValue(StateKeys.ARM_CLAW_FLEX) == 1) {
+                outputValues[3] = 1;
+            }
 
-            if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
+        if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 if (lastPos == "bottom_right_high" || lastPos == "bottom_right_high") {
                     startProfile("long_receive");
                 } else {

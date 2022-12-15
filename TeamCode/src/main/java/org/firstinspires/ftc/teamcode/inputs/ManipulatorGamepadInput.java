@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.inputs;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
@@ -14,6 +15,7 @@ import team.techtigers.ftc.core.StatePropertyNotFoundException;
  */
 public class ManipulatorGamepadInput implements IInput {
     private Gamepad gamepad;
+    private final ElapsedTime time;
     private final StateKeys[] config1 = new StateKeys[]{
             StateKeys.ARM_GOTO_BOTTOM_RIGHT_HIGH,
             StateKeys.ARM_GOTO_TOP_RIGHT_MEDIUM,
@@ -34,6 +36,7 @@ public class ManipulatorGamepadInput implements IInput {
         HardwareManager hwManager = HardwareManager.getInstance();
         this.gamepad = hwManager.getGamepad2();
         this.armSlidePos = 0;
+        this.time = new ElapsedTime();
 
         if (config.equals("red_left") || config.equals("blue_right")) {
             this.currentConfig = config1;
@@ -57,7 +60,10 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
         state.setValue(StateKeys.ARM_BASE_POS, 0);
         state.setValue(StateKeys.ARM_JOINT_POS, 0);
-        state.setValue(StateKeys.ARM_CLAW_POS_CHANGE, 0);
+
+        state.setValue(StateKeys.ARM_CLAW_CLOSE, 0);
+        state.setValue(StateKeys.ARM_CLAW_OPEN, 0);
+        state.setValue(StateKeys.ARM_CLAW_FLEX, 0);
     }
 
     @Override
@@ -77,11 +83,15 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, armSlidePos);
 
         if (gamepad.a) {
-            state.setValue(StateKeys.ARM_CLAW_POS_CHANGE, 1);
+            state.setValue(StateKeys.ARM_CLAW_CLOSE, 1);
         } else if (gamepad.b) {
-            state.setValue(StateKeys.ARM_CLAW_POS_CHANGE, -1);
+            state.setValue(StateKeys.ARM_CLAW_OPEN, 1);
+        } else if (gamepad.y) {
+            state.setValue(StateKeys.ARM_CLAW_FLEX, 1);
         } else {
-            state.setValue(StateKeys.ARM_CLAW_POS_CHANGE, 0);
+            state.setValue(StateKeys.ARM_CLAW_CLOSE, 0);
+            state.setValue(StateKeys.ARM_CLAW_OPEN, 0);
+            state.setValue(StateKeys.ARM_CLAW_FLEX, 0);
         }
 
         if (gamepad.dpad_down) {
@@ -98,5 +108,12 @@ public class ManipulatorGamepadInput implements IInput {
             state.setValue(currentConfig[1], 0);
             state.setValue(currentConfig[2], 0);
         }
+
+        if (gamepad.x) {
+            currentConfig = currentConfig==config1? config2: config1;
+        }
+
+        HardwareManager.getInstance().getTelemetry().addData("Config", currentConfig);
+//        HardwareManager.getInstance().getTelemetry().update();
     }
 }

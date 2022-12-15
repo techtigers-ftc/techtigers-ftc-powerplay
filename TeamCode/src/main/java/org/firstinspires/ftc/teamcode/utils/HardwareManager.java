@@ -103,7 +103,7 @@ public class HardwareManager {
             jointServo.setDirection(Servo.Direction.REVERSE);
             rotationServo.setDirection(Servo.Direction.REVERSE);
 
-            clawServo.scaleRange(0, 0.45);
+            clawServo.scaleRange(0.25, 0.5);
 
             leftIntakeServo = hardwareMap.get(Servo.class, "left_intake_servo");
             rightIntakeServo = hardwareMap.get(Servo.class, "right_intake_servo");

@@ -29,7 +29,7 @@ public class ResetMotorsOpMode extends LinearOpMode {
             hwManager.getLeftBaseServo().setPosition(0);
             hwManager.getRightBaseServo().setPosition(0);
             hwManager.getJointServo().setPosition(0);
-            hwManager.getClawServo().setPosition(0);
+            hwManager.getClawServo().setPosition(0.2);
 
             telemetry.addLine("Motors reset to zero!");
             telemetry.update();
