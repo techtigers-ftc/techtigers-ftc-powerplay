@@ -314,4 +314,8 @@ public enum StateKeys {
      */
     IMU_ROBOT_HEADING,
 
+    AUTO_LEFT_POSITION,
+
+    AUTO_RIGHT_POSITION
+
 }

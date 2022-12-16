@@ -55,7 +55,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 //                outputValues[3] = 0.45;
 //            }
 
-        if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
+            if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 if (lastPos == "bottom_right_high" || lastPos == "bottom_right_high") {
                     startProfile("long_receive");
                 } else {
@@ -74,6 +74,11 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startProfile("bottom_left_high");
             } else if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
                 startProfile("top_right_high");
+// auto positions
+            } else if (state.getValue(StateKeys.AUTO_RIGHT_POSITION) == 1) {
+                startProfile("auto_right_position");
+            } else if (state.getValue(StateKeys.AUTO_LEFT_POSITION) == 1) {
+                startProfile("auto_left_position");
 
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
                 startProfile("manual_rotation_right");
@@ -100,12 +105,12 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 profileState = profile.getOutputPowers(timer.seconds());
             }
 
-            outputValues[0] = profileState.containsKey("rotation")? profileState.get("rotation"): outputValues[0];
-            outputValues[1] = profileState.containsKey("base")? profileState.get("base"): outputValues[1];
-            outputValues[2] = profileState.containsKey("joint")? profileState.get("joint"): outputValues[2];
-            outputValues[3] = profileState.containsKey("claw")? profileState.get("claw"): outputValues[3];
-            outputValues[4] = profileState.containsKey("slidePower")? profileState.get("slidePower"): outputValues[4];
-            outputValues[5] = profileState.containsKey("slidePosition")? profileState.get("slidePosition"): outputValues[5];
+            outputValues[0] = profileState.containsKey("rotation") ? profileState.get("rotation") : outputValues[0];
+            outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
+            outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
+            outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
+            outputValues[4] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[4];
+            outputValues[5] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[5];
         }
 
         // TODO: Implement min and max values as constants

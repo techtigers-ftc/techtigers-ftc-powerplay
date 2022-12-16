@@ -63,6 +63,9 @@ public class ManipulatorGamepadInput implements IInput {
 
         state.setValue(StateKeys.ARM_CLAW_CLOSE, 0);
         state.setValue(StateKeys.ARM_CLAW_OPEN, 0);
+
+        state.setValue(StateKeys.AUTO_RIGHT_POSITION, 0);
+        state.setValue(StateKeys.AUTO_LEFT_POSITION, 0);
     }
 
     @Override
