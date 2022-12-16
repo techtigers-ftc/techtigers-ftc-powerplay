@@ -7,6 +7,11 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.openftc.easyopencv.OpenCvCamera;
+import org.openftc.easyopencv.OpenCvCameraFactory;
+import org.openftc.easyopencv.OpenCvInternalCamera;
+
+import java.util.concurrent.TimeoutException;
 
 /**
  * This class stores instances of all the hardware on the robot
@@ -28,6 +33,8 @@ public class HardwareManager {
     private Gamepad gamepad1;
     private Gamepad gamepad2;
     private Telemetry telemetry;
+    private OpenCvCamera camera;
+    private boolean isCameraReady;
     private static HardwareManager instance;
 
     /**
@@ -82,6 +89,11 @@ public class HardwareManager {
             jointServo = hardwareMap.get(Servo.class, "joint");
             clawServo = hardwareMap.get(Servo.class, "claw");
         }
+        int cameraMonitorViewId = hardwareMap.appContext.getResources()
+                .getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
+        this.camera = OpenCvCameraFactory.getInstance()
+                .createInternalCamera(OpenCvInternalCamera.CameraDirection.BACK, cameraMonitorViewId);
+        this.isCameraReady = false;
 
         this.telemetry = telemetry;
 
@@ -135,6 +147,41 @@ public class HardwareManager {
         leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
+
+    public void openCamera() {
+        this.camera.openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener() {
+            @Override
+            public void onOpened() {
+                telemetry.addLine("Cam Newton Opened");
+                HardwareManager.getInstance().isCameraReady = true;
+            }
+
+            @Override
+            public void onError(int errorCode) {
+                telemetry.addLine("ERROR: Opening camera failed");
+            }
+        });
+    }
+
+    public void closeCamera() {
+        this.camera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
+    }
+
+    public void waitForCamera() throws TimeoutException {
+        for (int i = 0; i < 10; i++){
+            if (isCameraReady) {
+                return;
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e){
+                e.printStackTrace();
+            }
+
+        }
+        throw new TimeoutException("Cam Newton Retired AKA Camera was not initialized");
+    }
+
 
     /**
      * The following functions get their respective systems on the robot
@@ -213,5 +260,9 @@ public class HardwareManager {
 
     public Servo getClawServo() {
         return clawServo;
+    }
+
+    public OpenCvCamera getCamera() {
+        return camera;
     }
 }

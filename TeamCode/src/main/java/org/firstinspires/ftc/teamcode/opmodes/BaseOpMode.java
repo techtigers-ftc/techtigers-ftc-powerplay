@@ -6,6 +6,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
+import org.openftc.easyopencv.OpenCvCameraRotation;
+
+import java.util.concurrent.TimeoutException;
 
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
@@ -54,9 +57,32 @@ public abstract class BaseOpMode extends LinearOpMode {
                 gamepad2,
                 this.getHardwareConfig()
         );
-        System.out.println("HW initizlied");
+
         // Initialize HardwareManager
         hwManager.resetEncoders();
+
+        hwManager.openCamera();
+        telemetry.addLine("Opening camera");
+        telemetry.update();
+
+        try {
+            hwManager.waitForCamera();
+        } catch (TimeoutException e) {
+            e.printStackTrace();
+        }
+        telemetry.addLine("Waiting for Cam Newton to be drafted");
+        telemetry.update();
+
+
+        hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
+        telemetry.addLine("Started Stream");
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
 
         // Initialize State
         State state = new State();

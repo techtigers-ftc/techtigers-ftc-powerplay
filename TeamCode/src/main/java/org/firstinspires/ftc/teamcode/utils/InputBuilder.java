@@ -41,7 +41,7 @@ public class InputBuilder {
                         new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
                                 .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
                                 .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION),
-                        new CameraInput(new ConePipeline(), StateKeys.CONE_POSITION)
+//                        new CameraInput(new ConePipeline(), StateKeys.CONE_POSITION)
         };
     }
 
