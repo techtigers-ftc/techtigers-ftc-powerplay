@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.autoOps;
+package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -27,8 +27,8 @@ public class ConeDetectionAutoOp extends BaseOpMode {
     }
 
     @Override
-    protected IInput createInputs() {
-        return InputBuilder.createInputs();
+    protected IInput createInputs(String config) {
+        return InputBuilder.createInputs(config);
     }
 
     @Override
@@ -37,15 +37,7 @@ public class ConeDetectionAutoOp extends BaseOpMode {
     }
 
     @Override
-    public void runOpMode() {
-        HardwareManager.reset();
-
-        HardwareManager.initialize(
-                hardwareMap,
-                telemetry,
-                gamepad1,
-                gamepad2,
-                "default");
+    protected void initializeCamera() {
         camera = HardwareManager.getInstance().getCamera();
         sleeveDetection = new SleeveDetection();
         camera.setPipeline(sleeveDetection);
@@ -61,12 +53,5 @@ public class ConeDetectionAutoOp extends BaseOpMode {
             @Override
             public void onError(int errorCode) {}
         });
-
-        while (!isStarted()) {
-            telemetry.addData("ROTATION: ", sleeveDetection.getPosition());
-            telemetry.update();
-        }
-
-        waitForStart();
     }
 }

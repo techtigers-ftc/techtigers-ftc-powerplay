@@ -39,13 +39,18 @@ public class CameraTestOpMode extends BaseOpMode{
     }
 
     @Override
-    protected IInput createInputs() {
-        return InputBuilder.createInputs();
+    protected IInput createInputs(String config) {
+        return InputBuilder.createInputs(config);
     }
 
     @Override
     protected Boolean isUsingDebug() {
         return false;
+    }
+
+    @Override
+    protected void initializeCamera() {
+        return;
     }
 
     @Override

@@ -213,6 +213,19 @@ public enum StateKeys {
      * Makes the claw flex
      */
     ARM_CLAW_FLEX,
+    /**
+     * Heading of the robot according to the IMU
+     */
+    IMU_ROBOT_HEADING,
+
+    AUTO_LEFT_POSITION,
+
+    AUTO_RIGHT_POSITION,
+
+    /**
+     * The position of the cone
+     */
+    CONE_POSITION,
     // -------------------------------------- TO BE RENAMED -------------------------------------
     /**
      * The power given to the vertical slides
@@ -309,18 +322,5 @@ public enum StateKeys {
      * Reading of Y-Value Encoder
      */
     ENCODER_Y,
-    /**
-     * Heading of the robot according to the IMU
-     */
-    IMU_ROBOT_HEADING,
-
-    AUTO_LEFT_POSITION,
-
-    AUTO_RIGHT_POSITION,
-
-    /**
-     * The position of the cone
-     */
-    CONE_POSITION
 
 }

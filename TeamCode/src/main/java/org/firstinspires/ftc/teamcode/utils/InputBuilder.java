@@ -50,11 +50,12 @@ public class InputBuilder {
      *
      * @return the root node, which is an IInput
      */
-    public static IInput createAutoOpInputs(IStep[] steps) {
-        InputSet level1 = new InputSet(push(getBaselevel1("red_left"), new AutoOpInput(steps)));
+    public static IInput createAutoOpInputs(IStep[] steps, CameraInput cameraInput) {
+        InputSet level1 = new InputSet(push(push(getBaselevel1("red_left"), new AutoOpInput(steps)),
+                cameraInput));
 
         InputSet level2 = new InputSet(new IInput[]{
-                new LocalizerInput(),
+                new LocalizerInput()
         });
 
         return new InputSet(new IInput[]{level1, level2});
