@@ -45,9 +45,16 @@ public abstract class BaseOpMode extends LinearOpMode {
     protected abstract Boolean isUsingDebug();
 
     /**
-     * Initialize the camera in the Auto Op
+     * Override to initialize the camera in the Auto Op
      */
-    protected abstract void initializeCamera();
+    protected void initializeCamera() {
+    }
+
+    /**
+     * Override to close the camera object if one has been initialized.
+     */
+    protected void cleanupCamera() {
+    }
 
     @Override
     public void runOpMode() { // add throws InstructionPropertyNotFoundException
@@ -154,5 +161,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 throw new IllegalArgumentException("Error reading state property: " + e.getMessage());
             }
         }
+
+        this.cleanupCamera();
     }
 }

@@ -33,9 +33,4 @@ public class CommandCentralOpMode extends BaseOpMode {
     protected Boolean isUsingDebug() {
         return false;
     }
-
-    @Override
-    protected void initializeCamera() {
-        return;
-    }
 }

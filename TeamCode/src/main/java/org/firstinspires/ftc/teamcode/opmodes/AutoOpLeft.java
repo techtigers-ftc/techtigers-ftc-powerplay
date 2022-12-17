@@ -22,7 +22,6 @@ import team.techtigers.ftc.core.opmodes.steps.ParkingStep;
 @Autonomous(name = "AutoOp Left", group = "Auto")
 public class AutoOpLeft extends BaseOpMode {
     private SleeveDetection sleeveDetection;
-    private OpenCvCamera camera;
 
     @Override
     protected String getHardwareConfig() {
@@ -41,7 +40,7 @@ public class AutoOpLeft extends BaseOpMode {
 
     @Override
     protected void initializeCamera() {
-        camera = HardwareManager.getInstance().getCamera();
+        OpenCvCamera camera = HardwareManager.getInstance().getCamera();
         sleeveDetection = new SleeveDetection();
         camera.setPipeline(sleeveDetection);
 
@@ -56,6 +55,11 @@ public class AutoOpLeft extends BaseOpMode {
             @Override
             public void onError(int errorCode) {}
         });
+    }
+
+    @Override
+    protected void cleanupCamera() {
+        HardwareManager.getInstance().closeCamera();
     }
 
     /**
