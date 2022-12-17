@@ -168,16 +168,16 @@ public class ArmProfileBuilder {
              */
             case "manual_rotation_right":
                 return new ArticulationProfile(
-                        new MotorAction(Math.min(rotation.getPosition() + 0.0095, 1),
-                                TORQUE_SECONDS_PER_DEGREE * 5, rotation.getPosition(), "rotation")
+                        new MotorAction(Math.min(rotation.getPosition() + 0.00475, 1),
+                                TORQUE_SECONDS_PER_DEGREE * 10, rotation.getPosition(), "rotation")
                 );
             /*
              * Used to manually rotate the arm to the left
              */
             case "manual_rotation_left":
                 return new ArticulationProfile(
-                        new MotorAction(Math.max(rotation.getPosition() - 0.0095, 0),
-                                TORQUE_SECONDS_PER_DEGREE * 5, rotation.getPosition(), "rotation")
+                        new MotorAction(Math.max(rotation.getPosition() - 0.00475, 0),
+                                TORQUE_SECONDS_PER_DEGREE * 10, rotation.getPosition(), "rotation")
                 );
             /*
              * Used to manually move the base servo forwards
@@ -216,12 +216,12 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(
                         new SerialAction(new IAction[] {
                                 new ParallelAction(new IAction[] {
-                                        new MotorAction(430, 1, slide.getCurrentPosition(), "slidePosition"),
-                                        new MotorAction(0.142, 1, base.getPosition(), "base"),
+                                        new MotorAction(500, 1, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.199, 1, base.getPosition(), "base"),
                                         new MotorAction(0.41, 1, joint.getPosition(), "joint"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.5),
-                                                new MotorAction(0.5478, 0.5, rotation.getPosition(), "rotation")
+                                                new MotorAction(0.552, 0.5, rotation.getPosition(), "rotation")
                                         })
                                 }),
                         })
