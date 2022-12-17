@@ -217,8 +217,8 @@ public class ArmProfileBuilder {
                         new SerialAction(new IAction[] {
                                 new ParallelAction(new IAction[] {
                                         new MotorAction(500, 1, slide.getCurrentPosition(), "slidePosition"),
-                                        new MotorAction(0.199, 1, base.getPosition(), "base"),
-                                        new MotorAction(0.41, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(0.237, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.467, 1, joint.getPosition(), "joint"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.5),
                                                 new MotorAction(0.552, 0.5, rotation.getPosition(), "rotation")
