@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.steps;
 
+import org.firstinspires.ftc.teamcode.cv.ConePositions;
+
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
@@ -17,24 +19,25 @@ public class ParkingStep implements IStep {
     }
 
     private IStep getParkingMovement(int pos) {
-        if (pos == 1) {
-            return new SerialStep(new IStep[]{
-                    new DeadReckonDriveStep(1500, 0, -0.4),
-                    new DeadReckonDriveStep(1500, 0.4, 0)
-            });
-        } else if (pos == 2) {
-            return new SerialStep(new IStep[]{
-                    new DeadReckonDriveStep(1000, 0, -0.5)
-            });
-        } else if (pos == 3) {
-            return new SerialStep(new IStep[]{
-                    new DeadReckonDriveStep(1000, 0, -0.5),
-                    new DeadReckonDriveStep(1500, -0.4, 0)
-            });
-        } else {
-            return new SerialStep(new IStep[]{
-                    new DeadReckonDriveStep(1000, 0, -0.5)
-            });
+        switch (pos) {
+            case ConePositions.CONE_LEFT:
+                return new SerialStep(new IStep[]{
+                        new DeadReckonDriveStep(1500, 0, -0.4),
+                        new DeadReckonDriveStep(1500, 0.4, 0)
+                });
+            case ConePositions.CONE_MIDDLE:
+                return new SerialStep(new IStep[]{
+                        new DeadReckonDriveStep(2000, 0, -0.5)
+                });
+            case ConePositions.CONE_RIGHT:
+                return new SerialStep(new IStep[]{
+                        new DeadReckonDriveStep(1000, 0, -0.5),
+                        new DeadReckonDriveStep(1500, -0.4, 0)
+                });
+            default:
+                return new SerialStep(new IStep[]{
+                        new DeadReckonDriveStep(1000, 0, -0.5)
+                });
         }
     }
 

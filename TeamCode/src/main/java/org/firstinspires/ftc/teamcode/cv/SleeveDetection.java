@@ -65,7 +65,7 @@ public class SleeveDetection extends BasePipeline {
         // Change the bounding box color based on the sleeve color
         if (sumColors.val[0] == minColor) {
             position = ParkingPosition.CENTER;
-            this.intConePosition = CameraDataConstants.CONE_MIDDLE;
+            this.intConePosition = ConePositions.CONE_MIDDLE;
             Imgproc.rectangle(
                     input,
                     sleeve_pointA,
@@ -75,7 +75,7 @@ public class SleeveDetection extends BasePipeline {
             );
         } else if (sumColors.val[1] == minColor) {
             position = ParkingPosition.RIGHT;
-            this.intConePosition = CameraDataConstants.CONE_RIGHT;
+            this.intConePosition = ConePositions.CONE_RIGHT;
             Imgproc.rectangle(
                     input,
                     sleeve_pointA,
@@ -85,7 +85,7 @@ public class SleeveDetection extends BasePipeline {
             );
         } else {
             position = ParkingPosition.LEFT;
-            this.intConePosition = CameraDataConstants.CONE_LEFT;
+            this.intConePosition = ConePositions.CONE_LEFT;
             Imgproc.rectangle(
                     input,
                     sleeve_pointA,

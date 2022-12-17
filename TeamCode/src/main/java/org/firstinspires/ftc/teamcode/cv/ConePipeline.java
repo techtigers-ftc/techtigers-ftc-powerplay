@@ -44,7 +44,15 @@ public class ConePipeline extends BasePipeline {
      * Initialize position to non-value
      */
     public ConePipeline() {
-        this.position = -1;
+        this(ConePositions.CONE_LEFT);
+    }
+
+    /**
+     * Initialize the pipeline with a default position
+     * @param defaultPosition The default position to use if no position is detected.
+     */
+    public ConePipeline(int defaultPosition) {
+        this.position = defaultPosition;
     }
 
     /**
@@ -76,13 +84,13 @@ public class ConePipeline extends BasePipeline {
         }
         int maxIndex = maxIndex(percs);
         if (maxIndex == 0) {
-            this.position = CameraDataConstants.CONE_LEFT;
+            this.position = ConePositions.CONE_LEFT;
         }
         else if (maxIndex == 1) {
-            this.position = CameraDataConstants.CONE_MIDDLE;
+            this.position = ConePositions.CONE_MIDDLE;
         }
         else if (maxIndex == 2) {
-            this.position = CameraDataConstants.CONE_RIGHT;
+            this.position = ConePositions.CONE_RIGHT;
         }
         return mat;
     }
@@ -130,11 +138,11 @@ public class ConePipeline extends BasePipeline {
 //
 //    // TODO: Adjust below logic as necessary
 //        if (leftValue > PERCENT_COLOR_THRESHOLD) {
-//        this.position = CameraDataConstants.CONE_LEFT;
+//        this.position = ConePositions.CONE_LEFT;
 //    } else if (rightValue > PERCENT_COLOR_THRESHOLD) {
-//        this.position = CameraDataConstants.CONE_MIDDLE;
+//        this.position = ConePositions.CONE_MIDDLE;
 //    } else {
-//        this.position = CameraDataConstants.CONE_RIGHT;
+//        this.position = ConePositions.CONE_RIGHT;
 //    }
 //
 //        left.release();
