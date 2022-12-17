@@ -14,39 +14,47 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 public class ParkingStep implements IStep {
     private StateKeys key;
     private IStep step;
+    private String config;
 
-    public ParkingStep(StateKeys key) {
+    public ParkingStep(StateKeys key, String config) {
         this.key = key;
         this.step = null;
+        this.config = config;
     }
 
     private IStep getParkingMovement(int pos) {
-        double forwardVelocity = -0.5;
-        double adjustAngle = Math.toRadians(7);
+        double forwardVelocity = -0.3;
+        double adjustAngle = Math.toRadians(0);
+        adjustAngle = Math.toRadians(7);
+        double turnMultiplier = config.equals("right")? 1: -1;
+
         double yForward = forwardVelocity * Math.cos(adjustAngle);
         double xForward = forwardVelocity * Math.sin(adjustAngle);
+
         switch (pos) {
             case ConePositions.CONE_LEFT:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2500, xForward, yForward),
-                        new ActionStep(StateKeys.ARM_CLAW_CLOSE, 1000),
-                        new DeadReckonTurnStep(1150, 0.5),
-                        new DeadReckonDriveStep(1000, xForward, yForward),
+                        new DeadReckonDriveStep(3350, xForward, yForward),
+                        new DeadReckonDriveStep(500 + turnMultiplier * 100, xForward, -yForward),
+                        new DeadReckonTurnStep(1100, 0.5 * turnMultiplier),
+                        new DeadReckonDriveStep(2000 - (turnMultiplier) * 200, xForward,
+                                turnMultiplier * yForward),
                 });
             case ConePositions.CONE_MIDDLE:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2000, xForward, yForward),
+                        new DeadReckonDriveStep(2750, xForward, yForward),
                 });
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2250, xForward, yForward),
-                        new ActionStep(StateKeys.ARM_CLAW_CLOSE, 1000),
-                        new DeadReckonTurnStep(1200, -0.5),
-                        new DeadReckonDriveStep(1000, xForward, yForward),
+                        new DeadReckonDriveStep(3350, xForward, yForward),
+                        new DeadReckonDriveStep(500 + turnMultiplier * 100, xForward, -yForward),
+                        new DeadReckonTurnStep(1100, 0.5 * turnMultiplier),
+                        new DeadReckonDriveStep(2000 + (turnMultiplier) * 200, xForward,
+                                turnMultiplier * -yForward),
                 });
             default:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2000, xForward, yForward),
+                        new DeadReckonDriveStep(2750, xForward, yForward),
                 });
         }
     }

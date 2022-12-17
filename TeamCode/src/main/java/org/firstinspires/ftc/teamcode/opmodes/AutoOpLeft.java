@@ -23,7 +23,6 @@ import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 @Autonomous(name = "AutoOp Left", group = "Auto")
 public class AutoOpLeft extends BaseOpMode {
     private SleeveDetection sleeveDetection;
-    private String config;
 
     @Override
     protected String getHardwareConfig() {
@@ -32,7 +31,7 @@ public class AutoOpLeft extends BaseOpMode {
 
     @Override
     protected IInput createInputs(String config) {
-        return InputBuilder.createAutoOpInputs(createSteps(), new CameraInput(sleeveDetection, StateKeys.CONE_POSITION));
+        return InputBuilder.createAutoOpInputs(createSteps(config), new CameraInput(sleeveDetection, StateKeys.CONE_POSITION), config);
     }
 
     @Override
@@ -77,13 +76,14 @@ public class AutoOpLeft extends BaseOpMode {
      *
      * @return The steps
      */
-    private static IStep[] createSteps() {
+    private static IStep[] createSteps(String config) {
         return new IStep[]{
                 new NoOpStep(2000),
                 new ActionStep(StateKeys.ARM_CLAW_CLOSE, 2000),
-                new ActionStep(StateKeys.AUTO_RIGHT_POSITION, 2000),
+                new ActionStep(config.equals("left")? StateKeys.AUTO_RIGHT_POSITION: StateKeys.AUTO_LEFT_POSITION,
+                        2000),
                 new ActionStep(StateKeys.ARM_GOTO_POS_RECEIVE, 2000),
-                new ParkingStep(StateKeys.CONE_POSITION)
+                new ParkingStep(StateKeys.CONE_POSITION, config)
         };
     }
 }

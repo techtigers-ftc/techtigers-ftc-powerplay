@@ -75,11 +75,6 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
             outputPowers[2] = profileState.containsKey("spinner")? profileState.get("spinner"): outputPowers[2];
         }
 
-        System.out.println(outputPowers[0]);
-        System.out.println(outputPowers[1]);
-        System.out.println(outputPowers[2]);
-        System.out.println("-----------------");
-
         return new IntakeInstructions(outputPowers);
     }
 }

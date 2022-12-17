@@ -230,12 +230,12 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(
                         new SerialAction(new IAction[] {
                                 new ParallelAction(new IAction[] {
-                                        new MotorAction(431, 1, slide.getCurrentPosition(), "slidePosition"),
-                                        new MotorAction(0.142, 1, base.getPosition(), "base"),
-                                        new MotorAction(0.41, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(660, 1, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.294, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.448, 1, joint.getPosition(), "joint"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.5),
-                                                new MotorAction(0.5478, 0.5, rotation.getPosition(), "rotation")
+                                                new MotorAction(0.4475, 0.5, rotation.getPosition(), "rotation")
                                         })
                                 }),
                         })

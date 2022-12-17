@@ -38,9 +38,10 @@ public class ManipulatorGamepadInput implements IInput {
         this.armSlidePos = 0;
         this.time = new ElapsedTime();
 
-        if (config.equals("red_left") || config.equals("blue_right")) {
+        System.out.println(config);
+        if (config.equals("left")) {
             this.currentConfig = config1;
-        } else if (config.equals("red_right") || config.equals("blue_left")) {
+        } else if (config.equals("right")) {
             this.currentConfig = config2;
         } else {
             throw new IllegalArgumentException("Config is not valid");
@@ -97,8 +98,7 @@ public class ManipulatorGamepadInput implements IInput {
         if (gamepad.dpad_down) {
             state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 1);
         } else if (gamepad.dpad_up) {
-            // CHANGE THIS BACK
-            state.setValue(StateKeys.AUTO_RIGHT_POSITION, 1);
+            state.setValue(currentConfig[0], 1);
         } else if (gamepad.dpad_left) {
             state.setValue(currentConfig[1], 1);
         } else if (gamepad.dpad_right) {
@@ -108,7 +108,6 @@ public class ManipulatorGamepadInput implements IInput {
             state.setValue(currentConfig[0], 0);
             state.setValue(currentConfig[1], 0);
             state.setValue(currentConfig[2], 0);
-            state.setValue(StateKeys.AUTO_RIGHT_POSITION, 0);
         }
 
         if (gamepad.x && time.seconds() > 0.5) {
@@ -117,9 +116,9 @@ public class ManipulatorGamepadInput implements IInput {
         }
 
         if (currentConfig == config1) {
-            HardwareManager.getInstance().getTelemetry().addLine("Config is red left/ blue right");
+            HardwareManager.getInstance().getTelemetry().addLine("Config is LEFT");
         } else {
-            HardwareManager.getInstance().getTelemetry().addLine("Config is red right/ blue left");
+            HardwareManager.getInstance().getTelemetry().addLine("Config is RIGHT");
         }
 //        HardwareManager.getInstance().getTelemetry().update();
     }
