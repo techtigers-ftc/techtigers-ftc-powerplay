@@ -1,18 +1,17 @@
-package team.techtigers.ftc.core.cv;
+package org.firstinspires.ftc.teamcode.cv;
 
 import org.opencv.core.Core;
 import org.opencv.core.Mat;
-import org.opencv.core.Point;
 import org.opencv.core.Rect;
 import org.opencv.core.Scalar;
 import org.opencv.imgproc.Imgproc;
 
-import java.util.ArrayList;
+import team.techtigers.ftc.core.cv.BasePipeline;
 
 /**
  * The pipeline for cone placement detection
  */
-public class ConePipeline extends BasePipeline{
+public class ConePipeline extends BasePipeline {
     private int position;
     private Mat mat;
 

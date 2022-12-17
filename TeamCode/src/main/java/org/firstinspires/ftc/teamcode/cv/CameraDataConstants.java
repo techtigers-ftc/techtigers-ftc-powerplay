@@ -1,4 +1,4 @@
-package team.techtigers.ftc.core.cv;
+package org.firstinspires.ftc.teamcode.cv;
 
 /**
  * A class containing the constant values for pipeline outputs. ONLY use these values, not their int values.

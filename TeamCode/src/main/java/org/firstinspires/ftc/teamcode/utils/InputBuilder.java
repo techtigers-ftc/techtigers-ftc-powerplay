@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.cv.ConePipeline;
 import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
@@ -11,10 +8,6 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
-
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Arrays;
 
 import team.techtigers.ftc.core.inputs.LocalizerInput;
 import team.techtigers.ftc.core.inputs.TimeInput;

@@ -1,8 +1,11 @@
-package team.techtigers.ftc.core.opmodes.steps;
+package org.firstinspires.ftc.teamcode.opmodes.steps;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
+import team.techtigers.ftc.core.opmodes.steps.IStep;
+import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
 public class ParkingStep implements IStep {
     private StateKeys key;
@@ -25,7 +28,8 @@ public class ParkingStep implements IStep {
             });
         } else if (pos == 3) {
             return new SerialStep(new IStep[]{
-                    new DeadReckonDriveStep(1000, 0, -0.5)
+                    new DeadReckonDriveStep(1000, 0, -0.5),
+                    new DeadReckonDriveStep(1500, -0.4, 0)
             });
         } else {
             return new SerialStep(new IStep[]{

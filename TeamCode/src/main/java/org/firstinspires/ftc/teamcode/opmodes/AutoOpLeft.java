@@ -8,13 +8,13 @@ import org.openftc.easyopencv.OpenCvCamera;
 import org.openftc.easyopencv.OpenCvCameraRotation;
 
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.cv.SleeveDetection;
+import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
-import team.techtigers.ftc.core.opmodes.steps.ParkingStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 
 /**
  * A sample auto op
