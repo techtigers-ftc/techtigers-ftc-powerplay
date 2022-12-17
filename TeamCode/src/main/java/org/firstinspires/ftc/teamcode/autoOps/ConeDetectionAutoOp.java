@@ -3,14 +3,18 @@ package org.firstinspires.ftc.teamcode.autoOps;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.opmodes.BaseOpMode;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import org.openftc.easyopencv.OpenCvCamera;
 import org.openftc.easyopencv.OpenCvCameraRotation;
 
+import team.techtigers.ftc.core.cv.BasePipeline;
 import team.techtigers.ftc.core.cv.SleeveDetection;
+import team.techtigers.ftc.core.inputs.IInput;
 
 @TeleOp
-public class ConeDetectionAutoOp extends LinearOpMode {
+public class ConeDetectionAutoOp extends BaseOpMode {
     private SleeveDetection sleeveDetection;
     private OpenCvCamera camera;
 
@@ -18,7 +22,22 @@ public class ConeDetectionAutoOp extends LinearOpMode {
     private String webcamName = "Camera";
 
     @Override
-    public void runOpMode() throws InterruptedException {
+    protected String getHardwareConfig() {
+        return "default";
+    }
+
+    @Override
+    protected IInput createInputs() {
+        return InputBuilder.createInputs();
+    }
+
+    @Override
+    protected Boolean isUsingDebug() {
+        return false;
+    }
+
+    @Override
+    public void runOpMode() {
         HardwareManager.reset();
 
         HardwareManager.initialize(
