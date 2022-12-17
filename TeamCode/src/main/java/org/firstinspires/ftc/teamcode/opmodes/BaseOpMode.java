@@ -109,6 +109,14 @@ public abstract class BaseOpMode extends LinearOpMode {
         telemetry.addLine("Press Play");
         telemetry.update();
 
+        // Moving arm to start position
+
+        hwManager.getClawServo().setPosition(0);
+        hwManager.getRotationServo().setPosition(0.5);
+        hwManager.getLeftBaseServo().setPosition(0.18);
+        hwManager.getRightBaseServo().setPosition(0.18);
+        hwManager.getJointServo().setPosition(0.125);
+
         waitForStart();
 
         System.out.println("WE ARE STARTED");

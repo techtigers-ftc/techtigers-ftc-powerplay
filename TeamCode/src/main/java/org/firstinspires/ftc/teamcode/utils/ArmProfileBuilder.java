@@ -37,7 +37,7 @@ public class ArmProfileBuilder {
             case "receive":
                 return new ArticulationProfile(
                         new SerialAction( new IAction[]{
-                                new MotorAction(slide.getCurrentPosition() - 100, 0.5, slide.getCurrentPosition(), "slidePosition"),
+                                new MotorAction(slide.getCurrentPosition() - 200, 0.25, slide.getCurrentPosition(), "slidePosition"),
                                 new MotorAction(0, 0.4, claw.getPosition(), "claw"),
                                 new MotorAction(0.5,0.75, rotation.getPosition(), "rotation"),
                                 new ParallelAction( new IAction[]{
@@ -53,8 +53,10 @@ public class ArmProfileBuilder {
             case "long_receive":
                 return new ArticulationProfile(
                         new SerialAction( new IAction[]{
-                                new MotorAction(slide.getCurrentPosition() - 100, 0.5, slide.getCurrentPosition(), "slidePosition"),
-                                new MotorAction(0, 0.4, claw.getPosition(), "claw"),
+                                new MotorAction(slide.getCurrentPosition() - 200, 0.25, slide.getCurrentPosition(), "slidePosition"),
+                                new MotorAction(0, 0.25, claw.getPosition(), "claw"),
+                                new NothingAction(0.25),
+                                new MotorAction(0.2, 0.5, base.getPosition(), "base"),
                                 new MotorAction(0.5,2.25, rotation.getPosition(), "rotation"),
                                 new ParallelAction( new IAction[]{
                                         new MotorAction(0.18, 1.5, base.getPosition(), "base"),
@@ -115,9 +117,9 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(
                         new SerialAction(new IAction[] {
                                 new ParallelAction(new IAction[] {
-                                        new MotorAction(916, 1, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(846, 1, slide.getCurrentPosition(), "slidePosition"),
                                         new MotorAction(0.038, 1, base.getPosition(), "base"),
-                                        new MotorAction(0.171, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(0.228, 1, joint.getPosition(), "joint"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.5),
                                                 new MotorAction(0.3971, 0.5, rotation.getPosition(), "rotation")
@@ -132,11 +134,12 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(
                         new SerialAction(new IAction[] {
                                 new ParallelAction(new IAction[] {
-                                        new MotorAction(900, 1.5, slide.getCurrentPosition(), "slidePosition"),
-                                        new MotorAction(0.157, 1.5, base.getPosition(), "base"),
-                                        new MotorAction(0.557, 1.5, joint.getPosition(), "joint"),
+                                        new MotorAction(1050, 1.5, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.23, 1.5, base.getPosition(), "base"),
+                                        new MotorAction(0.638, 1.5, joint.getPosition(), "joint"),
                                 }),
-                                new MotorAction(0.2878, 2, rotation.getPosition(), "rotation")
+                                new MotorAction(0.2827, 2, rotation.getPosition(), "rotation"),
+                                new MotorAction(0.256, 1.5, base.getPosition(), "base"),
                         })
                 );
             case "top_right_high":
@@ -207,6 +210,35 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(
                         new MotorAction(Math.min(joint.getPosition() - (0.019) * 3, 1),
                                 TORQUE_SECONDS_PER_DEGREE * 5, joint.getPosition(), "joint")
+                );
+
+            case "auto_right_position":
+                return new ArticulationProfile(
+                        new SerialAction(new IAction[] {
+                                new ParallelAction(new IAction[] {
+                                        new MotorAction(430, 1, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.142, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.41, 1, joint.getPosition(), "joint"),
+                                        new SerialAction(new IAction[] {
+                                                new NothingAction(0.5),
+                                                new MotorAction(0.5478, 0.5, rotation.getPosition(), "rotation")
+                                        })
+                                }),
+                        })
+                );
+            case "auto_left_position":
+                return new ArticulationProfile(
+                        new SerialAction(new IAction[] {
+                                new ParallelAction(new IAction[] {
+                                        new MotorAction(431, 1, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.142, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.41, 1, joint.getPosition(), "joint"),
+                                        new SerialAction(new IAction[] {
+                                                new NothingAction(0.5),
+                                                new MotorAction(0.5478, 0.5, rotation.getPosition(), "rotation")
+                                        })
+                                }),
+                        })
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);

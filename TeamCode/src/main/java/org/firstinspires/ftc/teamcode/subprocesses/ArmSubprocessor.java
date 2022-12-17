@@ -20,7 +20,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private ArticulationProfile profile;
     private String lastPos;
     private double[] outputValues;
-    private final double SLIDE_POWER = 0.8;
+    private final double SLIDE_POWER = 0.85;
 
     public ArmSubprocessor() {
         isInAutoMode = false;
@@ -30,10 +30,16 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     }
 
     private void startProfile(String profileName) {
+        startProfile(profileName, true);
+    }
+
+    private void startProfile(String profileName, boolean recordPos) {
         profile = ArmProfileBuilder.createProfile(profileName);
-        lastPos = profileName;
         timer.reset();
         isInAutoMode = true;
+        if (recordPos) {
+            lastPos = profileName;
+        }
     }
 
     /**
@@ -56,7 +62,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 //            }
 
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
-                if (lastPos == "bottom_right_high" || lastPos == "bottom_right_high") {
+                if (lastPos == "bottom_right_high" || lastPos == "bottom_left_high") {
                     startProfile("long_receive");
                 } else {
                     startProfile("receive");
@@ -81,19 +87,19 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startProfile("auto_left_position");
 
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
-                startProfile("manual_rotation_right");
+                startProfile("manual_rotation_right", false);
             } else if (state.getValue(StateKeys.ARM_ROTATION_POS) < 0) {
-                startProfile("manual_rotation_left");
+                startProfile("manual_rotation_left", false);
 
             } else if (state.getValue(StateKeys.ARM_BASE_POS) > 0) {
-                startProfile("manual_base_forward");
+                startProfile("manual_base_forward", false);
             } else if (state.getValue(StateKeys.ARM_BASE_POS) < 0) {
-                startProfile("manual_base_backward");
+                startProfile("manual_base_backward", false);
 
             } else if (state.getValue(StateKeys.ARM_JOINT_POS) > 0) {
-                startProfile("manual_joint_forward");
+                startProfile("manual_joint_forward", false);
             } else if (state.getValue(StateKeys.ARM_JOINT_POS) < 0) {
-                startProfile("manual_joint_backward");
+                startProfile("manual_joint_backward", false);
             }
         } else {
             HashMap<String, Double> profileState;
