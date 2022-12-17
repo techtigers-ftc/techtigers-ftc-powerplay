@@ -56,7 +56,8 @@ public class ArmProfileBuilder {
                                 new MotorAction(slide.getCurrentPosition() - 200, 0.25, slide.getCurrentPosition(), "slidePosition"),
                                 new MotorAction(0, 0.25, claw.getPosition(), "claw"),
                                 new NothingAction(0.25),
-                                new MotorAction(0.2, 0.5, base.getPosition(), "base"),
+                                new MotorAction(slide.getCurrentPosition() + 200, 0.25, slide.getCurrentPosition(), "slidePosition"),
+//                                new MotorAction(0.2, 0.5, base.getPosition(), "base"),
                                 new MotorAction(0.5,2.25, rotation.getPosition(), "rotation"),
                                 new ParallelAction( new IAction[]{
                                         new MotorAction(0.18, 1.5, base.getPosition(), "base"),
@@ -135,11 +136,10 @@ public class ArmProfileBuilder {
                         new SerialAction(new IAction[] {
                                 new ParallelAction(new IAction[] {
                                         new MotorAction(1050, 1.5, slide.getCurrentPosition(), "slidePosition"),
-                                        new MotorAction(0.23, 1.5, base.getPosition(), "base"),
-                                        new MotorAction(0.638, 1.5, joint.getPosition(), "joint"),
+                                        new MotorAction(0.524, 1.5, joint.getPosition(), "joint"),
                                 }),
-                                new MotorAction(0.2827, 2, rotation.getPosition(), "rotation"),
-                                new MotorAction(0.256, 1.5, base.getPosition(), "base"),
+                                new MotorAction(0.2922, 2, rotation.getPosition(), "rotation"),
+                                new MotorAction(0.199, 1.5, base.getPosition(), "base"),
                         })
                 );
             case "top_right_high":
