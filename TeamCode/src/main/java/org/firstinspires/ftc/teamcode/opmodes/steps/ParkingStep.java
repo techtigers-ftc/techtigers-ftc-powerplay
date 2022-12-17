@@ -41,7 +41,7 @@ public class ParkingStep implements IStep {
                 return new SerialStep(new IStep[]{
                         new DeadReckonDriveStep(2250, xForward, yForward),
                         new ActionStep(StateKeys.ARM_CLAW_CLOSE, 1000),
-                        new DeadReckonTurnStep(1150, -0.5),
+                        new DeadReckonTurnStep(1200, -0.5),
                         new DeadReckonDriveStep(1000, xForward, yForward),
                 });
             default:
