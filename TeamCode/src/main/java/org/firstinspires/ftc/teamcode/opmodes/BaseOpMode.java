@@ -21,7 +21,6 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 /**
  * This is the base OpMode that will run
  */
-
 public abstract class BaseOpMode extends LinearOpMode {
     String hwManagerConfig;
     String inputBuilderConfig;
@@ -62,34 +61,12 @@ public abstract class BaseOpMode extends LinearOpMode {
                 gamepad2,
                 this.getHardwareConfig()
         );
+
         this.initializeCamera();
 
-        System.out.println("HW initialized");
         // Initialize HardwareManager
         hwManager.resetEncoders();
-
-        hwManager.openCamera();
-        telemetry.addLine("Opening camera");
-        telemetry.update();
-
-        try {
-            hwManager.waitForCamera();
-        } catch (TimeoutException e) {
-            e.printStackTrace();
-        }
-        telemetry.addLine("Waiting for Cam Newton to be drafted");
-        telemetry.update();
-
-
-        hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
         telemetry.addLine("Started Stream");
-
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
 
         // Initialize State
         State state = new State();

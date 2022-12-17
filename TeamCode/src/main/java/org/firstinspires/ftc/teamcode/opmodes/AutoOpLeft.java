@@ -1,25 +1,28 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.opmodes.BaseOpMode;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import org.openftc.easyopencv.OpenCvCamera;
 import org.openftc.easyopencv.OpenCvCameraRotation;
 
-import team.techtigers.ftc.core.cv.BasePipeline;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.cv.SleeveDetection;
+import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.opmodes.steps.ActionStep;
+import team.techtigers.ftc.core.opmodes.steps.IStep;
+import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
+import team.techtigers.ftc.core.opmodes.steps.ParkingStep;
 
-@TeleOp
-public class ConeDetectionAutoOp extends BaseOpMode {
+/**
+ * A sample auto op
+ */
+@Autonomous(name = "AutoOp Left", group = "Auto")
+public class AutoOpLeft extends BaseOpMode {
     private SleeveDetection sleeveDetection;
     private OpenCvCamera camera;
-
-    // Name of the Webcam to be set in the config
-    private String webcamName = "Camera";
 
     @Override
     protected String getHardwareConfig() {
@@ -28,7 +31,7 @@ public class ConeDetectionAutoOp extends BaseOpMode {
 
     @Override
     protected IInput createInputs(String config) {
-        return InputBuilder.createInputs(config);
+        return InputBuilder.createAutoOpInputs(createSteps(), new CameraInput(sleeveDetection, StateKeys.CONE_POSITION));
     }
 
     @Override
@@ -53,5 +56,21 @@ public class ConeDetectionAutoOp extends BaseOpMode {
             @Override
             public void onError(int errorCode) {}
         });
+    }
+
+    /**
+     * Generate steps
+     *
+     * @return The steps
+     */
+    private static IStep[] createSteps() {
+        return new IStep[]{
+                new NoOpStep(2000),
+                new ActionStep(StateKeys.ARM_GOTO_POS_RECEIVE, 4300),
+                new ActionStep(StateKeys.ARM_CLAW_CLOSE, 2000),
+                new ActionStep(StateKeys.AUTO_RIGHT_POSITION, 2000),
+                new ActionStep(StateKeys.ARM_GOTO_POS_RECEIVE, 2000),
+                new ParkingStep(StateKeys.CONE_POSITION)
+        };
     }
 }

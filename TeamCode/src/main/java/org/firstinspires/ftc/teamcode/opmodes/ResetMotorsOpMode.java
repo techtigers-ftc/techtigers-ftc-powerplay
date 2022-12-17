@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 /**
  * This is the base OpMode that will run
  */
-@TeleOp(name = "Reset Motor zeros", group = "Test")
+@TeleOp(name = "Reset Motor Zeros", group = "Calibration")
 public class ResetMotorsOpMode extends LinearOpMode {
 
     @Override
