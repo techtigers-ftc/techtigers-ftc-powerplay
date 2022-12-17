@@ -44,7 +44,7 @@ public class ConePipeline extends BasePipeline {
      * Initialize position to non-value
      */
     public ConePipeline() {
-        this(ConePositions.CONE_LEFT);
+        this(-1);
     }
 
     /**

@@ -46,6 +46,7 @@ public class ParkingStep implements IStep {
                 });
             default:
                 return new SerialStep(new IStep[]{
+                        new DeadReckonDriveStep(2000, xForward, yForward),
                 });
         }
     }

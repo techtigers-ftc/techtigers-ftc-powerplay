@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 @Autonomous(name = "AutoOp Left", group = "Auto")
 public class AutoOpLeft extends BaseOpMode {
     private SleeveDetection sleeveDetection;
+    private String config;
 
     @Override
     protected String getHardwareConfig() {

@@ -30,7 +30,7 @@ public class CameraInput implements IInput {
 
     @Override
     public void init(State state) {
-        state.setValue(this.key, 0.);
+        state.setValue(this.key, 0);
     }
 
     @Override
