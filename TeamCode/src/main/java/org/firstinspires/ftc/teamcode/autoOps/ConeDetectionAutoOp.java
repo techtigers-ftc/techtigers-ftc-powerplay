@@ -1,18 +1,16 @@
 package org.firstinspires.ftc.teamcode.autoOps;
 
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.openftc.easyopencv.OpenCvCamera;
-import org.openftc.easyopencv.OpenCvCameraFactory;
 import org.openftc.easyopencv.OpenCvCameraRotation;
 
 import team.techtigers.ftc.core.cv.SleeveDetection;
 
 @TeleOp
-public class VisionTest extends LinearOpMode {
+public class ConeDetectionAutoOp extends LinearOpMode {
     private SleeveDetection sleeveDetection;
     private OpenCvCamera camera;
 
@@ -21,8 +19,15 @@ public class VisionTest extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-        int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
-        camera = OpenCvCameraFactory.getInstance().createWebcam(hardwareMap.get(WebcamName.class, webcamName), cameraMonitorViewId);
+        HardwareManager.reset();
+
+        HardwareManager.initialize(
+                hardwareMap,
+                telemetry,
+                gamepad1,
+                gamepad2,
+                "default");
+        camera = HardwareManager.getInstance().getCamera();
         sleeveDetection = new SleeveDetection();
         camera.setPipeline(sleeveDetection);
 
