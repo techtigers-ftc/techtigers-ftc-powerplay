@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import org.openftc.easyopencv.OpenCvCamera;
@@ -55,6 +56,14 @@ public class AutoOpLeft extends BaseOpMode {
             @Override
             public void onError(int errorCode) {}
         });
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Telemetry telemetry = HardwareManager.getInstance().getTelemetry();
+            telemetry.addLine("Sleep timed out!");
+            telemetry.update();
+        }
     }
 
     @Override
@@ -70,7 +79,6 @@ public class AutoOpLeft extends BaseOpMode {
     private static IStep[] createSteps() {
         return new IStep[]{
                 new NoOpStep(2000),
-                new ActionStep(StateKeys.ARM_GOTO_POS_RECEIVE, 4300),
                 new ActionStep(StateKeys.ARM_CLAW_CLOSE, 2000),
                 new ActionStep(StateKeys.AUTO_RIGHT_POSITION, 2000),
                 new ActionStep(StateKeys.ARM_GOTO_POS_RECEIVE, 2000),

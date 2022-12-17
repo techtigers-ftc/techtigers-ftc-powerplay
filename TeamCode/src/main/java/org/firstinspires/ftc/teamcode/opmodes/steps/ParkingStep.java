@@ -6,6 +6,7 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
+import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
@@ -19,24 +20,27 @@ public class ParkingStep implements IStep {
     }
 
     private IStep getParkingMovement(int pos) {
+        double forwardVelocity = -0.5;
+        double adjustAngle = Math.toRadians(7);
+        double yForward = forwardVelocity * Math.cos(adjustAngle);
+        double xForward = forwardVelocity * Math.sin(adjustAngle);
         switch (pos) {
             case ConePositions.CONE_LEFT:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(1500, 0, -0.4),
-                        new DeadReckonDriveStep(1500, 0.4, 0)
+                        new DeadReckonDriveStep(2500, xForward, yForward),
+                        new DeadReckonTurnStep(1150, 0.5),
+                        new DeadReckonDriveStep(1000, xForward, yForward),
                 });
             case ConePositions.CONE_MIDDLE:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2000, 0, -0.5)
+                        new DeadReckonDriveStep(2500, xForward, yForward),
                 });
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(1000, 0, -0.5),
-                        new DeadReckonDriveStep(1500, -0.4, 0)
+                        new DeadReckonDriveStep(5000, xForward, yForward),
                 });
             default:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(1000, 0, -0.5)
                 });
         }
     }

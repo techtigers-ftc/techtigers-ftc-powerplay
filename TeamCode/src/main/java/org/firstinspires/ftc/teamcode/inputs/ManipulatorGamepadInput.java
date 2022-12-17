@@ -66,6 +66,7 @@ public class ManipulatorGamepadInput implements IInput {
 
         state.setValue(StateKeys.AUTO_RIGHT_POSITION, 0);
         state.setValue(StateKeys.AUTO_LEFT_POSITION, 0);
+        state.setValue(StateKeys.CONE_POSITION, 0);
     }
 
     @Override
@@ -96,7 +97,8 @@ public class ManipulatorGamepadInput implements IInput {
         if (gamepad.dpad_down) {
             state.setValue(StateKeys.ARM_GOTO_POS_RECEIVE, 1);
         } else if (gamepad.dpad_up) {
-            state.setValue(currentConfig[0], 1);
+            // CHANGE THIS BACK
+            state.setValue(StateKeys.AUTO_RIGHT_POSITION, 1);
         } else if (gamepad.dpad_left) {
             state.setValue(currentConfig[1], 1);
         } else if (gamepad.dpad_right) {
@@ -106,6 +108,7 @@ public class ManipulatorGamepadInput implements IInput {
             state.setValue(currentConfig[0], 0);
             state.setValue(currentConfig[1], 0);
             state.setValue(currentConfig[2], 0);
+            state.setValue(StateKeys.AUTO_RIGHT_POSITION, 0);
         }
 
         if (gamepad.x && time.seconds() > 0.5) {
