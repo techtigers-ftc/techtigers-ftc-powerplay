@@ -316,6 +316,11 @@ public enum StateKeys {
 
     AUTO_LEFT_POSITION,
 
-    AUTO_RIGHT_POSITION
+    AUTO_RIGHT_POSITION,
+
+    /**
+     * The position of the cone
+     */
+    CONE_POSITION
 
 }
