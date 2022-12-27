@@ -24,8 +24,14 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 public abstract class BaseOpMode extends LinearOpMode {
     String hwManagerConfig;
     String inputBuilderConfig;
+    String sideConfig;
     IStep[] steps = new IStep[] {};
 
+    /**
+     * Sets which side the opmode is running
+     * @return A string to pick which side (left or right)
+     */
+    protected abstract String getSide();
     /**
      * Get the hardware config that will be used
      * @return The hardware config
@@ -84,39 +90,8 @@ public abstract class BaseOpMode extends LinearOpMode {
             server.start();
         }
 
-//        String color = null;
-//
-//        telemetry.addLine("CHOOSE COLOR YOU ARE ON");
-//        telemetry.addLine("X for blue, B for red");
-//        telemetry.update();
-//
-//        while (color == null) {
-//            if (gamepad1.x || gamepad2.x) {
-//                color = "blue";
-//            } else if (gamepad1.b || gamepad2.b) {
-//                color = "red";
-//            }
-//        }
-//
-//        String side = null;
-//
-//        telemetry.addLine("CHOOSE SIDE YOU ARE ON");
-//        telemetry.addLine("Left D-Pad for left, Right D-Pad for right");
-//        telemetry.update();
-//
-//        while (side == null) {
-//            if (gamepad1.dpad_left || gamepad2.dpad_right) {
-//                side = "left";
-//            } else if (gamepad1.dpad_right || gamepad2.dpad_right) {
-//                side = "right";
-//            }
-//        }
-
-//        String config = String.join("_", new String[] {color, side});
-        String config = "red_right";
-
         // Initialize InputBuilder and root InputSet
-        IInput rootInput = this.createInputs(config);
+        IInput rootInput = this.createInputs(getSide());
         rootInput.init(state);
         System.out.println("Inputs initialized");
 

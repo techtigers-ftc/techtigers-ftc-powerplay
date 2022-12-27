@@ -103,10 +103,10 @@ public class ArmProfileBuilder {
                                 new ParallelAction(new IAction[] {
                                         new MotorAction(1000, 1.25, slide.getCurrentPosition(), "slidePosition"),
                                         new MotorAction(0, 1.25, base.getPosition(), "base"),
-                                        new MotorAction(0.31, 1.25, joint.getPosition(), "joint"),
+                                        new MotorAction(0.367, 1.25, joint.getPosition(), "joint"),
                                         new SerialAction(new IAction[] {
                                             new NothingAction(0.5),
-                                            new MotorAction(0.415, 0.5, rotation.getPosition(), "rotation")
+                                            new MotorAction(0.4009, 0.5, rotation.getPosition(), "rotation")
                                         })
                                 }),
                         })
@@ -216,12 +216,12 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(
                         new SerialAction(new IAction[] {
                                 new ParallelAction(new IAction[] {
-                                        new MotorAction(500, 1, slide.getCurrentPosition(), "slidePosition"),
-                                        new MotorAction(0.237, 1, base.getPosition(), "base"),
-                                        new MotorAction(0.467, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(400, 1, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.19, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.481, 1, joint.getPosition(), "joint"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.5),
-                                                new MotorAction(0.552, 0.5, rotation.getPosition(), "rotation")
+                                                new MotorAction(0.5482, 0.5, rotation.getPosition(), "rotation")
                                         })
                                 }),
                         })
@@ -230,12 +230,12 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(
                         new SerialAction(new IAction[] {
                                 new ParallelAction(new IAction[] {
-                                        new MotorAction(660, 1, slide.getCurrentPosition(), "slidePosition"),
-                                        new MotorAction(0.294, 1, base.getPosition(), "base"),
-                                        new MotorAction(0.448, 1, joint.getPosition(), "joint"),
+                                        new MotorAction(700, 1, slide.getCurrentPosition(), "slidePosition"),
+                                        new MotorAction(0.323, 1, base.getPosition(), "base"),
+                                        new MotorAction(0.424, 1, joint.getPosition(), "joint"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.5),
-                                                new MotorAction(0.4475, 0.5, rotation.getPosition(), "rotation")
+                                                new MotorAction(0.4435, 0.5, rotation.getPosition(), "rotation")
                                         })
                                 }),
                         })

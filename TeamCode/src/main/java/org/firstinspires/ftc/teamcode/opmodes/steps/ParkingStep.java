@@ -35,9 +35,9 @@ public class ParkingStep implements IStep {
             case ConePositions.CONE_LEFT:
                 return new SerialStep(new IStep[]{
                         new DeadReckonDriveStep(3350, xForward, yForward),
-                        new DeadReckonDriveStep(500 + turnMultiplier * 100, xForward, -yForward),
+                        new DeadReckonDriveStep(700, xForward, -yForward),
                         new DeadReckonTurnStep(1100, 0.5 * turnMultiplier),
-                        new DeadReckonDriveStep(2000 - (turnMultiplier) * 200, xForward,
+                        new DeadReckonDriveStep(3000, xForward,
                                 turnMultiplier * yForward),
                 });
             case ConePositions.CONE_MIDDLE:
@@ -47,7 +47,7 @@ public class ParkingStep implements IStep {
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
                         new DeadReckonDriveStep(3350, xForward, yForward),
-                        new DeadReckonDriveStep(500 + turnMultiplier * 100, xForward, -yForward),
+                        new DeadReckonDriveStep(600, xForward, -yForward),
                         new DeadReckonTurnStep(1100, 0.5 * turnMultiplier),
                         new DeadReckonDriveStep(2000 + (turnMultiplier) * 200, xForward,
                                 turnMultiplier * -yForward),
