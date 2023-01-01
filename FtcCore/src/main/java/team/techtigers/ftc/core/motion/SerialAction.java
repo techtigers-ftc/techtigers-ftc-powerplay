@@ -6,10 +6,14 @@ import java.util.HashMap;
  * Serially executes an array of actions
  */
 public class SerialAction implements IAction {
-    private IAction[] actions;
+    private final IAction[] actions;
 
     private double duration;
 
+    /**
+     * Creates the Serial Action
+     * @param actions The actions to be run
+     */
     public SerialAction(IAction[] actions) {
         this.actions = actions;
         duration = 0;
@@ -18,10 +22,11 @@ public class SerialAction implements IAction {
         }
     }
 
-    /** Updates the servo positions
+    /**
+     * Updates the servo positions
+     *
      * @param time Current time
      * @param outputPowers Hashmap of servo powers
-     * @return Fully set output powers
      */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {

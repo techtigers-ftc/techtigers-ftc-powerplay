@@ -2,9 +2,12 @@ package team.techtigers.ftc.core.inputs;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.cv.BasePipeline;
 
+/**
+ * The input that takes the result from the camera pipeline and puts it into state
+ */
 public class CameraInput implements IInput {
     BasePipeline pipeline;
     StateKeys key;

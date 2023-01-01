@@ -2,10 +2,9 @@ package org.firstinspires.ftc.teamcode.outputs;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
 
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.outputs.IOutput;
 
 /**

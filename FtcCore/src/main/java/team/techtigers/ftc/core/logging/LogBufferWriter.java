@@ -44,6 +44,5 @@ public class LogBufferWriter extends AbstractFormatPatternWriter {
     }
 
     @Override
-    public void close() {
-    }
+    public void close() {}
 }

@@ -4,7 +4,7 @@ import org.tinylog.Logger;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
@@ -90,7 +90,7 @@ public class LocalizerInput implements IInput {
         Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":" + fH + "}");
 
 
-        if (velocityKeyX != null) {
+        if (this.velocityKeyX != null) {
             double currTime = state.getValue(StateKeys.TIME);
             double elapsedTime = currTime - this.prevTime;
             double currX = state.getValue(StateKeys.ROBOT_X);
@@ -99,18 +99,18 @@ public class LocalizerInput implements IInput {
             double currVelocityX = (currX - this.prevX) / elapsedTime;
             double currVelocityY = (currY - this.prevY) / elapsedTime;
 
-            state.setValue(velocityKeyX, currVelocityX);
-            state.setValue(velocityKeyY, currVelocityY);
+            state.setValue(this.velocityKeyX, currVelocityX);
+            state.setValue(this.velocityKeyY, currVelocityY);
 
             this.prevX = currX;
             this.prevY = currY;
             this.prevTime = currTime;
 
-            if (accelerationKeyX != null){
+            if (this.accelerationKeyX != null){
                 elapsedTime =  currTime - this.prevTime;
 
-                state.setValue(StateKeys.ROBOT_ACCELERATION_X, (currVelocityX - prevVelocityX)/elapsedTime);
-                state.setValue(StateKeys.ROBOT_ACCELERATION_Y, (currVelocityY - prevVelocityY)/elapsedTime);
+                state.setValue(this.accelerationKeyX, (currVelocityX - prevVelocityX)/elapsedTime);
+                state.setValue(this.accelerationKeyY, (currVelocityY - prevVelocityY)/elapsedTime);
                 this.prevVelocityX = currVelocityX;
                 this.prevVelocityY = currVelocityY;
             }

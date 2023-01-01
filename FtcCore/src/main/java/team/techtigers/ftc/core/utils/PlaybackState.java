@@ -6,10 +6,10 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 
 /**
- *  Gives the ability to replay states
+ * Gives the ability to replay states
  */
 public class PlaybackState{
-    private HashMap<StateKeys, Double> fakeState;
+    private final HashMap<StateKeys, Double> fakeState;
     double duration;
 
     /**
@@ -17,7 +17,7 @@ public class PlaybackState{
      * @param duration duration for which the state should run
      */
     public PlaybackState(double duration){
-        this.fakeState = new HashMap<StateKeys, Double>();
+        this.fakeState = new HashMap<>();
         this.duration = duration;
     }
 

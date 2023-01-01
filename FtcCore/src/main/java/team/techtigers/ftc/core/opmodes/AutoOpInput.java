@@ -2,7 +2,7 @@ package team.techtigers.ftc.core.opmodes;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
@@ -11,14 +11,14 @@ import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
  * The AutoOpInput, which puts values into state to simulate inputs
  */
 public class AutoOpInput implements IInput {
-    private IStep[] steps;
+    private final IStep[] steps;
     private int currentIndex;
     private IStep currentStep;
 
     /**
      * Initialize autoOpMode input using list of ISteps
      *
-     * @param steps
+     * @param steps The steps that will be executed in the auto-op
      */
     public AutoOpInput(IStep[] steps) {
         this.steps = steps;
@@ -40,6 +40,10 @@ public class AutoOpInput implements IInput {
         currentStep.update(state);
     }
 
+    /**
+     * After a step has been completed, starts the next step
+     * @param state The state object
+     */
     private void goToNextStep(State state) {
         this.currentIndex += 1;
         this.currentStep = currentIndex >= this.steps.length ? new NoOpStep() : this.steps[this.currentIndex];

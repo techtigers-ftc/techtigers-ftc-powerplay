@@ -8,13 +8,13 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Input for driver controller
  */
 public class ManipulatorGamepadInput implements IInput {
-    private Gamepad gamepad;
+    private final Gamepad gamepad;
     private final ElapsedTime time;
     private final StateKeys[] config1 = new StateKeys[]{
             StateKeys.ARM_GOTO_BOTTOM_RIGHT_HIGH,

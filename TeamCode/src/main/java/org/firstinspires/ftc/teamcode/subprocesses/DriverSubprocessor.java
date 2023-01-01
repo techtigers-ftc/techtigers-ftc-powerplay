@@ -5,7 +5,7 @@ import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 import team.techtigers.ftc.core.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 public class DriverSubprocessor implements ISubprocessor<DriveInstructions> {
 

@@ -3,9 +3,12 @@ package team.techtigers.ftc.core.inputs;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.utils.PlaybackState;
 
+/**
+ * Used to set values in state from different snapshots in time
+ */
 public class ReplayInput implements IInput {
     ElapsedTime time = new ElapsedTime();
     PlaybackState[] states;

@@ -2,7 +2,7 @@ package team.techtigers.ftc.core.inputs;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import com.qualcomm.hardware.bosch.BNO055IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -10,13 +10,21 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 
+/**
+ * Puts the heading of the robot into state
+ */
 public class ImuInput implements IInput{
-    private BNO055IMU imu;
+    private final BNO055IMU imu;
     Orientation imuOrientation;
 
+    /**
+     * Initializes the IMU
+     * @param imu The IMU object
+     */
     public ImuInput(BNO055IMU imu){
         this.imu = imu;
     }
+
     /**
      * Used to initialize values in the State object for each input
      *
@@ -32,7 +40,7 @@ public class ImuInput implements IInput{
     /**
      * Used to update the state object with new values
      *
-     * @param state
+     * @param state The state object
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {

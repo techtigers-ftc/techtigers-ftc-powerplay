@@ -1,6 +1,6 @@
 package team.techtigers.ftc.core.outputs;
 
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * This is the output, which will execute tasks given a set of instructions
@@ -12,7 +12,7 @@ public interface IOutput<T> {
      * Makes a physical part robot move
      *
      * @param instructions The instruction set
-     * @throws StatePropertyNotFoundException
+     * @throws StatePropertyNotFoundException If a state value is not found
      */
-    void update(T instructions) throws StatePropertyNotFoundException; // add throws InstructionPropertyNotFoundException
+    void update(T instructions) throws StatePropertyNotFoundException;
 }

@@ -1,7 +1,7 @@
 package team.techtigers.ftc.core.inputs;
 
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * The interface for inputs

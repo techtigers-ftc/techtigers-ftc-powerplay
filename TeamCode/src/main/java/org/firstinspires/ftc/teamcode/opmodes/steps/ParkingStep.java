@@ -4,17 +4,16 @@ import org.firstinspires.ftc.teamcode.cv.ConePositions;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.opmodes.steps.ActionStep;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
 public class ParkingStep implements IStep {
-    private StateKeys key;
+    private final StateKeys key;
     private IStep step;
-    private String config;
+    private final String config;
 
     public ParkingStep(StateKeys key, String config) {
         this.key = key;
@@ -24,8 +23,7 @@ public class ParkingStep implements IStep {
 
     private IStep getParkingMovement(int pos) {
         double forwardVelocity = -0.3;
-        double adjustAngle = Math.toRadians(0);
-        adjustAngle = Math.toRadians(7);
+        double adjustAngle = Math.toRadians(7);
         double turnMultiplier = config.equals("right")? 1: -1;
 
         double yForward = forwardVelocity * Math.cos(adjustAngle);

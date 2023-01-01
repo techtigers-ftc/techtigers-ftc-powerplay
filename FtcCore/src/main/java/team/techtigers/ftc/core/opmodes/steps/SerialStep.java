@@ -2,11 +2,18 @@ package team.techtigers.ftc.core.opmodes.steps;
 
 import team.techtigers.ftc.core.State;
 
+/**
+ * Runs a series of steps one after another
+ */
 public class SerialStep implements IStep {
     IStep[] steps;
     private int currentIndex;
     private IStep currentStep;
 
+    /**
+     * Initializes the SerialStep
+     * @param steps The steps to be run
+     */
     public SerialStep(IStep[] steps) {
         this.steps = steps;
         this.currentIndex = -1;

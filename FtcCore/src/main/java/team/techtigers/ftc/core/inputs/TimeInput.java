@@ -3,11 +3,17 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
+/**
+ * Creates a time instance to be used through all inputs. Will return values in seconds
+ */
 public class TimeInput implements IInput {
     ElapsedTime time;
 
+    /**
+     * Initializes the time
+     */
     public TimeInput() {
         time = new ElapsedTime();
         time.reset();

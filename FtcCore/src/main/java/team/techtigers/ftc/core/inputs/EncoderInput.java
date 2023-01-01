@@ -6,20 +6,20 @@ import org.tinylog.TaggedLogger;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Takes inputs from encoders and calculates the delta ticks, encoder velocity, and encoder acceleration
  */
 public class EncoderInput implements IInput {
     private double lastPos;
-    private DcMotor encoder;
-    private StateKeys name;
+    private final DcMotor encoder;
+    private final StateKeys name;
     private TaggedLogger logger;
-    private double cmPerTick;
+    private final double cmPerTick;
     private StateKeys velocityKey;
     private StateKeys accelerationKey;
-    private double prevTime;
+    private final double prevTime;
     private double prevVelocity;
 
 

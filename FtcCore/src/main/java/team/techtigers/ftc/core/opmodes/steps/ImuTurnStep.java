@@ -2,32 +2,25 @@ package team.techtigers.ftc.core.opmodes.steps;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.utils.Pid;
 
-import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 
 
 /**
  * A mode that takes inputs from the IMU and uses a pid to return a turnPower that will help the
  * robot orient itself towards a target angle.
  */
-
-public class ImuTurn implements IStep {
-    private Pid pid;
-    private double targetAngle;
-    private double tolerance;
+public class ImuTurnStep implements IStep {
+    private final Pid pid;
+    private final double targetAngle;
+    private final double tolerance;
     private double turnPower;
     private boolean isFinished;
-    private  ElapsedTime runtime;
+    private final ElapsedTime runtime;
     private boolean isDebouncing;
-    private  ElapsedTime debounceTime;
+    private final ElapsedTime debounceTime;
 
     /**
      * Initializes all of the values
@@ -35,7 +28,7 @@ public class ImuTurn implements IStep {
      * @param targetAngle target angle for the robot
      * @param tolerance tolerence of the target angle
      */
-    public ImuTurn(Pid pid, double targetAngle, double tolerance){
+    public ImuTurnStep(Pid pid, double targetAngle, double tolerance){
         this.pid = pid;
         this.targetAngle = targetAngle;
         this.tolerance = tolerance;
@@ -84,7 +77,6 @@ public class ImuTurn implements IStep {
         }
 
         state.setValue(StateKeys.TURN_POWER, turnPower);
-
     }
 
     /**

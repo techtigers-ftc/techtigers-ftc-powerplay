@@ -9,18 +9,18 @@ import java.util.HashMap;
 import team.techtigers.ftc.core.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 
 import org.firstinspires.ftc.teamcode.utils.ArmProfileBuilder;
 
 public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
-    private ElapsedTime timer;
+    private final ElapsedTime timer;
     private ArticulationProfile profile;
     private String lastPos;
-    private double[] outputValues;
-    private final double SLIDE_POWER = 0.85;
+    private final double[] outputValues;
+    private static final double SLIDE_POWER = 0.85;
 
     public ArmSubprocessor() {
         isInAutoMode = false;
@@ -62,7 +62,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 //            }
 
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
-                if (lastPos == "bottom_right_high" || lastPos == "bottom_left_high") {
+                if (lastPos.equals("bottom_right_high") || lastPos.equals("bottom_left_high")) {
                     startProfile("long_receive");
                 } else {
                     startProfile("receive");

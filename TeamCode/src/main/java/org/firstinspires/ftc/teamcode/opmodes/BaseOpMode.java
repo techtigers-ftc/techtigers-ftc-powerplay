@@ -1,21 +1,15 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.utils.InputBuilder;
-import org.openftc.easyopencv.OpenCvCameraRotation;
-
-import java.util.concurrent.TimeoutException;
 
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
-import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 
 /**

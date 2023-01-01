@@ -218,109 +218,18 @@ public enum StateKeys {
      */
     IMU_ROBOT_HEADING,
 
+    /**
+     * Position for the auto-op drop on the left side
+     */
     AUTO_LEFT_POSITION,
 
+    /**
+     * Position for the auto-op drop on the right side
+     */
     AUTO_RIGHT_POSITION,
 
     /**
      * The position of the cone
      */
     CONE_POSITION,
-    // -------------------------------------- TO BE RENAMED -------------------------------------
-    /**
-     * The power given to the vertical slides
-     */
-    VERTICAL_SLIDE_POWER,
-    /**
-     * The X of the velocity of the robot
-     */
-    VELOCITY_X,
-
-    /**
-     * The Y of the velocity of the robot
-     */
-    VELOCITY_Y,
-    // -------------------------------------- TO BE DELETED -------------------------------------
-    /**
-     * Reading of X-Value Encoder 1 (Left)
-     */
-    ENCODER_X_1,
-
-    /**
-     * Reading of X-Value Encoder 2 (Right)
-     */
-    ENCODER_X_2,
-    /**
-     * Intake Slide KP used for tuning
-     */
-    DEBUG_INTAKE_SLIDE_KP,
-    /**
-     * Intake Slide KI used for tuning
-     */
-    DEBUG_INTAKE_SLIDE_KI,
-    /**
-     * Intake Slide KD used for tuning
-     */
-    DEBUG_INTAKE_SLIDE_KD,
-    /**
-     * Tells whether the intake slide motion profile should run or stop
-     */
-    DEBUG_INTAKE_SLIDE_RUN,
-    /**
-     * Tells whether the slide motion profile should pause or play
-     */
-    DEBUG_INTAKE_SLIDE_PAUSE,
-
-    /**
-     * The speed of the robot
-     */
-    ROBOT_SPEED,
-    /**
-     * Slide KP used for tuning
-     */
-    DEBUG_SLIDE_KP,
-
-    /**
-     * Slide KI used for tuning
-     */
-    DEBUG_SLIDE_KI,
-
-    /**
-     * Slide KD used for tuning
-     */
-    DEBUG_SLIDE_KD,
-    /**
-     * Tells whether the slide motion profile should run or stop
-     */
-    DEBUG_SLIDE_RUN,
-    /**
-     * Tells whether the slide motion profile should pause or play
-     */
-    DEBUG_SLIDE_PAUSE,
-    /**
-     * Current position of the intake servo
-     */
-    INTAKE_SERVO_POSITION,
-
-    /**
-     * True when A button pressed
-     */
-    A_BUTTON_PRESSED,
-    /**
-     * True when X button pressed
-     */
-    X_BUTTON_PRESSED,
-    /**
-     * True when Y button pressed
-     */
-    Y_BUTTON_PRESSED,
-    /**
-     * True when B button pressed
-     */
-    B_BUTTON_PRESSED,
-    /**
-     * Reading of Y-Value Encoder
-     */
-    ENCODER_Y,
-
 }

@@ -4,9 +4,14 @@ package team.techtigers.ftc.core.motion;
  * A motion profile, described using several MotionSegments (specifically 7)
  */
 public class MotionProfile {
-    private MotionSegment[] segments;
+    private final MotionSegment[] segments;
     public double duration;
 
+    /**
+     * Creates the motion profile
+     * @param segments The motion segments for the profile
+     * @param duration The duration of the profile
+     */
     public MotionProfile(MotionSegment[] segments, double duration) {
         this.segments = segments;
         this.duration = duration;
@@ -29,6 +34,5 @@ public class MotionProfile {
 
         }
         return new MotionState(0, 0, 0);
-//        throw new IllegalArgumentException("The time provided is greater than the duration of the motion profile.");
     }
 }

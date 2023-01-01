@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * This is the Maestro, which gives tasks to the Outputs
