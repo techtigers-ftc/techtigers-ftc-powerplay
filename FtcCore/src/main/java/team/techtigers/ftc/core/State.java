@@ -56,4 +56,12 @@ public class State {
         }
         state.put(key, value);
     }
+
+    public void setBulk(State other) {
+        for (StateKeys key : this.state.keySet()) {
+            try {
+                this.setValue(key, other.getValue(key));
+            }  catch (StatePropertyNotFoundException e) {}
+        }
+    }
 }
