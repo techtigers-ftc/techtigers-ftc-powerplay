@@ -20,6 +20,11 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 public class InputBuilder {
     static HardwareManager hwManager = HardwareManager.getInstance();
 
+    /**
+     * Returns the first level of the inputs to the robot
+     * @param config The side the robot is on. Either left or right.
+     * @return An array of inputs that represent the first level of inputs
+     */
     public static IInput[] getBaselevel1(String config) {
         return new IInput[]{
                         new TimeInput(),
@@ -34,7 +39,6 @@ public class InputBuilder {
                         new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
                                 .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
                                 .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION),
-//                        new CameraInput(new ConePipeline(), StateKeys.CONE_POSITION)
         };
     }
 
@@ -54,6 +58,11 @@ public class InputBuilder {
         return new InputSet(new IInput[]{level1, level2});
     }
 
+    /**
+     * Creates an InputSet with all inputs for the robot to use
+     * @param config The side the robot is on. Either left or right.
+     * @return An InputSet with all inputs necessary
+     */
     public static IInput createInputs(String config) {
         InputSet level1 = new InputSet(getBaselevel1(config));
 
@@ -64,6 +73,12 @@ public class InputBuilder {
         return new InputSet(new IInput[]{level1, level2});
     }
 
+    /**
+     * Extends the length of an array with another IInput
+     * @param array The original array
+     * @param push The input to be added
+     * @return The new array with the additional input
+     */
     private static IInput[] push(IInput[] array, IInput push) {
         IInput[] longer = new IInput[array.length + 1];
         System.arraycopy(array, 0, longer, 0, array.length);

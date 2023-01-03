@@ -18,7 +18,7 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 
 /**
- * A sample auto op
+ * The auto-op for the right side of the field
  */
 @Autonomous(name = "AutoOp RIGHT", group = "Auto")
 public class AutoOpRight extends BaseOpMode {
@@ -78,7 +78,7 @@ public class AutoOpRight extends BaseOpMode {
 
     /**
      * Generate steps
-     *
+     * @param config The side the robot is on. Either left or right.
      * @return The steps
      */
     private static IStep[] createSteps(String config) {

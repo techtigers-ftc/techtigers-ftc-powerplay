@@ -84,6 +84,5 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, gamepad.dpad_up? 1: 0);
 
         HardwareManager.getInstance().getTelemetry().addData("Gear", GEARS[gearIndex]);
-//        HardwareManager.getInstance().getTelemetry().update();
     }
 }

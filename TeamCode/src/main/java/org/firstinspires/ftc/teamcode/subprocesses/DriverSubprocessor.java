@@ -7,6 +7,9 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
+/**
+ * The subprocessor controlling the drive instructions
+ */
 public class DriverSubprocessor implements ISubprocessor<DriveInstructions> {
 
     /**

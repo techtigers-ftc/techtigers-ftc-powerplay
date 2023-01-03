@@ -34,10 +34,10 @@ public class HardwareManager {
     private Servo clawServo;
     private Servo leftIntakeServo;
     private Servo rightIntakeServo;
-    private Gamepad gamepad1;
-    private Gamepad gamepad2;
-    private Telemetry telemetry;
-    private OpenCvCamera camera;
+    private final Gamepad gamepad1;
+    private final Gamepad gamepad2;
+    private final Telemetry telemetry;
+    private final OpenCvCamera camera;
     private boolean isCameraReady;
     private static HardwareManager instance;
     private BNO055IMU imu;
@@ -163,6 +163,10 @@ public class HardwareManager {
         }
         return instance;
     }
+
+    /**
+     * @return The instance of the HardwareManager
+     */
     public static HardwareManager getInstance() {
         if (instance == null) {
             throw new IllegalArgumentException("No instance of Hardware Manager created");
@@ -177,6 +181,9 @@ public class HardwareManager {
         instance = null;
     }
 
+    /**
+     * Resets all dead wheel encoders to 0
+     */
     public void resetEncoders() {
         leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -188,6 +195,9 @@ public class HardwareManager {
         leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
+    /**
+     * Opens the camera to be ready to use
+     */
     public void openCamera() {
         this.camera.openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener() {
             @Override
@@ -203,10 +213,17 @@ public class HardwareManager {
         });
     }
 
+    /**
+     * Closes camera at the end of usage
+     */
     public void closeCamera() {
         this.camera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
     }
 
+    /**
+     * Waits for the camera to be ready
+     * @throws TimeoutException When there is an interruption during the wait
+     */
     public void waitForCamera() throws TimeoutException {
         for (int i = 0; i < 10; i++){
             if (isCameraReady) {

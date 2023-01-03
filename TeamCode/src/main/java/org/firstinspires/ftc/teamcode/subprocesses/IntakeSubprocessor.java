@@ -13,6 +13,9 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 
+/**
+ The subprocessor controlling the intake instructions
+ */
 public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
     private ArticulationProfile profile;
     private final ElapsedTime timer;
@@ -22,6 +25,9 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
 
     private final double SLIDE_POWER = 1;
 
+    /**
+     * Initializes the Intake Subprocessor
+     */
     public IntakeSubprocessor() {
         timer = new ElapsedTime();
         profile = null;
@@ -30,6 +36,10 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
         profileName = "none";
     }
 
+    /**
+     * Function to start an intake profile
+     * @param profileName The name of the profile to be started
+     */
     private void startProfile(String profileName) {
         profile = IntakeProfileBuilder.createProfile(profileName);
         timer.reset();
