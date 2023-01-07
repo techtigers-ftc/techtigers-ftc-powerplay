@@ -8,10 +8,11 @@ import org.opencv.imgproc.Imgproc;
 
 import team.techtigers.ftc.core.cv.BasePipeline;
 
+/**
+ * A pipeline to return the custom sleeve's indicated position
+ */
 public class SleeveDetection extends BasePipeline {
     private int intConePosition;
-
-
 
     @Override
     public int getData() {
@@ -23,6 +24,9 @@ public class SleeveDetection extends BasePipeline {
     MAGENTA = Parking Right
      */
 
+    /**
+     * An enum containing the possible parking positions
+     */
     public enum ParkingPosition {
         LEFT,
         CENTER,
@@ -30,7 +34,7 @@ public class SleeveDetection extends BasePipeline {
     }
 
     // TOPLEFT anchor point for the bounding box
-    private static Point SLEEVE_TOPLEFT_ANCHOR_POINT = new Point(135, 30);
+    private final static Point SLEEVE_TOPLEFT_ANCHOR_POINT = new Point(135, 30);
 
     // Width and height for the bounding box
     public static int REGION_WIDTH = 55;
@@ -100,7 +104,9 @@ public class SleeveDetection extends BasePipeline {
         return input;
     }
 
-    // Returns an enum being the current position where the robot will park
+    /**
+     * Returns an enum being the current position where the robot will park
+     */
     public ParkingPosition getPosition() {
         return position;
     }

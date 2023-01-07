@@ -108,14 +108,10 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         System.out.println("WE ARE STARTED");
 
-        double lastTime = 0;
         while (opModeIsActive()) {
             try {
                 rootInput.update(state);
                 maestro.process(state);
-
-                double delta = state.getValue(StateKeys.TIME) - lastTime;
-                lastTime = state.getValue(StateKeys.TIME);
 
                 telemetry.addData("Rotation", hwManager.getRotationServo().getPosition());
                 telemetry.addData("Left Base", hwManager.getLeftBaseServo().getPosition());

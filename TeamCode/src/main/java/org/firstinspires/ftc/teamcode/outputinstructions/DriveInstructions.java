@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.outputinstructions;
 
+import team.techtigers.ftc.core.IInstructions;
+
 /**
  * Contains the instructions for the driver
  */

@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 
 /**
- * This is the base OpMode that will run
+ * An opmode used to rest the encoder and servo positions to zero.
  */
 @TeleOp(name = "Reset Motor Zeros", group = "Calibration")
 public class ResetMotorsOpMode extends LinearOpMode {

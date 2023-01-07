@@ -10,12 +10,22 @@ import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.outputs.IOutput;
 
 public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHardware {
+/**
+ * The output controlling the Mecanum drive on the robot
+ */
+public class MecanumDriverOutput implements IOutput<DriveInstructions> {
     private final DcMotor leftFront;
     private final DcMotor leftBack;
     private final DcMotor rightFront;
     private final DcMotor rightBack;
 
-
+    /**
+     * Initializes the Mecanum Driver
+     * @param leftFront The left front motor
+     * @param leftBack The left back motor
+     * @param rightFront The right front motor
+     * @param rightBack The right back motor
+     */
     public MecanumDriverOutput(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
         this.leftFront = leftFront;
         this.leftBack = leftBack;
@@ -89,7 +99,6 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
         double yPower = instructions.getDrivePowerY();
         double turnPower = instructions.getTurnPower();
         double[] motorPowers = this.computeDrive(xPower, yPower);
-//        double magnitude = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
         motorPowers = this.computeTurn(motorPowers, turnPower);
         this.leftFront.setPower(motorPowers[0]);
         this.leftBack.setPower(motorPowers[1]);

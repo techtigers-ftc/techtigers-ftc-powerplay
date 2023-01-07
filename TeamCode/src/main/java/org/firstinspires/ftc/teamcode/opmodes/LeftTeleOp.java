@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 import team.techtigers.ftc.core.inputs.IInput;
 
 /**
- * This is the base OpMode that will run
+ * The tele-op for the left side of the field
  */
 @TeleOp(name = "Left TeleOp", group = "Test")
 public class LeftTeleOp extends BaseOpMode {

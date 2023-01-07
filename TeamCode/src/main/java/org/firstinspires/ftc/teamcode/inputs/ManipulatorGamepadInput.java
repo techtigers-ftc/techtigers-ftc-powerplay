@@ -11,7 +11,7 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
- * Input for driver controller
+ * Input for manipulator controller
  */
 public class ManipulatorGamepadInput implements IInput {
     private final Gamepad gamepad;
@@ -120,6 +120,5 @@ public class ManipulatorGamepadInput implements IInput {
         } else {
             HardwareManager.getInstance().getTelemetry().addLine("Config is RIGHT");
         }
-//        HardwareManager.getInstance().getTelemetry().update();
     }
 }
