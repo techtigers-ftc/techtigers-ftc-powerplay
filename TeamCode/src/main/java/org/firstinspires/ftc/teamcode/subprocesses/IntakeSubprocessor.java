@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.utils.IntakeProfileBuilder;
 
 import java.util.HashMap;
 
-import team.techtigers.ftc.core.ISubprocessor;
+import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;

@@ -1,9 +1,10 @@
-package team.techtigers.ftc.core;
+package team.techtigers.ftc.core.processors;
 
+import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
- * Represents a subsystem of the robot
+ * Creates instructions to pass to outputs
  * @param <T> Instructions type
  */
 public interface ISubprocessor<T> {
