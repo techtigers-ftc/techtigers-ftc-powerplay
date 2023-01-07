@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -66,7 +67,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 telemetry,
                 gamepad1,
                 gamepad2,
-                this.getHardwareConfig()
+                new IUseHardware[]{}
         );
 
         this.initializeCamera();

@@ -5,9 +5,11 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.outputs.IOutput;
 
-public class MecanumDriverOutput implements IOutput<DriveInstructions> {
+public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHardware {
     private final DcMotor leftFront;
     private final DcMotor leftBack;
     private final DcMotor rightFront;
@@ -93,5 +95,10 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions> {
         this.leftBack.setPower(motorPowers[1]);
         this.rightFront.setPower(motorPowers[2]);
         this.rightBack.setPower(motorPowers[3]);
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.DRIVE_MOTORS};
     }
 }

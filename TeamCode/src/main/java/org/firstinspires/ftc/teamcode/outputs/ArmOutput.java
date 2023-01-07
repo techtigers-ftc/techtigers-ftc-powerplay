@@ -4,13 +4,15 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Controls the dropper on the robot
  */
-public class ArmOutput implements IOutput<ArmInstructions> {
+public class ArmOutput implements IOutput<ArmInstructions>, IUseHardware {
     private final Servo rotation;
     private final Servo leftBase;
     private final Servo rightBase;
@@ -44,4 +46,13 @@ public class ArmOutput implements IOutput<ArmInstructions> {
     }
 
 
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.BASE_SERVO_1,
+                Hardware.BASE_SERVO_2,
+                Hardware.JOIN_SERVO,
+                Hardware.CLAW_SERVO,
+                Hardware.ROTATION_SERVO
+        };
+    }
 }

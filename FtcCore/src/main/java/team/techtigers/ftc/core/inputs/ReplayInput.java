@@ -2,6 +2,8 @@ package team.techtigers.ftc.core.inputs;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.utils.PlaybackState;
@@ -9,7 +11,7 @@ import team.techtigers.ftc.core.utils.PlaybackState;
 /**
  * Used to set values in state from different snapshots in time
  */
-public class ReplayInput implements IInput {
+public class ReplayInput implements IInput, IUseHardware {
     ElapsedTime time = new ElapsedTime();
     PlaybackState[] states;
 
@@ -49,5 +51,10 @@ public class ReplayInput implements IInput {
                 elapsedTime += playbackState.getDuration();
             }
         }
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{};
     }
 }

@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.IUseHardware;
+
 /**
  * This is the base OpMode that will run
  */
@@ -15,7 +17,7 @@ public class ResetMotorsOpMode extends LinearOpMode {
     @Override
     public void runOpMode() { // add throws InstructionPropertyNotFoundException
         HardwareManager.reset();
-        HardwareManager hwManager = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, "default");
+        HardwareManager hwManager = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2, new IUseHardware[]{});
 
         waitForStart();
 

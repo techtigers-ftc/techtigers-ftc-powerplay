@@ -46,11 +46,13 @@ public class Maestro {
         );
         this.horizontalSlidesOutput = new SlidesManipulatorOutput(
                 hwManager.getLeftHorizontalSlide(),
-                hwManager.getRightHorizontalSlide()
+                hwManager.getRightHorizontalSlide(),
+                "horizontal"
         );
         this.verticalSlidesOutput = new SlidesManipulatorOutput(
                 hwManager.getLeftVerticalSlide(),
-                hwManager.getRightVerticalSlide()
+                hwManager.getRightVerticalSlide(),
+                "vertical"
         );
 
         this.armOutput = new ArmOutput(

@@ -4,13 +4,15 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.outputs.IOutput;
 
 /**
  * Controls the dropper on the robot
  */
-public class IntakeOutput implements IOutput<IntakeInstructions> {
+public class IntakeOutput implements IOutput<IntakeInstructions>, IUseHardware {
     private final Servo leftSpinner;
     private final Servo rightSpinner;
 
@@ -29,5 +31,14 @@ public class IntakeOutput implements IOutput<IntakeInstructions> {
     public void update(IntakeInstructions instructions) throws StatePropertyNotFoundException {
         this.leftSpinner.setPosition(instructions.getSpinnerPower());
         this.rightSpinner.setPosition(instructions.getSpinnerPower());
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{
+                Hardware.HORIZONTAL_SLIDES,
+                Hardware.INTAKE_SERVO_1,
+                Hardware.INTAKE_SERVO_2,
+        };
     }
 }

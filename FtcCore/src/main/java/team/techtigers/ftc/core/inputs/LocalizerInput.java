@@ -2,6 +2,8 @@ package team.techtigers.ftc.core.inputs;
 
 import org.tinylog.Logger;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -9,7 +11,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
-public class LocalizerInput implements IInput {
+public class LocalizerInput implements IInput, IUseHardware {
     private final double lateralDistance;
     private final double verticalDistance;
     private double prevX = 0;
@@ -136,5 +138,10 @@ public class LocalizerInput implements IInput {
         this.accelerationKeyX = accelerationKeyX;
         this.accelerationKeyY = accelerationKeyY;
         return this;
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{};
     }
 }

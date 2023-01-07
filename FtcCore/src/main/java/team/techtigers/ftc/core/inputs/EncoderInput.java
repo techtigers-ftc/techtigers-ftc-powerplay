@@ -4,6 +4,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.tinylog.TaggedLogger;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -11,7 +13,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 /**
  * Takes inputs from encoders and calculates the delta ticks, encoder velocity, and encoder acceleration
  */
-public class EncoderInput implements IInput {
+public class EncoderInput implements IInput, IUseHardware {
     private double lastPos;
     private final DcMotor encoder;
     private final StateKeys name;
@@ -124,5 +126,10 @@ public class EncoderInput implements IInput {
     public EncoderInput captureAcceleration(StateKeys accelerationKey){
         this.accelerationKey = accelerationKey;
         return this;
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.ENCODERS};
     }
 }
