@@ -1,6 +1,7 @@
 package team.techtigers.ftc.core.debug;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Observable;
@@ -10,6 +11,8 @@ import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
 import team.techtigers.ftc.core.logging.LogBuffer;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.logging.TelemetryWriter;
+
 import static java.lang.Math.max;
 
 /**
@@ -19,6 +22,9 @@ public class DebugServer extends NanoWSD implements Observer {
     private static final int PORT = 8888;
     ClientList clientList;
     team.techtigers.ftc.core.State state;
+    TelemetryWriter telemetryWriter;
+    HashMap<String,String> writerProperties= new HashMap<String,String>();
+
 
     /**
      * Initializes HTTP server running on a default port
@@ -28,6 +34,11 @@ public class DebugServer extends NanoWSD implements Observer {
         clientList = new ClientList();
         LogBuffer.getInstance().addObserver(this);
         this.state = state;
+        this.writerProperties.put("telemetryWriter","telemetry");
+        this.writerProperties.put("telemetryWriter.format","{date: HH:mm:ss.SSS},{level},{tag},{message}");
+        this.writerProperties.put("telemetryWriter.level","debug");
+
+
     }
 
     /**
@@ -94,6 +105,7 @@ public class DebugServer extends NanoWSD implements Observer {
             count = getInt(params.get("count").get(0));
         }
 
+
         startIndex = max(startIndex, 0);
 
         String[] logs = (count < 0) ? buffer.read(startIndex) : buffer.read(startIndex, count);
@@ -115,6 +127,7 @@ public class DebugServer extends NanoWSD implements Observer {
 
     @Override
     public void update(Observable observable, Object o) {
+        System.out.println(o);
         try {
             clientList.sendToAll((String) o);
         } catch (Exception e) {
