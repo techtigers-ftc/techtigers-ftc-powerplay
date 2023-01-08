@@ -66,8 +66,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 hardwareMap,
                 telemetry,
                 gamepad1,
-                gamepad2,
-                new IUseHardware[]{}
+                gamepad2
         );
 
         this.initializeCamera();
@@ -98,11 +97,11 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         // Moving arm to start position
 
-        hwManager.getClawServo().setPosition(0);
-        hwManager.getRotationServo().setPosition(0.5);
-        hwManager.getLeftBaseServo().setPosition(0.18);
-        hwManager.getRightBaseServo().setPosition(0.18);
-        hwManager.getJointServo().setPosition(0.125);
+//        hwManager.getClawServo().setPosition(0);
+//        hwManager.getRotationServo().setPosition(0.5);
+//        hwManager.getLeftBaseServo().setPosition(0.18);
+//        hwManager.getRightBaseServo().setPosition(0.18);
+//        hwManager.getJointServo().setPosition(0.125);
 
         waitForStart();
 
@@ -113,15 +112,15 @@ public abstract class BaseOpMode extends LinearOpMode {
                 rootInput.update(state);
                 maestro.process(state);
 
-                telemetry.addData("Rotation", hwManager.getRotationServo().getPosition());
-                telemetry.addData("Left Base", hwManager.getLeftBaseServo().getPosition());
-                telemetry.addData("Right Base", hwManager.getRightBaseServo().getPosition());
-                telemetry.addData("Joint", hwManager.getJointServo().getPosition());
-                telemetry.addData("Claw", hwManager.getClawServo().getPosition());
-                telemetry.addData("Vertical Slide Pos", hwManager.getLeftVerticalSlide().getCurrentPosition());
-                telemetry.addData("Intake Slide Pos", hwManager.getLeftHorizontalSlide().getCurrentPosition());
-                telemetry.addData("Cone Pos", state.getValue(StateKeys.CONE_POSITION));
-                telemetry.update();
+//                telemetry.addData("Rotation", hwManager.getRotationServo().getPosition());
+//                telemetry.addData("Left Base", hwManager.getLeftBaseServo().getPosition());
+//                telemetry.addData("Right Base", hwManager.getRightBaseServo().getPosition());
+//                telemetry.addData("Joint", hwManager.getJointServo().getPosition());
+//                telemetry.addData("Claw", hwManager.getClawServo().getPosition());
+//                telemetry.addData("Vertical Slide Pos", hwManager.getLeftVerticalSlide().getCurrentPosition());
+//                telemetry.addData("Intake Slide Pos", hwManager.getLeftHorizontalSlide().getCurrentPosition());
+//                telemetry.addData("Cone Pos", state.getValue(StateKeys.CONE_POSITION));
+//                telemetry.update();
 
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("Error reading state property: " + e.getMessage());

@@ -1,6 +1,7 @@
 package team.techtigers.ftc.core.inputs;
 
 import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -10,7 +11,7 @@ import team.techtigers.ftc.core.cv.BasePipeline;
 /**
  * The input that takes the result from the camera pipeline and puts it into state
  */
-public class CameraInput implements IInput, IUseHardware {
+public class CameraInput implements IInput {
     BasePipeline pipeline;
     StateKeys key;
 
@@ -46,5 +47,10 @@ public class CameraInput implements IInput, IUseHardware {
     @Override
     public Hardware[] getRequiredHardware() {
         return new Hardware[]{Hardware.CAMERA};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        //TODO:fix this
     }
 }

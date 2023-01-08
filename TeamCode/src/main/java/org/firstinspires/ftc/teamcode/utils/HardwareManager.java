@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import android.os.DropBoxManager;
+
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -41,15 +43,16 @@ public class HardwareManager implements IHardwareManager {
     private Servo clawServo;
     private Servo leftIntakeServo;
     private Servo rightIntakeServo;
-    private final Gamepad gamepad1;
-    private final Gamepad gamepad2;
-    private final Telemetry telemetry;
-    private final OpenCvCamera camera;
+    private Gamepad gamepad1;
+    private Gamepad gamepad2;
+    private Telemetry telemetry;
+    private OpenCvCamera camera;
     private boolean isCameraReady;
     private static HardwareManager instance;
     private BNO055IMU imu;
     private List<Hardware> requiredHardware;
-    private HashMap<String, Object> hardware;
+    private HashMap<Hardware, Object> hardware;
+    private HardwareMap hardwareMap;
 
     /**
      * Initialize motors in HardwareManager
@@ -58,160 +61,12 @@ public class HardwareManager implements IHardwareManager {
      * @param telemetry   The Telemetry object from the OpMode
      */
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry,
-                            Gamepad gamepad1, Gamepad gamepad2,
-                            IUseHardware[] hardwareUsers) {
-
-        this.requiredHardware = new ArrayList<>();
-
-        for (IUseHardware user : hardwareUsers) {
-            for (Hardware hardware : user.getRequiredHardware()) {
-                if (!requiredHardware.contains(hardware)) {
-                    requiredHardware.add(hardware);
-                }
-            }
-
-        }
-
-        if (requiredHardware.contains(Hardware.DRIVE_MOTORS)) {
-            leftFront = hardwareMap.get(DcMotor.class, "left_front");
-            leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            rightFront = hardwareMap.get(DcMotor.class, "right_front");
-            rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            leftBack = hardwareMap.get(DcMotor.class, "left_back");
-            leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            rightBack = hardwareMap.get(DcMotor.class, "right_back");
-            rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-            leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
-            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
-            rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
-
-            hardware.put("right-front", rightFront);
-            hardware.put("right-back", rightBack);
-            hardware.put("left-front", leftFront);
-            hardware.put("left-back", leftBack);
-        }
-
-        // Horizontal slides
-        if (requiredHardware.contains(Hardware.HORIZONTAL_SLIDES)) {
-            leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
-            leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
-
-            rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
-            rightHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
-
-            leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-            leftHorizontalSlide.setTargetPosition(0);
-            rightHorizontalSlide.setTargetPosition(0);
-
-            leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            hardware.put("left-horizontal-slide", leftHorizontalSlide);
-            hardware.put("right-horizontal-slide", rightHorizontalSlide);
-        }
-
-        // Vertical slides
-        if (requiredHardware.contains(Hardware.VERTICAL_SLIDES)) {
-            leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
-            leftVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
-
-            rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
-            rightVerticalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
-
-            leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-
-            leftVerticalSlide.setTargetPosition(0);
-            rightVerticalSlide.setTargetPosition(0);
-
-            leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            hardware.put("left-vertical-slide", leftVerticalSlide);
-            hardware.put("right-vertical-slide", rightVerticalSlide);
-        }
-
-        // Servos
-        if (requiredHardware.contains(Hardware.ROTATION_SERVO)) {
-            rotationServo = hardwareMap.get(Servo.class, "rotation");
-            rotationServo.setDirection(Servo.Direction.REVERSE);
-            hardware.put("rotation-servo", rotationServo);
-
-
-        }
-        if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {
-            leftBaseServo = hardwareMap.get(Servo.class, "left_base");
-            leftBaseServo.setDirection(Servo.Direction.FORWARD);
-            hardware.put("left-base-servo", leftBaseServo);
-        }
-        if (requiredHardware.contains(Hardware.BASE_SERVO_2)) {
-            rightBaseServo = hardwareMap.get(Servo.class, "right_base");
-            rightBaseServo.setDirection(Servo.Direction.REVERSE);
-            hardware.put("right-base-servo", rightBaseServo);
-        }
-        if (requiredHardware.contains(Hardware.JOIN_SERVO)) {
-            jointServo = hardwareMap.get(Servo.class, "joint");
-            jointServo.setDirection(Servo.Direction.REVERSE);
-            hardware.put("joint-servo", jointServo);
-        }
-        if (requiredHardware.contains(Hardware.CLAW_SERVO)) {
-            clawServo = hardwareMap.get(Servo.class, "claw");
-            clawServo.scaleRange(0.3, 0.5);
-            hardware.put("claw-servo", clawServo);
-        }
-
-        if (requiredHardware.contains(Hardware.INTAKE_SERVO_1)) {
-            leftIntakeServo = hardwareMap.get(Servo.class, "left_intake_servo");
-            leftIntakeServo.setDirection(Servo.Direction.FORWARD);
-            hardware.put("left-intake-servo", leftIntakeServo);
-        }
-        if (requiredHardware.contains(Hardware.INTAKE_SERVO_2)) {
-            rightIntakeServo = hardwareMap.get(Servo.class, "right_intake_servo");
-            rightIntakeServo.setDirection(Servo.Direction.REVERSE);
-            hardware.put("right-intake-servo", rightIntakeServo);
-        }
-        // Imu
-
-        if (requiredHardware.contains(Hardware.IMU)) {
-            BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
-            parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;
-            parameters.accelUnit = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
-            parameters.calibrationDataFile = "AdafruitIMUCalibration.json";
-            parameters.loggingEnabled = true;
-            parameters.loggingTag = "IMU";
-            this.imu = hardwareMap.get(BNO055IMU.class, "imu");
-            this.imu.initialize(parameters);
-            hardware.put("imu", imu);
-        }
-
-        if (requiredHardware.contains(Hardware.CAMERA)) {
-            int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
-            camera = OpenCvCameraFactory.getInstance().createWebcam(hardwareMap.get(WebcamName.class, "Camera"), cameraMonitorViewId);
-            this.isCameraReady = false;
-            hardware.put("camera", camera);
-        }
+                            Gamepad gamepad1, Gamepad gamepad2) {
         this.telemetry = telemetry;
-
-        if (requiredHardware.contains(Hardware.GAMEPAD1)) {
-            this.gamepad1 = gamepad1;
-            hardware.put("gamepad1", gamepad1);
-        }
-        if (requiredHardware.contains(Hardware.GAMEPAD2)) {
-            this.gamepad2 = gamepad2;
-            hardware.put("gamepad2", gamepad2);
-        }
-
-        this.hardware = new HashMap<String, Object>() {
-        };
-
-
-        for (IUseHardware hardwareUser:hardwareUsers) {
-            hardwareUser.setHardware(this);
-        };
-    };
+        this.hardwareMap = hardwareMap;
+        this.gamepad1 = gamepad1;
+        this.gamepad2 = gamepad2;
+    }
 
     /**
      * Initialize hardware manager object
@@ -223,9 +78,9 @@ public class HardwareManager implements IHardwareManager {
      * @return A new or already existing HardwareManager instance
      */
     public static HardwareManager initialize(HardwareMap hardwareMap, Telemetry telemetry,
-                                             Gamepad gamepad1, Gamepad gamepad2, IUseHardware[] hardwareUsers) {
+                                             Gamepad gamepad1, Gamepad gamepad2) {
         if (instance == null) {
-            instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2, hardwareUsers);
+            instance = new HardwareManager(hardwareMap, telemetry, gamepad1, gamepad2);
         }
         return instance;
     }
@@ -313,18 +168,166 @@ public class HardwareManager implements IHardwareManager {
      * @return A reference to a system on the robot
      */
 
-    public Object getHardware(String key){
+    public Object getHardware(Hardware key){
         return hardware.get(key);
-    };
+    }
 
-    /**
-     * Initializes hardware on the robot. Gets the hardware from the inputs and outputs to set in
-     * the hardware manager. Then sets the necessary hardware back in the inputs and outputs
-     *
-     * @param hardware All the hardware required for the robot
-     */
-    @Override
-    public void init(IUseHardware[] hardware) {
+    public void init(IUseHardware[] hardwareUsers) {
+        this.requiredHardware = new ArrayList<>();
 
+        for (IUseHardware user : hardwareUsers) {
+            for (Hardware hardware : user.getRequiredHardware()) {
+                if (!requiredHardware.contains(hardware)) {
+                    requiredHardware.add(hardware);
+                }
+            }
+
+        }
+
+        this.hardware = new HashMap<Hardware, Object>() {};
+
+        if (requiredHardware.contains(Hardware.LEFT_FRONT)) {
+            leftFront = hardwareMap.get(DcMotor.class, "left_front");
+            leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            rightFront = hardwareMap.get(DcMotor.class, "right_front");
+            rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            leftBack = hardwareMap.get(DcMotor.class, "left_back");
+            leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            rightBack = hardwareMap.get(DcMotor.class, "right_back");
+            rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+            leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
+            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
+            rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
+            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+
+            hardware.put(Hardware.LEFT_FRONT, rightFront);
+            hardware.put(Hardware.RIGHT_BACK, rightBack);
+            hardware.put(Hardware.LEFT_FRONT, leftFront);
+            hardware.put(Hardware.LEFT_BACK, leftBack);
+        }
+
+        // Horizontal slides
+        if (requiredHardware.contains(Hardware.LEFT_HORIZONTAL_SLIDE)) {
+            leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
+            leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
+
+            rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
+            rightHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
+
+            leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+            leftHorizontalSlide.setTargetPosition(0);
+            rightHorizontalSlide.setTargetPosition(0);
+
+            leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            hardware.put(Hardware.LEFT_HORIZONTAL_SLIDE, leftHorizontalSlide);
+            hardware.put(Hardware.RIGHT_HORIZONTAL_SLIDE, rightHorizontalSlide);
+        }
+
+        // Vertical slides
+        if (requiredHardware.contains(Hardware.LEFT_VERTICAL_SLIDE)) {
+            leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
+            leftVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
+
+            rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
+            rightVerticalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
+
+            leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+
+            leftVerticalSlide.setTargetPosition(0);
+            rightVerticalSlide.setTargetPosition(0);
+
+            leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            hardware.put(Hardware.LEFT_VERTICAL_SLIDE, leftVerticalSlide);
+            hardware.put(Hardware.RIGHT_VERTICAL_SLIDE, rightVerticalSlide);
+        }
+
+        // Servos
+        if (requiredHardware.contains(Hardware.ROTATION_SERVO)) {
+            rotationServo = hardwareMap.get(Servo.class, "rotation");
+            rotationServo.setDirection(Servo.Direction.REVERSE);
+            hardware.put(Hardware.ROTATION_SERVO, rotationServo);
+
+
+        }
+        if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {
+            leftBaseServo = hardwareMap.get(Servo.class, "left_base");
+            leftBaseServo.setDirection(Servo.Direction.FORWARD);
+            hardware.put(Hardware.BASE_SERVO_1, leftBaseServo);
+        }
+        if (requiredHardware.contains(Hardware.BASE_SERVO_2)) {
+            rightBaseServo = hardwareMap.get(Servo.class, "right_base");
+            rightBaseServo.setDirection(Servo.Direction.REVERSE);
+            hardware.put(Hardware.BASE_SERVO_2, rightBaseServo);
+        }
+        if (requiredHardware.contains(Hardware.JOIN_SERVO)) {
+            jointServo = hardwareMap.get(Servo.class, "joint");
+            jointServo.setDirection(Servo.Direction.REVERSE);
+            hardware.put(Hardware.JOIN_SERVO, jointServo);
+        }
+        if (requiredHardware.contains(Hardware.CLAW_SERVO)) {
+            clawServo = hardwareMap.get(Servo.class, "claw");
+            clawServo.scaleRange(0.3, 0.5);
+            hardware.put(Hardware.CLAW_SERVO, clawServo);
+        }
+
+        if (requiredHardware.contains(Hardware.INTAKE_SERVO_1)) {
+            leftIntakeServo = hardwareMap.get(Servo.class, "left_intake_servo");
+            leftIntakeServo.setDirection(Servo.Direction.FORWARD);
+            hardware.put(Hardware.INTAKE_SERVO_1, leftIntakeServo);
+        }
+        if (requiredHardware.contains(Hardware.INTAKE_SERVO_2)) {
+            rightIntakeServo = hardwareMap.get(Servo.class, "right_intake_servo");
+            rightIntakeServo.setDirection(Servo.Direction.REVERSE);
+            hardware.put(Hardware.INTAKE_SERVO_2, rightIntakeServo);
+        }
+        // Imu
+
+        if (requiredHardware.contains(Hardware.IMU)) {
+            BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
+            parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;
+            parameters.accelUnit = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
+            parameters.calibrationDataFile = "AdafruitIMUCalibration.json";
+            parameters.loggingEnabled = true;
+            parameters.loggingTag = "IMU";
+            this.imu = hardwareMap.get(BNO055IMU.class, "imu");
+            this.imu.initialize(parameters);
+            hardware.put(Hardware.IMU, imu);
+        }
+
+        if (requiredHardware.contains(Hardware.CAMERA)) {
+            int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
+            camera = OpenCvCameraFactory.getInstance().createWebcam(hardwareMap.get(WebcamName.class, "Camera"), cameraMonitorViewId);
+            this.isCameraReady = false;
+            hardware.put(Hardware.CAMERA, camera);
+        }
+
+        if (requiredHardware.contains(Hardware.GAMEPAD1)) {
+            this.gamepad1 = gamepad1;
+            hardware.put(Hardware.GAMEPAD1, gamepad1);
+        }
+        if (requiredHardware.contains(Hardware.GAMEPAD2)) {
+            this.gamepad2 = gamepad2;
+            hardware.put(Hardware.GAMEPAD2, gamepad2);
+        }
+
+        for (IUseHardware hardwareUser:hardwareUsers) {
+            hardwareUser.setHardware(this);
+        }
+    }
+
+
+    public Telemetry getTelemetry() {
+        return telemetry;
+    }
+
+    public OpenCvCamera getCamera() {
+        return camera;
     }
 }

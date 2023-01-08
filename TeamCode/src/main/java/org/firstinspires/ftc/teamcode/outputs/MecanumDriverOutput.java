@@ -94,11 +94,19 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.DRIVE_MOTORS};
+        return new Hardware[]{
+                Hardware.LEFT_BACK,
+                Hardware.LEFT_FRONT,
+                Hardware.RIGHT_BACK,
+                Hardware.RIGHT_FRONT
+        };
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        hardwareManager.getHarwd
+        leftFront = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_FRONT);
+        leftBack = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_BACK);
+        rightFront = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_FRONT);
+        rightBack = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_BACK);
     }
 }

@@ -1,5 +1,6 @@
 package team.techtigers.ftc.core.outputs;
 
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
@@ -7,7 +8,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  *
  * @param <T> The datatype of the Instructions to the output
  */
-public interface IOutput<T> {
+public interface IOutput<T> extends IUseHardware {
     /**
      * Makes a physical part robot move
      *

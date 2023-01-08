@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -14,7 +16,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  * Input for manipulator controller
  */
 public class ManipulatorGamepadInput implements IInput {
-    private final Gamepad gamepad;
+    private Gamepad gamepad;
     private final ElapsedTime time;
     private final StateKeys[] config1 = new StateKeys[]{
             StateKeys.ARM_GOTO_BOTTOM_RIGHT_HIGH,
@@ -34,7 +36,6 @@ public class ManipulatorGamepadInput implements IInput {
      */
     public ManipulatorGamepadInput(String config){
         HardwareManager hwManager = HardwareManager.getInstance();
-        this.gamepad = hwManager.getGamepad2();
         this.armSlidePos = 0;
         this.time = new ElapsedTime();
 
@@ -120,5 +121,15 @@ public class ManipulatorGamepadInput implements IInput {
         } else {
             HardwareManager.getInstance().getTelemetry().addLine("Config is RIGHT");
         }
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.GAMEPAD2};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD2);
     }
 }

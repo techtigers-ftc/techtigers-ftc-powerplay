@@ -39,7 +39,7 @@ public class Maestro {
     public Maestro(HardwareManager hwManager) {
         // TODO: Add remaining outputs for the robot
         this.driverOutput = new MecanumDriverOutput();
-        this.horizontalSlidesOutput = new SlidesManipulatorOutput();
+        this.horizontalSlidesOutput = new SlidesManipulatorOutput("horizontal");
         this.verticalSlidesOutput = new SlidesManipulatorOutput("vertical");
 
         this.armOutput = new ArmOutput();

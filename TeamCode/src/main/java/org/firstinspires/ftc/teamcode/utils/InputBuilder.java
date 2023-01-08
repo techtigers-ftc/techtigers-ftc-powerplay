@@ -32,11 +32,11 @@ public class InputBuilder {
                         new DriverGamepadInput(),
                         new ManipulatorGamepadInput(config),
 
-                        new EncoderInput(StateKeys.DELTA_LEFT_DIST, hwManager.getX1Encoder()),
-                        new EncoderInput(StateKeys.DELTA_RIGHT_DIST, hwManager.getX2Encoder()),
-                        new EncoderInput(StateKeys.DELTA_BACK_DIST, hwManager.getYEncoder()),
+                        new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+                        new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+                        new EncoderInput(StateKeys.DELTA_BACK_DIST),
 
-                        new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS, hwManager.getRightHorizontalSlide())
+                        new EncoderInput(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS)
                                 .captureVelocity(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY)
                                 .captureAcceleration(StateKeys.RIGHT_HORIZONTAL_SLIDE_ACCELERATION),
         };

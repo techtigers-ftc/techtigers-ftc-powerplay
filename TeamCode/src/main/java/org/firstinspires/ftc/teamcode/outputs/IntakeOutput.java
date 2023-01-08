@@ -17,13 +17,6 @@ public class IntakeOutput implements IOutput<IntakeInstructions>, IUseHardware {
     private Servo leftSpinner;
     private Servo rightSpinner;
 
-    /**
-     * Initialized the dropper servos
-     *
-     */
-    public IntakeOutput() {
-    }
-
     @Override
     public void update(IntakeInstructions instructions) throws StatePropertyNotFoundException {
         this.leftSpinner.setPosition(instructions.getSpinnerPower());
@@ -40,6 +33,7 @@ public class IntakeOutput implements IOutput<IntakeInstructions>, IUseHardware {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-
+        leftSpinner = (Servo) hardwareManager.getHardware(Hardware.INTAKE_SERVO_1);
+        rightSpinner = (Servo) hardwareManager.getHardware(Hardware.INTAKE_SERVO_2);
     }
 }

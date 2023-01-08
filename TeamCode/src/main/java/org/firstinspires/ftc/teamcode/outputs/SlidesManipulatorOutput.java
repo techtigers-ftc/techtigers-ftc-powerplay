@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.teamcode.outputinstructions.ISlidesInstructions;
 
 import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -12,20 +13,16 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 /**
  * Controls the vertical slides on the robot
  */
-public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions>, IUseHardware {
-    private final DcMotor leftSlide;
-    private final DcMotor rightSlide;
+public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
+    private DcMotor leftSlide;
+    private DcMotor rightSlide;
     private final String name;
 
     /**
      * Initializes slide motors
      *
-     * @param leftSlide  The left slide motor
-     * @param rightSlide The right slide motor
      */
-    public SlidesManipulatorOutput(DcMotor leftSlide, DcMotor rightSlide, String name) {
-        this.leftSlide = leftSlide;
-        this.rightSlide = rightSlide;
+    public SlidesManipulatorOutput(String name) {
         this.name = name;
     }
 
@@ -41,10 +38,25 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions>, IU
     @Override
     public Hardware[] getRequiredHardware() {
         if (name == "horizontal") {
-            return new Hardware[]{Hardware.HORIZONTAL_SLIDES};
+            return new Hardware[]{Hardware.LEFT_HORIZONTAL_SLIDE, Hardware.RIGHT_HORIZONTAL_SLIDE};
         } else if (name == "vertical") {
-            return new Hardware[]{Hardware.VERTICAL_SLIDES};
+            return new Hardware[]{Hardware.LEFT_VERTICAL_SLIDE, Hardware.RIGHT_VERTICAL_SLIDE};
         }
-        return new Hardware[]{Hardware.VERTICAL_SLIDES, Hardware.HORIZONTAL_SLIDES};
+        return new Hardware[]{
+                Hardware.LEFT_HORIZONTAL_SLIDE,
+                Hardware.RIGHT_HORIZONTAL_SLIDE,
+                Hardware.LEFT_VERTICAL_SLIDE,
+                Hardware.RIGHT_VERTICAL_SLIDE};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        if (name == "horizontal"){
+            leftSlide = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_HORIZONTAL_SLIDE);
+            rightSlide = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
+        } else if (name == "vertical"){
+            leftSlide = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_VERTICAL_SLIDE);
+            rightSlide = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_VERTICAL_SLIDE);
+        }
     }
 }

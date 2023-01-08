@@ -1,5 +1,7 @@
 package team.techtigers.ftc.core.opmodes;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -48,5 +50,15 @@ public class AutoOpInput implements IInput {
         this.currentIndex += 1;
         this.currentStep = currentIndex >= this.steps.length ? new NoOpStep() : this.steps[this.currentIndex];
         this.currentStep.init(state);
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[0];
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+
     }
 }
