@@ -4,12 +4,17 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Maestro;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.tinylog.Logger;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.debug.DebugServer;
+//import team.techtigers.ftc.core.logging.TelemetryWriter;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 
 /**
@@ -19,7 +24,10 @@ public abstract class BaseOpMode extends LinearOpMode {
     String hwManagerConfig;
     String inputBuilderConfig;
     String sideConfig;
+
     IStep[] steps = new IStep[] {};
+
+    public BaseOpMode(){}
 
     /**
      * Sets which side the opmode is running
@@ -73,7 +81,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         // Initialize HardwareManager
         hwManager.resetEncoders();
-        telemetry.addLine("Started Stream");
+//        telemetry.addLine("Started Stream");
 
         // Initialize State
         State state = new State();
@@ -92,7 +100,9 @@ public abstract class BaseOpMode extends LinearOpMode {
         // Initialize Maestro
         Maestro maestro = new Maestro(hwManager);
 
-        telemetry.addLine("Press Play");
+//        telemetry.addLine("Press Play");
+
+
         telemetry.update();
 
         // Moving arm to start position
@@ -115,6 +125,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 
                 double delta = state.getValue(StateKeys.TIME) - lastTime;
                 lastTime = state.getValue(StateKeys.TIME);
+
 
                 telemetry.addData("Rotation", hwManager.getRotationServo().getPosition());
                 telemetry.addData("Left Base", hwManager.getLeftBaseServo().getPosition());

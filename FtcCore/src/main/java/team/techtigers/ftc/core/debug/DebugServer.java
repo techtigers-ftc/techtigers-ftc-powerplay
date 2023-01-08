@@ -11,7 +11,7 @@ import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
 import team.techtigers.ftc.core.logging.LogBuffer;
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.logging.TelemetryWriter;
+//import team.techtigers.ftc.core.logging.TelemetryWriter;
 
 import static java.lang.Math.max;
 
@@ -22,7 +22,7 @@ public class DebugServer extends NanoWSD implements Observer {
     private static final int PORT = 8888;
     ClientList clientList;
     team.techtigers.ftc.core.State state;
-    TelemetryWriter telemetryWriter;
+//    TelemetryWriter telemetryWriter;
     HashMap<String,String> writerProperties= new HashMap<String,String>();
 
 

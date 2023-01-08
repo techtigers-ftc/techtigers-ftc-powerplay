@@ -10,7 +10,7 @@ import org.tinylog.Logger;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.logging.TelemetryWriter;
+//import team.techtigers.ftc.core.logging.TelemetryWriter;
 
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
@@ -27,7 +27,7 @@ public class LocalizerInput implements IInput {
     private StateKeys velocityKeyY;
     private StateKeys accelerationKeyX;
     private StateKeys accelerationKeyY;
-    TelemetryWriter telemetryWriter;
+//    TelemetryWriter telemetryWriter;
 
     /**
      * Initializes values so that we don't get null values
