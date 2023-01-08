@@ -11,4 +11,8 @@ public interface IHardwareManager {
      * @param hardware All the hardware required for the robot
      */
     void init(IUseHardware[] hardware);
+    /**
+     * returns a hardware object based on a given key
+     */
+    Object getHardware(String key);
 }

@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
 import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.outputs.IOutput;
 
@@ -13,25 +14,10 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
 /**
  * The output controlling the Mecanum drive on the robot
  */
-public class MecanumDriverOutput implements IOutput<DriveInstructions> {
-    private final DcMotor leftFront;
-    private final DcMotor leftBack;
-    private final DcMotor rightFront;
-    private final DcMotor rightBack;
-
-    /**
-     * Initializes the Mecanum Driver
-     * @param leftFront The left front motor
-     * @param leftBack The left back motor
-     * @param rightFront The right front motor
-     * @param rightBack The right back motor
-     */
-    public MecanumDriverOutput(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
-        this.leftFront = leftFront;
-        this.leftBack = leftBack;
-        this.rightFront = rightFront;
-        this.rightBack = rightBack;
-    }
+    private  DcMotor leftFront;
+    private  DcMotor leftBack;
+    private  DcMotor rightFront;
+    private  DcMotor rightBack;
 
     /**
      * Compute the drive without turn
@@ -109,5 +95,10 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions> {
     @Override
     public Hardware[] getRequiredHardware() {
         return new Hardware[]{Hardware.DRIVE_MOTORS};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        hardwareManager.getHarwd
     }
 }

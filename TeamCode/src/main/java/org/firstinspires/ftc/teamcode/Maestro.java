@@ -38,34 +38,12 @@ public class Maestro {
      */
     public Maestro(HardwareManager hwManager) {
         // TODO: Add remaining outputs for the robot
-        this.driverOutput = new MecanumDriverOutput(
-                hwManager.getLeftFront(),
-                hwManager.getLeftBack(),
-                hwManager.getRightFront(),
-                hwManager.getRightBack()
-        );
-        this.horizontalSlidesOutput = new SlidesManipulatorOutput(
-                hwManager.getLeftHorizontalSlide(),
-                hwManager.getRightHorizontalSlide(),
-                "horizontal"
-        );
-        this.verticalSlidesOutput = new SlidesManipulatorOutput(
-                hwManager.getLeftVerticalSlide(),
-                hwManager.getRightVerticalSlide(),
-                "vertical"
-        );
+        this.driverOutput = new MecanumDriverOutput();
+        this.horizontalSlidesOutput = new SlidesManipulatorOutput();
+        this.verticalSlidesOutput = new SlidesManipulatorOutput("vertical");
 
-        this.armOutput = new ArmOutput(
-                hwManager.getRotationServo(),
-                hwManager.getLeftBaseServo(),
-                hwManager.getRightBaseServo(),
-                hwManager.getJointServo(),
-                hwManager.getClawServo()
-        );
-        this.intakeOutput = new IntakeOutput(
-                hwManager.getLeftIntakeServo(),
-                hwManager.getRightIntakeServo()
-        );
+        this.armOutput = new ArmOutput();
+        this.intakeOutput = new IntakeOutput();
 
         this.intakeSubprocessor = new IntakeSubprocessor();
         this.driverSubprocessor = new DriverSubprocessor();
