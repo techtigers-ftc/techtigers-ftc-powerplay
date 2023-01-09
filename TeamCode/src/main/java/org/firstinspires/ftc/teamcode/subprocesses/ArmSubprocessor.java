@@ -49,7 +49,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param recordPos Whether to record the position
      */
     private void startProfile(String profileName, boolean recordPos) {
-        profile = ArmProfileBuilder.createProfile(profileName);
+        profile = ArmProfileBuilder.createProfile(profileName, outputValues);
         timer.reset();
         isInAutoMode = true;
         if (recordPos) {

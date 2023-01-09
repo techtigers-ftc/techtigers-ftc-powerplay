@@ -330,4 +330,72 @@ public class HardwareManager implements IHardwareManager {
     public OpenCvCamera getCamera() {
         return camera;
     }
+
+    public DcMotor getLeftFront() {
+        return leftFront;
+    }
+
+    public DcMotor getRightFront() {
+        return rightFront;
+    }
+
+    public DcMotor getLeftBack() {
+        return leftBack;
+    }
+
+    public DcMotor getRightBack() {
+        return rightBack;
+    }
+
+    public DcMotor getLeftHorizontalSlide() {
+        return leftHorizontalSlide;
+    }
+
+    public DcMotor getRightHorizontalSlide() {
+        return rightHorizontalSlide;
+    }
+
+    public DcMotor getLeftVerticalSlide() {
+        return leftVerticalSlide;
+    }
+
+    public DcMotor getRightVerticalSlide() {
+        return rightVerticalSlide;
+    }
+
+    public Servo getRotationServo() {
+        return rotationServo;
+    }
+
+    public Servo getLeftBaseServo() {
+        return leftBaseServo;
+    }
+
+    public Servo getRightBaseServo() {
+        return rightBaseServo;
+    }
+
+    public Servo getJointServo() {
+        return jointServo;
+    }
+
+    public Servo getClawServo() {
+        return clawServo;
+    }
+
+    public Servo getLeftIntakeServo() {
+        return leftIntakeServo;
+    }
+
+    public Servo getRightIntakeServo() {
+        return rightIntakeServo;
+    }
+
+    public Gamepad getGamepad1() {
+        return gamepad1;
+    }
+
+    public Gamepad getGamepad2() {
+        return gamepad2;
+    }
 }
