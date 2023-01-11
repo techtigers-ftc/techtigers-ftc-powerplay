@@ -18,6 +18,9 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * This is the Maestro, which gives tasks to the Outputs
+ *
+ * NOTE: This class is being replaced with a subsystems passed to SubsystemSet in the new design.
+ * This class is only here for reference
  */
 public class Maestro {
 
