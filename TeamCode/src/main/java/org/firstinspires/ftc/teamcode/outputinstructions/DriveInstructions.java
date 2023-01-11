@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.outputinstructions;
 
+import team.techtigers.ftc.core.IInstructions;
+
 /**
  * Contains the instructions for the driver
  */
-public class DriveInstructions {
+public class DriveInstructions implements IInstructions {
     private final double drivePowerX;
     private final double drivePowerY;
     private final double turnPower;
@@ -40,5 +42,10 @@ public class DriveInstructions {
      */
     public double getTurnPower() {
         return turnPower;
+    }
+
+    @Override
+    public String getCommand() {
+        return null;
     }
 }

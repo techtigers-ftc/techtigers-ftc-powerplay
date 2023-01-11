@@ -1,43 +1,50 @@
 package org.firstinspires.ftc.teamcode.subprocesses;
 
-import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
-import team.techtigers.ftc.core.ISubprocessor;
+import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
+import org.firstinspires.ftc.teamcode.utils.IntakeProfileBuilder;
+
+import java.util.HashMap;
+
+import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
-import team.techtigers.ftc.core.motion.MotionProfile;
-import team.techtigers.ftc.core.motion.MotionProfileBuilder;
-import team.techtigers.ftc.core.motion.MotionState;
-import team.techtigers.ftc.core.motion.MotionTracker;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.motion.ArticulationProfile;
 
+/**
+ The subprocessor controlling the intake instructions
+ */
 public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
-    private MotionTracker tracker;
+    private ArticulationProfile profile;
+    private final ElapsedTime timer;
     private boolean isInAutoMode;
+    private final double[] outputPowers;
+    private String profileName;
 
-    private static final double KP = 1;
-    private static final double KI = 0;
-    private static final double KD = 0;
-    private static final double MAX_VELOCITY = 0.5;
-    private static final double MAX_ACCELERATION = 8;
+    private final double SLIDE_POWER = 1;
 
+    /**
+     * Initializes the Intake Subprocessor
+     */
     public IntakeSubprocessor() {
-       tracker = null;
-       isInAutoMode = false;
+        timer = new ElapsedTime();
+        profile = null;
+        isInAutoMode = false;
+        outputPowers = new double[] {SLIDE_POWER, 0, 0};
+        profileName = "none";
     }
 
-    private void startTracker(double distance, double duration){
-        try {
-            MotionProfile profile = MotionProfileBuilder.build(distance, duration, MAX_VELOCITY, MAX_ACCELERATION);
-
-            this.tracker = new MotionTracker(profile, KP, KI, KD);
-            this.tracker.init();
-        } catch (InvalidMotionProfileCalculationException e) {
-            e.printStackTrace();
-            throw new IllegalArgumentException("Bad values given to create motion profiles");
-        }
+    /**
+     * Function to start an intake profile
+     * @param profileName The name of the profile to be started
+     */
+    private void startProfile(String profileName) {
+        profile = IntakeProfileBuilder.createProfile(profileName);
+        timer.reset();
+        this.profileName = profileName;
+        isInAutoMode = true;
     }
 
     /**
@@ -47,24 +54,37 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
      */
     public IntakeInstructions process(State state) throws StatePropertyNotFoundException{
         if (!isInAutoMode) {
-            if (state.getValue(StateKeys.INTAKE_GOTO_POS_1) == 0) {
-                // TODO: Implement Spinner power
-                return new IntakeInstructions (state.getValue(StateKeys.INTAKE_SLIDE_POWER), 0);
+            // TODO: Implement Spinner power
+            outputPowers[0] = SLIDE_POWER;
+            outputPowers[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
+            outputPowers[1] = Math.max(outputPowers[1], 0);
+            outputPowers[1] = Math.min(outputPowers[1], 4400);
+
+            outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
+
+            if (profileName.equals("receive")) {
+                outputPowers[2] = 0;
             }
-            startTracker(50, 1.5);
-            isInAutoMode = true;
+
+            if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
+                startProfile("transfer");
+            } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1){
+                startProfile("receive");
+            }
+        } else {
+            HashMap<String, Double> profileState;
+            if (timer.seconds() > profile.getDuration()) {
+                isInAutoMode = false;
+                profileState = profile.getFinalPosition();
+            } else {
+                profileState = profile.getOutputPowers(timer.seconds());
+            }
+
+            outputPowers[0] = SLIDE_POWER;
+            outputPowers[1] = profileState.containsKey("slides")? profileState.get("slides"): outputPowers[1];
+            outputPowers[2] = profileState.containsKey("spinner")? profileState.get("spinner"): outputPowers[2];
         }
 
-        if (tracker.isFinished()){
-            isInAutoMode = false;
-            return new IntakeInstructions(0, 0);
-        }
-
-        double slidePosition = state.getValue(StateKeys.RIGHT_HORIZONTAL_SLIDE_POS);
-        double slideVelocity = state.getValue(StateKeys.RIGHT_HORIZONTAL_SLIDE_VELOCITY);
-        MotionState currentState = new MotionState(slideVelocity, 0, slidePosition);
-
-        // TODO: Implement Spinner power
-        return new IntakeInstructions(tracker.calculateOutput(currentState), 0);
+        return new IntakeInstructions(outputPowers);
     }
 }

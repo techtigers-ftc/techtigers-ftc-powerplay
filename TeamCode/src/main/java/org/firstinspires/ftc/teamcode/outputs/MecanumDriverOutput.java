@@ -5,21 +5,19 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.outputs.IOutput;
 
-public class MecanumDriverOutput implements IOutput<DriveInstructions> {
-    private final DcMotor leftFront;
-    private final DcMotor leftBack;
-    private final DcMotor rightFront;
-    private final DcMotor rightBack;
-
-
-    public MecanumDriverOutput(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
-        this.leftFront = leftFront;
-        this.leftBack = leftBack;
-        this.rightFront = rightFront;
-        this.rightBack = rightBack;
-    }
+public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHardware {
+/**
+ * The output controlling the Mecanum drive on the robot
+ */
+    private  DcMotor leftFront;
+    private  DcMotor leftBack;
+    private  DcMotor rightFront;
+    private  DcMotor rightBack;
 
     /**
      * Compute the drive without turn
@@ -87,11 +85,28 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions> {
         double yPower = instructions.getDrivePowerY();
         double turnPower = instructions.getTurnPower();
         double[] motorPowers = this.computeDrive(xPower, yPower);
-//        double magnitude = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
         motorPowers = this.computeTurn(motorPowers, turnPower);
         this.leftFront.setPower(motorPowers[0]);
         this.leftBack.setPower(motorPowers[1]);
         this.rightFront.setPower(motorPowers[2]);
         this.rightBack.setPower(motorPowers[3]);
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{
+                Hardware.LEFT_BACK,
+                Hardware.LEFT_FRONT,
+                Hardware.RIGHT_BACK,
+                Hardware.RIGHT_FRONT
+        };
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        leftFront = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_FRONT);
+        leftBack = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_BACK);
+        rightFront = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_FRONT);
+        rightBack = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_BACK);
     }
 }

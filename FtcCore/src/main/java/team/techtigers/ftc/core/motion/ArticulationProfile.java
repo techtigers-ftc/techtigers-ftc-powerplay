@@ -6,14 +6,14 @@ import java.util.HashMap;
  * Articulates the arm by calculating servo positions for each joint
  */
 public class ArticulationProfile {
-    private IServoAction servoAction;
+    private IAction servoAction;
     private HashMap<String, Double> outputPowers;
 
     /**
      * Initializes output powers
      * @param servoAction array of actions for the robot to complete
      */
-    public ArticulationProfile(IServoAction servoAction){
+    public ArticulationProfile(IAction servoAction){
         this.servoAction = servoAction;
         this.outputPowers = new HashMap<String, Double>();
     }
@@ -28,6 +28,19 @@ public class ArticulationProfile {
         return outputPowers;
     }
 
+    /**
+     * Gets the output powers for the robot
+     * @return Hashmap of the current servo and motor positions
+     */
+    public HashMap<String,Double> getFinalPosition(){
+        servoAction.setFinalPosition(outputPowers);
+        return outputPowers;
+    }
+
+    /**
+     * Returns the total duration of the profile
+     * @return The duration of the profile
+     */
     public double getDuration(){
         return servoAction.getDuration();
     }

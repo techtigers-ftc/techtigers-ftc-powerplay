@@ -5,12 +5,20 @@ package team.techtigers.ftc.core.motion;
  * and its jerk and duration
  */
 public class MotionSegment {
-    private double initialVelocity;
-    private double initialAcceleration;
-    private double initialPosition;
-    private double jerk;
-    private double duration;
+    private final double initialVelocity;
+    private final double initialAcceleration;
+    private final double initialPosition;
+    private final double jerk;
+    private final double duration;
 
+    /**
+     * Initializes the motion segment
+     * @param initialVelocity The starting velocity of the segment
+     * @param initialAcceleration The starting acceleration of the segment
+     * @param initialPosition The starting position of the segment
+     * @param jerk The jerk applied during the segment
+     * @param duration The duration of the segment
+     */
     public MotionSegment(double initialVelocity, double initialAcceleration, double initialPosition, double jerk, double duration) {
         this.initialVelocity = initialVelocity;
         this.initialAcceleration = initialAcceleration;
@@ -19,6 +27,9 @@ public class MotionSegment {
         this.duration = duration;
     }
 
+    /**
+     * @return The duration of the segment
+     */
     public double getDuration() {
         return this.duration;
     }
@@ -33,7 +44,7 @@ public class MotionSegment {
         double velocity = this.initialVelocity + this.initialAcceleration * time + 0.5 *
                 this.jerk * Math.pow(time, 2);
         double position = this.initialPosition + this.initialVelocity * time + 0.5 *
-                this.initialAcceleration * Math.pow(time, 2) + 1/3 * this.jerk * Math.pow(time, 3);
+                this.initialAcceleration * Math.pow(time, 2) + 1/3.0 * this.jerk * Math.pow(time, 3);
         return new MotionState(acceleration, velocity, position);
     }
 

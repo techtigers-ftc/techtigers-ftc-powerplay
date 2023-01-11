@@ -1,22 +1,14 @@
 package team.techtigers.ftc.core;
 
-import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-
 import java.util.HashMap;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.tinylog.Logger;
-import org.tinylog.TaggedLogger;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 
 /**
- * Singleton class that stores inputs, which are accessible from any area of the code
+ * A class that stores inputs, which are accessible from any area of the code
  */
 public class State {
     private final HashMap<StateKeys, Double> state;
-    private final TaggedLogger logger;
-    private static State instance;
 
     /**
      * Initializes an empty state that can hold double values
@@ -24,7 +16,6 @@ public class State {
     public State() {
         // Initializes the Hashmap for where all inputs are stored
         state = new HashMap<>();
-        logger = Logger.tag("state");
     }
 
     /**

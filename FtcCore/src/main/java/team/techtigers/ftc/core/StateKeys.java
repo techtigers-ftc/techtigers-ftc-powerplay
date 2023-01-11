@@ -100,14 +100,54 @@ public enum StateKeys {
     RIGHT_HORIZONTAL_SLIDE_ACCELERATION,
 
     /**
+     * The position of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_POS,
+
+    /**
+     * The velocity of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_VELOCITY,
+
+    /**
+     * The acceleration of the right arm slide
+     */
+    RIGHT_ARM_SLIDE_ACCELERATION,
+
+    /**
      * The power given to the intake slides.
      */
     INTAKE_SLIDE_POWER,
 
     /**
-     * If the intake should go to position 1
+     * The target position given to the intake slides.
      */
-    INTAKE_GOTO_POS_1,
+    INTAKE_SLIDE_POSITION,
+
+    /**
+     * The power given to the spinner servos
+     */
+    INTAKE_SPINNER_POWER,
+
+    /**
+     * The power given to the arm slides.
+     */
+    ARM_SLIDE_POWER,
+
+    /**
+     * The target position change given to the arm slides.
+     */
+    ARM_SLIDE_POSITION_CHANGE,
+
+    /**
+     * If the intake should go to the position to transfer the cone to the arm (Fully retracted)
+     */
+    INTAKE_GOTO_TRANSFER,
+
+    /**
+     * If the intake should go to the position to receive cones (Fully extended)
+     */
+    INTAKE_GOTO_RECEIVE,
 
     /**
      * If the arm should go to receive position
@@ -115,110 +155,81 @@ public enum StateKeys {
     ARM_GOTO_POS_RECEIVE,
 
     /**
-     * If the arm should go to drop on a high pole
+     * Drops the element on the bottom right high pole (Config 1)
      */
-    ARM_GOTO_POS_DROP_HIGH,
+    ARM_GOTO_BOTTOM_RIGHT_HIGH,
 
     /**
-     * Determines if the arm should drop the element
+     * Drops the element on the top left high pole (Config 1)
      */
-    ARM_DROP,
-
-    // -------------------------------------- TO BE RENAMED -------------------------------------
-    /**
-     * The power given to the vertical slides
-     */
-    VERTICAL_SLIDE_POWER,
-    /**
-     * The X of the velocity of the robot
-     */
-    VELOCITY_X,
+    ARM_GOTO_TOP_LEFT_HIGH,
 
     /**
-     * The Y of the velocity of the robot
+     * Drops the element on the top right medium pole (Config 1)
      */
-    VELOCITY_Y,
-    // -------------------------------------- TO BE DELETED -------------------------------------
-    /**
-     * Reading of X-Value Encoder 1 (Left)
+    ARM_GOTO_TOP_RIGHT_MEDIUM,
+
+     /**
+     * Drops the element on the top right high pole (Config 2)
      */
-    ENCODER_X_1,
+    ARM_GOTO_TOP_RIGHT_HIGH,
+
+     /**
+     * Drops the element on the bottom left high pole (Config 2)
+     */
+    ARM_GOTO_BOTTOM_LEFT_HIGH,
 
     /**
-     * Reading of X-Value Encoder 2 (Right)
+     * Drops the element on the top left medium pole (Config 2)
      */
-    ENCODER_X_2,
-    /**
-     * Intake Slide KP used for tuning
-     */
-    DEBUG_INTAKE_SLIDE_KP,
-    /**
-     * Intake Slide KI used for tuning
-     */
-    DEBUG_INTAKE_SLIDE_KI,
-    /**
-     * Intake Slide KD used for tuning
-     */
-    DEBUG_INTAKE_SLIDE_KD,
-    /**
-     * Tells whether the intake slide motion profile should run or stop
-     */
-    DEBUG_INTAKE_SLIDE_RUN,
-    /**
-     * Tells whether the slide motion profile should pause or play
-     */
-    DEBUG_INTAKE_SLIDE_PAUSE,
+    ARM_GOTO_TOP_LEFT_MEDIUM,
 
     /**
-     * The speed of the robot
+     * User controlled rotation servo position
      */
-    ROBOT_SPEED,
-    /**
-     * Slide KP used for tuning
-     */
-    DEBUG_SLIDE_KP,
+    ARM_ROTATION_POS,
 
     /**
-     * Slide KI used for tuning
+     * User controlled base servos position
      */
-    DEBUG_SLIDE_KI,
+    ARM_BASE_POS,
 
     /**
-     * Slide KD used for tuning
+     * User controlled joint servo position
      */
-    DEBUG_SLIDE_KD,
-    /**
-     * Tells whether the slide motion profile should run or stop
-     */
-    DEBUG_SLIDE_RUN,
-    /**
-     * Tells whether the slide motion profile should pause or play
-     */
-    DEBUG_SLIDE_PAUSE,
-    /**
-     * Current position of the intake servo
-     */
-    INTAKE_SERVO_POSITION,
+    ARM_JOINT_POS,
 
     /**
-     * True when A button pressed
+     * Makes the claw open
      */
-    A_BUTTON_PRESSED,
-    /**
-     * True when X button pressed
-     */
-    X_BUTTON_PRESSED,
-    /**
-     * True when Y button pressed
-     */
-    Y_BUTTON_PRESSED,
-    /**
-     * True when B button pressed
-     */
-    B_BUTTON_PRESSED,
-    /**
-     * Reading of Y-Value Encoder
-     */
-    ENCODER_Y,
+    ARM_CLAW_OPEN,
 
+    /**
+     * Makes the claw close
+     */
+    ARM_CLAW_CLOSE,
+
+    /**
+     * Makes the claw flex
+     */
+    ARM_CLAW_FLEX,
+    /**
+     * Heading of the robot according to the IMU
+     */
+    IMU_ROBOT_HEADING,
+
+    /**
+     * Position for the auto-op drop on the left side
+     */
+    AUTO_LEFT_POSITION,
+
+    /**
+     * Position for the auto-op drop on the right side
+     */
+    AUTO_RIGHT_POSITION,
+
+    /**
+     * The position of the cone
+     */
+    CONE_POSITION,
 }

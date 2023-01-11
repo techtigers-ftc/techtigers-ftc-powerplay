@@ -5,13 +5,13 @@ import java.util.HashMap;
 /**
  * Allows a servo to reach a final position in a set amount of time
  */
-public class ServoAction implements IServoAction {
+public class MotorAction implements IAction {
     private double duration;
-    private double targetPosition;
+    private final double targetPosition;
     private final double initialPosition;
     private final double INTERVAL = 0.025;
-    private double stepSize;
-    private String key;
+    private final double stepSize;
+    private final String key;
 
     /**
      * Initializes values for servo action (Will default initial position to 0)
@@ -19,7 +19,7 @@ public class ServoAction implements IServoAction {
      * @param targetPosition Target position of the servo
      * @param duration       Duration that the servo should rotate over in seconds
      */
-    public ServoAction(double targetPosition, double duration, String key) {
+    public MotorAction(double targetPosition, double duration, String key) {
         this(targetPosition, duration, 0, key);
     }
 
@@ -30,9 +30,12 @@ public class ServoAction implements IServoAction {
      * @param duration       Duration that the servo should rotate over in seconds
      * @param initialPosition Initial postition of the servo
      */
-    public ServoAction(double targetPosition, double duration, double initialPosition, String key) {
+    public MotorAction(double targetPosition, double duration, double initialPosition, String key) {
         this.targetPosition = targetPosition;
         this.duration = (INTERVAL * (int) (duration / INTERVAL));
+        if (this.duration == 0) {
+            this.duration = duration;
+        }
         this.initialPosition = initialPosition;
         double actualDistance = targetPosition - this.initialPosition;
         this.stepSize = actualDistance / (this.duration / INTERVAL);
@@ -43,12 +46,18 @@ public class ServoAction implements IServoAction {
      * Calculates the position of the servo at a given time
      *
      * @param time Current time in seconds
-     * @return Servo Position
+     * @param outputPowers The hashmap that the action sets powers in
      */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
         double currentStep = Math.floor(time/ INTERVAL);
-        double position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
+
+        double position;
+        if (stepSize < 0) {
+            position = Math.max(this.initialPosition + (currentStep * this.stepSize), targetPosition);
+        } else {
+            position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
+        }
         outputPowers.put(key, position);
     }
 
@@ -60,5 +69,10 @@ public class ServoAction implements IServoAction {
     @Override
     public double getDuration() {
         return duration;
+    }
+
+    @Override
+    public void setFinalPosition(HashMap<String, Double> outputPowers) {
+        outputPowers.put(key, targetPosition);
     }
 }

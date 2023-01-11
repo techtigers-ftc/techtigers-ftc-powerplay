@@ -1,26 +1,36 @@
 package org.firstinspires.ftc.teamcode.inputs;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Input for driver controller
  */
 public class DriverGamepadInput implements IInput {
-    private final Gamepad gamepad;
+    private Gamepad gamepad;
+    private double intakeSlidePos;
+    private int gearIndex;
+
+    private final ElapsedTime time;
+    private final double[] GEARS = new double[] {1, 0.5};
 
     /**
      * Initialize driver input using HardwareManager
      */
     public DriverGamepadInput(){
         HardwareManager hwManager = HardwareManager.getInstance();
-        this.gamepad = hwManager.getGamepad1();
+        this.intakeSlidePos = 0;
+        this.gearIndex = 0;
+        this.time = new ElapsedTime();
     }
 
     @Override
@@ -28,13 +38,62 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.DRIVE_POWER_X, 0);
         state.setValue(StateKeys.DRIVE_POWER_Y, 0);
         state.setValue(StateKeys.TURN_POWER, 0);
+
+        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+
+        time.reset();
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        state.setValue(StateKeys.INTAKE_SLIDE_POWER, -gamepad.left_trigger + gamepad.right_trigger);
-        state.setValue(StateKeys.DRIVE_POWER_X, gamepad.left_stick_x);
-        state.setValue(StateKeys.DRIVE_POWER_Y, gamepad.left_stick_y);
-        state.setValue(StateKeys.TURN_POWER, -gamepad.right_stick_x);
+        intakeSlidePos = (-gamepad.left_trigger + gamepad.right_trigger) * 40;
+
+        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, intakeSlidePos);
+
+        if (gamepad.left_bumper) {
+            state.setValue(StateKeys.INTAKE_SPINNER_POWER, 0);
+        } else if (gamepad.right_bumper) {
+            state.setValue(StateKeys.INTAKE_SPINNER_POWER, 1);
+        } else {
+            state.setValue(StateKeys.INTAKE_SPINNER_POWER, 0.5);
+        }
+
+        if (gamepad.dpad_up) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 1);
+        } else if (gamepad.dpad_down) {
+            state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 1);
+        } else {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+            state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+        }
+
+        if (gamepad.x && time.seconds() > 0.5) {
+            gearIndex = Math.floorMod(gearIndex + 1, GEARS.length);
+            time.reset();
+        }
+
+        state.setValue(StateKeys.DRIVE_POWER_X, gamepad.left_stick_x * GEARS[gearIndex]);
+        state.setValue(StateKeys.DRIVE_POWER_Y, gamepad.left_stick_y * GEARS[gearIndex]);
+        state.setValue(StateKeys.TURN_POWER, -gamepad.right_stick_x * GEARS[gearIndex]);
+
+        if (-gamepad.left_stick_y > 0) {
+            state.setValue(StateKeys.TURN_POWER, gamepad.right_stick_x * GEARS[gearIndex]);
+        }
+
+        state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, gamepad.dpad_down? 1: 0);
+        state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, gamepad.dpad_up? 1: 0);
+
+        HardwareManager.getInstance().getTelemetry().addData("Gear", GEARS[gearIndex]);
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.GAMEPAD1};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD1);
     }
 }

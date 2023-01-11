@@ -3,11 +3,11 @@ package team.techtigers.ftc.core.motion;
 import java.util.HashMap;
 
 /**
- * Common interface for all servo Actions
+ * Common interface for all manipulator actions
  */
-public interface IServoAction {
+public interface IAction {
     /**
-     *Updates the output powers of the servos
+     * Updates the output powers of the servos
      * @param time Current time
      */
     void update(double time, HashMap<String, Double> outputPowers);
@@ -17,4 +17,9 @@ public interface IServoAction {
      * @return Duration
      */
     double getDuration();
+
+    /**
+     * Sets the final position of the action
+     */
+    void setFinalPosition(HashMap<String, Double> outputPowers);
 }

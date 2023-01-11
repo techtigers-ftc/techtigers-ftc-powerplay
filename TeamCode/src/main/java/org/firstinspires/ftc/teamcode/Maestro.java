@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
@@ -13,10 +14,13 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * This is the Maestro, which gives tasks to the Outputs
+ *
+ * NOTE: This class is being replaced with a subsystems passed to SubsystemSet in the new design.
+ * This class is only here for reference
  */
 public class Maestro {
 
@@ -28,6 +32,7 @@ public class Maestro {
     private final SlidesManipulatorOutput verticalSlidesOutput;
     private final SlidesManipulatorOutput horizontalSlidesOutput;
     private final ArmOutput armOutput;
+    private final IntakeOutput intakeOutput;
 
     /**
      * Initialize output systems and sub processors controlled by the maestro.
@@ -36,28 +41,12 @@ public class Maestro {
      */
     public Maestro(HardwareManager hwManager) {
         // TODO: Add remaining outputs for the robot
-        this.driverOutput = new MecanumDriverOutput(
-                hwManager.getLeftFront(),
-                hwManager.getLeftBack(),
-                hwManager.getRightFront(),
-                hwManager.getRightBack()
-        );
-        this.horizontalSlidesOutput = new SlidesManipulatorOutput(
-                hwManager.getLeftHorizontalSlide(),
-                hwManager.getRightHorizontalSlide()
-        );
-        this.verticalSlidesOutput = new SlidesManipulatorOutput(
-                hwManager.getLeftVerticalSlide(),
-                hwManager.getRightVerticalSlide()
-        );
+        this.driverOutput = new MecanumDriverOutput();
+        this.horizontalSlidesOutput = new SlidesManipulatorOutput("horizontal");
+        this.verticalSlidesOutput = new SlidesManipulatorOutput("vertical");
 
-        this.armOutput = new ArmOutput(
-                hwManager.getRotationServo(),
-                hwManager.getLeftBaseServo(),
-                hwManager.getRightBaseServo(),
-                hwManager.getJointServo(),
-                hwManager.getClawServo()
-        );
+        this.armOutput = new ArmOutput();
+        this.intakeOutput = new IntakeOutput();
 
         this.intakeSubprocessor = new IntakeSubprocessor();
         this.driverSubprocessor = new DriverSubprocessor();
@@ -69,19 +58,15 @@ public class Maestro {
      *
      * @param state current state of the robot
      */
-    public void process(State state){
+    public void process(State state) throws StatePropertyNotFoundException {
+        IntakeInstructions intakeInstructions = intakeSubprocessor.process(state);
+        DriveInstructions driveInstructions = driverSubprocessor.process(state);
+        ArmInstructions armInstructions = armSubprocessor.process(state);
 
-        try {
-            IntakeInstructions intakeInstructions = intakeSubprocessor.process(state);
-            DriveInstructions driveInstructions = driverSubprocessor.process(state);
-            ArmInstructions armInstructions = armSubprocessor.process(state);
-
-            horizontalSlidesOutput.update(intakeInstructions);
-            verticalSlidesOutput.update(armInstructions);
-            driverOutput.update(driveInstructions);
-            armOutput.update(armInstructions);
-        } catch (StatePropertyNotFoundException e) {
-            e.printStackTrace();
-        }
+        horizontalSlidesOutput.update(intakeInstructions);
+        verticalSlidesOutput.update(armInstructions);
+        driverOutput.update(driveInstructions);
+        armOutput.update(armInstructions);
+        intakeOutput.update(intakeInstructions);
     }
 }

@@ -75,6 +75,11 @@ public class DebugServer extends NanoWSD implements Observer {
         return newFixedLengthResponse(Response.Status.NOT_FOUND, "text/html", "Not found");
     }
 
+    /**
+     * Function used to test logs in the log buffer
+     * @param session The HTTP session
+     * @return The logs
+     */
     private Response returnLogs(IHTTPSession session) {
         LogBuffer buffer = LogBuffer.getInstance();
         Map<String, List<String>> params = session.getParameters();

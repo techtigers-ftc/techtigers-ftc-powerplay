@@ -4,22 +4,25 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.tinylog.TaggedLogger;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Takes inputs from encoders and calculates the delta ticks, encoder velocity, and encoder acceleration
  */
-public class EncoderInput implements IInput {
+public class EncoderInput implements IInput, IUseHardware {
     private double lastPos;
     private DcMotor encoder;
-    private StateKeys name;
+    private final StateKeys name;
     private TaggedLogger logger;
-    private double cmPerTick;
+    private final double cmPerTick;
     private StateKeys velocityKey;
     private StateKeys accelerationKey;
-    private double prevTime;
+    private final double prevTime;
     private double prevVelocity;
 
 
@@ -27,25 +30,21 @@ public class EncoderInput implements IInput {
      * Initializes the last position and sets class variables
      *
      * @param name    Name of the encoder
-     * @param encoder Encoder object
      */
-    public EncoderInput(StateKeys name, DcMotor encoder, double wheelRadius, double encoderTicks) {
+    public EncoderInput(StateKeys name, double cmPerTick) {
         if (encoder == null) {
             throw new IllegalArgumentException("Encoder Is null");
         }
         if (name == null) {
             throw new IllegalArgumentException("Name Is null");
         }
-        if (wheelRadius <= 0) {
-            throw new IllegalArgumentException("Illegal wheel radius");
-        }
-        if (encoderTicks <= 0) {
-            throw new IllegalArgumentException("Illegal encoder ticks");
+        if (cmPerTick <= 0) {
+            throw new IllegalArgumentException("Illegal cmPerTick value");
         }
         this.encoder = encoder;
         this.lastPos = 0;
         this.name = name;
-        this.cmPerTick = 2 * Math.PI * wheelRadius / encoderTicks;
+        this.cmPerTick = cmPerTick;
         this.velocityKey = null;
         this.accelerationKey = null;
         this.prevTime = 0;
@@ -55,11 +54,9 @@ public class EncoderInput implements IInput {
     /**
      * Initializes encoder with default wheel radius and encoder ticks
      *
-     * @param name    Name of the encoder
-     * @param encoder Encoder object
      */
-    public EncoderInput(StateKeys name, DcMotor encoder) {
-        this(name, encoder, 3, 8192);
+    public EncoderInput(StateKeys name) {
+        this(name, 0.0023);
     }
 
     /**
@@ -88,9 +85,9 @@ public class EncoderInput implements IInput {
         if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
-        int position = encoder.getCurrentPosition();
-        double deltaDist = (position - lastPos) * cmPerTick;
-        state.setValue(name, deltaDist);
+        double position = encoder.getCurrentPosition() * cmPerTick;
+        double deltaDist = (position - lastPos);
+        state.setValue(name, position);
         lastPos = position;
 
         if (velocityKey != null){
@@ -127,5 +124,28 @@ public class EncoderInput implements IInput {
     public EncoderInput captureAcceleration(StateKeys accelerationKey){
         this.accelerationKey = accelerationKey;
         return this;
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.LEFT_ENCODER, Hardware.RIGHT_ENCODER, Hardware.BACK_ENCODER, Hardware.RIGHT_HORIZONTAL_SLIDE};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        if (name == StateKeys.DELTA_BACK_DIST){
+            encoder = (DcMotor) hardwareManager.getHardware(Hardware.BACK_ENCODER);
+        }
+        if (name == StateKeys.DELTA_RIGHT_DIST){
+            encoder = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_ENCODER);
+        }
+        if (name == StateKeys.DELTA_LEFT_DIST){
+            encoder = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_ENCODER);
+        }
+
+        if (name == StateKeys.RIGHT_HORIZONTAL_SLIDE_POS){
+            encoder = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
+        }
+
     }
 }

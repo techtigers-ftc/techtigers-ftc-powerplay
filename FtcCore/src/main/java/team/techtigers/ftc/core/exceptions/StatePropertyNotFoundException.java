@@ -1,4 +1,6 @@
-package team.techtigers.ftc.core;
+package team.techtigers.ftc.core.exceptions;
+
+import team.techtigers.ftc.core.StateKeys;
 
 /**
  * Special error for when state does not contain property that was requested
