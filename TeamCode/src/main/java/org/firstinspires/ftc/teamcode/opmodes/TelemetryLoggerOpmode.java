@@ -6,14 +6,14 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
-import team.techtigers.ftc.core.logging.LogBufferWriter;
+import team.techtigers.ftc.core.logging.TelemetryWriter;
 
 @TeleOp
 public class TelemetryLoggerOpmode extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-        LogBufferWriter.setTelemetry(telemetry);
+        TelemetryWriter.setTelemetry(telemetry);
         TaggedLogger logger = Logger.tag("TELEMETRY");
 
 
