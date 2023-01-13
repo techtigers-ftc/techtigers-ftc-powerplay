@@ -1,5 +1,8 @@
 package team.techtigers.ftc.core.inputs;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -39,5 +42,15 @@ public class CameraInput implements IInput {
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
         state.setValue(this.key, this.pipeline.getData());
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.CAMERA};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        //TODO:fix this
     }
 }

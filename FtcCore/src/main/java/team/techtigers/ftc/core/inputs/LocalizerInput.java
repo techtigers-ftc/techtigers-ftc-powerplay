@@ -7,6 +7,9 @@ import android.icu.text.IDNA;
 import org.firstinspires.ftc.robotcore.internal.android.dx.io.OpcodeInfo;
 import org.tinylog.Logger;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -143,5 +146,15 @@ public class LocalizerInput implements IInput {
         this.accelerationKeyX = accelerationKeyX;
         this.accelerationKeyY = accelerationKeyY;
         return this;
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        return;
     }
 }

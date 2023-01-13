@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -14,7 +16,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  * Input for driver controller
  */
 public class DriverGamepadInput implements IInput {
-    private final Gamepad gamepad;
+    private Gamepad gamepad;
     private double intakeSlidePos;
     private int gearIndex;
 
@@ -26,7 +28,6 @@ public class DriverGamepadInput implements IInput {
      */
     public DriverGamepadInput(){
         HardwareManager hwManager = HardwareManager.getInstance();
-        this.gamepad = hwManager.getGamepad1();
         this.intakeSlidePos = 0;
         this.gearIndex = 0;
         this.time = new ElapsedTime();
@@ -84,6 +85,15 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, gamepad.dpad_up? 1: 0);
 
         HardwareManager.getInstance().getTelemetry().addData("Gear", GEARS[gearIndex]);
-//        HardwareManager.getInstance().getTelemetry().update();
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.GAMEPAD1};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD1);
     }
 }

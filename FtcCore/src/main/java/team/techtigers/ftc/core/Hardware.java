@@ -1,0 +1,27 @@
+package team.techtigers.ftc.core;
+
+public enum Hardware {
+    LEFT_BACK,
+    LEFT_FRONT,
+    RIGHT_FRONT,
+    RIGHT_BACK,
+    BASE_SERVO_1,
+    BASE_SERVO_2,
+    JOIN_SERVO,
+    CLAW_SERVO,
+    ROTATION_SERVO,
+    LEFT_VERTICAL_SLIDE,
+    RIGHT_VERTICAL_SLIDE,
+    LEFT_HORIZONTAL_SLIDE,
+    RIGHT_HORIZONTAL_SLIDE,
+    CAMERA,
+    LEFT_ENCODER,
+    RIGHT_ENCODER,
+    BACK_ENCODER,
+    INTAKE_SERVO_1,
+    INTAKE_SERVO_2,
+    IMU,
+    GAMEPAD1,
+    GAMEPAD2,
+
+}

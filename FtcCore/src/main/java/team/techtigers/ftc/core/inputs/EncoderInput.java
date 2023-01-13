@@ -4,6 +4,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.tinylog.TaggedLogger;
 
+import team.techtigers.ftc.core.Hardware;
+import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -11,9 +14,9 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 /**
  * Takes inputs from encoders and calculates the delta ticks, encoder velocity, and encoder acceleration
  */
-public class EncoderInput implements IInput {
+public class EncoderInput implements IInput, IUseHardware {
     private double lastPos;
-    private final DcMotor encoder;
+    private DcMotor encoder;
     private final StateKeys name;
     private TaggedLogger logger;
     private final double cmPerTick;
@@ -27,9 +30,8 @@ public class EncoderInput implements IInput {
      * Initializes the last position and sets class variables
      *
      * @param name    Name of the encoder
-     * @param encoder Encoder object
      */
-    public EncoderInput(StateKeys name, DcMotor encoder, double cmPerTick) {
+    public EncoderInput(StateKeys name, double cmPerTick) {
         if (encoder == null) {
             throw new IllegalArgumentException("Encoder Is null");
         }
@@ -52,11 +54,9 @@ public class EncoderInput implements IInput {
     /**
      * Initializes encoder with default wheel radius and encoder ticks
      *
-     * @param name    Name of the encoder
-     * @param encoder Encoder object
      */
-    public EncoderInput(StateKeys name, DcMotor encoder) {
-        this(name, encoder, 0.0023);
+    public EncoderInput(StateKeys name) {
+        this(name, 0.0023);
     }
 
     /**
@@ -124,5 +124,28 @@ public class EncoderInput implements IInput {
     public EncoderInput captureAcceleration(StateKeys accelerationKey){
         this.accelerationKey = accelerationKey;
         return this;
+    }
+
+    @Override
+    public Hardware[] getRequiredHardware() {
+        return new Hardware[]{Hardware.LEFT_ENCODER, Hardware.RIGHT_ENCODER, Hardware.BACK_ENCODER, Hardware.RIGHT_HORIZONTAL_SLIDE};
+    }
+
+    @Override
+    public void setHardware(IHardwareManager hardwareManager) {
+        if (name == StateKeys.DELTA_BACK_DIST){
+            encoder = (DcMotor) hardwareManager.getHardware(Hardware.BACK_ENCODER);
+        }
+        if (name == StateKeys.DELTA_RIGHT_DIST){
+            encoder = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_ENCODER);
+        }
+        if (name == StateKeys.DELTA_LEFT_DIST){
+            encoder = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_ENCODER);
+        }
+
+        if (name == StateKeys.RIGHT_HORIZONTAL_SLIDE_POS){
+            encoder = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
+        }
+
     }
 }

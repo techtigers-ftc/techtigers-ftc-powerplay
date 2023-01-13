@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import java.util.HashMap;
 
-import team.techtigers.ftc.core.ISubprocessor;
+import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -14,6 +14,9 @@ import team.techtigers.ftc.core.motion.ArticulationProfile;
 
 import org.firstinspires.ftc.teamcode.utils.ArmProfileBuilder;
 
+/**
+ * Subprocessor controlling the instructions to the arm
+ */
 public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
     private final ElapsedTime timer;
@@ -22,6 +25,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private final double[] outputValues;
     private static final double SLIDE_POWER = 0.85;
 
+    /**
+     * Initializes the arm subprocessor
+     */
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
@@ -29,12 +35,21 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         lastPos = "receive";
     }
 
+    /**
+     * Overload to start an arm profile
+     * @param profileName The name of the profile to be started
+     */
     private void startProfile(String profileName) {
         startProfile(profileName, true);
     }
 
+    /**
+     * Function to start an arm profile
+     * @param profileName The name of the profile to be started
+     * @param recordPos Whether to record the position
+     */
     private void startProfile(String profileName, boolean recordPos) {
-        profile = ArmProfileBuilder.createProfile(profileName);
+        profile = ArmProfileBuilder.createProfile(profileName, outputValues);
         timer.reset();
         isInAutoMode = true;
         if (recordPos) {
@@ -57,9 +72,6 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             } else if (state.getValue(StateKeys.ARM_CLAW_CLOSE) == 1) {
                 outputValues[3] = 1;
             }
-//            } else if (state.getValue(StateKeys.ARM_CLAW_FLEX) == 1) {
-//                outputValues[3] = 0.45;
-//            }
 
             if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
                 if (lastPos.equals("bottom_right_high") || lastPos.equals("bottom_left_high")) {

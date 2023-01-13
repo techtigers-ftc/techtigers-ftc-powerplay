@@ -18,12 +18,12 @@ public class ConePipeline extends BasePipeline {
     // TODO: Adjust constants below
     private static final Rect ROI = new Rect();
     private final double PERCENT_COLOR_THRESHOLD = 0.3;
-    private static Scalar LOWER_BOUND_LEFT = new Scalar(0, 0, 0);
-    private static Scalar UPPER_BOUND_LEFT = new Scalar(0, 0, 0);
-    private static Scalar LOWER_BOUND_RIGHT = new Scalar(0, 0, 0);
-    private static Scalar UPPER_BOUND_RIGHT = new Scalar(0, 0, 0);
-    private static Scalar LOWER_BOUND_MIDDLE = new Scalar(0, 0, 0);
-    private static Scalar UPPER_BOUND_MIDDLE = new Scalar(0, 0, 0);
+    private final static Scalar LOWER_BOUND_LEFT = new Scalar(0, 0, 0);
+    private final static Scalar UPPER_BOUND_LEFT = new Scalar(0, 0, 0);
+    private final static Scalar LOWER_BOUND_RIGHT = new Scalar(0, 0, 0);
+    private final static Scalar UPPER_BOUND_RIGHT = new Scalar(0, 0, 0);
+    private final static Scalar LOWER_BOUND_MIDDLE = new Scalar(0, 0, 0);
+    private final static Scalar UPPER_BOUND_MIDDLE = new Scalar(0, 0, 0);
     Scalar[][] bounds = new Scalar[][] {
             new Scalar[] {
                     LOWER_BOUND_LEFT, UPPER_BOUND_LEFT
@@ -36,9 +36,7 @@ public class ConePipeline extends BasePipeline {
             }
     };
 
-
     private boolean isReady;
-
 
     /**
      * Initialize position to non-value
@@ -67,8 +65,6 @@ public class ConePipeline extends BasePipeline {
 
     @Override
     public Mat processFrame(Mat input) {
-        this.isReady = true;
-
         double[] percs = new double[3];
         this.isReady = true;
         Imgproc.cvtColor(input, mat, Imgproc.COLOR_RGB2HSV);
@@ -95,6 +91,11 @@ public class ConePipeline extends BasePipeline {
         return mat;
     }
 
+    /**
+     * Returns the index of the max value of an array of elements
+     * @param elements The array of elements to choose from
+     * @return The index
+     */
     public static int maxIndex(double[] elements) {
         int index = -1;
         double maxSoFar = Double.NEGATIVE_INFINITY;
@@ -107,8 +108,6 @@ public class ConePipeline extends BasePipeline {
         return index;
     }
 
-
-
     /**
      * Is the pipeline ready
      * @return if it is ready or not
@@ -116,37 +115,4 @@ public class ConePipeline extends BasePipeline {
     public boolean isReady(){
         return this.isReady;
     }
-
-
-//    // Change given RGB to HSV to simplify color comparison.
-//        Imgproc.cvtColor(input, mat, Imgproc.COLOR_RGB2HSV);
-//
-//
-//    // Filter colors not in between bounds for hue.
-//        Core.inRange(mat, LOWER_BOUND, UPPER_BOUND, mat);
-//
-//        Imgproc.rectangle(mat, LEFT_ROI, new Scalar(100, 0, 0), 3);
-//        Imgproc.rectangle(mat, RIGHT_ROI, new Scalar(100, 0, 0), 3);
-//
-//    // Extract regions of interest, where we expect the shipping hub to be
-//    Mat left = mat.submat(LEFT_ROI);
-//    Mat right = mat.submat(RIGHT_ROI);
-//
-//    // Determine the percentage of pixels that are inside the color bound
-//    double leftValue = Core.sumElems(left).val[0] / LEFT_ROI.area() / 255;
-//    double rightValue = Core.sumElems(right).val[0] / RIGHT_ROI.area() / 255;
-//
-//    // TODO: Adjust below logic as necessary
-//        if (leftValue > PERCENT_COLOR_THRESHOLD) {
-//        this.position = ConePositions.CONE_LEFT;
-//    } else if (rightValue > PERCENT_COLOR_THRESHOLD) {
-//        this.position = ConePositions.CONE_MIDDLE;
-//    } else {
-//        this.position = ConePositions.CONE_RIGHT;
-//    }
-//
-//        left.release();
-//        right.release();
-//
-//        return mat;
 }

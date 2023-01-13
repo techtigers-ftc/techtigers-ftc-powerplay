@@ -18,6 +18,9 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * This is the Maestro, which gives tasks to the Outputs
+ *
+ * NOTE: This class is being replaced with a subsystems passed to SubsystemSet in the new design.
+ * This class is only here for reference
  */
 public class Maestro {
 
@@ -38,32 +41,12 @@ public class Maestro {
      */
     public Maestro(HardwareManager hwManager) {
         // TODO: Add remaining outputs for the robot
-        this.driverOutput = new MecanumDriverOutput(
-                hwManager.getLeftFront(),
-                hwManager.getLeftBack(),
-                hwManager.getRightFront(),
-                hwManager.getRightBack()
-        );
-        this.horizontalSlidesOutput = new SlidesManipulatorOutput(
-                hwManager.getLeftHorizontalSlide(),
-                hwManager.getRightHorizontalSlide()
-        );
-        this.verticalSlidesOutput = new SlidesManipulatorOutput(
-                hwManager.getLeftVerticalSlide(),
-                hwManager.getRightVerticalSlide()
-        );
+        this.driverOutput = new MecanumDriverOutput();
+        this.horizontalSlidesOutput = new SlidesManipulatorOutput("horizontal");
+        this.verticalSlidesOutput = new SlidesManipulatorOutput("vertical");
 
-        this.armOutput = new ArmOutput(
-                hwManager.getRotationServo(),
-                hwManager.getLeftBaseServo(),
-                hwManager.getRightBaseServo(),
-                hwManager.getJointServo(),
-                hwManager.getClawServo()
-        );
-        this.intakeOutput = new IntakeOutput(
-                hwManager.getLeftIntakeServo(),
-                hwManager.getRightIntakeServo()
-        );
+        this.armOutput = new ArmOutput();
+        this.intakeOutput = new IntakeOutput();
 
         this.intakeSubprocessor = new IntakeSubprocessor();
         this.driverSubprocessor = new DriverSubprocessor();

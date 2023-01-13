@@ -10,17 +10,30 @@ import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
+/**
+ * Step that runs a different serial step based on the parking spot
+ */
 public class ParkingStep implements IStep {
     private final StateKeys key;
     private IStep step;
     private final String config;
 
+    /**
+     * Initializes the parking step
+     * @param key The Statekey to check for the parking position
+     * @param config Which side of the field the robot is on. Either left or right
+     */
     public ParkingStep(StateKeys key, String config) {
         this.key = key;
         this.step = null;
         this.config = config;
     }
 
+    /**
+     * Returns the Serial Step containing the parking movement for the robot
+     * @param pos The parking position
+     * @return A Serial Step for the parking movement
+     */
     private IStep getParkingMovement(int pos) {
         double forwardVelocity = -0.3;
         double adjustAngle = Math.toRadians(7);
