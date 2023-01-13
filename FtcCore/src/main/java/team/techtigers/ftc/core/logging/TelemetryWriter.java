@@ -11,7 +11,7 @@ public class TelemetryWriter extends AbstractFormatPatternWriter {
     private static Telemetry telemetry;
 
     /**
-     * Initializes LogBufferWriter and configures connection to web server
+     * Initializes TelemetryWriter and configures connection to web server
      *
      * @param properties Configuration properties that are passed to the parent constructor
      */
