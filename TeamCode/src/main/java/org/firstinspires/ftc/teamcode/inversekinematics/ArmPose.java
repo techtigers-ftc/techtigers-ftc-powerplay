@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.inversekinematics;
 
+/**
+ * Records the servo values of a certain arm position
+ */
 public class ArmPose {
     public final double slidePos;
     public final double rotationPos;
