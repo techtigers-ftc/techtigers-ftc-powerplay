@@ -1,4 +1,5 @@
 package team.techtigers.ftc.core.logging;
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -45,4 +46,5 @@ public class LogBufferWriter extends AbstractFormatPatternWriter {
 
     @Override
     public void close() {}
+
 }
