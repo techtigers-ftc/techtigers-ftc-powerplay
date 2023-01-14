@@ -32,16 +32,6 @@ public class EncoderInput implements IInput, IUseHardware {
      * @param name    Name of the encoder
      */
     public EncoderInput(StateKeys name, double cmPerTick) {
-        if (encoder == null) {
-            throw new IllegalArgumentException("Encoder Is null");
-        }
-        if (name == null) {
-            throw new IllegalArgumentException("Name Is null");
-        }
-        if (cmPerTick <= 0) {
-            throw new IllegalArgumentException("Illegal cmPerTick value");
-        }
-        this.encoder = encoder;
         this.lastPos = 0;
         this.name = name;
         this.cmPerTick = cmPerTick;

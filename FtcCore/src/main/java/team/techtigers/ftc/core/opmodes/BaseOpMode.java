@@ -13,27 +13,31 @@ import team.techtigers.ftc.core.processors.ISubsystem;
 public abstract class BaseOpMode extends LinearOpMode {
     /**
      * Creates the HardwareManager
+     *
      * @return An instance of the HardwareManager
      */
     protected abstract IHardwareManager createHardwareManager();
 
     /**
      * Get the inputs that will be used
+     *
      * @return The inputs
      */
     protected abstract IInput configInputs();
 
     /**
      * Gets the subsystems that will be used
+     *
      * @return The subsystems
      */
     protected abstract ISubsystem configSubsystems();
 
     /**
      * Get whether a debug server should be running
+     *
      * @return A boolean representing whether a debug server should be running
      */
-    protected Boolean enableDebugMode(){
+    protected Boolean enableDebugMode() {
         return false;
     }
 
@@ -69,7 +73,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         waitForStart();
 
-        while (opModeIsActive()){
+        while (opModeIsActive()) {
             try {
                 rootInput.update(state);
                 rootSubsystem.process(state);

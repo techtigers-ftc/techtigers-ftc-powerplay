@@ -45,7 +45,7 @@ public class HardwareManager implements IHardwareManager {
     private Servo rightIntakeServo;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
-    private Telemetry telemetry;
+    private final Telemetry telemetry;
     private OpenCvCamera camera;
     private boolean isCameraReady;
     private static HardwareManager instance;
@@ -205,6 +205,10 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.RIGHT_BACK, rightBack);
             hardware.put(Hardware.LEFT_FRONT, leftFront);
             hardware.put(Hardware.LEFT_BACK, leftBack);
+
+            hardware.put(Hardware.LEFT_ENCODER, leftFront);
+            hardware.put(Hardware.RIGHT_ENCODER, leftBack);
+            hardware.put(Hardware.BACK_ENCODER, rightFront);
         }
 
         // Horizontal slides

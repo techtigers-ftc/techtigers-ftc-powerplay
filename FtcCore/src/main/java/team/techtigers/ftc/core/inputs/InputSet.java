@@ -67,9 +67,8 @@ public class InputSet implements IInput {
                     requiredHardware.add(hardware);
                 }
             }
-
         }
-        return requiredHardware.toArray(new Hardware[]{});
+        return requiredHardware.toArray(new Hardware[requiredHardware.size()]);
     }
 
     @Override

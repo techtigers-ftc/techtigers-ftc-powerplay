@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
@@ -14,7 +15,11 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
 import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.inputs.InputSet;
+import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.processors.ISubsystem;
@@ -28,7 +33,11 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 public class DefaultOpmode extends BaseOpMode {
     @Override
     protected IHardwareManager createHardwareManager() {
-        return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        try {
+            return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("HARDWAREMANAGER EXCEPTION");
+        }
     }
 
     @Override

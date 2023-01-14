@@ -35,7 +35,6 @@ public class ManipulatorGamepadInput implements IInput {
      * Initialize driver input using HardwareManager
      */
     public ManipulatorGamepadInput(String config){
-        HardwareManager hwManager = HardwareManager.getInstance();
         this.armSlidePos = 0;
         this.time = new ElapsedTime();
 
