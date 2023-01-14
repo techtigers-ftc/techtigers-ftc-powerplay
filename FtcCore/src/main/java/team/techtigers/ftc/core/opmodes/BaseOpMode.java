@@ -47,8 +47,10 @@ public abstract class BaseOpMode extends LinearOpMode {
         IHardwareManager hwManager = createHardwareManager();
 
         // Initialize HardwareManager with the correct configs
-        // TODO: Pass the IUseHardware arrays from the inputs and subsystems
-        hwManager.init(new IUseHardware[]{/* add all the inputs and outputs in here*/});
+        hwManager.init(new IUseHardware[]{
+                rootInput,
+                rootSubsystem
+        });
 
         // Create state
         State state = new State();

@@ -1,0 +1,55 @@
+package org.firstinspires.ftc.teamcode.opmodes;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+
+import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
+import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.InputBuilder;
+
+import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.opmodes.BaseOpMode;
+import team.techtigers.ftc.core.outputs.IOutput;
+import team.techtigers.ftc.core.processors.ISubsystem;
+import team.techtigers.ftc.core.processors.Subsystem;
+import team.techtigers.ftc.core.processors.SubsystemSet;
+
+/**
+ * Test Opmode with default inputs and subprocessors for the entire robot
+ */
+public class DefaultOpmode extends BaseOpMode {
+    @Override
+    protected IHardwareManager createHardwareManager() {
+        return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+    }
+
+    @Override
+    protected IInput configInputs() {
+        return InputBuilder.createInputs("left");
+    }
+
+    @Override
+    protected ISubsystem configSubsystems() {
+        return new SubsystemSet(new ISubsystem[]{
+                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
+
+                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
+
+                new Subsystem(new DriverSubprocessor(), new IOutput[]{
+                        new MecanumDriverOutput(),
+                }),
+        });
+    }
+}
