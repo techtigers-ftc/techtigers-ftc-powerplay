@@ -173,6 +173,7 @@ public class HardwareManager implements IHardwareManager {
     }
 
     public void init(IUseHardware[] hardwareUsers) {
+        telemetry.addLine("HARDWARE MANAGER INIT RUNNING");
         this.requiredHardware = new ArrayList<>();
 
         for (IUseHardware user : hardwareUsers) {
@@ -181,12 +182,23 @@ public class HardwareManager implements IHardwareManager {
                     requiredHardware.add(hardware);
                 }
             }
+        }
 
+//        for (Hardware hardware: requiredHardware) {
+//            telemetry.addData("Hardware: ", hardware);
+//            System.out.println(hardware);
+//        }
+
+        for (IUseHardware hardware: hardwareUsers) {
+            telemetry.addData("Hardware: ", hardware);
+            System.out.println(hardware);
         }
 
         this.hardware = new HashMap<Hardware, Object>() {};
 
         if (requiredHardware.contains(Hardware.LEFT_FRONT)) {
+            telemetry.addLine("Drive motors initializing");
+
             leftFront = hardwareMap.get(DcMotor.class, "left_front");
             leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             rightFront = hardwareMap.get(DcMotor.class, "right_front");
@@ -197,11 +209,11 @@ public class HardwareManager implements IHardwareManager {
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
             leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
-            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
+            leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
             rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
             rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
 
-            hardware.put(Hardware.LEFT_FRONT, rightFront);
+            hardware.put(Hardware.RIGHT_FRONT, rightFront);
             hardware.put(Hardware.RIGHT_BACK, rightBack);
             hardware.put(Hardware.LEFT_FRONT, leftFront);
             hardware.put(Hardware.LEFT_BACK, leftBack);

@@ -35,7 +35,7 @@ public class Subsystem<T> implements ISubsystem<T>, IUseHardware {
     public Hardware[] getRequiredHardware() {
         Hardware[] hardwares = new Hardware[]{};
         for (IUseHardware output: outputs) {
-            push(hardwares, output.getRequiredHardware());
+            hardwares = push(hardwares, output.getRequiredHardware());
         }
 
         return hardwares;

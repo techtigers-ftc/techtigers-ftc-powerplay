@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
@@ -94,6 +95,7 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
 
     @Override
     public Hardware[] getRequiredHardware() {
+        System.out.println("Mecanum Driver output gives hardware");
         return new Hardware[]{
                 Hardware.LEFT_BACK,
                 Hardware.LEFT_FRONT,
