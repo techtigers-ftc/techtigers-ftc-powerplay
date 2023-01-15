@@ -170,7 +170,7 @@ public class HardwareManager implements IHardwareManager {
         if (requiredHardware.contains(Hardware.RIGHT_FRONT)) {
             rightFront = hardwareMap.get(DcMotor.class, "right_front");
             rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            hardware.put(Hardware.LEFT_FRONT, rightFront);
+            hardware.put(Hardware.RIGHT_FRONT, rightFront);
             rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
         }
 
@@ -178,12 +178,12 @@ public class HardwareManager implements IHardwareManager {
             leftBack = hardwareMap.get(DcMotor.class, "left_back");
             leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             hardware.put(Hardware.LEFT_BACK, leftBack);
-            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
+            leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
         }
         if (requiredHardware.contains(Hardware.RIGHT_BACK)) {
-            hardware.put(Hardware.RIGHT_BACK, rightBack);
-            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
             rightBack = hardwareMap.get(DcMotor.class, "right_back");
+            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+            hardware.put(Hardware.RIGHT_BACK, rightBack);
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         }
@@ -281,7 +281,7 @@ public class HardwareManager implements IHardwareManager {
         }
 
         if (requiredHardware.contains(Hardware.CAMERA_REF)) {
-            camera = hardwareMap.get(WebcamName.class, "Camera");
+            camera = hardwareMap.get(WebcamName.class, "camera");
             hardware.put(Hardware.CAMERA_REF, camera);
         }
 

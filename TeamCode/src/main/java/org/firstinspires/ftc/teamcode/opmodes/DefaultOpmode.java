@@ -15,12 +15,16 @@ import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
+import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.inputs.TimeInput;
+import team.techtigers.ftc.core.inputs.VuforiaLocalizer;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.processors.ISubsystem;
@@ -44,7 +48,10 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
-        return new DriverGamepadInput();
+        return new InputSet(new IInput[] {
+                new DriverGamepadInput(),
+                new VuforiaLocalizer()
+        });
     }
 
     @Override

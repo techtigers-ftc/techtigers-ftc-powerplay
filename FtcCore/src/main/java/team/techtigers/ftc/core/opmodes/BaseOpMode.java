@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -78,6 +79,12 @@ public abstract class BaseOpMode extends LinearOpMode {
                 rootInput.update(state);
                 rootSubsystem.process(state);
                 rootSubsystem.update();
+
+                telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+                telemetry.addData("Robot Y: ", state.getValue(StateKeys.ROBOT_Y));
+                telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING));
+                telemetry.update();
+
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("A state property was not found");
             }
