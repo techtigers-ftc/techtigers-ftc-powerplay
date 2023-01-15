@@ -38,18 +38,9 @@ public class SubsystemSet implements ISubsystem, IUseHardware {
     public Hardware[] getRequiredHardware() {
         Hardware[] hardwares = new Hardware[]{};
 
-        System.out.println("PRINTING OUT REQUIRED HARDWARE IN GETREQUirEDHARDWARE");
         for (IUseHardware subsystem: subsystems) {
             hardwares = push(hardwares, subsystem.getRequiredHardware());
-            System.out.println(subsystem.getRequiredHardware().toString());
         }
-        System.out.println("----------------------------------");
-
-        System.out.println("PRINTING OUT HARDWARE IN GETREQUirEDHARDWARE");
-        for (Hardware hardware: hardwares) {
-            System.out.println(hardware);
-        }
-        System.out.println("----------------------------------");
 
         return hardwares;
     }
@@ -75,10 +66,6 @@ public class SubsystemSet implements ISubsystem, IUseHardware {
             longer[array.length + index] = push[index];
         }
 
-        System.out.println("PRINTING OUT HARDWARE IN SUBSYTEMSET");
-        for (Hardware hardware: longer) {
-            System.out.println(hardware);
-        }
         return longer;
     }
 }
