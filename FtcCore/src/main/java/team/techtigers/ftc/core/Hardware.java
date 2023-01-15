@@ -1,27 +1,97 @@
 package team.techtigers.ftc.core;
 
 public enum Hardware {
+    /**
+     * Left Back Motor
+     */
     LEFT_BACK,
+    /**
+     * Left Front Motor
+     */
     LEFT_FRONT,
+    /**
+     * Right Front Motor
+     */
     RIGHT_FRONT,
+    /**
+     * Right Back Motor
+     */
     RIGHT_BACK,
+    /**
+     * Left Base Servo
+     */
     BASE_SERVO_1,
+    /**
+     * Right Base Servo
+     */
     BASE_SERVO_2,
+    /**
+     * Joint Servo
+     */
     JOIN_SERVO,
+    /**
+     *  Claw Servo
+     */
     CLAW_SERVO,
+    /**
+     * Rotation Servo
+     */
     ROTATION_SERVO,
+    /**
+     * Left Vertical Slide
+     */
     LEFT_VERTICAL_SLIDE,
+    /**
+     * Right Vertical Slide
+     */
     RIGHT_VERTICAL_SLIDE,
+    /**
+     * Left Horizontal Slide
+     */
     LEFT_HORIZONTAL_SLIDE,
+    /**
+     * Right Horizontal Slide
+     */
     RIGHT_HORIZONTAL_SLIDE,
-    CAMERA,
+    /**
+     * Reference to the Camera object
+     */
+    CAMERA_REF,
+    /**
+     * Camera ID
+     */
+    CAMERA_ID,
+    /**
+     * Left Encoder
+     */
     LEFT_ENCODER,
+    /**
+     * Right Encoder
+     */
     RIGHT_ENCODER,
+    /**
+     * Back Encoder
+     */
     BACK_ENCODER,
+    /**
+     * Left Intake
+     */
     INTAKE_SERVO_1,
+    /**
+     * RIght Intake
+     */
     INTAKE_SERVO_2,
+    /**
+     * Imu
+     */
     IMU,
+    /**
+     * Gamepad 1
+     */
     GAMEPAD1,
+    /**
+     * Gamepad 2
+     */
     GAMEPAD2,
 
 }

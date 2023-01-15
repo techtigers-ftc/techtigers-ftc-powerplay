@@ -1,1 +1,2 @@
 team.techtigers.ftc.core.logging.LogBufferWriter
+team.techtigers.ftc.core.logging.TelemetryWriter
