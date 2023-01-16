@@ -5,27 +5,28 @@ package org.firstinspires.ftc.teamcode.inversekinematics;
  */
 public enum ArmHeight {
     /**
-     * The height for receiving a cone from intake
-     */
-    RECEIVE,
-
-    /**
      * The height for dropping on a ground junction or the terminal
      */
-    GROUND,
+    GROUND(2),
 
     /**
      * The height for dropping on a low junction
      */
-    LOW,
+    LOW(10),
 
     /**
      * The height for dropping on a medium junction
      */
-    MEDIUM,
+    MEDIUM(15),
 
     /**
      * The height for dropping on a high junction
      */
-    HIGH
+    HIGH(25);
+
+    public final double height;
+
+    ArmHeight(double height) {
+        this.height = height;
+    }
 }

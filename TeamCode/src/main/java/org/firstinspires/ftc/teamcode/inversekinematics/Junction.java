@@ -11,11 +11,17 @@ public enum Junction {
 
     public final double x;
     public final double y;
-    public final ArmHeight height;
+    public final ArmHeight armHeight;
 
+    /**
+     * Initializes the final properties of each enumeration
+     * @param x The x-coordinate of the pole (in centimeters)
+     * @param y The y-coordinate of the pole (in centimeters)
+     * @param height The height enumeration for the junction
+     */
     Junction(double x, double y, ArmHeight height) {
         this.x = x;
         this.y = y;
-        this.height = height;
+        this.armHeight = height;
     }
 }
