@@ -101,9 +101,9 @@ public class VuforiaLocalizer implements IInput {
         identifyTarget(2, "Blue Audience Wall", -halfField, oneAndHalfTile, mmTargetHeight, 90, 0, 90);
         identifyTarget(3, "Blue Rear Wall", halfField, oneAndHalfTile, mmTargetHeight, 90, 0, -90);
 
-        final float CAMERA_FORWARD_DISPLACEMENT = 0.0f * mmPerInch;   // eg: Enter the forward distance from the center of the robot to the camera lens
-        final float CAMERA_VERTICAL_DISPLACEMENT = 12.5f * mmPerInch;   // eg: Camera is 6 Inches above ground
-        final float CAMERA_LEFT_DISPLACEMENT = -7.15f * mmPerInch;   // eg: Enter the left distance from the center of the robot to the camera lens
+        final float CAMERA_FORWARD_DISPLACEMENT = 2f * mmPerInch;   // (2) eg: Enter the forward distance from the center of the robot to the camera lens
+        final float CAMERA_VERTICAL_DISPLACEMENT = 12.5f * mmPerInch;   //(12.5) eg: Camera is 6 Inches above ground
+        final float CAMERA_LEFT_DISPLACEMENT = 13f * mmPerInch;   // (8f)eg: Enter the left distance from the center of the robot to the camera lens
 
         OpenGLMatrix cameraLocationOnRobot = OpenGLMatrix
                 .translation(CAMERA_FORWARD_DISPLACEMENT, CAMERA_LEFT_DISPLACEMENT, CAMERA_VERTICAL_DISPLACEMENT)
@@ -143,8 +143,16 @@ public class VuforiaLocalizer implements IInput {
         if (targetVisible) {
             // express position (translation) of robot in inches.
             VectorF translation = lastLocation.getTranslation();
+            
+            double robotx = 0;
+            if (translation.get(0) / mmPerInch <= 0){
+                robotx = translation.get(0) / mmPerInch + 2;
+            }
+            if (translation.get(0) / mmPerInch >= 0){
+                robotx = translation.get(0) / mmPerInch - 2;
+            }
 
-            state.setValue(StateKeys.ROBOT_X, translation.get(0) / mmPerInch);
+            state.setValue(StateKeys.ROBOT_X, robotx);
             state.setValue(StateKeys.ROBOT_Y, translation.get(1) / mmPerInch);
 
             // express the rotation of the robot in degrees.
