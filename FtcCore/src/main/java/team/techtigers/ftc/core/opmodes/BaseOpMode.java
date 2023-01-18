@@ -1,6 +1,7 @@
 package team.techtigers.ftc.core.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
@@ -73,18 +74,21 @@ public abstract class BaseOpMode extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
+        ElapsedTime timer = new ElapsedTime();
+        timer.reset();
+        double currentTime;
 
         while (opModeIsActive()) {
             try {
+                currentTime = timer.milliseconds();
                 rootInput.update(state);
                 rootSubsystem.process(state);
                 rootSubsystem.update();
-
                 telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
                 telemetry.addData("Robot Y: ", state.getValue(StateKeys.ROBOT_Y));
                 telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING));
+                telemetry.addData("Cycle Time (MS): ", timer.milliseconds() - currentTime);
                 telemetry.update();
-
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("A state property was not found");
             }

@@ -132,7 +132,6 @@ public class EncoderInput implements IInput, IUseHardware {
         if (name == StateKeys.DELTA_LEFT_DIST){
             encoder = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_ENCODER);
         }
-
         if (name == StateKeys.RIGHT_HORIZONTAL_SLIDE_POS){
             encoder = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
         }

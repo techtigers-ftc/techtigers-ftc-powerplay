@@ -188,6 +188,18 @@ public class HardwareManager implements IHardwareManager {
 
         }
 
+        if (requiredHardware.contains(Hardware.RIGHT_ENCODER)){
+            hardware.put(Hardware.RIGHT_ENCODER, leftFront);
+        }
+
+        if (requiredHardware.contains(Hardware.LEFT_ENCODER)){
+            hardware.put(Hardware.LEFT_ENCODER, leftFront);
+        }
+
+        if (requiredHardware.contains(Hardware.BACK_ENCODER)){
+            hardware.put(Hardware.BACK_ENCODER, leftFront);
+        }
+
         // Horizontal slides
         if (requiredHardware.contains(Hardware.LEFT_HORIZONTAL_SLIDE)) {
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");

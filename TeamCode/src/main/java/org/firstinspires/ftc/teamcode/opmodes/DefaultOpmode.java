@@ -21,6 +21,7 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.CameraInput;
+import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.inputs.TimeInput;
@@ -50,6 +51,9 @@ public class DefaultOpmode extends BaseOpMode {
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[] {
                 new DriverGamepadInput(),
+                new EncoderInput(StateKeys.DELTA_BACK_DIST),
+                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
                 new VuforiaLocalizer()
         });
     }
