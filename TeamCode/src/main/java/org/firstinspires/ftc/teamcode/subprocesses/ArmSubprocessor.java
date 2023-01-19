@@ -64,6 +64,10 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 outputValues[3] = 1;
             }
 
+            if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
+                startProfile(Junction.X3, state);
+            }
+
         } else {
             HashMap<String, Double> profileState;
 

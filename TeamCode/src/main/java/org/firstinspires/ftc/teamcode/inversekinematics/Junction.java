@@ -6,7 +6,7 @@ package org.firstinspires.ftc.teamcode.inversekinematics;
  */
 public enum Junction {
 
-    V1(0, 0, ArmHeight.GROUND),
+    X3(0, 0, ArmHeight.LOW),
     ;
 
     public final double x;
