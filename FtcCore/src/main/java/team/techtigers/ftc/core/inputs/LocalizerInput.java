@@ -1,5 +1,10 @@
 package team.techtigers.ftc.core.inputs;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
+import android.icu.text.IDNA;
+
+import org.firstinspires.ftc.robotcore.internal.android.dx.io.OpcodeInfo;
 import org.tinylog.Logger;
 
 import team.techtigers.ftc.core.Hardware;
@@ -8,6 +13,7 @@ import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+//import team.techtigers.ftc.core.logging.TelemetryWriter;
 
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
@@ -24,6 +30,7 @@ public class LocalizerInput implements IInput {
     private StateKeys velocityKeyY;
     private StateKeys accelerationKeyX;
     private StateKeys accelerationKeyY;
+//    TelemetryWriter telemetryWriter;
 
     /**
      * Initializes values so that we don't get null values
