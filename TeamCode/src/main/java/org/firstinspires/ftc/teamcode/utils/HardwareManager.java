@@ -46,7 +46,7 @@ public class HardwareManager implements IHardwareManager {
     private Gamepad gamepad1;
     private Gamepad gamepad2;
     private Telemetry telemetry;
-    private OpenCvCamera camera;
+    private WebcamName camera;
     private boolean isCameraReady;
     private static HardwareManager instance;
     private BNO055IMU imu;
@@ -116,30 +116,6 @@ public class HardwareManager implements IHardwareManager {
         leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
-    /**
-     * Opens the camera to be ready to use
-     */
-    public void openCamera() {
-        this.camera.openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener() {
-            @Override
-            public void onOpened() {
-                telemetry.addLine("Cam Newton Opened");
-                HardwareManager.getInstance().isCameraReady = true;
-            }
-
-            @Override
-            public void onError(int errorCode) {
-                telemetry.addLine("ERROR: Opening camera failed");
-            }
-        });
-    }
-
-    /**
-     * Closes camera at the end of usage
-     */
-    public void closeCamera() {
-        this.camera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
-    }
 
     /**
      * Waits for the camera to be ready
@@ -168,7 +144,7 @@ public class HardwareManager implements IHardwareManager {
      * @return A reference to a system on the robot
      */
 
-    public Object getHardware(Hardware key){
+    public Object getHardware(Hardware key) {
         return hardware.get(key);
     }
 
@@ -184,68 +160,73 @@ public class HardwareManager implements IHardwareManager {
 
         }
 
-        this.hardware = new HashMap<Hardware, Object>() {};
+        this.hardware = new HashMap<Hardware, Object>() {
+        };
 
         if (requiredHardware.contains(Hardware.LEFT_FRONT)) {
             leftFront = hardwareMap.get(DcMotor.class, "left_front");
             leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            hardware.put(Hardware.LEFT_FRONT, leftFront);
+            leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
+        }
+
+        if (requiredHardware.contains(Hardware.RIGHT_FRONT)) {
             rightFront = hardwareMap.get(DcMotor.class, "right_front");
             rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            hardware.put(Hardware.LEFT_FRONT, rightFront);
+            rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
+        }
+
+        if (requiredHardware.contains(Hardware.LEFT_BACK)) {
             leftBack = hardwareMap.get(DcMotor.class, "left_back");
             leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            hardware.put(Hardware.LEFT_BACK, leftBack);
+            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
+        }
+        if (requiredHardware.contains(Hardware.RIGHT_BACK)) {
+            hardware.put(Hardware.RIGHT_BACK, rightBack);
+            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
             rightBack = hardwareMap.get(DcMotor.class, "right_back");
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-            leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
-            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
-            rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
-            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
-
-            hardware.put(Hardware.LEFT_FRONT, rightFront);
-            hardware.put(Hardware.RIGHT_BACK, rightBack);
-            hardware.put(Hardware.LEFT_FRONT, leftFront);
-            hardware.put(Hardware.LEFT_BACK, leftBack);
         }
-
         // Horizontal slides
         if (requiredHardware.contains(Hardware.LEFT_HORIZONTAL_SLIDE)) {
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
             leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            leftHorizontalSlide.setTargetPosition(0);
+            leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            hardware.put(Hardware.LEFT_HORIZONTAL_SLIDE, leftHorizontalSlide);
+        }
 
+        if (requiredHardware.contains(Hardware.RIGHT_HORIZONTAL_SLIDE)) {
             rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
             rightHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
-
-            leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-            leftHorizontalSlide.setTargetPosition(0);
             rightHorizontalSlide.setTargetPosition(0);
-
-            leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            hardware.put(Hardware.LEFT_HORIZONTAL_SLIDE, leftHorizontalSlide);
             hardware.put(Hardware.RIGHT_HORIZONTAL_SLIDE, rightHorizontalSlide);
+            rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
         }
 
         // Vertical slides
         if (requiredHardware.contains(Hardware.LEFT_VERTICAL_SLIDE)) {
             leftVerticalSlide = hardwareMap.get(DcMotor.class, "left_vertical_slide");
             leftVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
+            leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            leftVerticalSlide.setTargetPosition(0);
+            leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            hardware.put(Hardware.LEFT_VERTICAL_SLIDE, leftVerticalSlide);
+        }
 
+        if (requiredHardware.contains(Hardware.RIGHT_HORIZONTAL_SLIDE)) {
             rightVerticalSlide = hardwareMap.get(DcMotor.class, "right_vertical_slide");
             rightVerticalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
-
-            leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-
-            leftVerticalSlide.setTargetPosition(0);
             rightVerticalSlide.setTargetPosition(0);
-
-            leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            hardware.put(Hardware.LEFT_VERTICAL_SLIDE, leftVerticalSlide);
             hardware.put(Hardware.RIGHT_VERTICAL_SLIDE, rightVerticalSlide);
+            rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         }
 
         // Servos
@@ -301,11 +282,14 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.IMU, imu);
         }
 
-        if (requiredHardware.contains(Hardware.CAMERA)) {
+        if (requiredHardware.contains(Hardware.CAMERA_REF)) {
+            camera = hardwareMap.get(WebcamName.class, "Camera");
+            hardware.put(Hardware.CAMERA_REF, camera);
+        }
+
+        if (requiredHardware.contains(Hardware.CAMERA_ID)) {
             int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
-            camera = OpenCvCameraFactory.getInstance().createWebcam(hardwareMap.get(WebcamName.class, "Camera"), cameraMonitorViewId);
-            this.isCameraReady = false;
-            hardware.put(Hardware.CAMERA, camera);
+            hardware.put(Hardware.CAMERA_ID, cameraMonitorViewId);
         }
 
         if (requiredHardware.contains(Hardware.GAMEPAD1)) {
@@ -317,7 +301,7 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.GAMEPAD2, gamepad2);
         }
 
-        for (IUseHardware hardwareUser:hardwareUsers) {
+        for (IUseHardware hardwareUser : hardwareUsers) {
             hardwareUser.setHardware(this);
         }
     }
@@ -327,7 +311,7 @@ public class HardwareManager implements IHardwareManager {
         return telemetry;
     }
 
-    public OpenCvCamera getCamera() {
+    public WebcamName getCamera() {
         return camera;
     }
 
