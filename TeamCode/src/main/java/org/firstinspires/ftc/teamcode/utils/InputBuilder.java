@@ -18,8 +18,6 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
  * Create the inputs used in the robot
  */
 public class InputBuilder {
-    static HardwareManager hwManager = HardwareManager.getInstance();
-
     /**
      * Returns the first level of the inputs to the robot
      * @param config The side the robot is on. Either left or right.

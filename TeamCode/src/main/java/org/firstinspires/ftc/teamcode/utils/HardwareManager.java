@@ -116,7 +116,6 @@ public class HardwareManager implements IHardwareManager {
         leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
-
     /**
      * Waits for the camera to be ready
      *
@@ -157,11 +156,9 @@ public class HardwareManager implements IHardwareManager {
                     requiredHardware.add(hardware);
                 }
             }
-
         }
 
-        this.hardware = new HashMap<Hardware, Object>() {
-        };
+        this.hardware = new HashMap<Hardware, Object>() {};
 
         if (requiredHardware.contains(Hardware.LEFT_FRONT)) {
             leftFront = hardwareMap.get(DcMotor.class, "left_front");
@@ -173,7 +170,7 @@ public class HardwareManager implements IHardwareManager {
         if (requiredHardware.contains(Hardware.RIGHT_FRONT)) {
             rightFront = hardwareMap.get(DcMotor.class, "right_front");
             rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            hardware.put(Hardware.LEFT_FRONT, rightFront);
+            hardware.put(Hardware.RIGHT_FRONT, rightFront);
             rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
         }
 
@@ -181,15 +178,28 @@ public class HardwareManager implements IHardwareManager {
             leftBack = hardwareMap.get(DcMotor.class, "left_back");
             leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             hardware.put(Hardware.LEFT_BACK, leftBack);
-            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
+            leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
         }
         if (requiredHardware.contains(Hardware.RIGHT_BACK)) {
-            hardware.put(Hardware.RIGHT_BACK, rightBack);
-            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
             rightBack = hardwareMap.get(DcMotor.class, "right_back");
+            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+            hardware.put(Hardware.RIGHT_BACK, rightBack);
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         }
+
+        if (requiredHardware.contains(Hardware.RIGHT_ENCODER)){
+            hardware.put(Hardware.RIGHT_ENCODER, leftFront);
+        }
+
+        if (requiredHardware.contains(Hardware.LEFT_ENCODER)){
+            hardware.put(Hardware.LEFT_ENCODER, leftFront);
+        }
+
+        if (requiredHardware.contains(Hardware.BACK_ENCODER)){
+            hardware.put(Hardware.BACK_ENCODER, leftFront);
+        }
+
         // Horizontal slides
         if (requiredHardware.contains(Hardware.LEFT_HORIZONTAL_SLIDE)) {
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
@@ -283,7 +293,7 @@ public class HardwareManager implements IHardwareManager {
         }
 
         if (requiredHardware.contains(Hardware.CAMERA_REF)) {
-            camera = hardwareMap.get(WebcamName.class, "Camera");
+            camera = hardwareMap.get(WebcamName.class, "camera");
             hardware.put(Hardware.CAMERA_REF, camera);
         }
 
