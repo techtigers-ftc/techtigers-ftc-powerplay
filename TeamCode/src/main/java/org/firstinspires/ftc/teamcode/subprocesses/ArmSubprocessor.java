@@ -17,6 +17,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 
 import org.firstinspires.ftc.teamcode.utils.ArmProfileBuilder;
+import org.tinylog.Logger;
 
 /**
  * Subprocessor controlling the instructions to the arm
@@ -44,13 +45,13 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param state The robot's state
      */
     private void startProfile(Junction junction, State state) throws StatePropertyNotFoundException {
-        Pose2D pose = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
-                state.getValue(StateKeys.ROBOT_HEADING));
-        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(junction, pose);
-        ArmState currentArmState = new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
-        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
-        timer.reset();
-        isInAutoMode = true;
+//        Pose2D pose = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
+//                state.getValue(StateKeys.ROBOT_HEADING));
+//        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(junction, pose);
+//        ArmState currentArmState = new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
+//        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
+//        timer.reset();
+//        isInAutoMode = true;
     }
 
     @Override
@@ -88,7 +89,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 
         // TODO: Implement min and max values as constants
         outputValues[5] = Math.max(outputValues[5], 0);
-        outputValues[5] = Math.min(outputValues[5], 1050);
+        outputValues[5] = Math.min(outputValues[5], 1250);
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }

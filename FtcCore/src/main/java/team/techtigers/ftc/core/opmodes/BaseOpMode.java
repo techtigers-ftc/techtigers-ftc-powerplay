@@ -81,13 +81,9 @@ public abstract class BaseOpMode extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
-        ElapsedTime timer = new ElapsedTime();
-        timer.reset();
-        double currentTime;
 
         while (opModeIsActive()) {
             try {
-                currentTime = timer.milliseconds();
                 rootInput.update(state);
                 rootSubsystem.process(state);
                 rootSubsystem.update();

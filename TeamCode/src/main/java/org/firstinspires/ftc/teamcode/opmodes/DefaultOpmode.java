@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
+import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
@@ -50,30 +51,34 @@ public class DefaultOpmode extends BaseOpMode {
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[] {
-                new DriverGamepadInput(),
-                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new VuforiaLocalizer()
+                new ManipulatorGamepadInput("left"),
+//                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+//                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+//                new VuforiaLocalizer()
         });
     }
 
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+                new Subsystem(new ArmSubprocessor(), new IOutput[]{
 //                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
+                        new SlidesManipulatorOutput("vertical")
+                }),
 //
 //                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
 //                        new IntakeOutput(),
 //                        new SlidesManipulatorOutput("horizontal")
 //                }),
 
-                new Subsystem(new DriverSubprocessor(), new IOutput[]{
-                        new MecanumDriverOutput(),
-                }),
+//                new Subsystem(new DriverSubprocessor(), new IOutput[]{
+//                        new MecanumDriverOutput(),
+//                }),
         });
+    }
+
+    @Override
+    protected void setLogs() throws StatePropertyNotFoundException {
+
     }
 }

@@ -71,7 +71,7 @@ public class ManipulatorGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, armSlidePos);
+        state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger+gamepad.right_trigger)*10);
 
         // This is an IK test
         if (gamepad.a) {
