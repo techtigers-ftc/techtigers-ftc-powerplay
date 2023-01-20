@@ -36,7 +36,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         isInAutoMode = false;
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Claw, Slide Power, Slide Position
-        outputValues = new double[]{0.5, 0.18, 0.125, 0, SLIDE_POWER, 0};
+        outputValues = new double[]{0.5, 0, 0, 0, SLIDE_POWER, 0};
     }
 
     /**
@@ -45,13 +45,13 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param state The robot's state
      */
     private void startProfile(Junction junction, State state) throws StatePropertyNotFoundException {
-//        Pose2D pose = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
-//                state.getValue(StateKeys.ROBOT_HEADING));
-//        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(junction, pose);
-//        ArmState currentArmState = new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
-//        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
-//        timer.reset();
-//        isInAutoMode = true;
+        Pose2D pose = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
+                state.getValue(StateKeys.ROBOT_HEADING));
+        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(junction, pose);
+        ArmState currentArmState = new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
+        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
+        timer.reset();
+        isInAutoMode = true;
     }
 
     @Override
