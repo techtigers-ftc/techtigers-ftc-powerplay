@@ -11,6 +11,8 @@ import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.processors.ISubsystem;
 
 public abstract class BaseOpMode extends LinearOpMode {
+    protected State state;
+
     /**
      * Creates the HardwareManager
      * @return An instance of the HardwareManager
@@ -28,6 +30,11 @@ public abstract class BaseOpMode extends LinearOpMode {
      * @return The subsystems
      */
     protected abstract ISubsystem configSubsystems();
+
+    /**
+     * Sets any logs needed in code
+     */
+    protected abstract void setLogs() throws StatePropertyNotFoundException;
 
     /**
      * Get whether a debug server should be running
@@ -51,7 +58,7 @@ public abstract class BaseOpMode extends LinearOpMode {
         hwManager.init(new IUseHardware[]{/* add all the inputs and outputs in here*/});
 
         // Create state
-        State state = new State();
+        state = new State();
 
         // Start Debug Server if necessary
         if (enableDebugMode()) {
@@ -72,6 +79,9 @@ public abstract class BaseOpMode extends LinearOpMode {
                 rootInput.update(state);
                 rootSubsystem.process(state);
                 rootSubsystem.update();
+
+                setLogs();
+                telemetry.update();
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("A state property was not found");
             }

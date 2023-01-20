@@ -1,0 +1,48 @@
+package org.firstinspires.ftc.teamcode.opmodes;
+
+import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
+import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
+import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
+import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.inputs.InputSet;
+import team.techtigers.ftc.core.inputs.VuforiaLocalizer;
+import team.techtigers.ftc.core.opmodes.BaseOpMode;
+import team.techtigers.ftc.core.outputs.IOutput;
+import team.techtigers.ftc.core.processors.ISubsystem;
+import team.techtigers.ftc.core.processors.Subsystem;
+
+public class IKTestOpmode extends BaseOpMode {
+    @Override
+    protected IHardwareManager createHardwareManager() {
+        return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+    }
+
+    @Override
+    protected IInput configInputs() {
+        return new InputSet(new IInput[] {
+                new VuforiaLocalizer(),
+                new ManipulatorGamepadInput("left")
+        });
+    }
+
+    @Override
+    protected ISubsystem configSubsystems() {
+        return new Subsystem(new ArmSubprocessor(), new IOutput[]{
+                new ArmOutput(),
+                new SlidesManipulatorOutput("vertical")
+        });
+    }
+
+    @Override
+    protected void setLogs() throws StatePropertyNotFoundException {
+        telemetry.addData("Robot X:", state.getValue(StateKeys.ROBOT_X));
+        telemetry.addData("Robot Y:", state.getValue(StateKeys.ROBOT_Y));
+        telemetry.addData("Robot Heading:", state.getValue(StateKeys.ROBOT_HEADING));
+    }
+}
