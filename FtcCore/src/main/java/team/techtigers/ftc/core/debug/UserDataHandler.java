@@ -23,19 +23,29 @@ public class UserDataHandler {
             JSONObject obj = new JSONObject(message);
             switch (obj.getString("name")){
 
-                case "slide":
+                case "drive":
                     System.out.println(Integer.parseInt(obj.getString("p")));
-//                    state.setValue(StateKeys.DEBUG_SLIDE_KP, Integer.parseInt(obj.getString("p")));
-//                    state.setValue(StateKeys.DEBUG_SLIDE_KI, Integer.parseInt(obj.getString("i")));
-//                    state.setValue(StateKeys.DEBUG_SLIDE_KD, Integer.parseInt(obj.getString("d")));
+                    state.setValue(StateKeys.DRIVE_P, Integer.parseInt(obj.getString("param1")));
+                    state.setValue(StateKeys.DRIVE_I, Integer.parseInt(obj.getString("param2")));
+                    state.setValue(StateKeys.DRIVE_D, Integer.parseInt(obj.getString("param3")));
+
+                    switch(obj.getString("drivePattern")){
+                        case "Forward Drive Only":
+                            state.setValue(StateKeys.DRIVE_PATTERN, 1);
+                            break;
+                        case "Forward Drive + 360 degree turn":
+                            state.setValue(StateKeys.DRIVE_PATTERN, 2);
+                        case "Forward Drive + 360 degree turn + Backwards drive":
+                            state.setValue(StateKeys.DRIVE_PATTERN,3);
+                    }
                     break;
 
                 case "opmodePause":
-//                    state.setValue(StateKeys.DEBUG_SLIDE_PAUSE, Integer.parseInt(obj.getString("pause")));
+                    state.setValue(StateKeys.OPMODE_PAUSE, Integer.parseInt(obj.getString("pause")));
                     break;
 
                 case "opmodeRun":
-//                    state.setValue(StateKeys.DEBUG_SLIDE_RUN, Integer.parseInt(obj.getString("run")));
+                   state.setValue(StateKeys.OPMODE_RUN, Integer.parseInt(obj.getString("run")));
             }
 
         } catch (JSONException e) {

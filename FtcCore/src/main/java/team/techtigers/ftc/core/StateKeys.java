@@ -232,4 +232,40 @@ public enum StateKeys {
      * The position of the cone
      */
     CONE_POSITION,
+
+    /**
+     * Whether or not the Opmode is Running
+     */
+
+    OPMODE_RUN,
+
+    /**
+     * Whether or not the Opmode is Paused
+     */
+
+    OPMODE_PAUSE,
+
+    /**
+     * Drive Proportion
+     */
+
+    DRIVE_P,
+
+    /**
+     * Drive Integral
+     */
+
+    DRIVE_I,
+
+    /**
+     * Drive Derivative
+     */
+
+    DRIVE_D,
+    /**
+     * Drive pattern sent by UI
+     */
+    DRIVE_PATTERN
+
+
 }
