@@ -144,12 +144,12 @@ public class VuforiaLocalizer implements IInput {
             // express position (translation) of robot in inches.
             VectorF translation = lastLocation.getTranslation();
 
-            state.setValue(StateKeys.ROBOT_X, translation.get(0) / mmPerInch);
-            state.setValue(StateKeys.ROBOT_Y, translation.get(1) / mmPerInch);
+            state.setValue(StateKeys.ROBOT_X, translation.get(0) / mmPerInch*10);
+            state.setValue(StateKeys.ROBOT_Y, translation.get(1) / mmPerInch*10);
 
             // express the rotation of the robot in degrees.
             Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);
-            state.setValue(StateKeys.ROBOT_HEADING, rotation.thirdAngle);
+            state.setValue(StateKeys.ROBOT_HEADING, rotation.thirdAngle * Math.PI/180);
         }
     }
 

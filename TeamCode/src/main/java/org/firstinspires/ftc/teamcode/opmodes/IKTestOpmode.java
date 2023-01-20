@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
@@ -17,6 +19,7 @@ import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.processors.ISubsystem;
 import team.techtigers.ftc.core.processors.Subsystem;
 
+@TeleOp(name = "Inverse Kinematics Test", group = "TEST")
 public class IKTestOpmode extends BaseOpMode {
     @Override
     protected IHardwareManager createHardwareManager() {
@@ -35,7 +38,7 @@ public class IKTestOpmode extends BaseOpMode {
     protected ISubsystem configSubsystems() {
         return new Subsystem(new ArmSubprocessor(), new IOutput[]{
                 new ArmOutput(),
-                new SlidesManipulatorOutput("vertical")
+//                new SlidesManipulatorOutput("vertical")
         });
     }
 

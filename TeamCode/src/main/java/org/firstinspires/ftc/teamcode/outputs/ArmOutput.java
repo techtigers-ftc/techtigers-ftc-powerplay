@@ -33,7 +33,7 @@ public class ArmOutput implements IOutput<ArmInstructions> {
         this.leftBase.setPosition(instructions.getBasePosition());
         this.rightBase.setPosition(instructions.getBasePosition());
         this.joint.setPosition(instructions.getJointPosition());
-        this.claw.setPosition(instructions.getClawPosition());
+//        this.claw.setPosition(instructions.getClawPosition());
     }
 
 
@@ -43,7 +43,7 @@ public class ArmOutput implements IOutput<ArmInstructions> {
                 Hardware.BASE_SERVO_1,
                 Hardware.BASE_SERVO_2,
                 Hardware.JOIN_SERVO,
-                Hardware.CLAW_SERVO,
+//                Hardware.CLAW_SERVO,
                 Hardware.ROTATION_SERVO
         };
     }
@@ -54,6 +54,6 @@ public class ArmOutput implements IOutput<ArmInstructions> {
         leftBase = (Servo) hardwareManager.getHardware(Hardware.BASE_SERVO_1);
         rightBase = (Servo) hardwareManager.getHardware(Hardware.BASE_SERVO_2);
         joint = (Servo) hardwareManager.getHardware(Hardware.JOIN_SERVO);
-        claw = (Servo) hardwareManager.getHardware(Hardware.CLAW_SERVO);
+//        claw = (Servo) hardwareManager.getHardware(Hardware.CLAW_SERVO);
     }
 }
