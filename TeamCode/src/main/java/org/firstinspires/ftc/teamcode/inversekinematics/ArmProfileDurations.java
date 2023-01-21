@@ -1,17 +1,17 @@
 package org.firstinspires.ftc.teamcode.inversekinematics;
 
 public class ArmProfileDurations {
-    // TODO: Tweak ALL of these values
-    public static final double SLIDE_SECONDS_PER_CM = 0.01;
+    private static final double ROTATION_TORQUE = 2;
+    private static final double BASE_TORQUE = 2.0/3.0;
+    private static final double JOINT_TORQUE = 3.0/4.0;
 
-    public static final double ROTATION_SECONDS_PER_DEGREE = 0.00167;
-    public static final double BASE_SECONDS_PER_DEGREE = 0.0022;
-    public static final double JOINT_SECONDS_PER_DEGREE = 0.0025;
+    public static final double SLIDE_SECONDS_PER_CM = 15.0/11.2;
+    public static final double ROTATION_SECONDS_PER_RADIAN = 0.6/(Math.PI*ROTATION_TORQUE);
+    public static final double BASE_SECONDS_PER_RADIAN = 0.6/(Math.PI*BASE_TORQUE);
+    public static final double JOINT_SECONDS_PER_DEGREE = 0.6/(Math.PI*JOINT_TORQUE);
 
-    // TODO: Tweak ALL of these values
-    public static final double SLIDE_CM_TO_TICKS = 25;
-
-    public static final double ROTATION_RADIANS_TO_POWER = 0.003333 * Math.PI/180;
-    public static final double BASE_RADIANS_TO_POWER = 0.003333 * Math.PI/180;
-    public static final double JOINT_RADIANS_TO_POWER = 0.003333 * Math.PI/180;
+    public static final double SLIDE_CM_TO_TICKS = 44.8/751.8;
+    public static final double ROTATION_RADIANS_TO_POWER = 180/(300*Math.PI*ROTATION_TORQUE); // Multiplied by torque reciprocal
+    public static final double BASE_RADIANS_TO_POWER = 180/(300*Math.PI*BASE_TORQUE); // Multiplied by torque reciprocal
+    public static final double JOINT_RADIANS_TO_POWER = 180/(300*Math.PI*JOINT_TORQUE); // Multiplied by torque reciprocal
 }

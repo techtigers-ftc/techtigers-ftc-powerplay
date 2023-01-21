@@ -1,21 +1,13 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Servo;
-
-import org.firstinspires.ftc.teamcode.inversekinematics.ArmHeight;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileDurations;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
-import org.tinylog.Logger;
-import org.tinylog.TaggedLogger;
 
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
-import team.techtigers.ftc.core.motion.NothingAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
-import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 
 /**
  * Creates Articulation Profiles to perform tasks on the robot
@@ -25,9 +17,9 @@ public class ArmProfileBuilder {
         double slideDuration = (targetArmState.slidePos - currentArmState.slidePos) *
                 ArmProfileDurations.SLIDE_SECONDS_PER_CM;
         double rotationDuration = (targetArmState.rotationPos - currentArmState.rotationPos) *
-                ArmProfileDurations.ROTATION_SECONDS_PER_DEGREE;
+                ArmProfileDurations.ROTATION_SECONDS_PER_RADIAN;
         double baseDuration = (targetArmState.basePos - currentArmState.basePos) *
-                ArmProfileDurations.BASE_SECONDS_PER_DEGREE;
+                ArmProfileDurations.BASE_SECONDS_PER_RADIAN;
         double jointDuration = (targetArmState.jointPos - currentArmState.jointPos) *
                 ArmProfileDurations.JOINT_SECONDS_PER_DEGREE;
 
@@ -46,7 +38,7 @@ public class ArmProfileBuilder {
                 }),
                 new ParallelAction(new IAction[]{
                         new MotorAction(
-                                targetArmState.basePos/ArmProfileDurations.BASE_RADIANS_TO_POWER,
+                                1 - (targetArmState.basePos/ArmProfileDurations.BASE_RADIANS_TO_POWER),
                                 5,
                                 currentArmState.basePos,
                                 "base"),
