@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmHeight;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileDurations;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
+import org.tinylog.Logger;
+import org.tinylog.TaggedLogger;
 
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 import team.techtigers.ftc.core.motion.IAction;
@@ -33,25 +35,25 @@ public class ArmProfileBuilder {
                 new ParallelAction(new IAction[]{
                         new MotorAction(
                                 targetArmState.rotationPos/ArmProfileDurations.ROTATION_RADIANS_TO_POWER,
-                                rotationDuration,
-                                currentArmState.rotationPos/ArmProfileDurations.ROTATION_RADIANS_TO_POWER,
+                                5,
+                                currentArmState.rotationPos,
                                 "rotation"),
                         new MotorAction(
                                 targetArmState.slidePos/ArmProfileDurations.SLIDE_CM_TO_TICKS,
-                                slideDuration,
-                                currentArmState.slidePos/ArmProfileDurations.SLIDE_CM_TO_TICKS,
+                                5,
+                                currentArmState.slidePos,
                                 "slidePosition"),
                 }),
                 new ParallelAction(new IAction[]{
                         new MotorAction(
                                 targetArmState.basePos/ArmProfileDurations.BASE_RADIANS_TO_POWER,
-                                baseDuration,
-                                currentArmState.basePos/ArmProfileDurations.BASE_RADIANS_TO_POWER,
+                                5,
+                                currentArmState.basePos,
                                 "base"),
                         new MotorAction(
                                 targetArmState.jointPos/ArmProfileDurations.JOINT_RADIANS_TO_POWER,
-                                jointDuration,
-                                currentArmState.jointPos/ArmProfileDurations.JOINT_RADIANS_TO_POWER,
+                                5,
+                                currentArmState.jointPos,
                                 "joint"),
                 }),
         }));

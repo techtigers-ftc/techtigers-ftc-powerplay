@@ -45,9 +45,20 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param state The robot's state
      */
     private void startProfile(Junction junction, State state) throws StatePropertyNotFoundException {
+        startProfile(junction.x, junction.y, junction.armHeight.height, state);
+    }
+
+    /**
+     * Function to create and start a motion profile to go to a spot using inverse kinematics
+     * @param x The x-position of the target
+     * @param y The y-position of the target
+     * @param height The height of the target
+     * @param state The robot's state
+     */
+    private void startProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException {
         Pose2D pose = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
                 state.getValue(StateKeys.ROBOT_HEADING));
-        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(junction, pose);
+        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, height, pose);
         ArmState currentArmState = new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
         profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
         timer.reset();
@@ -66,11 +77,16 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             }
 
             if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
-                startProfile(Junction.X3, state);
+                startProfile(state.getValue(StateKeys.ROBOT_X) + 10,
+                        state.getValue(StateKeys.ROBOT_Y),
+                        state.getValue(StateKeys.ROBOT_HEADING),
+                        state);
             }
 
         } else {
             HashMap<String, Double> profileState;
+
+            Logger.tag("telemetry").debug(profile.getDuration());
 
             if (timer.seconds() > profile.getDuration()) {
                 isInAutoMode = false;

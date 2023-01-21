@@ -11,7 +11,7 @@ public class ArmProfileDurations {
     // TODO: Tweak ALL of these values
     public static final double SLIDE_CM_TO_TICKS = 25;
 
-    public static final double ROTATION_RADIANS_TO_POWER = 0.003333;
-    public static final double BASE_RADIANS_TO_POWER = 0.003333;
-    public static final double JOINT_RADIANS_TO_POWER = 0.003333;
+    public static final double ROTATION_RADIANS_TO_POWER = 0.003333 * Math.PI/180;
+    public static final double BASE_RADIANS_TO_POWER = 0.003333 * Math.PI/180;
+    public static final double JOINT_RADIANS_TO_POWER = 0.003333 * Math.PI/180;
 }

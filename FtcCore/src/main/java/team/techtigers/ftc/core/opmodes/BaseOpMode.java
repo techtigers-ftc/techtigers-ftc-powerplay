@@ -10,6 +10,7 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.logging.TelemetryWriter;
 import team.techtigers.ftc.core.processors.ISubsystem;
 
 public abstract class BaseOpMode extends LinearOpMode {
@@ -76,6 +77,9 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         // Initialize all inputs
         rootInput.init(state);
+
+        // Set Telemetry Logger
+        TelemetryWriter.setTelemetry(telemetry);
 
         telemetry.addLine("Ready to go!");
         telemetry.update();

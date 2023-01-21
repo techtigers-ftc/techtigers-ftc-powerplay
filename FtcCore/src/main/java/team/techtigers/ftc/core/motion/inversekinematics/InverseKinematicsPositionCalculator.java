@@ -12,14 +12,22 @@ public class InverseKinematicsPositionCalculator {
      * @param y The y-coordinate of the targeted point
      * @param l1 The length of the first joint
      * @param l2 The length of the second joint
+     * @param pose The original pose of the system
      * @return An array with 2 target servo values, in the order of the joint closest to the robot first
      */
-    public static double[] calculateTwoJoints(double x, double y, double l1, double l2) {
-        double q2num = Math.pow(x, 2) + Math.pow(y, 2) - Math.pow(l1, 2) - Math.pow(l2, 2);
+    public static double[] calculateTwoJoints(double x, double y, double l1, double l2, Pose2D pose) {
+        double q2num = Math.pow(x - pose.x, 2) + Math.pow(y - pose.y, 2) - Math.pow(l1, 2) - Math.pow(l2, 2);
         double q2dem = 2*l1*l2;
-        double q2 = Math.acos(q2num/q2dem);
+        double ratio = Math.min(q2num/q2dem, 1);
+        double q2 = -Math.PI + Math.acos(ratio);
 
-        double q1 = Math.atan2(y, x) - Math.atan(l2 * Math.sin(q2) / (l1 + l2 * Math.cos(q2)));
+        double q1 = Math.atan2(y - pose.y, x - pose.x) - Math.atan2(l2 * Math.sin(q2), (l1 + l2 * Math.cos(q2)));
+
+        System.out.println("x: " + (x - pose.x));
+        System.out.println("y: " + (y - pose.y));
+        System.out.println("ratio: " + ratio);
+        System.out.println("Q1: " + Math.toDegrees(q1));
+        System.out.println("Q2: " + Math.toDegrees(q2));
         return new double[]{q1, q2};
     }
 
