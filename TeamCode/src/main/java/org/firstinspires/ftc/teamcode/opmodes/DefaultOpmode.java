@@ -50,10 +50,10 @@ public class DefaultOpmode extends BaseOpMode {
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[] {
-                new DriverGamepadInput(),
-                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+//                new DriverGamepadInput(),
+//                new EncoderInput(StateKeys.DELTA_BACK_DIST),
+//                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+//                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
                 new VuforiaLocalizer()
         });
     }
@@ -71,9 +71,9 @@ public class DefaultOpmode extends BaseOpMode {
 //                        new SlidesManipulatorOutput("horizontal")
 //                }),
 
-                new Subsystem(new DriverSubprocessor(), new IOutput[]{
-                        new MecanumDriverOutput(),
-                }),
+//                new Subsystem(new DriverSubprocessor(), new IOutput[]{
+//                        new MecanumDriverOutput(),
+//                }),
         });
     }
 }
