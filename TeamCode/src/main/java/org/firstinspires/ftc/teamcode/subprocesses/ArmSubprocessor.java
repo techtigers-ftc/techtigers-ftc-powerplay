@@ -56,8 +56,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param state The robot's state
      */
     private void startProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException {
+        // TODO: Add in Robot Orientation
         Pose2D pose = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
-                state.getValue(StateKeys.ROBOT_HEADING));
+                0);
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, height, pose);
         ArmState currentArmState = new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
         profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
