@@ -24,11 +24,9 @@ public class InverseKinematicsPositionCalculator {
 
         double q1 = Math.atan2(y - pose.y, x - pose.x) - Math.atan2(l2 * Math.sin(q2), (l1 + l2 * Math.cos(q2)));
 
-//        System.out.println("x: " + (x - pose.x));
-//        System.out.println("y: " + (y - pose.y));
-//        System.out.println("ratio: " + ratio);
-        System.out.println("Q1: " + Math.toDegrees(q1));
-        System.out.println("Q2: " + Math.toDegrees(q2));
+        System.out.println("ratio: " + ratio);
+        System.out.println("Q1: " + q1);
+        System.out.println("Q2: " + q2);
         System.out.println("Q1 num: " + l2 * Math.sin(q2));
         System.out.println("l1 " + l1);
         System.out.println("l2 " + l2);
@@ -48,8 +46,6 @@ public class InverseKinematicsPositionCalculator {
     public static double calculateRotation(double x, double y, Pose2D pose) {
 
         double totalAngle = Math.atan2(y - pose.y, x - pose.x);
-
-        System.out.println("Rotation Angle: " + totalAngle);
 
         return totalAngle - pose.orientation;
     }

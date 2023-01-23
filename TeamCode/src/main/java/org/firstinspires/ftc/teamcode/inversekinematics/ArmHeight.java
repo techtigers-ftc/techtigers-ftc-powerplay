@@ -7,22 +7,22 @@ public enum ArmHeight {
     /**
      * The height for dropping on a ground junction or the terminal
      */
-    GROUND(2),
+    GROUND(3.81),
 
     /**
      * The height for dropping on a low junction
      */
-    LOW(10),
+    LOW(34.29),
 
     /**
      * The height for dropping on a medium junction
      */
-    MEDIUM(15),
+    MEDIUM(59.69),
 
     /**
      * The height for dropping on a high junction
      */
-    HIGH(25);
+    HIGH(85.09);
 
     public final double height;
 

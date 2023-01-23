@@ -78,7 +78,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             }
 
             if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
-                startProfile(state.getValue(StateKeys.ROBOT_X) + 10,
+                startProfile(state.getValue(StateKeys.ROBOT_X) + 61,
                         state.getValue(StateKeys.ROBOT_Y),
                         state.getValue(StateKeys.ROBOT_HEADING),
                         state);

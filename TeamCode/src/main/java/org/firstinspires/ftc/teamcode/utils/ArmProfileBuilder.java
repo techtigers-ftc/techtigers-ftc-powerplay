@@ -21,16 +21,24 @@ public class ArmProfileBuilder {
         double baseDuration = (targetArmState.basePos - currentArmState.basePos) *
                 ArmProfileConstants.BASE_SECONDS_PER_RADIAN;
         double jointDuration = (targetArmState.jointPos - currentArmState.jointPos) *
-                ArmProfileConstants.JOINT_SECONDS_PER_DEGREE;
+                ArmProfileConstants.JOINT_SECONDS_PER_RADIAN;
 
-        System.out.println("Base Pos: " + targetArmState.basePos/ ArmProfileConstants.BASE_RADIANS_TO_POWER);
-        System.out.println("Joint Pos: " + targetArmState.jointPos/ ArmProfileConstants.JOINT_RADIANS_TO_POWER);
-        System.out.println("Rotation Pos: " + (targetArmState.rotationPos/ ArmProfileConstants.ROTATION_RADIANS_TO_POWER) + 0.5);
+        double rotationTarget = (targetArmState.rotationPos * ArmProfileConstants.ROTATION_POWER_PER_RADIAN) + 0.5;
+        double baseTarget = (Math.PI/2.0 - targetArmState.basePos) * ArmProfileConstants.BASE_POWER_PER_RADIAN;
+        double jointTarget = (targetArmState.jointPos - Math.PI - ArmProfileConstants.BUFFER_ANGLE) *
+                ArmProfileConstants.JOINT_POWER_PER_RADIAN;
+
+        System.out.println("Base Pos: " + baseTarget);
+        System.out.println("Joint Pos: " + jointTarget);
+        System.out.println("Rotation Duration: " + rotationDuration);
+        System.out.println("Slide Duration: " + slideDuration);
+        System.out.println("Base Duration: " + baseDuration);
+        System.out.println("Joint Duration: " + jointDuration);
 
         return new ArticulationProfile(new SerialAction(new IAction[]{
                 new ParallelAction(new IAction[]{
                         new MotorAction(
-                                (targetArmState.rotationPos/ ArmProfileConstants.ROTATION_RADIANS_TO_POWER) + 0.5,
+                                rotationTarget,
                                 5,
                                 currentArmState.rotationPos,
                                 "rotation"),
@@ -42,13 +50,12 @@ public class ArmProfileBuilder {
                 }),
                 new ParallelAction(new IAction[]{
                         new MotorAction(
-                                (Math.PI/2 - targetArmState.basePos) / ArmProfileConstants.BASE_RADIANS_TO_POWER,
+                                baseTarget,
                                 5,
                                 currentArmState.basePos,
                                 "base"),
                         new MotorAction(
-                                targetArmState.jointPos - 180 - ArmProfileConstants.BUFFER_ANGLE /
-                                        ArmProfileConstants.JOINT_RADIANS_TO_POWER,
+                                jointTarget,
                                 5,
                                 currentArmState.jointPos,
                                 "joint"),
