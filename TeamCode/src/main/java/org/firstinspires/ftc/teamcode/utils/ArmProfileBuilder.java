@@ -19,8 +19,11 @@ public class ArmProfileBuilder {
         double jointTarget = (targetArmState.jointPos - Math.PI - ArmProfileConstants.BUFFER_ANGLE) *
                 ArmProfileConstants.JOINT_POWER_PER_RADIAN;
 
-        // Implement Slide duration
-        double slideDuration = Math.max(0, 0);
+        double slideTarget = targetArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
+        double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
+
+        // DOUBLE CHECK THESE CALCS
+        double slideDuration = Math.max((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM, 0);
 
         double rotationDuration = Math.max((rotationTarget - currentArmState.rotationPos) *
                 ArmProfileConstants.ROTATION_SECONDS_PER_POWER, 0);
@@ -30,12 +33,10 @@ public class ArmProfileBuilder {
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0);
 
 
-        System.out.println("Base Pos: " + baseTarget);
-        System.out.println("Joint Pos: " + jointTarget);
+//        System.out.println("Base Pos: " + baseTarget);
+//        System.out.println("Joint Pos: " + jointTarget);
         System.out.println("Rotation Duration: " + rotationDuration);
-        System.out.println("Slide Duration: " + slideDuration);
-        System.out.println("Base Duration: " + baseDuration);
-        System.out.println("Joint Duration: " + jointDuration);
+        System.out.println("Rotation Target: " + rotationTarget);
 
         return new ArticulationProfile(new SerialAction(new IAction[]{
                 new ParallelAction(new IAction[]{
@@ -45,8 +46,8 @@ public class ArmProfileBuilder {
                                 currentArmState.rotationPos,
                                 "rotation"),
                         new MotorAction(
-                                targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_TO_TICKS,
-                                slideDuration,
+                                targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                2,
                                 currentArmState.slidePos,
                                 "slidePosition"),
                 }),

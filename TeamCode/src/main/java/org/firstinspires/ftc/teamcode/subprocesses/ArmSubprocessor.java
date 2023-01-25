@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.inversekinematics.ArmHeight;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmPositionsCalculator;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
@@ -78,10 +79,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             }
 
             if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
-                startProfile(state.getValue(StateKeys.ROBOT_X) + 61,
-                        state.getValue(StateKeys.ROBOT_Y),
-                        state.getValue(StateKeys.ROBOT_HEADING),
-                        state);
+                startProfile(state.getValue(StateKeys.ROBOT_X) + 61, state.getValue(StateKeys.ROBOT_Y) + 20,
+                        0, state);
+//                startProfile(Junction.V5, state);
             }
 
         } else {
@@ -102,6 +102,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
             outputValues[4] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[4];
             outputValues[5] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[5];
+
+            System.out.println("Rotation: " + outputValues[0]);
         }
 
         // TODO: Implement min and max values as constants

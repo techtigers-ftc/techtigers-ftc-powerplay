@@ -38,7 +38,7 @@ public class IKTestOpmode extends BaseOpMode {
     protected ISubsystem configSubsystems() {
         return new Subsystem(new ArmSubprocessor(), new IOutput[]{
                 new ArmOutput(),
-//                new SlidesManipulatorOutput("vertical")
+                new SlidesManipulatorOutput("vertical")
         });
     }
 

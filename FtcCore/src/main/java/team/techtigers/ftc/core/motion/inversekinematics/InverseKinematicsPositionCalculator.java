@@ -47,6 +47,9 @@ public class InverseKinematicsPositionCalculator {
 
         double totalAngle = Math.atan2(y - pose.y, x - pose.x);
 
+        System.out.println("Total Angle: " + totalAngle);
+        System.out.println("Orientation: " + pose.orientation);
+
         return totalAngle - pose.orientation;
     }
 }

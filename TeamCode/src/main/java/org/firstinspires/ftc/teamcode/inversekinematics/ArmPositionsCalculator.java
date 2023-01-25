@@ -27,7 +27,6 @@ public class ArmPositionsCalculator {
         double rotationValue = InverseKinematicsPositionCalculator.calculateRotation(x, y, robotPose);
         double[] extensionValues = InverseKinematicsPositionCalculator.calculateTwoJoints(x, y, L1, L2, robotPose);
 
-
         return new ArmState(slidePos, rotationValue, extensionValues[0], extensionValues[1]);
     }
 }
