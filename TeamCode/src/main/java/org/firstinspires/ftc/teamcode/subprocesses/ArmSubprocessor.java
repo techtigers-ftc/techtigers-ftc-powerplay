@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.inversekinematics.ArmHeight;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmPositionsCalculator;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
@@ -41,12 +40,41 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     }
 
     /**
+     * Returns the current pose of the robot
+     * @param state The state
+     * @return The current pose
+     * @throws StatePropertyNotFoundException When a state property is not found
+     */
+    private Pose2D getRobotPose(State state) throws StatePropertyNotFoundException {
+        return new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
+                0);
+    }
+
+    /**
+     * @return The current arm state of the robot
+     */
+    private ArmState getCurrentArmState() {
+        return new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
+    }
+
+    /**
+     * Starts an Articulation Profile on the robot
+     * @param targetArmState The target arm state of the profile
+     * @param currentArmState The current arm state of the profile
+     */
+    private void startProfile(ArmState targetArmState, ArmState currentArmState) {
+        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
+        timer.reset();
+        isInAutoMode = true;
+    }
+
+    /**
      * Function to create and start a motion profile to drop on a junction using inverse kinematics
      * @param junction The target junction
      * @param state The robot's state
      */
-    private void startProfile(Junction junction, State state) throws StatePropertyNotFoundException {
-        startProfile(junction.x, junction.y, junction.armHeight.height, state);
+    private void startIKProfile(Junction junction, State state) throws StatePropertyNotFoundException {
+        startIKProfile(junction.x, junction.y, junction.armHeight.height, state);
     }
 
     /**
@@ -56,22 +84,32 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param height The height of the target
      * @param state The robot's state
      */
-    private void startProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException {
+    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException {
         // TODO: Add in Robot Orientation
-        Pose2D pose = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
-                0);
+        Pose2D pose = getRobotPose(state);
+        ArmState currentArmState = getCurrentArmState();
 
         double deltaX = x - pose.x;
         double deltaY = y - pose.y;
 
-        ArmState currentArmState = new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height);
         ArmState adjTargetArmState = new ArmState(targetArmState.slidePos,
                 targetArmState.rotationPos - pose.orientation, targetArmState.basePos, targetArmState.jointPos);
 
-        profile = ArmProfileBuilder.createProfile(adjTargetArmState, currentArmState);
-        timer.reset();
-        isInAutoMode = true;
+        startProfile(adjTargetArmState, currentArmState);
+    }
+
+    /**
+     * Starts an IK profile where you can give relative values to the robot's position
+     * @param x The amount in the x-direction for the arm to extend
+     * @param y The amount in the y-direction for the arm to extend
+     * @param z The amount vertically for the arm to extend
+     */
+    private void startRobotCenteredIKProfile(double x, double y, double z) {
+        ArmState currentArmState = getCurrentArmState();
+        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z);
+
+        startProfile(targetArmState, currentArmState);
     }
 
     @Override
@@ -86,7 +124,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             }
 
             if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
-                startProfile(state.getValue(StateKeys.ROBOT_X) + 30, state.getValue(StateKeys.ROBOT_Y),
+                startIKProfile(state.getValue(StateKeys.ROBOT_X) + 30, state.getValue(StateKeys.ROBOT_Y),
                         31, state);
 //                startProfile(Junction.V5, state);
             }
