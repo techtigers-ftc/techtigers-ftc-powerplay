@@ -8,21 +8,20 @@ public class InverseKinematicsPositionCalculator {
 
     /**
      * Will calculate servo values for a 2 joint movement to a specific point (in inches)
-     * @param x The x-coordinate of the targeted point
-     * @param y The y-coordinate of the targeted point
+     * @param x The x distance to the pole
+     * @param y The height of the pole
      * @param l1 The length of the first joint
      * @param l2 The length of the second joint
-     * @param pose The original pose of the system
      * @return An array with 2 target servo values, in the order of the joint closest to the robot first
      */
-    public static double[] calculateTwoJoints(double x, double y, double l1, double l2, Pose2D pose) {
+    public static double[] calculateTwoJoints(double x, double y, double l1, double l2) {
 
-        double q2num = Math.pow(x - pose.x, 2) + Math.pow(y - pose.y, 2) - Math.pow(l1, 2) - Math.pow(l2, 2);
+        double q2num = Math.pow(x, 2) + Math.pow(y, 2) - Math.pow(l1, 2) - Math.pow(l2, 2);
         double q2dem = 2*l1*l2;
         double ratio = Math.min(q2num/q2dem, 1);
         double q2 = Math.PI + Math.acos(-ratio);
 
-        double q1 = Math.atan2(y - pose.y, x - pose.x) - Math.atan2(l2 * Math.sin(q2), (l1 + l2 * Math.cos(q2)));
+        double q1 = Math.atan2(y, x) - Math.atan2(l2 * Math.sin(q2), (l1 + l2 * Math.cos(q2)));
 
         System.out.println("ratio: " + ratio);
         System.out.println("Q1: " + q1);
@@ -37,19 +36,15 @@ public class InverseKinematicsPositionCalculator {
     }
 
     /**
-     * Will calculate servo values for a 2 joint movement to a specific point
-     * @param x The x-coordinate of the targeted point
-     * @param y The y-coordinate of the targeted point
-     * @param pose The original pose of the system
+     * Will calculate servo values for a rotation to a specific point
+     * @param x The delta x value of the target point
+     * @param y The delta y value of the target point
      * @return An angle for the system to orient to (in radians)
      */
-    public static double calculateRotation(double x, double y, Pose2D pose) {
+    public static double calculateRotation(double x, double y) {
 
-        double totalAngle = Math.atan2(y - pose.y, x - pose.x);
+        double totalAngle = Math.atan2(y, x);
 
-        System.out.println("Total Angle: " + totalAngle);
-        System.out.println("Orientation: " + pose.orientation);
-
-        return totalAngle - pose.orientation;
+        return totalAngle;
     }
 }

@@ -32,13 +32,15 @@ public class MotorAction implements IAction {
      */
     public MotorAction(double targetPosition, double duration, double initialPosition, String key) {
         this.targetPosition = targetPosition;
-        this.duration = (INTERVAL * (int) (duration / INTERVAL));
-        if (this.duration == 0) {
-            this.duration = duration;
-        }
         this.initialPosition = initialPosition;
         double actualDistance = targetPosition - this.initialPosition;
-        double stepSize =actualDistance / (this.duration / INTERVAL);
+        this.duration = (INTERVAL * (int) (duration / INTERVAL));
+        double stepSize = 0;
+        if (this.duration == 0) {
+            this.duration = duration;
+        } else {
+            stepSize = actualDistance / (this.duration / INTERVAL);
+        }
         this.stepSize = Double.isNaN(stepSize)? 0: stepSize;
         this.key = key;
     }
@@ -59,7 +61,7 @@ public class MotorAction implements IAction {
         } else {
             position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
         }
-        if(key == "rotation"){
+        if(key == "base"){
             System.out.println("Position " + position);
             System.out.println("Initial Pos " + initialPosition);
             System.out.println("current step " + currentStep);

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.inversekinematics;
 
+import org.opencv.core.Mat;
 import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
 
@@ -16,16 +17,19 @@ public class ArmPositionsCalculator {
 
     /**
      * Returns the motor values for the arm given a target spot and the current pose of the robot
-     * @param x The x-position of the target
-     * @param y The y-position of the target
+     * @param x The x-position of the target relative to the field plane
+     * @param y The y-position of the target relative to the field plane
      * @param height The height of the target
-     * @param robotPose The current pose of the robot
      * @return An ArmState containing the target values for the arm
      */
-    public static ArmState getArmPositions(double x, double y, double height, Pose2D robotPose) {
-        double slidePos = height;
-        double rotationValue = InverseKinematicsPositionCalculator.calculateRotation(x, y, robotPose);
-        double[] extensionValues = InverseKinematicsPositionCalculator.calculateTwoJoints(x, y, L1, L2, robotPose);
+    public static ArmState getArmPositions(double x, double y, double height) {
+        // TODO: Fix the slide logic later
+        double slidePos = 0;
+
+        double rotationValue = InverseKinematicsPositionCalculator.calculateRotation(x, y);
+
+        double distance = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
+        double[] extensionValues = InverseKinematicsPositionCalculator.calculateTwoJoints(distance, height, L1, L2);
 
         return new ArmState(slidePos, rotationValue, extensionValues[0], extensionValues[1]);
     }

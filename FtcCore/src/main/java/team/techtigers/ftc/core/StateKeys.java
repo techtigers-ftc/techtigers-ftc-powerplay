@@ -232,4 +232,14 @@ public enum StateKeys {
      * The position of the cone
      */
     CONE_POSITION,
+
+    /**
+     * The
+     */
+    IK_X,
+
+    /**
+     * The position of the cone
+     */
+    IK_HEIGHT,
 }

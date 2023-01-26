@@ -60,9 +60,16 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         // TODO: Add in Robot Orientation
         Pose2D pose = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
                 0);
-        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, height, pose);
+
+        double deltaX = x - pose.x;
+        double deltaY = y - pose.y;
+
         ArmState currentArmState = new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
-        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
+        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height);
+        ArmState adjTargetArmState = new ArmState(targetArmState.slidePos,
+                targetArmState.rotationPos - pose.orientation, targetArmState.basePos, targetArmState.jointPos);
+
+        profile = ArmProfileBuilder.createProfile(adjTargetArmState, currentArmState);
         timer.reset();
         isInAutoMode = true;
     }
@@ -79,8 +86,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             }
 
             if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
-                startProfile(state.getValue(StateKeys.ROBOT_X) + 61, state.getValue(StateKeys.ROBOT_Y) + 20,
-                        0, state);
+                startProfile(state.getValue(StateKeys.ROBOT_X) + 30, state.getValue(StateKeys.ROBOT_Y),
+                        31, state);
 //                startProfile(Junction.V5, state);
             }
 
@@ -103,7 +110,6 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[4] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[4];
             outputValues[5] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[5];
 
-            System.out.println("Rotation: " + outputValues[0]);
         }
 
         // TODO: Implement min and max values as constants
