@@ -41,11 +41,11 @@ public class UserDataHandler {
                     break;
 
                 case "opmodePause":
-                    state.setValue(StateKeys.OPMODE_PAUSE, Integer.parseInt(obj.getString("pause")));
+                    state.setValue(StateKeys.OPMODE_RUN, 0);
                     break;
 
                 case "opmodeRun":
-                   state.setValue(StateKeys.OPMODE_RUN, Integer.parseInt(obj.getString("run")));
+                   state.setValue(StateKeys.OPMODE_RUN, 1);
             }
 
         } catch (JSONException e) {

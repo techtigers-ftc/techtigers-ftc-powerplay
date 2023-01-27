@@ -11,12 +11,10 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 public class DrivePatternStep implements IStep {
     private final StateKeys key;
     private IStep step;
-    private final String config;
 
-    public DrivePatternStep(StateKeys key, IStep step, String config) {
+    public DrivePatternStep(StateKeys key) {
         this.key = key;
-        this.step = step;
-        this.config = config;
+        this.step = new DeadReckonDriveStep(0,0,0);
     }
 
     private IStep moveOnPattern(int patternNum){
@@ -51,21 +49,21 @@ public class DrivePatternStep implements IStep {
     @Override
     public void init(State state) {
         try {
-            step = moveOnPattern((int) state.getValue(key));
+            this.step = moveOnPattern((int) state.getValue(key));
         } catch (StatePropertyNotFoundException e) {
-            throw new IllegalArgumentException("Key is not set in ParkingStep");
+            e.printStackTrace();
         }
-        step.init(state);
+        this.step.init(state);
     }
 
 
     @Override
     public void update(State state) {
-            step.update(state);
+            this.step.update(state);
     }
 
     @Override
     public boolean isFinished() {
-        return step.isFinished();
+        return this.step.isFinished();
     }
 }

@@ -35,7 +35,7 @@ public abstract class BaseOpMode extends LinearOpMode {
      * @return A boolean representing whether a debug server should be running
      */
     protected Boolean enableDebugMode(){
-        return false;
+        return true;
     }
 
     @Override
