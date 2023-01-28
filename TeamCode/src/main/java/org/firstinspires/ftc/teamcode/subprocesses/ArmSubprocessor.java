@@ -124,9 +124,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             }
 
             if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
-                startIKProfile(state.getValue(StateKeys.ROBOT_X) + 30, state.getValue(StateKeys.ROBOT_Y),
-                        31, state);
-//                startProfile(Junction.V5, state);
+                startRobotCenteredIKProfile(state.getValue(StateKeys.IK_X), 0, state.getValue(StateKeys.IK_HEIGHT));
             }
 
         } else {

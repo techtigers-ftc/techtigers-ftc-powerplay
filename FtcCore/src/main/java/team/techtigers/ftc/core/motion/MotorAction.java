@@ -61,12 +61,6 @@ public class MotorAction implements IAction {
         } else {
             position = Math.min(this.initialPosition + (currentStep * this.stepSize), targetPosition);
         }
-        if(key == "base"){
-            System.out.println("Position " + position);
-            System.out.println("Initial Pos " + initialPosition);
-            System.out.println("current step " + currentStep);
-            System.out.println("Step Size " + stepSize);
-        }
         outputPowers.put(key, position);
     }
 

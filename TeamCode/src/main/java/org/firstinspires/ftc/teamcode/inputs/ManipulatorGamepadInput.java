@@ -30,6 +30,8 @@ public class ManipulatorGamepadInput implements IInput {
     };
     private StateKeys[] currentConfig;
     private double armSlidePos;
+    private double armX;
+    private double armZ;
 
     /**
      * Initialize driver input using HardwareManager
@@ -45,6 +47,9 @@ public class ManipulatorGamepadInput implements IInput {
         } else {
             throw new IllegalArgumentException("Config is not valid");
         }
+
+        armX = 0;
+        armZ = 0;
     }
 
     @Override
@@ -67,11 +72,24 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.AUTO_RIGHT_POSITION, 0);
         state.setValue(StateKeys.AUTO_LEFT_POSITION, 0);
         state.setValue(StateKeys.CONE_POSITION, 0);
+
+        state.setValue(StateKeys.IK_X, 0);
+        state.setValue(StateKeys.IK_HEIGHT, 0);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
         state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger+gamepad.right_trigger)*10);
+
+        if (time.seconds() > 0.3) {
+            armX += (gamepad.dpad_left? -5: 0) + (gamepad.dpad_right? 5: 0);
+            armZ += (gamepad.dpad_down? -5: 0) + (gamepad.dpad_up? 5: 0);
+
+            state.setValue(StateKeys.IK_X, armX);
+            state.setValue(StateKeys.IK_HEIGHT, armZ);
+
+            time.reset();
+        }
 
         // This is an IK test
         if (gamepad.a) {

@@ -234,12 +234,12 @@ public enum StateKeys {
     CONE_POSITION,
 
     /**
-     * The
+     * The amount of x value to give to the IK profile
      */
     IK_X,
 
     /**
-     * The position of the cone
+     * The amount of height to give to the IK profile
      */
     IK_HEIGHT,
 }

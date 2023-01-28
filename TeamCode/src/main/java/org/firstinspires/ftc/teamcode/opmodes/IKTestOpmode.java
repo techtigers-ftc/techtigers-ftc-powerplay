@@ -44,8 +44,7 @@ public class IKTestOpmode extends BaseOpMode {
 
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-        telemetry.addData("Robot X:", state.getValue(StateKeys.ROBOT_X));
-        telemetry.addData("Robot Y:", state.getValue(StateKeys.ROBOT_Y));
-        telemetry.addData("Robot Heading:", state.getValue(StateKeys.ROBOT_HEADING));
+        telemetry.addData("IK X:", state.getValue(StateKeys.IK_X));
+        telemetry.addData("IK Z:", state.getValue(StateKeys.IK_HEIGHT));
     }
 }

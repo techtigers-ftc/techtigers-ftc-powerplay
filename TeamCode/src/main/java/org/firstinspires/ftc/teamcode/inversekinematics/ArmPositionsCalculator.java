@@ -12,8 +12,8 @@ import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
  */
 public class ArmPositionsCalculator {
     // TODO: Tune these values
-    private static final double L1 = 30;
-    private static final double L2 = 31;
+    private static final double L1 = 27.5;
+    private static final double L2 = 28.25;
 
     /**
      * Returns the motor values for the arm given a target spot and the current pose of the robot
