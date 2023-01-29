@@ -27,6 +27,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private final ElapsedTime timer;
     private ArticulationProfile profile;
     private final double[] outputValues;
+    private double lastX;
+    private double lastY;
+    private double lastZ;
     private static final double SLIDE_POWER = 0.85;
 
     /**
@@ -37,6 +40,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Claw, Slide Power, Slide Position
         outputValues = new double[]{0.5, 0, 0, 0, SLIDE_POWER, 0};
+        this.lastX = 0;
+        this.lastY = 0;
+        this.lastZ = 0;
     }
 
     /**
@@ -66,15 +72,6 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
         timer.reset();
         isInAutoMode = true;
-    }
-
-    /**
-     * Function to create and start a motion profile to drop on a junction using inverse kinematics
-     * @param junction The target junction
-     * @param state The robot's state
-     */
-    private void startIKProfile(Junction junction, State state) throws StatePropertyNotFoundException {
-        startIKProfile(junction.x, junction.y, junction.armHeight.height, state);
     }
 
     /**
@@ -115,22 +112,19 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     @Override
     public ArmInstructions process(State state) throws StatePropertyNotFoundException {
         if (!isInAutoMode) {
-            outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
+            double stateArmX = state.getValue(StateKeys.ARM_POS_X);
+            double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
+            double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
 
-            if (state.getValue(StateKeys.ARM_CLAW_OPEN) == 1) {
-                outputValues[3] = 0;
-            } else if (state.getValue(StateKeys.ARM_CLAW_CLOSE) == 1) {
-                outputValues[3] = 1;
+            if (lastX != stateArmX || lastY != stateArmY || lastZ != stateArmZ) {
+                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
             }
 
-            if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
-                startRobotCenteredIKProfile(state.getValue(StateKeys.IK_X), 0, state.getValue(StateKeys.IK_HEIGHT));
-            }
-
+            lastX = stateArmX;
+            lastY = stateArmY;
+            lastZ = stateArmZ;
         } else {
             HashMap<String, Double> profileState;
-
-            Logger.tag("telemetry").debug(profile.getDuration());
 
             if (timer.seconds() > profile.getDuration()) {
                 isInAutoMode = false;

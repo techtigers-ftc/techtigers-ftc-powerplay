@@ -23,6 +23,7 @@ public class ManipulatorGamepadInput implements IInput {
     private StateKeys[] currentConfig;
     private double armSlidePos;
     private double armX;
+    private double armY;
     private double armZ;
     private int multiplier;
 
@@ -89,6 +90,28 @@ public class ManipulatorGamepadInput implements IInput {
         return quadrants[quadrantIndex];
     }
 
+    /**
+     * Sets the IK values given a quadrant and a pole
+     * @param quadrant The quadrant the pole is in
+     * @param poleIndex The index of the required pole
+     */
+    private void setIKValues(Quadrant quadrant, int poleIndex) {
+        Junction targetedPole = quadrant.junctions[poleIndex];
+        armX = targetedPole.x;
+        armY = targetedPole.y;
+        armZ = targetedPole.armHeight.height;
+    }
+
+    /**
+     * Will set IK values in state
+     * @param state The state of the robot
+     */
+    private void setStateValues(State state) {
+        state.setValue(StateKeys.ARM_POS_X, armX);
+        state.setValue(StateKeys.ARM_POS_Y, armY);
+        state.setValue(StateKeys.ARM_POS_Z, armZ);
+    }
+
     @Override
     public void init(State state) {
         state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
@@ -96,39 +119,38 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_JOINT_POS, 0);
         state.setValue(StateKeys.ARM_CLAW, 0);
 
-        state.setValue(StateKeys.IK_X, 0);
-        state.setValue(StateKeys.IK_HEIGHT, 0);
+        state.setValue(StateKeys.ARM_POS_X, 0);
+        state.setValue(StateKeys.ARM_POS_Y, 0);
+        state.setValue(StateKeys.ARM_POS_Z, 0);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
+        Quadrant quadrant = getQuadrant(state);
 
-        if (gamepad.dpad_up) {
-            Quadrant quadrant = getQuadrant(state);
-            int poleIndex = (2 * multiplier) + 2;
-            Junction targetedPole = quadrant.junctions[poleIndex];
+        if (quadrant != null) {
+            if (gamepad.dpad_up && gamepad.dpad_down && gamepad.dpad_left && gamepad.dpad_right) {
+                int poleIndex = 2;
+                setIKValues(quadrant, poleIndex);
+            } else if (gamepad.dpad_right) {
+                int poleIndex = (1 * multiplier) + 2;
+                setIKValues(quadrant, poleIndex);
+            } else if (gamepad.dpad_left) {
+                int poleIndex = (-1 * multiplier) + 2;
+                setIKValues(quadrant, poleIndex);
+            } else if (gamepad.dpad_down) {
+                int poleIndex = (-2 * multiplier) + 2;
+                setIKValues(quadrant, poleIndex);
+            } else if (gamepad.dpad_up) {
+                int poleIndex = (2 * multiplier) + 2;
+                setIKValues(quadrant, poleIndex);
+            }
         }
 
-
-
-        state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger+gamepad.right_trigger)*10);
-
-        if (time.seconds() > 0.3) {
-            armX += (gamepad.dpad_left? -5: 0) + (gamepad.dpad_right? 5: 0);
-            armZ += (gamepad.dpad_down? -5: 0) + (gamepad.dpad_up? 5: 0);
-
-            state.setValue(StateKeys.IK_X, armX);
-            state.setValue(StateKeys.IK_HEIGHT, armZ);
-
-            time.reset();
-        }
-
-        // This is an IK test
-//        if (gamepad.a) {
-//            state.setValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH, 1);
-//        } else {
-//            state.setValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH, 0);
-//        }
+        armX += gamepad.left_stick_y;
+        armY += gamepad.right_stick_x;
+        armZ += (-gamepad.left_trigger + gamepad.right_trigger) * 10;
+        setStateValues(state);
     }
 
     @Override
