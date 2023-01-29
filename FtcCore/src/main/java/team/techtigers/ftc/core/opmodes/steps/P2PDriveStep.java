@@ -29,6 +29,10 @@ public class P2PDriveStep implements IStep {
 
     @Override
     public void init(State state) {
+        state.setValue(StateKeys.DRIVE_POWER_X, 0);
+        state.setValue(StateKeys.DRIVE_POWER_Y, 0);
+        state.setValue(StateKeys.ROBOT_HEADING, 0);
+//        state.setValue(StateKeys.DRIVE_POWER_X, 0);
         try {
             this.initialTime = state.getValue(StateKeys.TIME);
         } catch (Exception e) {

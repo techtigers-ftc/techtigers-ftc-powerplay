@@ -173,6 +173,7 @@ public class HardwareManager implements IHardwareManager {
     }
 
     public void init(IUseHardware[] hardwareUsers) {
+
         this.requiredHardware = new ArrayList<>();
 
         for (IUseHardware user : hardwareUsers) {
@@ -184,7 +185,23 @@ public class HardwareManager implements IHardwareManager {
 
         }
 
+        for (Hardware x : requiredHardware) {
+            System.out.println(x.toString());
+        }
         this.hardware = new HashMap<Hardware, Object>() {};
+
+        if (requiredHardware.contains(Hardware.RIGHT_ENCODER)) {
+            leftFront = hardwareMap.get(DcMotor.class, "left_front");
+            leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            rightFront = hardwareMap.get(DcMotor.class, "right_front");
+            rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            leftBack = hardwareMap.get(DcMotor.class, "left_back");
+            leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+            hardware.put(Hardware.LEFT_ENCODER, leftFront);
+            hardware.put(Hardware.RIGHT_ENCODER, rightFront);
+            hardware.put(Hardware.BACK_ENCODER, leftBack);
+        }
 
         if (requiredHardware.contains(Hardware.LEFT_FRONT)) {
             leftFront = hardwareMap.get(DcMotor.class, "left_front");

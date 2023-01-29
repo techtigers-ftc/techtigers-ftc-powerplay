@@ -32,16 +32,12 @@ public class EncoderInput implements IInput, IUseHardware {
      * @param name    Name of the encoder
      */
     public EncoderInput(StateKeys name, double cmPerTick) {
-        if (encoder == null) {
-            throw new IllegalArgumentException("Encoder Is null");
-        }
         if (name == null) {
             throw new IllegalArgumentException("Name Is null");
         }
         if (cmPerTick <= 0) {
             throw new IllegalArgumentException("Illegal cmPerTick value");
         }
-        this.encoder = encoder;
         this.lastPos = 0;
         this.name = name;
         this.cmPerTick = cmPerTick;
@@ -133,6 +129,7 @@ public class EncoderInput implements IInput, IUseHardware {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
+
         if (name == StateKeys.DELTA_BACK_DIST){
             encoder = (DcMotor) hardwareManager.getHardware(Hardware.BACK_ENCODER);
         }
@@ -146,6 +143,7 @@ public class EncoderInput implements IInput, IUseHardware {
         if (name == StateKeys.RIGHT_HORIZONTAL_SLIDE_POS){
             encoder = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
         }
+        throw new IllegalArgumentException("test exception");
 
     }
 }
