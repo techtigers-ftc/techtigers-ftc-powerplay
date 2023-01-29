@@ -46,7 +46,7 @@ public class CameraInput implements IInput {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.CAMERA};
+        return new Hardware[]{Hardware.CAMERA_REF};
     }
 
     @Override

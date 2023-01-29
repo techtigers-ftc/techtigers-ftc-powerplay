@@ -27,7 +27,6 @@ public class DriverGamepadInput implements IInput {
      * Initialize driver input using HardwareManager
      */
     public DriverGamepadInput(){
-        HardwareManager hwManager = HardwareManager.getInstance();
         this.intakeSlidePos = 0;
         this.gearIndex = 0;
         this.time = new ElapsedTime();
