@@ -53,7 +53,8 @@ public class HardwareManager implements IHardwareManager {
     private List<Hardware> requiredHardware;
     private HashMap<Hardware, Object> hardware;
     private HardwareMap hardwareMap;
-
+    private Servo leftSwivelServo;
+    private Servo rightSwivelServo;
     /**
      * Initialize motors in HardwareManager
      *
@@ -278,6 +279,17 @@ public class HardwareManager implements IHardwareManager {
             rightIntakeServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.INTAKE_SERVO_2, rightIntakeServo);
         }
+        if (requiredHardware.contains(Hardware.RIGHT_SWIVEL_CAM_SERVO)){
+            rightSwivelServo = hardwareMap.get(Servo.class, "right_swivel_servo");
+            rightSwivelServo.setDirection(Servo.Direction.FORWARD);
+            hardware.put(Hardware.RIGHT_SWIVEL_CAM_SERVO, rightSwivelServo);
+            rightSwivelServo.scaleRange(0, 0.6);
+        }
+        if (requiredHardware.contains(Hardware.LEFT_SWIVEL_CAM_SERVO)){
+            leftSwivelServo = hardwareMap.get(Servo.class, "left_swivel_servo");
+            leftSwivelServo.setDirection(Servo.Direction.FORWARD);
+            hardware.put(Hardware.LEFT_SWIVEL_CAM_SERVO, leftSwivelServo);
+        }
         // Imu
 
         if (requiredHardware.contains(Hardware.IMU)) {
@@ -292,14 +304,24 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.IMU, imu);
         }
 
-        if (requiredHardware.contains(Hardware.CAMERA_REF)) {
-            camera = hardwareMap.get(WebcamName.class, "camera");
-            hardware.put(Hardware.CAMERA_REF, camera);
+        if (requiredHardware.contains(Hardware.RIGHT_CAMERA_REF)) {
+            camera = hardwareMap.get(WebcamName.class, "right_camera");
+            hardware.put(Hardware.RIGHT_CAMERA_REF, camera);
         }
 
-        if (requiredHardware.contains(Hardware.CAMERA_ID)) {
+        if (requiredHardware.contains(Hardware.RIGHT_CAMERA_ID)) {
             int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
-            hardware.put(Hardware.CAMERA_ID, cameraMonitorViewId);
+            hardware.put(Hardware.RIGHT_CAMERA_ID, cameraMonitorViewId);
+        }
+
+        if (requiredHardware.contains(Hardware.LEFT_CAMERA_REF)) {
+            camera = hardwareMap.get(WebcamName.class, "left_camera");
+            hardware.put(Hardware.LEFT_CAMERA_REF, camera);
+        }
+
+        if (requiredHardware.contains(Hardware.LEFT_CAMERA_ID)) {
+            int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
+            hardware.put(Hardware.LEFT_CAMERA_ID, cameraMonitorViewId);
         }
 
         if (requiredHardware.contains(Hardware.GAMEPAD1)) {

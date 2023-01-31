@@ -54,7 +54,7 @@ public class DefaultOpmode extends BaseOpMode {
 //                new EncoderInput(StateKeys.DELTA_BACK_DIST),
 //                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
 //                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new VuforiaLocalizer()
+                new VuforiaLocalizer("right")
         });
     }
 
@@ -71,9 +71,9 @@ public class DefaultOpmode extends BaseOpMode {
 //                        new SlidesManipulatorOutput("horizontal")
 //                }),
 
-//                new Subsystem(new DriverSubprocessor(), new IOutput[]{
-//                        new MecanumDriverOutput(),
-//                }),
+                new Subsystem(new DriverSubprocessor(), new IOutput[]{
+                        new MecanumDriverOutput(),
+                }),
         });
     }
 }

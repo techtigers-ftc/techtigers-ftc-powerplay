@@ -56,11 +56,19 @@ public enum Hardware {
     /**
      * Reference to the Camera object
      */
-    CAMERA_REF,
+    LEFT_CAMERA_REF,
     /**
      * Camera ID
      */
-    CAMERA_ID,
+    LEFT_CAMERA_ID,
+
+    RIGHT_CAMERA_ID,
+
+    RIGHT_CAMERA_REF,
+
+    LEFT_SWIVEL_CAM_SERVO,
+
+    RIGHT_SWIVEL_CAM_SERVO,
     /**
      * Left Encoder
      */

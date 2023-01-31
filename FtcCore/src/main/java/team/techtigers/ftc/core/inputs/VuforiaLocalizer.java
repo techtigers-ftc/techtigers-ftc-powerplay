@@ -50,15 +50,34 @@ public class VuforiaLocalizer implements IInput {
 
     private boolean targetVisible = false;
 
+    private String pos;
+
+    public VuforiaLocalizer(String pos) {
+        this.pos = pos;
+    }
+
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.CAMERA_REF, Hardware.CAMERA_ID};
+        if (pos == "right") {
+            return new Hardware[]{Hardware.RIGHT_CAMERA_REF, Hardware.RIGHT_CAMERA_REF};
+        }
+        if (pos == "left") {
+            return new Hardware[]{Hardware.LEFT_CAMERA_REF, Hardware.LEFT_CAMERA_REF};
+        }
+        return new Hardware[]{};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        this.webcamName = (WebcamName) hardwareManager.getHardware(Hardware.CAMERA_REF);
-        this.cameraMonitorViewId = (int) hardwareManager.getHardware(Hardware.CAMERA_ID);
+
+        if (pos == "right") {
+            this.webcamName = (WebcamName) hardwareManager.getHardware(Hardware.RIGHT_CAMERA_REF);
+            this.cameraMonitorViewId = (int) hardwareManager.getHardware(Hardware.RIGHT_CAMERA_ID);
+        }
+        if (pos == "left") {
+            this.webcamName = (WebcamName) hardwareManager.getHardware(Hardware.LEFT_CAMERA_REF);
+            this.cameraMonitorViewId = (int) hardwareManager.getHardware(Hardware.LEFT_CAMERA_ID);
+        }
     }
 
     /**
@@ -101,9 +120,9 @@ public class VuforiaLocalizer implements IInput {
         identifyTarget(2, "Blue Audience Wall", -halfField, oneAndHalfTile, mmTargetHeight, 90, 0, 90);
         identifyTarget(3, "Blue Rear Wall", halfField, oneAndHalfTile, mmTargetHeight, 90, 0, -90);
 
-        final float CAMERA_FORWARD_DISPLACEMENT = 2f * mmPerInch;   // (2) eg: Enter the forward distance from the center of the robot to the camera lens
-        final float CAMERA_VERTICAL_DISPLACEMENT = 12.5f * mmPerInch;   //(12.5) eg: Camera is 6 Inches above ground
-        final float CAMERA_LEFT_DISPLACEMENT = 13f * mmPerInch;   // (8f)eg: Enter the left distance from the center of the robot to the camera lens
+        final float CAMERA_FORWARD_DISPLACEMENT = 0 * mmPerInch;   // (2) eg: Enter the forward distance from the center of the robot to the camera lens
+        final float CAMERA_VERTICAL_DISPLACEMENT = 0 * mmPerInch;   //(12.5) eg: Camera is 6 Inches above ground
+        final float CAMERA_LEFT_DISPLACEMENT = 0 * mmPerInch;   // (8f)eg: Enter the left distance from the center of the robot to the camera lens
 
         OpenGLMatrix cameraLocationOnRobot = OpenGLMatrix
                 .translation(CAMERA_FORWARD_DISPLACEMENT, CAMERA_LEFT_DISPLACEMENT, CAMERA_VERTICAL_DISPLACEMENT)
@@ -141,14 +160,22 @@ public class VuforiaLocalizer implements IInput {
 
         // Provide feedback as to where the robot is located (if we know).
         if (targetVisible) {
+
+            if (pos == "left") {
+                state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 1);
+            }
+
+            if (pos == "right") {
+                state.setValue(StateKeys.IS_RIGHT_CAMERA_DETECTING, 1);
+            }
             // express position (translation) of robot in inches.
             VectorF translation = lastLocation.getTranslation();
-            
+
             double robotx = 0;
-            if (translation.get(0) / mmPerInch <= 0){
+            if (translation.get(0) / mmPerInch <= 0) {
                 robotx = translation.get(0) / mmPerInch + 2;
             }
-            if (translation.get(0) / mmPerInch >= 0){
+            if (translation.get(0) / mmPerInch >= 0) {
                 robotx = translation.get(0) / mmPerInch - 2;
             }
 
@@ -157,7 +184,14 @@ public class VuforiaLocalizer implements IInput {
 
             // express the rotation of the robot in degrees.
             Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);
-            state.setValue(StateKeys.ROBOT_HEADING, rotation.thirdAngle);
+            state.setValue(StateKeys.ROBOT_HEADING, Math.toRadians(rotation.thirdAngle));
+        } else {
+            if (pos == "left") {
+                state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 0);
+            }
+            if (pos == "right") {
+                state.setValue(StateKeys.IS_RIGHT_CAMERA_DETECTING, 0);
+            }
         }
     }
 

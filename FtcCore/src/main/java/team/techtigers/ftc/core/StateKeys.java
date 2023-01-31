@@ -232,4 +232,8 @@ public enum StateKeys {
      * The position of the cone
      */
     CONE_POSITION,
+
+    IS_RIGHT_CAMERA_DETECTING,
+
+    IS_LEFT_CAMERA_DETECTING,
 }
