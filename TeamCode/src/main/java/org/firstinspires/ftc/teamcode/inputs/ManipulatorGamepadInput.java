@@ -122,35 +122,50 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_POS_X, 0);
         state.setValue(StateKeys.ARM_POS_Y, 0);
         state.setValue(StateKeys.ARM_POS_Z, 0);
+
+        state.setValue(StateKeys.IK_HEIGHT, 0);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        Quadrant quadrant = getQuadrant(state);
+//        Quadrant quadrant = getQuadrant(state);
+//
+//        if (quadrant != null) {
+//            if (gamepad.dpad_up && gamepad.dpad_down && gamepad.dpad_left && gamepad.dpad_right) {
+//                int poleIndex = 2;
+//                setIKValues(quadrant, poleIndex);
+//            } else if (gamepad.dpad_right) {
+//                int poleIndex = (1 * multiplier) + 2;
+//                setIKValues(quadrant, poleIndex);
+//            } else if (gamepad.dpad_left) {
+//                int poleIndex = (-1 * multiplier) + 2;
+//                setIKValues(quadrant, poleIndex);
+//            } else if (gamepad.dpad_down) {
+//                int poleIndex = (-2 * multiplier) + 2;
+//                setIKValues(quadrant, poleIndex);
+//            } else if (gamepad.dpad_up) {
+//                int poleIndex = (2 * multiplier) + 2;
+//                setIKValues(quadrant, poleIndex);
+//            }
+//        }
+//
+//        armX += gamepad.left_stick_y;
+//        armY += gamepad.right_stick_x;
+//        armZ += (-gamepad.left_trigger + gamepad.right_trigger) * 10;
+//        setStateValues(state);
 
-        if (quadrant != null) {
-            if (gamepad.dpad_up && gamepad.dpad_down && gamepad.dpad_left && gamepad.dpad_right) {
-                int poleIndex = 2;
-                setIKValues(quadrant, poleIndex);
-            } else if (gamepad.dpad_right) {
-                int poleIndex = (1 * multiplier) + 2;
-                setIKValues(quadrant, poleIndex);
-            } else if (gamepad.dpad_left) {
-                int poleIndex = (-1 * multiplier) + 2;
-                setIKValues(quadrant, poleIndex);
-            } else if (gamepad.dpad_down) {
-                int poleIndex = (-2 * multiplier) + 2;
-                setIKValues(quadrant, poleIndex);
-            } else if (gamepad.dpad_up) {
-                int poleIndex = (2 * multiplier) + 2;
-                setIKValues(quadrant, poleIndex);
-            }
-        }
+       if (time.seconds() > 0.2) {
+           armX += (gamepad.dpad_left? -5: 0) + (gamepad.dpad_right? 5: 0);
+           time.reset();
+       }
 
-        armX += gamepad.left_stick_y;
-        armY += gamepad.right_stick_x;
-        armZ += (-gamepad.left_trigger + gamepad.right_trigger) * 10;
-        setStateValues(state);
+       if (gamepad.a) {
+           state.setValue(StateKeys.IK_HEIGHT, 1);
+       } else {
+           state.setValue(StateKeys.IK_HEIGHT, 0);
+       }
+
+       setStateValues(state);
     }
 
     @Override

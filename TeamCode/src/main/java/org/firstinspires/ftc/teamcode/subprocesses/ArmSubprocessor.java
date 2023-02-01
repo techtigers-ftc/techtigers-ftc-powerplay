@@ -115,14 +115,18 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             double stateArmX = state.getValue(StateKeys.ARM_POS_X);
             double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
             double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
+//
+//            if (lastX != stateArmX || lastY != stateArmY || lastZ != stateArmZ) {
+//                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
+//            }
+//
+//            lastX = stateArmX;
+//            lastY = stateArmY;
+//            lastZ = stateArmZ;
 
-            if (lastX != stateArmX || lastY != stateArmY || lastZ != stateArmZ) {
+            if (state.getValue(StateKeys.IK_HEIGHT) == 1) {
                 startIKProfile(stateArmX, stateArmY, stateArmZ, state);
             }
-
-            lastX = stateArmX;
-            lastY = stateArmY;
-            lastZ = stateArmZ;
         } else {
             HashMap<String, Double> profileState;
 

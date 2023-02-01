@@ -15,8 +15,9 @@ import team.techtigers.ftc.core.motion.SerialAction;
 public class ArmProfileBuilder {
     public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState) {
         double rotationTarget = (targetArmState.rotationPos * ArmProfileConstants.ROTATION_POWER_PER_RADIAN) + 0.5;
-        double baseTarget = Math.max((Math.PI/2.0 - targetArmState.basePos) * ArmProfileConstants.BASE_POWER_PER_RADIAN, 0);
-        double jointTarget = Math.max((targetArmState.jointPos - Math.PI - ArmProfileConstants.BUFFER_ANGLE) *
+        double baseTarget = Math.max((Math.PI/2.0 - targetArmState.basePos - ArmProfileConstants.BASE_PLAY_ANGLE)
+                * ArmProfileConstants.BASE_POWER_PER_RADIAN, 0);
+        double jointTarget = Math.max((targetArmState.jointPos - Math.PI - ArmProfileConstants.JOINT_BUFFER_ANGLE) *
                 ArmProfileConstants.JOINT_POWER_PER_RADIAN, 0);
 
         double slideTarget = targetArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;

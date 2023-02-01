@@ -2,8 +2,8 @@ package org.firstinspires.ftc.teamcode.inversekinematics;
 
 public class ArmProfileConstants {
     private static final double ROTATION_TORQUE = 1.0/2.0;
-    private static final double BASE_TORQUE = 3.0/4.0;
-    private static final double JOINT_TORQUE = 5.0/6.0;
+    private static final double BASE_TORQUE = 1.0/2.0;
+    private static final double JOINT_TORQUE = 5.0/8.0;
 
     public static final double SLIDE_CM_PER_TICK = 44.8/751.8;
     public static final double ROTATION_POWER_PER_RADIAN = 180/(300 * Math.PI * ROTATION_TORQUE); // Multiplied by torque reciprocal
@@ -15,6 +15,9 @@ public class ArmProfileConstants {
     public static final double BASE_SECONDS_PER_POWER = 1.25/BASE_TORQUE;
     public static final double JOINT_SECONDS_PER_POWER = 1.25/JOINT_TORQUE;
 
-    public static final double BUFFER_ANGLE = Math.toRadians(16.39);
+//    public static final double BASE_PLAY_ANGLE = Math.toRadians(3.37);
+    public static final double BASE_PLAY_ANGLE = 0;
+    public static final double JOINT_PLAY_ANGLE = 0;
+    public static final double JOINT_BUFFER_ANGLE = Math.toRadians(9.28) + JOINT_PLAY_ANGLE;
 
 }

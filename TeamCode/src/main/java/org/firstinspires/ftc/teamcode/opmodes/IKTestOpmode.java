@@ -29,8 +29,12 @@ public class IKTestOpmode extends BaseOpMode {
     @Override
     protected IInput configInputs() {
         return new InputSet(new IInput[] {
-                new VuforiaLocalizer(),
-                new ManipulatorGamepadInput("left")
+                new InputSet(new IInput[] {
+                        new VuforiaLocalizer()
+                }),
+                new InputSet(new IInput[] {
+                        new ManipulatorGamepadInput("red")
+                })
         });
     }
 
@@ -38,13 +42,14 @@ public class IKTestOpmode extends BaseOpMode {
     protected ISubsystem configSubsystems() {
         return new Subsystem(new ArmSubprocessor(), new IOutput[]{
                 new ArmOutput(),
-                new SlidesManipulatorOutput("vertical")
+//                new SlidesManipulatorOutput("vertical")
         });
     }
 
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-        telemetry.addData("IK X:", state.getValue(StateKeys.IK_X));
-        telemetry.addData("IK Z:", state.getValue(StateKeys.IK_HEIGHT));
+        telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
+        telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_Y));
+        telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));
     }
 }
