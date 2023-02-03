@@ -24,6 +24,7 @@ import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
+import team.techtigers.ftc.core.inputs.LocalizerInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.VuforiaLocalizer;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
@@ -50,11 +51,12 @@ public class DefaultOpmode extends BaseOpMode {
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[] {
-//                new DriverGamepadInput(),
-//                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-//                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-//                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new VuforiaLocalizer()
+                new DriverGamepadInput(),
+                new EncoderInput(StateKeys.DELTA_BACK_DIST),
+                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+                new LocalizerInput(30.525, 6.904),
+//                new VuforiaLocalizer()
         });
     }
 
@@ -71,9 +73,9 @@ public class DefaultOpmode extends BaseOpMode {
 //                        new SlidesManipulatorOutput("horizontal")
 //                }),
 
-//                new Subsystem(new DriverSubprocessor(), new IOutput[]{
-//                        new MecanumDriverOutput(),
-//                }),
+                new Subsystem(new DriverSubprocessor(), new IOutput[]{
+                        new MecanumDriverOutput(),
+                }),
         });
     }
 }

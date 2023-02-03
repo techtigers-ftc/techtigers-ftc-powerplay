@@ -103,20 +103,6 @@ public class HardwareManager implements IHardwareManager {
     }
 
     /**
-     * Resets all dead wheel encoders to 0
-     */
-    public void resetEncoders() {
-        leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-    }
-
-    /**
      * Waits for the camera to be ready
      *
      * @throws TimeoutException When there is an interruption during the wait
@@ -207,14 +193,20 @@ public class HardwareManager implements IHardwareManager {
 
         if (requiredHardware.contains(Hardware.RIGHT_ENCODER)){
             hardware.put(Hardware.RIGHT_ENCODER, leftFront);
+            leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
 
         if (requiredHardware.contains(Hardware.LEFT_ENCODER)){
-            hardware.put(Hardware.LEFT_ENCODER, leftFront);
+            hardware.put(Hardware.LEFT_ENCODER, rightFront);
+            rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
 
         if (requiredHardware.contains(Hardware.BACK_ENCODER)){
-            hardware.put(Hardware.BACK_ENCODER, leftFront);
+            hardware.put(Hardware.BACK_ENCODER, leftBack);
+            leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
 
         // Horizontal slides
@@ -310,7 +302,7 @@ public class HardwareManager implements IHardwareManager {
         }
 
         if (requiredHardware.contains(Hardware.CAMERA_REF)) {
-            camera = hardwareMap.get(WebcamName.class, "camera");
+            camera = hardwareMap.get(WebcamName.class, "left_camera");
             hardware.put(Hardware.CAMERA_REF, camera);
         }
 
