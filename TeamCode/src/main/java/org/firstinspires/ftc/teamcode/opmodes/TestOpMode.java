@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -42,15 +43,15 @@ public class TestOpMode extends BaseOpMode {
             e.printStackTrace();
         }
 
-        IInput layer1 = new InputSet(new IInput[]{new AutoOpInput(steps), new EncoderInput(StateKeys.DELTA_BACK_DIST), new EncoderInput(StateKeys.DELTA_RIGHT_DIST), new EncoderInput(StateKeys.DELTA_LEFT_DIST)});
+        IInput layer1 = new InputSet(new IInput[]{new AutoOpInput(steps), new EncoderInput(StateKeys.DELTA_BACK_DIST), new EncoderInput(StateKeys.DELTA_RIGHT_DIST), new EncoderInput(StateKeys.DELTA_LEFT_DIST), new DriverGamepadInput()});
         IInput layer2 = new InputSet(new IInput[]{new LocalizerInput()});
         return new InputSet(new IInput[]{layer1, layer2});
 //        return new InputSet(new IInput[]{});
     }
 
     @Override
-    protected ISubsystem configSubsystems() {
+    protected ISubsystem configSubsystems () {
         return new SubsystemSet(new Subsystem[]{new Subsystem(new DriverSubprocessor(), new IOutput[]{new MecanumDriverOutput()})});
-
+//            return new SubsystemSet(new Subsystem[]{});
     }
 }

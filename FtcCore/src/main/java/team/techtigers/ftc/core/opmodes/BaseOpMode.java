@@ -90,6 +90,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 telemetry.addData("Cycle Time (MS): ", timer.milliseconds() - currentTime);
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
+                e.printStackTrace();
                 throw new IllegalArgumentException("A state property was not found");
             }
         }
