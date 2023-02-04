@@ -78,12 +78,12 @@ public class LocalizerInput implements IInput {
 
         //gets delta distance
         double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);
-        double dn2 = state.getValue(StateKeys.DELTA_RIGHT_DIST);
+        double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST);
         double dn3 = state.getValue(StateKeys.DELTA_BACK_DIST);
 
         //calculates movements in robot centric POV
-//        double rTheta = (dn2 - dn1) / lateralDistance;
-        double rTheta = 0;
+        double rTheta = (dn2 - dn1) / lateralDistance;
+//        double rTheta = 0;
         double rX = (dn1 + dn2) / 2;
         double rY = (dn3 - (dn2 - dn1) * verticalDistance / lateralDistance);
 

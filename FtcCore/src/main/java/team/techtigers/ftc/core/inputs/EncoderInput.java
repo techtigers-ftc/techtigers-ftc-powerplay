@@ -46,7 +46,7 @@ public class EncoderInput implements IInput, IUseHardware {
      *
      */
     public EncoderInput(StateKeys name) {
-        this(name, 2*0.00134223318);
+        this(name, 0.00134223318);
     }
 
     /**
