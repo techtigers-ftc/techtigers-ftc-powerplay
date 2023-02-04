@@ -192,15 +192,16 @@ public class HardwareManager implements IHardwareManager {
         }
 
         if (requiredHardware.contains(Hardware.RIGHT_ENCODER)){
-            hardware.put(Hardware.RIGHT_ENCODER, leftFront);
-            leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-            leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+//            TODO: Chanhe rightBack to rightFront
+            hardware.put(Hardware.RIGHT_ENCODER, rightBack);
+            rightBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
 
         if (requiredHardware.contains(Hardware.LEFT_ENCODER)){
-            hardware.put(Hardware.LEFT_ENCODER, rightFront);
-            rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-            rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            hardware.put(Hardware.LEFT_ENCODER, leftFront);
+            leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
 
         if (requiredHardware.contains(Hardware.BACK_ENCODER)){
