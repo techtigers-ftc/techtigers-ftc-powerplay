@@ -39,6 +39,8 @@ public class VuforiaLocalizer implements IInput {
     private static final float halfField = (float) (70.25 * mmPerInch);
     private static final float halfTile = 12 * mmPerInch;
     private static final float oneAndHalfTile = (float) (35.125 * mmPerInch);
+    private final double deltaX = 1.5748 * 4;
+    private final double deltaY = 1.5748 * 14;
 
     // Class Members
     private OpenGLMatrix lastLocation = null;
@@ -59,10 +61,10 @@ public class VuforiaLocalizer implements IInput {
     @Override
     public Hardware[] getRequiredHardware() {
         if (pos == "right") {
-            return new Hardware[]{Hardware.RIGHT_CAMERA_REF, Hardware.RIGHT_CAMERA_REF};
+            return new Hardware[]{Hardware.RIGHT_CAMERA_REF, Hardware.RIGHT_CAMERA_ID};
         }
         if (pos == "left") {
-            return new Hardware[]{Hardware.LEFT_CAMERA_REF, Hardware.LEFT_CAMERA_REF};
+            return new Hardware[]{Hardware.LEFT_CAMERA_REF, Hardware.LEFT_CAMERA_ID};
         }
         return new Hardware[]{};
     }
@@ -160,27 +162,33 @@ public class VuforiaLocalizer implements IInput {
 
         // Provide feedback as to where the robot is located (if we know).
         if (targetVisible) {
+            double xC = 0;
+            double yC = 0;
 
             if (pos == "left") {
                 state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 1);
+
+
             }
 
             if (pos == "right") {
                 state.setValue(StateKeys.IS_RIGHT_CAMERA_DETECTING, 1);
+
+                VectorF translation = lastLocation.getTranslation();
+                double x = translation.get(0) / mmPerInch;
+                double y = translation.get(1) / mmPerInch;
+                double theta = state.getValue(StateKeys.ROBOT_HEADING);
+
+                double xPrime = deltaX*Math.cos(theta) - deltaY * Math.sin(theta);
+                double yPrime = deltaX*Math.sin(theta) + deltaY * Math.cos(theta);
+
+                xC = x + xPrime;
+                yC = y + yPrime;
             }
             // express position (translation) of robot in inches.
-            VectorF translation = lastLocation.getTranslation();
 
-            double robotx = 0;
-            if (translation.get(0) / mmPerInch <= 0) {
-                robotx = translation.get(0) / mmPerInch + 2;
-            }
-            if (translation.get(0) / mmPerInch >= 0) {
-                robotx = translation.get(0) / mmPerInch - 2;
-            }
-
-            state.setValue(StateKeys.ROBOT_X, robotx);
-            state.setValue(StateKeys.ROBOT_Y, translation.get(1) / mmPerInch);
+            state.setValue(StateKeys.ROBOT_X,xC);
+            state.setValue(StateKeys.ROBOT_Y,yC);
 
             // express the rotation of the robot in degrees.
             Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);

@@ -26,9 +26,7 @@ public class SwivelCameraSubprocessor implements ISubprocessor<SwivelCameraInstr
         double left = 0;
         double right = 0;
 
-        if (state.getValue(StateKeys.IS_LEFT_CAMERA_DETECTING) == 1){
 
-        }
 
 
         return new SwivelCameraInstructions(0,0);

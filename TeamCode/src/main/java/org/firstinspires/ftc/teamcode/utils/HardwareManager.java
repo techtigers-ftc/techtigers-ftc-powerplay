@@ -179,7 +179,7 @@ public class HardwareManager implements IHardwareManager {
             leftBack = hardwareMap.get(DcMotor.class, "left_back");
             leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             hardware.put(Hardware.LEFT_BACK, leftBack);
-            leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
         }
         if (requiredHardware.contains(Hardware.RIGHT_BACK)) {
             rightBack = hardwareMap.get(DcMotor.class, "right_back");

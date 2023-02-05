@@ -9,9 +9,11 @@ import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
+import org.firstinspires.ftc.teamcode.outputs.SwivelCameraOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.SwivelCameraSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
@@ -50,7 +52,7 @@ public class DefaultOpmode extends BaseOpMode {
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[] {
-//                new DriverGamepadInput(),
+                new DriverGamepadInput(),
 //                new EncoderInput(StateKeys.DELTA_BACK_DIST),
 //                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
 //                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
@@ -74,6 +76,10 @@ public class DefaultOpmode extends BaseOpMode {
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
+
+//                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
+//                        new SwivelCameraOutput(),
+//                })
         });
     }
 }
