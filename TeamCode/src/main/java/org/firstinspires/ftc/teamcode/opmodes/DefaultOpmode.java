@@ -63,7 +63,9 @@ public class DefaultOpmode extends BaseOpMode {
                 new DriverGamepadInput(),
                 new VuforiaLocalizer("left"),
                 new VuforiaLocalizer("right"),
-                new CombinedLocalizer(0,0,0),
+                new CombinedLocalizer(0,0,0)
+                        .captureAcceleration(StateKeys.ROBOT_ACCELERATION_X, StateKeys.ROBOT_ACCELERATION_Y)
+                        .captureVelocity(StateKeys.ROBOT_VELOCITY_X, StateKeys.ROBOT_VELOCITY_Y),
         });
     }
 
