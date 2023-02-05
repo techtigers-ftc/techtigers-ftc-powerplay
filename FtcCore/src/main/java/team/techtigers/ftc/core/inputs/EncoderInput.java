@@ -46,7 +46,7 @@ public class EncoderInput implements IInput, IUseHardware {
      *
      */
     public EncoderInput(StateKeys name) {
-        this(name, 0.0023);
+        this(name, 0.00134223318);
     }
 
     /**
@@ -77,7 +77,7 @@ public class EncoderInput implements IInput, IUseHardware {
         }
         double position = encoder.getCurrentPosition() * cmPerTick;
         double deltaDist = (position - lastPos);
-        state.setValue(name, position);
+        state.setValue(name, deltaDist);
         lastPos = position;
 
         if (velocityKey != null){
