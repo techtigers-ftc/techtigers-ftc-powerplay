@@ -10,6 +10,15 @@ public class CombinedLocalizer implements IInput{
     double initialX;
     double initialY;
     double initalHeading;
+    private double prevX = 0;
+    private double prevY = 0;
+    private double prevVelocityX = 0;
+    private double prevVelocityY = 0;
+    private double prevTime = 0;
+    private StateKeys velocityKeyX;
+    private StateKeys velocityKeyY;
+    private StateKeys accelerationKeyX;
+    private StateKeys accelerationKeyY;
 
     public CombinedLocalizer(double initialX, double initialY, double initalHeading){
         this.initalHeading = initalHeading;
@@ -74,5 +83,53 @@ public class CombinedLocalizer implements IInput{
         state.setValue(StateKeys.ROBOT_X, x/divisor);
         state.setValue(StateKeys.ROBOT_Y, y/divisor);
         state.setValue(StateKeys.ROBOT_HEADING, h/2);
+
+        if (this.velocityKeyX != null) {
+            double currTime = state.getValue(StateKeys.TIME);
+            double elapsedTime = currTime - this.prevTime;
+            double currX = state.getValue(StateKeys.ROBOT_X);
+            double currY = state.getValue(StateKeys.ROBOT_Y);
+
+            double currVelocityX = (currX - this.prevX) / elapsedTime;
+            double currVelocityY = (currY - this.prevY) / elapsedTime;
+
+            state.setValue(this.velocityKeyX, currVelocityX);
+            state.setValue(this.velocityKeyY, currVelocityY);
+
+            this.prevX = currX;
+            this.prevY = currY;
+            this.prevTime = currTime;
+
+            if (this.accelerationKeyX != null){
+                elapsedTime =  currTime - this.prevTime;
+
+                state.setValue(this.accelerationKeyX, (currVelocityX - prevVelocityX)/elapsedTime);
+                state.setValue(this.accelerationKeyY, (currVelocityY - prevVelocityY)/elapsedTime);
+                this.prevVelocityX = currVelocityX;
+                this.prevVelocityY = currVelocityY;
+            }
+
+        }
+    }
+
+    /**
+     * Enables the class to record the velocity of the robot
+     * @param velocityKeyX the StateKey of the velocity for the robot
+     * @return this so that it is stackable
+     */
+    public CombinedLocalizer captureVelocity(StateKeys velocityKeyX, StateKeys velocityKeyY){
+        this.velocityKeyX = velocityKeyX;
+        this.velocityKeyY = velocityKeyY;
+        return this;
+    }
+    /**
+     * Enables the class to record the acceleration of the robot
+     * @param accelerationKeyX the StateKey of the acceleration for the robot
+     * @return this so that it is stackable
+     */
+    public CombinedLocalizer captureAcceleration(StateKeys accelerationKeyX, StateKeys accelerationKeyY){
+        this.accelerationKeyX = accelerationKeyX;
+        this.accelerationKeyY = accelerationKeyY;
+        return this;
     }
 }

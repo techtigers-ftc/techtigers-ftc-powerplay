@@ -15,15 +15,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 public class DeadwheelLocalizer implements IInput {
     private final double lateralDistance;
     private final double verticalDistance;
-    private double prevX = 0;
-    private double prevY = 0;
-    private double prevVelocityX = 0;
-    private double prevVelocityY = 0;
-    private double prevTime = 0;
-    private StateKeys velocityKeyX;
-    private StateKeys velocityKeyY;
-    private StateKeys accelerationKeyX;
-    private StateKeys accelerationKeyY;
+
 //    TelemetryWriter telemetryWriter;
 
     /**
@@ -95,53 +87,9 @@ public class DeadwheelLocalizer implements IInput {
         Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":" + fH + "}");
 
 
-        if (this.velocityKeyX != null) {
-            double currTime = state.getValue(StateKeys.TIME);
-            double elapsedTime = currTime - this.prevTime;
-            double currX = state.getValue(StateKeys.ROBOT_X);
-            double currY = state.getValue(StateKeys.ROBOT_Y);
 
-            double currVelocityX = (currX - this.prevX) / elapsedTime;
-            double currVelocityY = (currY - this.prevY) / elapsedTime;
-
-            state.setValue(this.velocityKeyX, currVelocityX);
-            state.setValue(this.velocityKeyY, currVelocityY);
-
-            this.prevX = currX;
-            this.prevY = currY;
-            this.prevTime = currTime;
-
-            if (this.accelerationKeyX != null){
-                elapsedTime =  currTime - this.prevTime;
-
-                state.setValue(this.accelerationKeyX, (currVelocityX - prevVelocityX)/elapsedTime);
-                state.setValue(this.accelerationKeyY, (currVelocityY - prevVelocityY)/elapsedTime);
-                this.prevVelocityX = currVelocityX;
-                this.prevVelocityY = currVelocityY;
-            }
-
-        }
     }
-    /**
-     * Enables the class to record the velocity of the robot
-     * @param velocityKeyX the StateKey of the velocity for the robot
-     * @return this so that it is stackable
-     */
-    public DeadwheelLocalizer captureVelocity(StateKeys velocityKeyX, StateKeys velocityKeyY){
-        this.velocityKeyX = velocityKeyX;
-        this.velocityKeyY = velocityKeyY;
-        return this;
-    }
-    /**
-     * Enables the class to record the acceleration of the robot
-     * @param accelerationKeyX the StateKey of the acceleration for the robot
-     * @return this so that it is stackable
-     */
-    public DeadwheelLocalizer captureAcceleration(StateKeys accelerationKeyX, StateKeys accelerationKeyY){
-        this.accelerationKeyX = accelerationKeyX;
-        this.accelerationKeyY = accelerationKeyY;
-        return this;
-    }
+
 
     @Override
     public Hardware[] getRequiredHardware() {
