@@ -27,8 +27,6 @@ import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
-import team.techtigers.ftc.core.inputs.LocalizerInput;
-import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.VuforiaLocalizer;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
 import team.techtigers.ftc.core.outputs.IOutput;
@@ -53,7 +51,7 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
-        return new InputSet(new IInput[] {
+        return new InputSet(new IInput[]{
                 new DriverGamepadInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
