@@ -17,9 +17,9 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.IInput;
-import team.techtigers.ftc.core.inputs.LocalizerInput;
+import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 
-public class LocalizerInputTest {
+public class DeadwheelLocalizerTest {
 
     private static Stream<Arguments> providesParametersForLocalization() {
 
@@ -42,7 +42,7 @@ public class LocalizerInputTest {
         state.setValue(StateKeys.DELTA_RIGHT_DIST, inputs.rightDist);
         state.setValue(StateKeys.DELTA_LEFT_DIST, inputs.leftDist);
         state.setValue(StateKeys.DELTA_BACK_DIST, inputs.backDist);
-        IInput localization = new LocalizerInput();
+        IInput localization = new DeadwheelLocalizer();
         localization.init(state);
         localization.update(state);
 

@@ -23,6 +23,7 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.CameraInput;
+import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
@@ -56,6 +57,7 @@ public class DefaultOpmode extends BaseOpMode {
 //                new EncoderInput(StateKeys.DELTA_BACK_DIST),
 //                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
 //                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+                new VuforiaLocalizer("left"),
                 new VuforiaLocalizer("right")
         });
     }

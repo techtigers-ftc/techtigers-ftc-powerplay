@@ -9,7 +9,7 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 
-import team.techtigers.ftc.core.inputs.LocalizerInput;
+import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.opmodes.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
@@ -50,7 +50,7 @@ public class InputBuilder {
                 cameraInput));
 
         InputSet level2 = new InputSet(new IInput[]{
-                new LocalizerInput()
+                new DeadwheelLocalizer()
         });
 
         return new InputSet(new IInput[]{level1, level2});
@@ -65,7 +65,7 @@ public class InputBuilder {
         InputSet level1 = new InputSet(getBaselevel1(config));
 
         InputSet level2 = new InputSet(new IInput[]{
-                new LocalizerInput(),
+                new DeadwheelLocalizer(),
         });
 
         return new InputSet(new IInput[]{level1, level2});

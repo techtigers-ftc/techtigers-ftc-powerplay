@@ -37,7 +37,7 @@ public class ImuInput implements IInput{
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        this.imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
+        this.imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.RADIANS);
         double heading = imuOrientation.firstAngle;
         state.setValue(StateKeys.IMU_ROBOT_HEADING, heading);
     }

@@ -89,9 +89,12 @@ public class VuforiaLocalizer implements IInput {
      */
     @Override
     public void init(State state) {
-        state.setValue(StateKeys.ROBOT_X, 0);
-        state.setValue(StateKeys.ROBOT_Y, 0);
-        state.setValue(StateKeys.ROBOT_HEADING, 0);
+        state.setValue(StateKeys.LEFT_CAM_ROBOT_X, 0);
+        state.setValue(StateKeys.LEFT_CAM_ROBOT_Y, 0);
+        state.setValue(StateKeys.LEFT_CAM_ROBOT_HEADING, 0);
+        state.setValue(StateKeys.RIGHT_CAM_ROBOT_X, 0);
+        state.setValue(StateKeys.RIGHT_CAM_ROBOT_Y, 0);
+        state.setValue(StateKeys.RIGHT_CAM_ROBOT_HEADING, 0);
 
         org.firstinspires.ftc.robotcore.external.navigation.VuforiaLocalizer.Parameters parameters = new org.firstinspires.ftc.robotcore.external.navigation.VuforiaLocalizer.Parameters(cameraMonitorViewId);
         // VuforiaLocalizer.Parameters parameters = new VuforiaLocalizer.Parameters();
@@ -168,6 +171,23 @@ public class VuforiaLocalizer implements IInput {
             if (pos == "left") {
                 state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 1);
 
+                VectorF translation = lastLocation.getTranslation();
+                double x = translation.get(0) / mmPerInch;
+                double y = translation.get(1) / mmPerInch;
+                double theta = state.getValue(StateKeys.ROBOT_HEADING);
+
+                double xPrime = deltaX*Math.cos(theta) - deltaY * Math.sin(theta);
+                double yPrime = deltaX*Math.sin(theta) + deltaY * Math.cos(theta);
+
+                xC = x + xPrime;
+                yC = y + yPrime;
+
+                state.setValue(StateKeys.LEFT_CAM_ROBOT_X, xC);
+                state.setValue(StateKeys.LEFT_CAM_ROBOT_Y, yC);
+
+                Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);
+                state.setValue(StateKeys.LEFT_CAM_ROBOT_HEADING, Math.toRadians(rotation.thirdAngle));
+
 
             }
 
@@ -184,15 +204,17 @@ public class VuforiaLocalizer implements IInput {
 
                 xC = x + xPrime;
                 yC = y + yPrime;
+
+                state.setValue(StateKeys.RIGHT_CAM_ROBOT_X, xC);
+                state.setValue(StateKeys.RIGHT_CAM_ROBOT_Y, yC);
+
+                Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);
+                state.setValue(StateKeys.RIGHT_CAM_ROBOT_HEADING, Math.toRadians(rotation.thirdAngle));
             }
             // express position (translation) of robot in inches.
 
-            state.setValue(StateKeys.ROBOT_X,xC);
-            state.setValue(StateKeys.ROBOT_Y,yC);
-
             // express the rotation of the robot in degrees.
-            Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);
-            state.setValue(StateKeys.ROBOT_HEADING, Math.toRadians(rotation.thirdAngle));
+
         } else {
             if (pos == "left") {
                 state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 0);

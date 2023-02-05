@@ -1,15 +1,9 @@
 package team.techtigers.ftc.core.inputs;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
-import android.icu.text.IDNA;
-
-import org.firstinspires.ftc.robotcore.internal.android.dx.io.OpcodeInfo;
 import org.tinylog.Logger;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
-import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -18,7 +12,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
-public class LocalizerInput implements IInput {
+public class DeadwheelLocalizer implements IInput {
     private final double lateralDistance;
     private final double verticalDistance;
     private double prevX = 0;
@@ -35,7 +29,7 @@ public class LocalizerInput implements IInput {
     /**
      * Initializes values so that we don't get null values
      */
-    public LocalizerInput(double lateralDistance, double verticalDistance) {
+    public DeadwheelLocalizer(double lateralDistance, double verticalDistance) {
         this.lateralDistance = lateralDistance;
         this.verticalDistance = verticalDistance;
     }
@@ -43,7 +37,7 @@ public class LocalizerInput implements IInput {
     /**
      * Constructor that uses default distances
      */
-    public LocalizerInput() {
+    public DeadwheelLocalizer() {
         // TODO: Tune these values
         this(1, 1);
     }
@@ -59,9 +53,9 @@ public class LocalizerInput implements IInput {
             throw new IllegalArgumentException("State is null");
         }
 
-        state.setValue(StateKeys.ROBOT_X, 0);
-        state.setValue(StateKeys.ROBOT_Y, 0);
-        state.setValue(StateKeys.ROBOT_HEADING, 0);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_X, 0);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, 0);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_HEADING, 0);
     }
 
     /**
@@ -87,15 +81,15 @@ public class LocalizerInput implements IInput {
         double rY = (dn3 - (dn2 - dn1) * verticalDistance / lateralDistance);
 
         //Convert to field centric using matrix rotation
-        double theta = state.getValue(StateKeys.ROBOT_HEADING) + (rTheta / 2);
-        double fX = state.getValue(StateKeys.ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
-        double fY = state.getValue(StateKeys.ROBOT_Y) + rX * Math.sin(theta) + rY * Math.cos(theta);
-        double fH = state.getValue(StateKeys.ROBOT_HEADING) + rTheta;
+        double theta = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + (rTheta / 2);
+        double fX = state.getValue(StateKeys.DEADWHEEL_ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
+        double fY = state.getValue(StateKeys.DEADWHEEL_ROBOT_X) + rX * Math.sin(theta) + rY * Math.cos(theta);
+        double fH = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta;
 
         //set values
-        state.setValue(StateKeys.ROBOT_X, fX);
-        state.setValue(StateKeys.ROBOT_Y, fY);
-        state.setValue(StateKeys.ROBOT_HEADING, fH);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_X, fX);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, fY);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_HEADING, fH);
 
         Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":" + fH + "}");
 
@@ -132,7 +126,7 @@ public class LocalizerInput implements IInput {
      * @param velocityKeyX the StateKey of the velocity for the robot
      * @return this so that it is stackable
      */
-    public LocalizerInput captureVelocity(StateKeys velocityKeyX, StateKeys velocityKeyY){
+    public DeadwheelLocalizer captureVelocity(StateKeys velocityKeyX, StateKeys velocityKeyY){
         this.velocityKeyX = velocityKeyX;
         this.velocityKeyY = velocityKeyY;
         return this;
@@ -142,7 +136,7 @@ public class LocalizerInput implements IInput {
      * @param accelerationKeyX the StateKey of the acceleration for the robot
      * @return this so that it is stackable
      */
-    public LocalizerInput captureAcceleration(StateKeys accelerationKeyX, StateKeys accelerationKeyY){
+    public DeadwheelLocalizer captureAcceleration(StateKeys accelerationKeyX, StateKeys accelerationKeyY){
         this.accelerationKeyX = accelerationKeyX;
         this.accelerationKeyY = accelerationKeyY;
         return this;
