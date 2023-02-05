@@ -23,6 +23,7 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.CameraInput;
+import team.techtigers.ftc.core.inputs.CombinedLocalizer;
 import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -59,7 +60,8 @@ public class DefaultOpmode extends BaseOpMode {
                 new DeadwheelLocalizer(30.525, 6.904),
                 new DriverGamepadInput(),
                 new VuforiaLocalizer("left"),
-                new VuforiaLocalizer("right")
+                new VuforiaLocalizer("right"),
+                new CombinedLocalizer(0,0,0),
         });
     }
 
