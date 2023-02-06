@@ -12,8 +12,8 @@ import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
  */
 public class ArmPositionsCalculator {
     // TODO: Tune these values
-    private static final double L1 = 27.5;
-    private static final double L2 = 28.25;
+    private static final double L1 = 25.5;
+    private static final double L2 = 25.5;
     private static final double SLIDE_HEIGHT_PERCENT = 1;
 
     /**

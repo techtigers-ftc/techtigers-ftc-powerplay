@@ -203,7 +203,7 @@ public class HardwareManager implements IHardwareManager {
         // Horizontal slides
         if (requiredHardware.contains(Hardware.LEFT_HORIZONTAL_SLIDE)) {
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
-            leftHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
+            leftHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             leftHorizontalSlide.setTargetPosition(0);
@@ -213,7 +213,7 @@ public class HardwareManager implements IHardwareManager {
 
         if (requiredHardware.contains(Hardware.RIGHT_HORIZONTAL_SLIDE)) {
             rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
-            rightHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
+            rightHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
             rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             rightHorizontalSlide.setTargetPosition(0);
@@ -263,7 +263,7 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.JOIN_SERVO)) {
             jointServo = hardwareMap.get(Servo.class, "joint");
-            jointServo.setDirection(Servo.Direction.FORWARD);
+            jointServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.JOIN_SERVO, jointServo);
         }
         if (requiredHardware.contains(Hardware.CLAW_SERVO)) {

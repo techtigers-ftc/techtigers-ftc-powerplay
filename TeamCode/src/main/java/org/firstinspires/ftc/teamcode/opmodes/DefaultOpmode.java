@@ -1,12 +1,18 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
@@ -33,25 +39,22 @@ public class DefaultOpmode extends BaseOpMode {
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[] {
-                new ManipulatorGamepadInput("left"),
-//                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-//                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-//                new VuforiaLocalizer()
+                new DriverGamepadInput(),
         });
     }
 
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-                new Subsystem(new ArmSubprocessor(), new IOutput[]{
-                        new ArmOutput(),
+//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+//                        new ArmOutput(),
 //                        new SlidesManipulatorOutput("vertical")
-                }),
-//
-//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
 //                }),
+//
+                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+//                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
 
 //                new Subsystem(new DriverSubprocessor(), new IOutput[]{
 //                        new MecanumDriverOutput(),
