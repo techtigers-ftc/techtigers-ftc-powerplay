@@ -18,7 +18,7 @@ public class MotionProfileBuilder {
         double maxVelocity = Math.min(peakVelocity, limitVelocity);
 
         // Check if peakVelocity is too high
-        if (peakVelocity >= 2 * maxVelocity) {
+        if (peakVelocity > 2 * maxVelocity) {
             throw new InvalidMotionProfileCalculationException("Peak Velocity is too high");
         }
 
@@ -31,14 +31,14 @@ public class MotionProfileBuilder {
         double jerk = (4 * effectiveAcceleration) / timeForAcceleration;
 
         // Check if acceleration is too high
-        double requiredAcceleration = (timeForAcceleration * jerk) / 2;
+        double requiredAcceleration = (timeForAcceleration * jerk) / 2.0;
         if (requiredAcceleration > limitAcceleration) {
             throw new InvalidMotionProfileCalculationException("Acceleration is too high");
         }
 
         /* Calculate final durations for segments (Note: There is 0 time for constant acceleration.
            This is part of our calculation of jerk to minimize acceleration */
-        double timeForJerk = timeForAcceleration/2;
+        double timeForJerk = timeForAcceleration/2.0;
         double timeForConstantVelocity = duration - 2 * timeForAcceleration;
 
         return new double[] {timeForJerk, timeForConstantVelocity, jerk};
@@ -65,6 +65,11 @@ public class MotionProfileBuilder {
         MotionSegment[] segments =  new MotionSegment[]{
             m1, m2, m3, m4, m5
         };
+        int counter = 0;
+//        System.out.println("jbqwilvbweilryfvirw");
+        for (MotionSegment segment: segments) {
+            segment.print(++counter);
+        }
 
         return new MotionProfile(segments, duration);
     }

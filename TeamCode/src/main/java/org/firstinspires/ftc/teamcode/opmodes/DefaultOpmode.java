@@ -51,11 +51,14 @@ public class DefaultOpmode extends BaseOpMode {
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[] {
+                new TimeInput(),
                 new DriverGamepadInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new LocalizerInput(30.525, 6.904),
+                new LocalizerInput(30.525, 6.904)
+                        .captureVelocity(StateKeys.ROBOT_VELOCITY_X, StateKeys.ROBOT_VELOCITY_Y)
+                        .captureAcceleration(StateKeys.ROBOT_ACCELERATION_X, StateKeys.ROBOT_ACCELERATION_Y),
 //                new VuforiaLocalizer()
         });
     }

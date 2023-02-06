@@ -79,24 +79,37 @@ public abstract class BaseOpMode extends LinearOpMode {
         ElapsedTime timer = new ElapsedTime();
         timer.reset();
         double currentTime;
+        double maxXVel = 0;
+        double maxYVel = 0;
+        double maxXAcc = 0;
+        double maxYAcc = 0;
 
         while (opModeIsActive()) {
             try {
-                currentTime = timer.milliseconds();
                 rootInput.update(state);
                 rootSubsystem.process(state);
                 rootSubsystem.update();
-                telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-                telemetry.addData("Robot Y: ", state.getValue(StateKeys.ROBOT_Y));
-                telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180/Math.PI);
-                telemetry.addData("Right Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.RIGHT_ENCODER))).getCurrentPosition());
-                telemetry.addData("Left Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.LEFT_ENCODER))).getCurrentPosition());
-                telemetry.addData("Back Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.BACK_ENCODER))).getCurrentPosition());
+
+                maxXVel = Math.max(maxXVel, state.getValue(StateKeys.ROBOT_VELOCITY_X));
+                maxYVel = Math.max(maxYVel, state.getValue(StateKeys.ROBOT_VELOCITY_Y));
+                maxXAcc = Math.max(maxXAcc, state.getValue(StateKeys.ROBOT_ACCELERATION_X));
+                maxYAcc = Math.max(maxYAcc, state.getValue(StateKeys.ROBOT_ACCELERATION_Y));
+                telemetry.addData("Drive X", state.getValue(StateKeys.DRIVE_POWER_X));
+                telemetry.addData("Drive Y", state.getValue(StateKeys.DRIVE_POWER_Y));
+                telemetry.addData("Max Vel X", maxXVel);
+                telemetry.addData("Max Vel Y", maxYVel);
+                telemetry.addData("Max Acc X", maxXAcc);
+                telemetry.addData("Max Acc Y", maxYAcc);
+//                telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+//                telemetry.addData("Robot Y: ", state.getValue(StateKeys.ROBOT_Y));
+//                telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180/Math.PI);
+//                telemetry.addData("Right Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.RIGHT_ENCODER))).getCurrentPosition());
+//                telemetry.addData("Left Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.LEFT_ENCODER))).getCurrentPosition());
+//                telemetry.addData("Back Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.BACK_ENCODER))).getCurrentPosition());
 //                telemetry.addData("Cycle Time (MS): ", timer.milliseconds() - currentTime);
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
-                e.printStackTrace();
-                throw new IllegalArgumentException("A state property was not found");
+                throw new IllegalArgumentException("State Property not found: " + e.getMessage());
             }
         }
     }

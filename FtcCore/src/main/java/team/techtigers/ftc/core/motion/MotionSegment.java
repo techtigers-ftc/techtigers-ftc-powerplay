@@ -68,4 +68,15 @@ public class MotionSegment {
         return new MotionSegment(finalState.velocity, finalState.acceleration, finalState.position,
                 jerk, duration);
     }
+
+    public void print(int index) {
+
+        System.out.println(
+                index
+                + " Position: " + this.initialPosition
+                + " Velocity " + this.initialVelocity
+                + " Acceleration " + this.initialAcceleration
+                + " jerk " + this.jerk
+                + " Duration " + this.duration);
+    }
 }

@@ -76,7 +76,7 @@ public class DriverGamepadInput implements IInput {
 //        state.setValue(StateKeys.DRIVE_POWER_Y, gamepad.left_stick_y * GEARS[gearIndex]);
 //        state.setValue(StateKeys.TURN_POWER, -gamepad.right_stick_x * GEARS[gearIndex]);
 
-        state.setValue(StateKeys.DRIVE_POWER_Y, ((gamepad.dpad_up? -0.2: 0) + (gamepad.dpad_down? 0.2: 0)));
+        state.setValue(StateKeys.DRIVE_POWER_Y, ((gamepad.dpad_up? -1: 0) + (gamepad.dpad_down? 1: 0)));
         state.setValue(StateKeys.DRIVE_POWER_X, ((gamepad.dpad_left? -0.5: 0) + (gamepad.dpad_right? 0.5: 0)));
 //        state.setValue(StateKeys.TURN_POWER, -gamepad.right_stick_x * GEARS[gearIndex]);
 

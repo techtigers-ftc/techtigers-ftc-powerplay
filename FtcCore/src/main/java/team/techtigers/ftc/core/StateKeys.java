@@ -78,6 +78,15 @@ public enum StateKeys {
      * The Y-component of the acceleration of the robot
      */
     ROBOT_ACCELERATION_Y,
+    /**
+     * The X-component of the velocity of the robot
+     */
+    ROBOT_VELOCITY_X,
+
+    /**
+     * The Y-component of the velocity of the robot
+     */
+    ROBOT_VELOCITY_Y,
 
     /**
      * The elapsed time since the start of the run

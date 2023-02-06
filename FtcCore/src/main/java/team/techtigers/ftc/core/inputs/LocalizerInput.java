@@ -100,10 +100,12 @@ public class LocalizerInput implements IInput {
 
         Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":" + fH + "}");
 
-
         if (this.velocityKeyX != null) {
             double currTime = state.getValue(StateKeys.TIME);
             double elapsedTime = currTime - this.prevTime;
+            if (elapsedTime == 0) {
+                return;
+            }
             double currX = state.getValue(StateKeys.ROBOT_X);
             double currY = state.getValue(StateKeys.ROBOT_Y);
 
@@ -118,10 +120,13 @@ public class LocalizerInput implements IInput {
             this.prevTime = currTime;
 
             if (this.accelerationKeyX != null){
-                elapsedTime =  currTime - this.prevTime;
+                double accelerationX =  (currVelocityX - prevVelocityX)/elapsedTime;
+                double accelerationY = (currVelocityY - prevVelocityY)/elapsedTime;
 
-                state.setValue(this.accelerationKeyX, (currVelocityX - prevVelocityX)/elapsedTime);
-                state.setValue(this.accelerationKeyY, (currVelocityY - prevVelocityY)/elapsedTime);
+                accelerationX = Double.isNaN(accelerationX) || Double.isInfinite(accelerationX) ? 0 : accelerationX;
+                accelerationY = Double.isNaN(accelerationY) || Double.isInfinite(accelerationY) ? 0 : accelerationY;
+                state.setValue(this.accelerationKeyX, accelerationX);
+                state.setValue(this.accelerationKeyY, accelerationY);
                 this.prevVelocityX = currVelocityX;
                 this.prevVelocityY = currVelocityY;
             }
