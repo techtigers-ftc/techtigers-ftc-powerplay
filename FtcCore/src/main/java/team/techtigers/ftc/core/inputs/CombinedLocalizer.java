@@ -73,16 +73,16 @@ public class CombinedLocalizer implements IInput{
             divisor++;
         }
 
-        x = x + state.getValue(StateKeys.DEADWHEEL_ROBOT_X);
-        y = y + state.getValue(StateKeys.DEADWHEEL_ROBOT_Y);
-        h = h + state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING);
-        divisor ++;
-
+//        x = x + state.getValue(StateKeys.DEADWHEEL_ROBOT_X);
+//        y = y + state.getValue(StateKeys.DEADWHEEL_ROBOT_Y);
+//        h = h + state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING);
+//        divisor++;
+//
         h = h + state.getValue(StateKeys.IMU_ROBOT_HEADING);
 
         state.setValue(StateKeys.ROBOT_X, x/divisor);
         state.setValue(StateKeys.ROBOT_Y, y/divisor);
-        state.setValue(StateKeys.ROBOT_HEADING, h/2);
+        state.setValue(StateKeys.ROBOT_HEADING, h);
 
         if (this.velocityKeyX != null) {
             double currTime = state.getValue(StateKeys.TIME);

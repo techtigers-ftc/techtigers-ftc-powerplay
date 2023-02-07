@@ -95,6 +95,8 @@ public class VuforiaLocalizer implements IInput {
         state.setValue(StateKeys.RIGHT_CAM_ROBOT_X, 0);
         state.setValue(StateKeys.RIGHT_CAM_ROBOT_Y, 0);
         state.setValue(StateKeys.RIGHT_CAM_ROBOT_HEADING, 0);
+        state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 0);
+        state.setValue(StateKeys.IS_RIGHT_CAMERA_DETECTING, 0);
 
         org.firstinspires.ftc.robotcore.external.navigation.VuforiaLocalizer.Parameters parameters = new org.firstinspires.ftc.robotcore.external.navigation.VuforiaLocalizer.Parameters(cameraMonitorViewId);
         // VuforiaLocalizer.Parameters parameters = new VuforiaLocalizer.Parameters();

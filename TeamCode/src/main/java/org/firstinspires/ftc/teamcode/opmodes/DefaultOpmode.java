@@ -29,6 +29,7 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.ImuInput;
 import team.techtigers.ftc.core.inputs.InputSet;
+import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.VuforiaLocalizer;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
 import team.techtigers.ftc.core.outputs.IOutput;
@@ -54,18 +55,19 @@ public class DefaultOpmode extends BaseOpMode {
     protected IInput configInputs() {
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[]{
+                new TimeInput(),
                 new DriverGamepadInput(),
                 new ImuInput(),
-                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new DeadwheelLocalizer(30.525, 6.904),
+//                new EncoderInput(StateKeys.DELTA_BACK_DIST),
+//                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+//                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+//                new DeadwheelLocalizer(30.525, 6.904),
                 new DriverGamepadInput(),
-                new VuforiaLocalizer("left"),
+//                new VuforiaLocalizer("left"),
                 new VuforiaLocalizer("right"),
                 new CombinedLocalizer(0,0,0)
-                        .captureAcceleration(StateKeys.ROBOT_ACCELERATION_X, StateKeys.ROBOT_ACCELERATION_Y)
-                        .captureVelocity(StateKeys.ROBOT_VELOCITY_X, StateKeys.ROBOT_VELOCITY_Y),
+//                        .captureAcceleration(StateKeys.ROBOT_ACCELERATION_X, StateKeys.ROBOT_ACCELERATION_Y)
+//                        .captureVelocity(StateKeys.ROBOT_VELOCITY_X, StateKeys.ROBOT_VELOCITY_Y),
         });
     }
 
