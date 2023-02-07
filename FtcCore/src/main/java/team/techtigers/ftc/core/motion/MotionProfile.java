@@ -23,15 +23,12 @@ public class MotionProfile {
      * @return Return the required MotionState
      */
     public MotionState getMotionState(double time) {
-        double timeSoFar = this.segments[0].getDuration();
-        double lastTimeSoFar = 0;
-        for (int i = 1; i<5; i++) {
-            if (timeSoFar > time) {
-                return this.segments[i-1].getMotionState(time - lastTimeSoFar);
-            }
-            timeSoFar += this.segments[i].getDuration();
-            lastTimeSoFar += this.segments[i-1].getDuration();
-
+        for(MotionSegment segment: this.segments) {
+           if(time > segment.getDuration()) {
+               time-=segment.getDuration();
+           } else {
+               return segment.getMotionState(time);
+           }
         }
         return new MotionState(0, 0, 0);
     }

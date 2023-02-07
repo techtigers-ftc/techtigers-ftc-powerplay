@@ -49,7 +49,9 @@ public class MotionTracker {
      * @return The power that should be given to a robot output
      */
     public double calculateOutput(MotionState actualPose) {
-        double error = this.profile.getMotionState(runTime.seconds()).position - actualPose.position;
+        double expectedPosition = this.profile.getMotionState(runTime.seconds()).position;
+        double actualPosition = actualPose.position;
+        double error = expectedPosition - actualPosition;
         return this.pid.calculateOutput(error, actualPose.velocity);
     }
 }

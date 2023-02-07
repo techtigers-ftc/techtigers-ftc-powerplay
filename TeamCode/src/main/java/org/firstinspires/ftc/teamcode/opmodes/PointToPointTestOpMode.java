@@ -1,18 +1,14 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.utils.InputBuilder;
 
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
-import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
@@ -28,8 +24,8 @@ import team.techtigers.ftc.core.processors.ISubsystem;
 import team.techtigers.ftc.core.processors.Subsystem;
 import team.techtigers.ftc.core.processors.SubsystemSet;
 
-@Autonomous(name = "TestOpMode", group = "test")
-public class TestOpMode extends BaseOpMode {
+@Autonomous(name = "PointToPointTestOpMode", group = "test")
+public class PointToPointTestOpMode extends BaseOpMode {
 
     @Override
     protected IHardwareManager createHardwareManager() {
@@ -42,7 +38,8 @@ public class TestOpMode extends BaseOpMode {
         TelemetryWriter.setTelemetry(telemetry);
         IStep[] steps;
         try {
-            steps = new IStep[] {new P2PDriveStep(10, 0, 25, 0)};
+            // TODO: Fix problem with 0 powers to a profile returns NaNs
+            steps = new IStep[] {new P2PDriveStep(4, 0, 120, 0)};
         } catch (InvalidMotionProfileCalculationException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
@@ -57,14 +54,10 @@ public class TestOpMode extends BaseOpMode {
                 .captureAcceleration(StateKeys.ROBOT_ACCELERATION_X, StateKeys.ROBOT_ACCELERATION_Y)});
         IInput layer3 = new InputSet(new IInput[]{new AutoOpInput(steps)});
         return new InputSet(new IInput[]{layer1, layer2, layer3});
-//        return new InputSet(new IInput[]{layer1});
-
-//        return new InputSet(new IInput[]{});
     }
 
     @Override
     protected ISubsystem configSubsystems () {
         return new SubsystemSet(new Subsystem[]{new Subsystem(new DriverSubprocessor(), new IOutput[]{new MecanumDriverOutput()})});
-//            return new SubsystemSet(new Subsystem[]{});
     }
 }

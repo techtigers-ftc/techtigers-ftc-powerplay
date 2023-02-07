@@ -45,7 +45,7 @@ public class MotionSegment {
                 this.jerk * Math.pow(time, 2);
         double position = this.initialPosition + this.initialVelocity * time + 0.5 *
                 this.initialAcceleration * Math.pow(time, 2) + 1/3.0 * this.jerk * Math.pow(time, 3);
-        return new MotionState(acceleration, velocity, position);
+        return new MotionState(velocity, acceleration, position);
     }
 
     /**
@@ -78,5 +78,13 @@ public class MotionSegment {
                 + " Acceleration " + this.initialAcceleration
                 + " jerk " + this.jerk
                 + " Duration " + this.duration);
+    }
+
+    public void printFinal() {
+        System.out.println(
+                "Final"
+                        + " Position: " + this.getFinalMotionState().position
+                        + " Velocity " + this.getFinalMotionState().velocity
+                        + " Acceleration " + this.getFinalMotionState().acceleration);
     }
 }

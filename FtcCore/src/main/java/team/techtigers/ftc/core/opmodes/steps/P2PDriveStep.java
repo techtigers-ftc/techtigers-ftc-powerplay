@@ -15,8 +15,6 @@ public class P2PDriveStep implements IStep {
     MotionProfile xProfile, yProfile, thetaProfile;
     MotionTracker xTracker, yTracker, thetaTracker;
 
-
-
     public P2PDriveStep(double time, double xDelta, double yDelta, double thetaDelta) throws InvalidMotionProfileCalculationException {
         this.time = time;
         this.xDelta = xDelta;
@@ -25,9 +23,10 @@ public class P2PDriveStep implements IStep {
         this.thetaProfile = MotionProfileBuilder.build(thetaDelta, time, 80, 100);
         this.xProfile = MotionProfileBuilder.build(xDelta, time, 80, 100);
         this.yProfile = MotionProfileBuilder.build(yDelta, time, 80, 100);
-        this.xTracker = new MotionTracker(xProfile, 0, 0, 0);
-        this.yTracker = new MotionTracker(yProfile, 0, 0, 0);
-        this.thetaTracker = new MotionTracker(thetaProfile, 0, 0, 0);
+        this.xTracker = new MotionTracker(xProfile, 1, 0, 0);
+        this.thetaTracker = new MotionTracker(thetaProfile, 1, 0, 0);
+        this.yTracker = new MotionTracker(yProfile, 1.5, 0, 0);
+
         this.currTime = 0;
     }
 
@@ -37,7 +36,6 @@ public class P2PDriveStep implements IStep {
         state.setValue(StateKeys.DRIVE_POWER_Y, 0);
         state.setValue(StateKeys.TURN_POWER, 0);
         state.setValue(StateKeys.ROBOT_HEADING, 0);
-//        state.setValue(StateKeys.DRIVE_POWER_X, 0);
         try {
             this.initialTime = state.getValue(StateKeys.TIME);
         } catch (Exception e) {
@@ -50,23 +48,22 @@ public class P2PDriveStep implements IStep {
         try {
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.time)) {
-                double turnPower = this.thetaTracker.calculateOutput(new MotionState(state.getValue(StateKeys.ROBOT_HEADING), 0, 0));
-                state.setValue(StateKeys.TURN_POWER, turnPower/80);
-                double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
-                double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)));
-                double totalPower = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
-//                double heading = state.getValue(StateKeys.ROBOT_HEADING);
-                double heading = 0;
-                state.setValue(StateKeys.DRIVE_POWER_X, totalPower * Math.sin(heading)/80);
-                state.setValue(StateKeys.DRIVE_POWER_Y, -totalPower * Math.cos(heading)/80);
-                this.getPredictedVelocity(this.currTime);
+//                double turnPower = this.thetaTracker.calculateOutput(new MotionState(state.getValue(StateKeys.ROBOT_HEADING), 0, 0));
+
+                // Switching X and Y to account for reversed directions in localization
+//                double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
+                double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
+
+//                state.setValue(StateKeys.TURN_POWER, turnPower/80);
+//                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80);
+                state.setValue(StateKeys.DRIVE_POWER_Y, -yPower/80);
             } else {
                 state.setValue(StateKeys.DRIVE_POWER_X, 0);
                 state.setValue(StateKeys.DRIVE_POWER_Y, 0);
                 state.setValue(StateKeys.TURN_POWER, 0);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException(e.getMessage());
         }
     }
 
@@ -74,9 +71,6 @@ public class P2PDriveStep implements IStep {
         Logger.tag("telemetry").debug("time:" + String.valueOf(time));
         Logger.tag("telemetry").debug("Predicted x power:" + String.valueOf(this.xProfile.getMotionState(time).velocity));
         Logger.tag("telemetry").debug("Predicted y power:" + String.valueOf(this.yProfile.getMotionState(time).velocity));
-        System.out.println("time:" + String.valueOf(time));
-        System.out.println("Predicted x power:" + String.valueOf(this.xProfile.getMotionState(time).velocity));
-        System.out.println("Predicted y power:" + String.valueOf(this.yProfile.getMotionState(time).velocity));
     }
 
     @Override

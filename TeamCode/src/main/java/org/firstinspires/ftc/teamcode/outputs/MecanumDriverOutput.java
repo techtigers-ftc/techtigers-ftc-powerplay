@@ -23,8 +23,8 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
     /**
      * Compute the drive without turn
      *
-     * @param xPower This is the x-power given from the gamepad
-     * @param yPower This is the y-power given from the gamepad
+     * @param xPower This is the x-power given from the gamepad to go HORIZONTALLY
+     * @param yPower This is the y-power given from the gamepad to go VERTICALLY
      * @return Return a list of doubles representing the individual powers for the motors without turn
      */
     private double[] computeDrive(double xPower, double yPower) {
@@ -95,7 +95,6 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
 
     @Override
     public Hardware[] getRequiredHardware() {
-        System.out.println("Mecanum Driver output gives hardware");
         return new Hardware[]{
                 Hardware.LEFT_BACK,
                 Hardware.LEFT_FRONT,
