@@ -24,11 +24,13 @@ public class MotionProfileBuilder {
 
         // Calculate Required Acceleration and time for acceleration
         double timeForAcceleration = duration - distance/maxVelocity;
+        timeForAcceleration = Double.isNaN(timeForAcceleration)? 0: timeForAcceleration;
         double effectiveAcceleration = maxVelocity/timeForAcceleration;
-
+        effectiveAcceleration = Double.isNaN(effectiveAcceleration)? 0: effectiveAcceleration;
 
         // Calculate jerk (When assuming the discriminant of the acceleration quadratic is 0)
         double jerk = (4 * effectiveAcceleration) / timeForAcceleration;
+        jerk = Double.isNaN(jerk)? 0: jerk;
 
         // Check if acceleration is too high
         double requiredAcceleration = (timeForAcceleration * jerk) / 2.0;

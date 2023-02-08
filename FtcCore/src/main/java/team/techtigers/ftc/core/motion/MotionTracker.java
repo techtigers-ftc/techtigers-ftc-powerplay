@@ -52,6 +52,8 @@ public class MotionTracker {
         double expectedPosition = this.profile.getMotionState(runTime.seconds()).position;
         double actualPosition = actualPose.position;
         double error = expectedPosition - actualPosition;
+
+        System.out.println("Robot Error" + actualPosition + ", " + expectedPosition + ", " + error);
         return this.pid.calculateOutput(error, actualPose.velocity);
     }
 }

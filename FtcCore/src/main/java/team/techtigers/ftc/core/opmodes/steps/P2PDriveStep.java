@@ -23,8 +23,8 @@ public class P2PDriveStep implements IStep {
         this.thetaProfile = MotionProfileBuilder.build(thetaDelta, time, 80, 100);
         this.xProfile = MotionProfileBuilder.build(xDelta, time, 80, 100);
         this.yProfile = MotionProfileBuilder.build(yDelta, time, 80, 100);
-        this.xTracker = new MotionTracker(xProfile, 1, 0, 0);
         this.thetaTracker = new MotionTracker(thetaProfile, 1, 0, 0);
+        this.xTracker = new MotionTracker(xProfile, 2, 0, 0);
         this.yTracker = new MotionTracker(yProfile, 1.5, 0, 0);
 
         this.currTime = 0;
@@ -48,14 +48,17 @@ public class P2PDriveStep implements IStep {
         try {
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.time)) {
-//                double turnPower = this.thetaTracker.calculateOutput(new MotionState(state.getValue(StateKeys.ROBOT_HEADING), 0, 0));
+                System.out.println("Turn Error");
+                double turnPower = this.thetaTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_HEADING)));
 
                 // Switching X and Y to account for reversed directions in localization
-//                double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
+                System.out.println("X Error");
+                double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)));
+                System.out.println("Y Error");
                 double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
 
-//                state.setValue(StateKeys.TURN_POWER, turnPower/80);
-//                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80);
+                state.setValue(StateKeys.TURN_POWER, turnPower/80);
+                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80);
                 state.setValue(StateKeys.DRIVE_POWER_Y, -yPower/80);
             } else {
                 state.setValue(StateKeys.DRIVE_POWER_X, 0);
