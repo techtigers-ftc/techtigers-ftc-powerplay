@@ -273,18 +273,18 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.INTAKE_SERVO_2, rightIntakeServo);
         }
         if (requiredHardware.contains(Hardware.RIGHT_SWIVEL_CAM_SERVO)){
-            rightSwivelServo = hardwareMap.get(Servo.class, "right_swivel_servo");
+            rightSwivelServo = hardwareMap.get(Servo.class, "right_swivel");
             rightSwivelServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.RIGHT_SWIVEL_CAM_SERVO, rightSwivelServo);
             rightSwivelServo.scaleRange(0, 0.6);
         }
         if (requiredHardware.contains(Hardware.LEFT_SWIVEL_CAM_SERVO)){
-            leftSwivelServo = hardwareMap.get(Servo.class, "left_swivel_servo");
-            leftSwivelServo.setDirection(Servo.Direction.FORWARD);
+            leftSwivelServo = hardwareMap.get(Servo.class, "left_swivel");
+            leftSwivelServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.LEFT_SWIVEL_CAM_SERVO, leftSwivelServo);
+            leftSwivelServo.scaleRange(0, 0.6);
         }
         // Imu
-
         if (requiredHardware.contains(Hardware.IMU)) {
             BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
             parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;

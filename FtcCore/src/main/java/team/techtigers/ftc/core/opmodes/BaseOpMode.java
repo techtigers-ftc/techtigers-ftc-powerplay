@@ -1,10 +1,8 @@
 package team.techtigers.ftc.core.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
@@ -91,6 +89,8 @@ public abstract class BaseOpMode extends LinearOpMode {
                 telemetry.addData("Robot Heading: ", Math.toDegrees(state.getValue(StateKeys.ROBOT_HEADING)));
                 telemetry.addData("Cycle Time (MS): ", timer.milliseconds() - currentTime);
                 telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180/Math.PI);
+                telemetry.addData("Left Swivel: ", state.getValue(StateKeys.LEFT_SWIVEL_ANGLE));
+                telemetry.addData("Right Swivel: ", state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE));
 //                telemetry.addData("Right Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.RIGHT_ENCODER))).getCurrentPosition());
 //                telemetry.addData("Left Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.LEFT_ENCODER))).getCurrentPosition());
 //                telemetry.addData("Back Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.BACK_ENCODER))).getCurrentPosition());

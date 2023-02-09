@@ -11,7 +11,6 @@ import team.techtigers.ftc.core.outputs.IOutput;
 
 
 public class SwivelCameraOutput implements IOutput<SwivelCameraInstructions> {
-
     private Servo rightServo;
     private Servo leftServo;
 

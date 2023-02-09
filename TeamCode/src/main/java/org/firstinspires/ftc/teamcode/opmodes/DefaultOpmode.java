@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
+import org.firstinspires.ftc.teamcode.inputs.SwivelServoTestGamepadInput;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
@@ -62,7 +63,7 @@ public class DefaultOpmode extends BaseOpMode {
 //                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
 //                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
 //                new DeadwheelLocalizer(30.525, 6.904),
-                new DriverGamepadInput(),
+                new SwivelServoTestGamepadInput(),
 //                new VuforiaLocalizer("left"),
                 new VuforiaLocalizer("right"),
                 new CombinedLocalizer(0,0,0)
@@ -88,9 +89,9 @@ public class DefaultOpmode extends BaseOpMode {
                         new MecanumDriverOutput(),
                 }),
 
-//                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
-//                        new SwivelCameraOutput(),
-//                })
+                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
+                        new SwivelCameraOutput(),
+                })
         });
     }
 }

@@ -5,6 +5,8 @@ import static org.firstinspires.ftc.robotcore.external.navigation.AxesOrder.XYZ;
 import static org.firstinspires.ftc.robotcore.external.navigation.AxesOrder.XZY;
 import static org.firstinspires.ftc.robotcore.external.navigation.AxesReference.EXTRINSIC;
 
+import static java.lang.Math.PI;
+
 import org.firstinspires.ftc.robotcore.external.ClassFactory;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.matrices.OpenGLMatrix;
@@ -39,8 +41,8 @@ public class VuforiaLocalizer implements IInput {
     private static final float halfField = (float) (70.25 * mmPerInch);
     private static final float halfTile = 12 * mmPerInch;
     private static final float oneAndHalfTile = (float) (35.125 * mmPerInch);
-    private final double deltaX = 1.5748 * 4;
-    private final double deltaY = 1.5748 * 14;
+    private final double deltaX = 7 /2.54;
+    private final double deltaY = 20 /2.54;// 4
 
     // Class Members
     private OpenGLMatrix lastLocation = null;
@@ -170,28 +172,26 @@ public class VuforiaLocalizer implements IInput {
             double xC = 0;
             double yC = 0;
 
-            if (pos == "left") {
-                state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 1);
-
-                VectorF translation = lastLocation.getTranslation();
-                double x = translation.get(0) / mmPerInch;
-                double y = translation.get(1) / mmPerInch;
-                double theta = state.getValue(StateKeys.ROBOT_HEADING);
-
-                double xPrime = deltaX*Math.cos(theta) - deltaY * Math.sin(theta);
-                double yPrime = deltaX*Math.sin(theta) + deltaY * Math.cos(theta);
-
-                xC = x + xPrime;
-                yC = y + yPrime;
-
-                state.setValue(StateKeys.LEFT_CAM_ROBOT_X, xC);
-                state.setValue(StateKeys.LEFT_CAM_ROBOT_Y, yC);
-
-                Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);
-                state.setValue(StateKeys.LEFT_CAM_ROBOT_HEADING, Math.toRadians(rotation.thirdAngle));
-
-
-            }
+//            if (pos == "left") {
+//                state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 1);
+//
+//                VectorF translation = lastLocation.getTranslation();
+//                double x = translation.get(0) / mmPerInch;
+//                double y = translation.get(1) / mmPerInch;
+//                double theta = state.getValue(StateKeys.ROBOT_HEADING);
+//
+//                double xPrime = deltaX*Math.cos(theta) - deltaY * Math.sin(theta);
+//                double yPrime = deltaX*Math.sin(theta) + deltaY * Math.cos(theta);
+//
+//                xC = x + xPrime;
+//                yC = y + yPrime;
+//
+//                state.setValue(StateKeys.LEFT_CAM_ROBOT_X, xC * 2.54);
+//                state.setValue(StateKeys.LEFT_CAM_ROBOT_Y, yC * 2.54);
+//
+//                Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);
+//                state.setValue(StateKeys.LEFT_CAM_ROBOT_HEADING, Math.toRadians(rotation.thirdAngle));
+//            }
 
             if (pos == "right") {
                 state.setValue(StateKeys.IS_RIGHT_CAMERA_DETECTING, 1);
@@ -199,7 +199,7 @@ public class VuforiaLocalizer implements IInput {
                 VectorF translation = lastLocation.getTranslation();
                 double x = translation.get(0) / mmPerInch;
                 double y = translation.get(1) / mmPerInch;
-                double theta = state.getValue(StateKeys.ROBOT_HEADING);
+                double theta = state.getValue(StateKeys.ROBOT_HEADING) + (state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE) * Math.PI/180);
 
                 double xPrime = deltaX*Math.cos(theta) - deltaY * Math.sin(theta);
                 double yPrime = deltaX*Math.sin(theta) + deltaY * Math.cos(theta);
@@ -207,8 +207,8 @@ public class VuforiaLocalizer implements IInput {
                 xC = x + xPrime;
                 yC = y + yPrime;
 
-                state.setValue(StateKeys.RIGHT_CAM_ROBOT_X, xC);
-                state.setValue(StateKeys.RIGHT_CAM_ROBOT_Y, yC);
+                state.setValue(StateKeys.RIGHT_CAM_ROBOT_X, xC * 2.54);
+                state.setValue(StateKeys.RIGHT_CAM_ROBOT_Y, yC * 2.54);
 
                 Orientation rotation = Orientation.getOrientation(lastLocation, EXTRINSIC, XYZ, DEGREES);
                 state.setValue(StateKeys.RIGHT_CAM_ROBOT_HEADING, Math.toRadians(rotation.thirdAngle));
