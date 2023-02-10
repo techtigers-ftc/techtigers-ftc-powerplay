@@ -14,11 +14,13 @@ import team.techtigers.ftc.core.motion.SerialAction;
  */
 public class ArmProfileBuilder {
     public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState) {
-        double rotationTarget = (targetArmState.rotationPos * ArmProfileConstants.ROTATION_POWER_PER_RADIAN) + 0.5;
-        double baseTarget = Math.max((Math.PI/2.0 - targetArmState.basePos - ArmProfileConstants.BASE_PLAY_ANGLE)
-                * ArmProfileConstants.BASE_POWER_PER_RADIAN, 0);
-        double jointTarget = Math.max((targetArmState.jointPos - Math.PI - ArmProfileConstants.JOINT_BUFFER_ANGLE) *
-                ArmProfileConstants.JOINT_POWER_PER_RADIAN, 0);
+        double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
+        double baseDegrees = Math.toDegrees(Math.PI/2.0 - targetArmState.basePos);
+        double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
+
+        double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
+        double baseTarget = Math.max(baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE, 0);
+        double jointTarget = Math.max(jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE, 0);
 
         double slideTarget = targetArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
@@ -33,11 +35,10 @@ public class ArmProfileBuilder {
         double jointDuration = Math.max((jointTarget - currentArmState.jointPos) *
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0);
 
-
-//        System.out.println("Base Pos: " + baseTarget);
-//        System.out.println("Joint Pos: " + jointTarget);
-        System.out.println("Rotation Duration: " + rotationDuration);
-        System.out.println("Rotation Target: " + rotationTarget);
+        System.out.println("Base Degrees: " + baseDegrees);
+        System.out.println("Base Servo: " + baseTarget);
+        System.out.println("Joint Degrees: " + jointDegrees);
+        System.out.println("Joint Servo: " + jointTarget);
 
         return new ArticulationProfile(new SerialAction(new IAction[]{
                 new ParallelAction(new IAction[]{

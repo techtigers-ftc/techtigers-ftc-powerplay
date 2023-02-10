@@ -49,7 +49,8 @@ public class IKTestOpmode extends BaseOpMode {
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
         telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
-        telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_Y));
+        telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));
+        telemetry.addData("Rotation Degree change", state.getValue(StateKeys.ARM_POS_Z));
     }
 }

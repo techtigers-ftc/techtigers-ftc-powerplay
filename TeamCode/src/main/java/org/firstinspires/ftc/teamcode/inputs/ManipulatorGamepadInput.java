@@ -155,7 +155,8 @@ public class ManipulatorGamepadInput implements IInput {
 //        setStateValues(state);
 
        if (time.seconds() > 0.2) {
-           armX += (gamepad.dpad_left? -5: 0) + (gamepad.dpad_right? 5: 0);
+           armX += (gamepad.dpad_left ? -5 : 0) + (gamepad.dpad_right ? 5 : 0);
+           armX = Math.min(armX, 51);
            time.reset();
        }
 
