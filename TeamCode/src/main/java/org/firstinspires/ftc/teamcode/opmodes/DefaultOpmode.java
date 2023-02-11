@@ -30,6 +30,7 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.ImuInput;
 import team.techtigers.ftc.core.inputs.InputSet;
+import team.techtigers.ftc.core.inputs.SwivelCameraTargetingInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.VuforiaLocalizer;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
@@ -64,11 +65,10 @@ public class DefaultOpmode extends BaseOpMode {
 //                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
 //                new DeadwheelLocalizer(30.525, 6.904),
                 new SwivelServoTestGamepadInput(),
-//                new VuforiaLocalizer("left"),
-                new VuforiaLocalizer("right"),
-                new CombinedLocalizer(0,0,0)
-//                        .captureAcceleration(StateKeys.ROBOT_ACCELERATION_X, StateKeys.ROBOT_ACCELERATION_Y)
-//                        .captureVelocity(StateKeys.ROBOT_VELOCITY_X, StateKeys.ROBOT_VELOCITY_Y),
+                new VuforiaLocalizer("left"),
+//                new VuforiaLocalizer("right"),
+                new CombinedLocalizer(0,0,0),
+//                new SwivelCameraTargetingInput()
         });
     }
 

@@ -2,6 +2,8 @@ package team.techtigers.ftc.core.inputs;
 
 import org.opencv.core.Mat;
 
+import java.lang.reflect.Type;
+
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.State;
@@ -48,9 +50,19 @@ public class SwivelCameraTargetingInput implements IInput{
 
        double theta = Math.atan(deltaX/deltaY);
 
-       double rightAngle = Math.toDegrees(theta) - state.getValue(StateKeys.ROBOT_HEADING);
+       double rightAngle = theta - state.getValue(StateKeys.ROBOT_HEADING);
 
-        state.setValue(StateKeys.RIGHT_SWIVEL_ANGLE, rightAngle);
+       if (rightAngle > 180){
+           rightAngle = 180;
+       }
+        if (rightAngle < 0){
+            rightAngle = 0;
+        }
+
+
+
+        state.setValue(StateKeys.RIGHT_SWIVEL_ANGLE, Math.toDegrees(rightAngle));
+
 
 
 

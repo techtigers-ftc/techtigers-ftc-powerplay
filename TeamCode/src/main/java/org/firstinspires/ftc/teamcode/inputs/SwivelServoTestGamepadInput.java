@@ -46,7 +46,7 @@ public class SwivelServoTestGamepadInput implements IInput {
             }
         }
         if (gamepad.right_bumper){
-            if (! (state.getValue(StateKeys.LEFT_SWIVEL_ANGLE) == 100)) {
+            if (! (state.getValue(StateKeys.LEFT_SWIVEL_ANGLE) == 180)) {
                 state.setValue(StateKeys.LEFT_SWIVEL_ANGLE, state.getValue(StateKeys.LEFT_SWIVEL_ANGLE) + 1);
             }
         }
@@ -57,7 +57,7 @@ public class SwivelServoTestGamepadInput implements IInput {
             }
         }
         if (gamepad.right_trigger > 0.5){
-            if (! (state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE) == 100)) {
+            if (! (state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE) == 180)) {
                 state.setValue(StateKeys.RIGHT_SWIVEL_ANGLE, state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE) + 1);
             }
         }

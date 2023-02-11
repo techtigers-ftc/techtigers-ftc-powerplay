@@ -21,54 +21,13 @@ public class SwivelCameraSubprocessor implements ISubprocessor<SwivelCameraInstr
         double left = state.getValue(StateKeys.LEFT_SWIVEL_ANGLE);
         double right = state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE);
 
-
-
-
-        return new SwivelCameraInstructions( angleToPower(100 - right), angleToPower(100 - left));
+        if (!Double.isNaN(right)) {
+            return new SwivelCameraInstructions(angleToPower(100 - left * 100/90), angleToPower(90 - right * 100/90));
+        }
+        return new SwivelCameraInstructions(angleToPower(100), angleToPower(100));
     }
 
     private double angleToPower(double angle){
-        return 0.00555555555 * angle;
+        return 0.005556 * angle;
     }
-
-//    private boolean isImageValid(String pos, State state, double[] image) throws StatePropertyNotFoundException {
-//        if (pos == "left"){
-//            double robotX = state.getValue(StateKeys.ROBOT_X);
-//            double robotY = state.getValue(StateKeys.ROBOT_Y);
-//            double heading = state.getValue(StateKeys.ROBOT_HEADING);
-//
-//            double rightB = robotY - Math.tan(heading) * robotX;
-//            double rightPoint = (image[1] - rightB)/Math.tan(heading);
-//
-//            double leftB = robotY - Math.tan(heading - Math.PI / 2) * robotX;
-//            double leftPoint = (image[1] - leftB)/Math.tan(heading - Math.PI/2);
-//
-//            if (image[0] >= leftPoint && image[0] <= rightPoint){
-//                return true;
-//            }
-//        }
-//
-//        if (pos == "right"){
-//
-//            double robotX = state.getValue(StateKeys.ROBOT_X);
-//            double robotY = state.getValue(StateKeys.ROBOT_Y);
-//            double heading = state.getValue(StateKeys.ROBOT_HEADING);
-//
-//            double rightB = robotY - Math.tan(heading+ Math.PI /2) * robotX;
-//            double rightPoint = (image[1] - rightB)/Math.tan(heading + Math.PI /2);
-//
-//            double leftB = robotY - Math.tan(heading) * robotX;
-//            double leftPoint = (image[1] - leftB)/Math.tan(heading);
-//
-//            if (image[0] >= leftPoint && image[0] <= rightPoint){
-//                return true;
-//            }
-//
-//        }
-//        return false;
-//    }
-
-
-
-
 }
