@@ -20,12 +20,12 @@ public class P2PDriveStep implements IStep {
         this.xDelta = xDelta;
         this.yDelta = yDelta;
         this.thetaDelta = thetaDelta;
-        this.thetaProfile = MotionProfileBuilder.build(thetaDelta, time, 80, 100);
-        this.xProfile = MotionProfileBuilder.build(xDelta, time, 80, 100);
-        this.yProfile = MotionProfileBuilder.build(yDelta, time, 80, 100);
+        this.thetaProfile = MotionProfileBuilder.build(thetaDelta, time, 20, 100);
+        this.xProfile = MotionProfileBuilder.build(xDelta, time, 20, 10);
+        this.yProfile = MotionProfileBuilder.build(yDelta, time, 20, 10);
         this.thetaTracker = new MotionTracker(thetaProfile, 1, 0, 0);
-        this.xTracker = new MotionTracker(xProfile, 2, 0, 0);
-        this.yTracker = new MotionTracker(yProfile, 1.5, 0, 0);
+        this.xTracker = new MotionTracker(xProfile, 1, 0.001, 1500);
+        this.yTracker = new MotionTracker(yProfile, 0.8, 0.001, 1500);
 
         this.currTime = 0;
     }
@@ -57,12 +57,12 @@ public class P2PDriveStep implements IStep {
                 System.out.println("Y Error");
                 double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
 
-                state.setValue(StateKeys.TURN_POWER, turnPower/80);
-                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80);
-                state.setValue(StateKeys.DRIVE_POWER_Y, -yPower/80);
+                state.setValue(StateKeys.TURN_POWER, turnPower/10);
+//                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80 * 2*Math.sqrt(2));
+//                state.setValue(StateKeys.DRIVE_POWER_Y, -yPower/80);
             } else {
-                state.setValue(StateKeys.DRIVE_POWER_X, 0);
-                state.setValue(StateKeys.DRIVE_POWER_Y, 0);
+//                state.setValue(StateKeys.DRIVE_POWER_X, 0);
+//                state.setValue(StateKeys.DRIVE_POWER_Y, 0);
                 state.setValue(StateKeys.TURN_POWER, 0);
             }
         } catch (Exception e) {

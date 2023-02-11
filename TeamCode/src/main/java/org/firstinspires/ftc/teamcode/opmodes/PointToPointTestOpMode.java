@@ -39,7 +39,7 @@ public class PointToPointTestOpMode extends BaseOpMode {
         IStep[] steps;
         try {
             // TODO: Fix Turn Profiles, they don't work
-            steps = new IStep[] {new P2PDriveStep(4, 0, 0, 90)};
+            steps = new IStep[] {new P2PDriveStep(5, 0, 0, 30)};
         } catch (InvalidMotionProfileCalculationException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
