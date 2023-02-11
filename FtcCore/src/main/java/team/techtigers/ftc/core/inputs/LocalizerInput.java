@@ -92,6 +92,7 @@ public class LocalizerInput implements IInput {
         double fX = state.getValue(StateKeys.ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
         double fY = state.getValue(StateKeys.ROBOT_Y) + rX * Math.sin(theta) + rY * Math.cos(theta);
         double fH = state.getValue(StateKeys.ROBOT_HEADING) + rTheta;
+        fH = ((fH % 2*Math.PI) + 2*Math.PI) % 2*Math.PI;
 
         //set values
         state.setValue(StateKeys.ROBOT_X, fX);

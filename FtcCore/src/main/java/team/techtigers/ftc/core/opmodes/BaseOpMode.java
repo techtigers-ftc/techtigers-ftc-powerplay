@@ -101,7 +101,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 maxYAcc = Math.max(maxYAcc, state.getValue(StateKeys.ROBOT_ACCELERATION_Y));
                 telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
                 telemetry.addData("Robot Y: ", state.getValue(StateKeys.ROBOT_Y));
-                telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180/Math.PI);
+                telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING));
                 telemetry.addData("Right Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.RIGHT_ENCODER))).getCurrentPosition());
                 telemetry.addData("Left Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.LEFT_ENCODER))).getCurrentPosition());
                 telemetry.addData("Back Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.BACK_ENCODER))).getCurrentPosition());

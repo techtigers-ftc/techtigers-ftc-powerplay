@@ -52,16 +52,15 @@ public class P2PDriveStep implements IStep {
             if (this.currTime < (this.initialTime + this.time)) {
                 double turnError = thetaDelta - state.getValue(StateKeys.ROBOT_HEADING);
                 double turnPower = thetaPid.calculateOutput(turnError);
-                Logger.tag("telemetry").debug("Turn Target: " + thetaDelta);
-                Logger.tag("telemetry").debug("Turn Actual: " + state.getValue(StateKeys.ROBOT_HEADING));
+                System.out.println("Turn Stuff: " + thetaDelta + ", " + state.getValue(StateKeys.ROBOT_HEADING) + ", " + turnError);
 
                 // Switching X and Y to account for reversed directions in localization
                 double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)));
                 double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
 
-                state.setValue(StateKeys.TURN_POWER, -0.5);
-                state.setValue(StateKeys.DRIVE_POWER_X, xPower);
-                state.setValue(StateKeys.DRIVE_POWER_Y, -yPower);
+                state.setValue(StateKeys.TURN_POWER, turnPower);
+//                state.setValue(StateKeys.DRIVE_POWER_X, xPower);
+//                state.setValue(StateKeys.DRIVE_POWER_Y, -yPower);
             } else {
                 state.setValue(StateKeys.DRIVE_POWER_X, 0);
                 state.setValue(StateKeys.DRIVE_POWER_Y, 0);
