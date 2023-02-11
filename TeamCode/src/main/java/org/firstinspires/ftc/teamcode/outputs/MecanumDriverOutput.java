@@ -70,7 +70,19 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
             if (index > 1) {
                 sign *= -1;
             }
-            turnValues[index] = Range.clip(motorPower + (sign * turnPower), -1, 1);
+            turnValues[index] = motorPower + (sign * turnPower);
+        }
+
+        double normalDivisor = 1;
+        for (double value: turnValues) {
+            if (value > 1 || value < -1) {
+                normalDivisor = Math.abs(value);
+            }
+        }
+
+        for (int index = 0; index < turnValues.length; index++) {
+            double sign = turnValues[index]/Math.abs(turnValues[index]);
+            turnValues[index] = sign * turnValues[index]/normalDivisor;
         }
 
         return turnValues;
