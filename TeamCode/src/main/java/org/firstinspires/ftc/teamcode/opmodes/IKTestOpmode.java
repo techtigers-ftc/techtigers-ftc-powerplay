@@ -42,7 +42,7 @@ public class IKTestOpmode extends BaseOpMode {
     protected ISubsystem configSubsystems() {
         return new Subsystem(new ArmSubprocessor(), new IOutput[]{
                 new ArmOutput(),
-//                new SlidesManipulatorOutput("vertical")
+                new SlidesManipulatorOutput("vertical")
         });
     }
 
@@ -51,6 +51,5 @@ public class IKTestOpmode extends BaseOpMode {
         telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
         telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));
-        telemetry.addData("Rotation Degree change", state.getValue(StateKeys.ARM_POS_Z));
     }
 }

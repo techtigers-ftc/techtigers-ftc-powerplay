@@ -20,7 +20,7 @@ public class InverseKinematicsPositionCalculator {
         double q2dem = 2*l1*l2;
         double ratio = Math.min(q2num/q2dem, 1);
         double q2 = Math.PI + Math.acos(-ratio);
-        // TODO: Fix problems with 0
+        // TODO: Fix problems with 0 distance
 
         double q1 = Math.atan2(y, x) - Math.atan2(l2 * Math.sin(q2), (l1 + l2 * Math.cos(q2)));
 
@@ -47,6 +47,8 @@ public class InverseKinematicsPositionCalculator {
     public static double calculateRotation(double x, double y) {
 
         double totalAngle = Math.atan2(y, x);
+
+        System.out.println("Rotation Angle: " + totalAngle);
 
         return totalAngle;
     }

@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import java.util.HashMap;
 
+import team.techtigers.ftc.core.exceptions.InvalidMotionCalculationException;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
@@ -81,7 +82,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param height The height of the target
      * @param state The robot's state
      */
-    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException {
+    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException, InvalidMotionCalculationException {
         // TODO: Add in Robot Orientation
         Pose2D pose = getRobotPose(state);
         ArmState currentArmState = getCurrentArmState();
@@ -102,7 +103,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param y The amount in the y-direction for the arm to extend
      * @param z The amount vertically for the arm to extend
      */
-    private void startRobotCenteredIKProfile(double x, double y, double z) {
+    private void startRobotCenteredIKProfile(double x, double y, double z) throws InvalidMotionCalculationException {
         ArmState currentArmState = getCurrentArmState();
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z);
 
@@ -115,6 +116,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             double stateArmX = state.getValue(StateKeys.ARM_POS_X);
             double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
             double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
+
+            outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 //
 //            if (lastX != stateArmX || lastY != stateArmY || lastZ != stateArmZ) {
 //                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
@@ -125,7 +128,11 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 //            lastZ = stateArmZ;
 
             if (state.getValue(StateKeys.IK_HEIGHT) == 1) {
-                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
+                try {
+                    startIKProfile(stateArmX, stateArmY, stateArmZ, state);
+                } catch (InvalidMotionCalculationException e) {
+                    throw new RuntimeException(e.getMessage());
+                }
             }
         } else {
             HashMap<String, Double> profileState;

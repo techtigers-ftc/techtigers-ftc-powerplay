@@ -1,11 +1,7 @@
 package org.firstinspires.ftc.teamcode.inversekinematics;
 
-import org.opencv.core.Mat;
-import org.tinylog.Logger;
-import org.tinylog.TaggedLogger;
-
+import team.techtigers.ftc.core.exceptions.InvalidMotionCalculationException;
 import team.techtigers.ftc.core.motion.inversekinematics.InverseKinematicsPositionCalculator;
-import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 
 /**
  * Used to calculate motor values for the arm subsystem
@@ -23,12 +19,15 @@ public class ArmPositionsCalculator {
      * @param height The height of the target
      * @return An ArmState containing the target values for the arm
      */
-    public static ArmState getArmPositions(double x, double y, double height) {
+    public static ArmState getArmPositions(double x, double y, double height) throws InvalidMotionCalculationException {
         double slidePos = height * SLIDE_HEIGHT_PERCENT;
 
         double rotationValue = InverseKinematicsPositionCalculator.calculateRotation(x, y);
 
         double distance = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
+        if (distance > L1 + L2) {
+            throw new InvalidMotionCalculationException("IK length is too much. Reduce targeted distance");
+        }
         double[] extensionValues =
                 InverseKinematicsPositionCalculator.calculateTwoJoints(distance, height - slidePos, L1, L2);
 

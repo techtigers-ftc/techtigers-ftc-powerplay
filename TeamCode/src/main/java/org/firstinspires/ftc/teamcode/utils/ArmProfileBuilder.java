@@ -35,21 +35,24 @@ public class ArmProfileBuilder {
         double jointDuration = Math.max((jointTarget - currentArmState.jointPos) *
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0);
 
-        System.out.println("Base Degrees: " + baseDegrees);
-        System.out.println("Base Servo: " + baseTarget);
-        System.out.println("Joint Degrees: " + jointDegrees);
-        System.out.println("Joint Servo: " + jointTarget);
+//        System.out.println("Base Degrees: " + baseDegrees);
+//        System.out.println("Base Servo: " + baseTarget);
+//        System.out.println("Joint Degrees: " + jointDegrees);
+//        System.out.println("Joint Servo: " + jointTarget);
+        System.out.println("Rotation Rotation Power Conversion Factor: " + ArmProfileConstants.ROTATION_POWER_PER_DEGREE);
+        System.out.println("Rotation Degrees: " + rotationDegrees);
+        System.out.println("Rotation Target: " + rotationTarget);
 
         return new ArticulationProfile(new SerialAction(new IAction[]{
                 new ParallelAction(new IAction[]{
                         new MotorAction(
                                 rotationTarget,
-                                rotationDuration,
+                                slideDuration,
                                 currentArmState.rotationPos,
                                 "rotation"),
                         new MotorAction(
                                 targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                0,
+                                2,
                                 currentArmState.slidePos,
                                 "slidePosition"),
                 }),

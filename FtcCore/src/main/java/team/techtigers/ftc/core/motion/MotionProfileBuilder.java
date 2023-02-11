@@ -1,6 +1,6 @@
 package team.techtigers.ftc.core.motion;
 
-import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
+import team.techtigers.ftc.core.exceptions.InvalidMotionCalculationException;
 
 /**
  * Class that can build a motion profile based on certain constants
@@ -12,14 +12,14 @@ public class MotionProfileBuilder {
      * Initialize the properties of the Motion Profile for future use
      */
     private static double[] calculateSegmentParams(double distance, double duration, double limitVelocity,
-                                              double limitAcceleration) throws InvalidMotionProfileCalculationException {
+                                              double limitAcceleration) throws InvalidMotionCalculationException {
         // Calculate peak and max velocities. Max is the minimum of peak and limit.
         double peakVelocity = 2 * distance / duration;
         double maxVelocity = Math.min(peakVelocity, limitVelocity);
 
         // Check if peakVelocity is too high
         if (peakVelocity >= 2 * maxVelocity) {
-            throw new InvalidMotionProfileCalculationException("Peak Velocity is too high");
+            throw new InvalidMotionCalculationException("Peak Velocity is too high");
         }
 
         // Calculate Required Acceleration and time for acceleration
@@ -33,7 +33,7 @@ public class MotionProfileBuilder {
         // Check if acceleration is too high
         double requiredAcceleration = (timeForAcceleration * jerk) / 2;
         if (requiredAcceleration > limitAcceleration) {
-            throw new InvalidMotionProfileCalculationException("Acceleration is too high");
+            throw new InvalidMotionCalculationException("Acceleration is too high");
         }
 
         /* Calculate final durations for segments (Note: There is 0 time for constant acceleration.
@@ -49,7 +49,7 @@ public class MotionProfileBuilder {
      * @return The required motion profile
      */
     public static MotionProfile build(double distance, double duration, double limitVelocity,
-                               double maxAcceleration) throws InvalidMotionProfileCalculationException {
+                               double maxAcceleration) throws InvalidMotionCalculationException {
         double[] durations = calculateSegmentParams(distance, duration, limitVelocity, maxAcceleration);
         double timeForJerk = durations[0];
         double timeForConstantVelocity = durations[1];
