@@ -23,9 +23,7 @@ public class TelemetryWriter extends AbstractFormatPatternWriter {
     public void write(LogEntry logEntry) throws JSONException {
         if(telemetry != null){
             telemetry.addLine(logEntry.getMessage());
-            telemetry.addLine("Telemetry writer");
         }
-        System.out.println("Message Written");
     }
 
     @Override

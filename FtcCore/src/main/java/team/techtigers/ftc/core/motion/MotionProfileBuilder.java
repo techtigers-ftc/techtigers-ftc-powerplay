@@ -68,13 +68,6 @@ public class MotionProfileBuilder {
             m1, m2, m3, m4, m5
         };
 
-        int counter = 0;
-        for (MotionSegment segment: segments) {
-            segment.print(++counter);
-        }
-        m5.printFinal();
-
-
         return new MotionProfile(segments, duration);
     }
 }

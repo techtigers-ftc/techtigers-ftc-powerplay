@@ -70,8 +70,6 @@ public class DebugServer extends NanoWSD implements Observer {
 
     @Override
     protected WebSocket openWebSocket(IHTTPSession handshake) {
-        System.out.println("opening websocket");
-
         return new team.techtigers.ftc.core.debug.WebSocket(handshake, clientList, state);
     }
 
@@ -127,7 +125,6 @@ public class DebugServer extends NanoWSD implements Observer {
 
     @Override
     public void update(Observable observable, Object o) {
-        System.out.println(o);
         try {
             clientList.sendToAll((String) o);
         } catch (Exception e) {

@@ -145,9 +145,6 @@ public class HardwareManager implements IHardwareManager {
             }
         }
 
-        for (Hardware x : requiredHardware) {
-            System.out.println(x.toString());
-        }
         this.hardware = new HashMap<Hardware, Object>() {};
 
         if (requiredHardware.contains(Hardware.RIGHT_ENCODER)) {

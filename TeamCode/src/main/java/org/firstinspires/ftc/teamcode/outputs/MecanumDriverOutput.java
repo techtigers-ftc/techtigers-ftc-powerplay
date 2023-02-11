@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.tinylog.Logger;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
@@ -73,18 +74,6 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
             turnValues[index] = motorPower + (sign * turnPower);
         }
 
-        double normalDivisor = 1;
-        for (double value: turnValues) {
-            if (value > 1 || value < -1) {
-                normalDivisor = Math.abs(value);
-            }
-        }
-
-        for (int index = 0; index < turnValues.length; index++) {
-            double sign = turnValues[index]/Math.abs(turnValues[index]);
-            turnValues[index] = sign * turnValues[index]/normalDivisor;
-        }
-
         return turnValues;
     }
 
@@ -99,10 +88,28 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
         double turnPower = instructions.getTurnPower();
         double[] motorPowers = this.computeDrive(xPower, yPower);
         motorPowers = this.computeTurn(motorPowers, turnPower);
+
+        double normalDivisor = 1;
+        for (double value: motorPowers) {
+            if (Math.abs(value) > normalDivisor) {
+                normalDivisor = Math.abs(value);
+            }
+        }
+
+        for (int index = 0; index < motorPowers.length; index++) {
+            motorPowers[index] = motorPowers[index]/(normalDivisor*2);
+        }
+
         this.leftFront.setPower(motorPowers[0]);
         this.leftBack.setPower(motorPowers[1]);
         this.rightFront.setPower(motorPowers[2]);
         this.rightBack.setPower(motorPowers[3]);
+
+        Logger.tag("telemetry").debug("Turn Power: " + turnPower);
+//        System.out.println("Left Front Power: " + leftFront.getPower());
+//        System.out.println("Left Back Power: " + leftBack.getPower());
+//        System.out.println("Right Front Power: " + rightFront.getPower());
+//        System.out.println("Right Back Power: " + rightBack.getPower());
     }
 
     @Override

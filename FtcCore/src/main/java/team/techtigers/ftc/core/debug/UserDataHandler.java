@@ -24,7 +24,6 @@ public class UserDataHandler {
             switch (obj.getString("name")){
 
                 case "slide":
-                    System.out.println(Integer.parseInt(obj.getString("p")));
 //                    state.setValue(StateKeys.DEBUG_SLIDE_KP, Integer.parseInt(obj.getString("p")));
 //                    state.setValue(StateKeys.DEBUG_SLIDE_KI, Integer.parseInt(obj.getString("i")));
 //                    state.setValue(StateKeys.DEBUG_SLIDE_KD, Integer.parseInt(obj.getString("d")));
