@@ -91,10 +91,6 @@ public abstract class BaseOpMode extends LinearOpMode {
                 telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180/Math.PI);
                 telemetry.addData("Left Swivel: ", state.getValue(StateKeys.LEFT_SWIVEL_ANGLE));
                 telemetry.addData("Right Swivel: ", state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE));
-//                telemetry.addData("Right Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.RIGHT_ENCODER))).getCurrentPosition());
-//                telemetry.addData("Left Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.LEFT_ENCODER))).getCurrentPosition());
-//                telemetry.addData("Back Encoder: ", ((DcMotor) (hwManager.getHardware(Hardware.BACK_ENCODER))).getCurrentPosition());
-//                telemetry.addData("Cycle Time (MS): ", timer.milliseconds() - currentTime);
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("A state property was not found: " + e.getMessage());

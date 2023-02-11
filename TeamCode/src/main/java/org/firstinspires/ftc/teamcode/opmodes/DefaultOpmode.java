@@ -55,19 +55,23 @@ public class DefaultOpmode extends BaseOpMode {
 
     @Override
     protected IInput configInputs() {
+
+        double INITIAL_X = 0;
+        double INITIAL_Y = 0;
+        double INITIAL_HEADING = 0;
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[]{
                 new TimeInput(),
                 new DriverGamepadInput(),
                 new ImuInput(),
-//                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-//                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-//                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-//                new DeadwheelLocalizer(30.525, 6.904),
+                new EncoderInput(StateKeys.DELTA_BACK_DIST),
+                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+                new DeadwheelLocalizer(30.525, 6.904, INITIAL_X,INITIAL_Y,INITIAL_HEADING),
                 new SwivelServoTestGamepadInput(),
-                new VuforiaLocalizer("left"),
+//                new VuforiaLocalizer("left"),
 //                new VuforiaLocalizer("right"),
-                new CombinedLocalizer(0,0,0),
+                new CombinedLocalizer(INITIAL_X,INITIAL_Y,INITIAL_HEADING),
 //                new SwivelCameraTargetingInput()
         });
     }

@@ -45,6 +45,8 @@ public class CombinedLocalizer implements IInput{
         state.setValue(StateKeys.ROBOT_X, initialX);
         state.setValue(StateKeys.ROBOT_Y, initialY);
         state.setValue(StateKeys.ROBOT_HEADING, initalHeading);
+        state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 0);
+        state.setValue(StateKeys.IS_RIGHT_CAMERA_DETECTING, 0);
     }
 
     /**
@@ -62,27 +64,28 @@ public class CombinedLocalizer implements IInput{
         if (state.getValue(StateKeys.IS_LEFT_CAMERA_DETECTING) == 1){
             x = x + state.getValue(StateKeys.LEFT_CAM_ROBOT_X);
             y = y + state.getValue(StateKeys.LEFT_CAM_ROBOT_Y);
-//            h = h + state.getValue(StateKeys.LEFT_CAM_ROBOT_HEADING);
+
             divisor++;
         }
 
         if (state.getValue(StateKeys.IS_RIGHT_CAMERA_DETECTING) == 1){
             x = x + state.getValue(StateKeys.RIGHT_CAM_ROBOT_X);
             y = y + state.getValue(StateKeys.RIGHT_CAM_ROBOT_Y);
-//            h = h + state.getValue(StateKeys.RIGHT_CAM_ROBOT_HEADING);
+
             divisor++;
         }
 
-//        x = x + state.getValue(StateKeys.DEADWHEEL_ROBOT_X);
-//        y = y + state.getValue(StateKeys.DEADWHEEL_ROBOT_Y);
-//        h = h + state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING);
-//        divisor++;
-//
-        h = h + state.getValue(StateKeys.IMU_ROBOT_HEADING);
+        x = x + state.getValue(StateKeys.DEADWHEEL_ROBOT_X);
+        y = y + state.getValue(StateKeys.DEADWHEEL_ROBOT_Y);
 
-        state.setValue(StateKeys.ROBOT_X, x/divisor);
-        state.setValue(StateKeys.ROBOT_Y, y/divisor);
-        state.setValue(StateKeys.ROBOT_HEADING,  initalHeading + h);
+        divisor++;
+
+        state.setValue(StateKeys.ROBOT_X, Math.floor(x/divisor));
+        state.setValue(StateKeys.ROBOT_Y, Math.floor(y/divisor));
+
+        double finalH = initalHeading + (state.getValue(StateKeys.IMU_ROBOT_HEADING) + state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING))/2;
+
+        state.setValue(StateKeys.ROBOT_HEADING,  Math.floor(finalH));
 
         if (this.velocityKeyX != null) {
             double currTime = state.getValue(StateKeys.TIME);

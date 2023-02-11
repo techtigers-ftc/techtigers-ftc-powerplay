@@ -15,15 +15,21 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 public class DeadwheelLocalizer implements IInput {
     private final double lateralDistance;
     private final double verticalDistance;
+    double initialX;
+    double initialY;
+    double initalHeading;
 
 //    TelemetryWriter telemetryWriter;
 
     /**
      * Initializes values so that we don't get null values
      */
-    public DeadwheelLocalizer(double lateralDistance, double verticalDistance) {
+    public DeadwheelLocalizer(double lateralDistance, double verticalDistance, double initialX, double initialY, double initalHeading) {
         this.lateralDistance = lateralDistance;
         this.verticalDistance = verticalDistance;
+        this.initalHeading = initalHeading;
+        this.initialX = initialX;
+        this.initialY = initialY;
     }
 
     /**
@@ -31,7 +37,7 @@ public class DeadwheelLocalizer implements IInput {
      */
     public DeadwheelLocalizer() {
         // TODO: Tune these values
-        this(1, 1);
+        this(1, 1, 0,0,0);
     }
 
     /**
@@ -74,10 +80,19 @@ public class DeadwheelLocalizer implements IInput {
         double rY = (dn3 - (dn2 - dn1) * verticalDistance / lateralDistance);
 
         //Convert to field centric using matrix rotation
-        double theta = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + (rTheta / 2);
-        double fX = state.getValue(StateKeys.DEADWHEEL_ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
-        double fY = state.getValue(StateKeys.DEADWHEEL_ROBOT_X) + rX * Math.sin(theta) + rY * Math.cos(theta);
-        double fH = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta;
+        double theta = state.getValue(StateKeys.ROBOT_HEADING) + (rTheta / 2);
+        double fX = state.getValue(StateKeys.ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
+        double fY = state.getValue(StateKeys.ROBOT_Y) - (rX * Math.sin(theta) + rY * Math.cos(theta));
+        double fH = state.getValue(StateKeys.ROBOT_HEADING) + rTheta;
+
+        if (fH > 0){
+            fH = fH %-180;
+        } else {
+            fH = fH % 180;
+        }
+
+
+
 
         //set values
         state.setValue(StateKeys.DEADWHEEL_ROBOT_X, fX);
