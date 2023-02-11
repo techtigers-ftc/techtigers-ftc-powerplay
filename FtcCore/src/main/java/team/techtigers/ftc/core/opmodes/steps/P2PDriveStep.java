@@ -3,27 +3,29 @@ package team.techtigers.ftc.core.opmodes.steps;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.InvalidMotionProfileCalculationException;
-import team.techtigers.ftc.core.logging.TelemetryWriter;
 import team.techtigers.ftc.core.motion.MotionProfile;
 import team.techtigers.ftc.core.motion.MotionProfileBuilder;
 import team.techtigers.ftc.core.motion.MotionState;
 import team.techtigers.ftc.core.motion.MotionTracker;
+import team.techtigers.ftc.core.utils.Pid;
+
 import org.tinylog.Logger;
 
 public class P2PDriveStep implements IStep {
     double initialTime, time, xDelta, yDelta, thetaDelta, currTime;
     MotionProfile xProfile, yProfile, thetaProfile;
-    MotionTracker xTracker, yTracker, thetaTracker;
+    MotionTracker xTracker, yTracker;
+    private Pid thetaPid;
 
     public P2PDriveStep(double time, double xDelta, double yDelta, double thetaDelta) throws InvalidMotionProfileCalculationException {
         this.time = time;
         this.xDelta = xDelta;
         this.yDelta = yDelta;
         this.thetaDelta = thetaDelta;
-        this.thetaProfile = MotionProfileBuilder.build(thetaDelta, time, 80, 100);
         this.xProfile = MotionProfileBuilder.build(xDelta, time, 80, 100);
         this.yProfile = MotionProfileBuilder.build(yDelta, time, 80, 100);
-        this.thetaTracker = new MotionTracker(thetaProfile, 1, 0, 0);
+
+        this.thetaPid = new Pid(1, 0, 0);
         this.xTracker = new MotionTracker(xProfile, 2, 0, 0);
         this.yTracker = new MotionTracker(yProfile, 1.5, 0, 0);
 
@@ -49,7 +51,8 @@ public class P2PDriveStep implements IStep {
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.time)) {
                 System.out.println("Turn Error");
-                double turnPower = this.thetaTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_HEADING)));
+                double turnError = thetaDelta - state.getValue(StateKeys.ROBOT_HEADING);
+                double turnPower = thetaPid.calculateOutput(turnError);
 
                 // Switching X and Y to account for reversed directions in localization
                 System.out.println("X Error");
