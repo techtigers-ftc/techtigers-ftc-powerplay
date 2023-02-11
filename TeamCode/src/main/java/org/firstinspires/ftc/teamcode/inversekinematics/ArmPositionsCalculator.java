@@ -31,8 +31,9 @@ public class ArmPositionsCalculator {
         double[] extensionValues =
                 InverseKinematicsPositionCalculator.calculateTwoJoints(distance, height - slidePos, L1, L2);
 
-        if (x == 0) {
+        if (x < 5 && y < 5) {
             extensionValues[0] = Math.PI/2;
+            extensionValues[1] = Math.PI;
         }
 
         return new ArmState(slidePos, rotationValue, extensionValues[0], extensionValues[1]);

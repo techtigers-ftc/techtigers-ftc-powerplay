@@ -116,8 +116,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             double stateArmX = state.getValue(StateKeys.ARM_POS_X);
             double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
             double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
-
-//            outputValues[3] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
+            outputValues[4] = state.getValue(StateKeys.ARM_CLAW);
+//            outputValues[4] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 //
 //            if (lastX != stateArmX || lastY != stateArmY || lastZ != stateArmZ) {
 //                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
