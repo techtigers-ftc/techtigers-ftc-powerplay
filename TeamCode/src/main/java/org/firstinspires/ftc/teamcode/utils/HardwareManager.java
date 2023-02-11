@@ -248,8 +248,6 @@ public class HardwareManager implements IHardwareManager {
             rotationServo = hardwareMap.get(Servo.class, "rotation");
             rotationServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.ROTATION_SERVO, rotationServo);
-
-
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");

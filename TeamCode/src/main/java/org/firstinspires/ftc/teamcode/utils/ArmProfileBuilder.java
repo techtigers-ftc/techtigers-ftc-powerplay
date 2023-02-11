@@ -26,14 +26,14 @@ public class ArmProfileBuilder {
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
 
         // DOUBLE CHECK THESE CALCS
-        double slideDuration = Math.max((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM, 0);
+        double slideDuration = Math.abs(Math.max((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM, 0));
 
-        double rotationDuration = Math.max((rotationTarget - currentArmState.rotationPos) *
-                ArmProfileConstants.ROTATION_SECONDS_PER_POWER, 0);
-        double baseDuration = Math.max((baseTarget - currentArmState.basePos) *
-                ArmProfileConstants.BASE_SECONDS_PER_POWER, 0);
-        double jointDuration = Math.max((jointTarget - currentArmState.jointPos) *
-                ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0);
+        double rotationDuration = Math.abs(Math.max((rotationTarget - currentArmState.rotationPos) *
+                ArmProfileConstants.ROTATION_SECONDS_PER_POWER, 0));
+        double baseDuration = Math.abs(Math.max((baseTarget - currentArmState.basePos) *
+                ArmProfileConstants.BASE_SECONDS_PER_POWER, 0));
+        double jointDuration = Math.abs(Math.max((jointTarget - currentArmState.jointPos) *
+                ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0));
 
 //        System.out.println("Base Degrees: " + baseDegrees);
 //        System.out.println("Base Servo: " + baseTarget);
@@ -47,12 +47,12 @@ public class ArmProfileBuilder {
                 new ParallelAction(new IAction[]{
                         new MotorAction(
                                 rotationTarget,
-                                slideDuration,
+                                rotationDuration,
                                 currentArmState.rotationPos,
                                 "rotation"),
                         new MotorAction(
                                 targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                2,
+                                slideDuration,
                                 currentArmState.slidePos,
                                 "slidePosition"),
                 }),

@@ -162,7 +162,7 @@ public class ManipulatorGamepadInput implements IInput {
            armY = Math.max(Math.min(armY, 51), -51);
 
            armZ += (gamepad.left_bumper ? -5 : 0) + (gamepad.right_bumper ? 5 : 0);
-           armZ = Math.max(Math.min(armZ, 70), 0);
+           armZ = Math.max(Math.min(armZ, 75), 0);
 
            time.reset();
        }

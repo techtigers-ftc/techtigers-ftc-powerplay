@@ -20,7 +20,6 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     /**
      * Initializes slide motors
-     *
      */
     public SlidesManipulatorOutput(String name) {
         this.name = name;
