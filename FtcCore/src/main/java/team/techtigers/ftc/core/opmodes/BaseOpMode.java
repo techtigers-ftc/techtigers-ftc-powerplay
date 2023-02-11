@@ -9,9 +9,11 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.logging.TelemetryWriter;
 import team.techtigers.ftc.core.processors.ISubsystem;
 
 public abstract class BaseOpMode extends LinearOpMode {
+
     /**
      * Creates the HardwareManager
      * @return An instance of the HardwareManager
@@ -40,6 +42,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        TelemetryWriter.setTelemetry(telemetry);
         // Create inputs and subsystems
         IInput rootInput = configInputs();
         ISubsystem rootSubsystem = configSubsystems();
@@ -55,10 +58,10 @@ public abstract class BaseOpMode extends LinearOpMode {
         State state = new State();
 
         // Start Debug Server if necessary
-        if (enableDebugMode()) {
+
             DebugServer server = new DebugServer(state);
             server.start();
-        }
+
 
         // Initialize all inputs
         rootInput.init(state);
