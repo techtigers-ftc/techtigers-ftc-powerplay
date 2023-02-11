@@ -7,6 +7,7 @@ public class ArmInstructions implements ISlidesInstructions {
     private double rotationPosition;
     private double basePosition;
     private double jointPosition;
+    private double wristPosition;
     private double clawPosition;
     private double slidePower;
     private double slidePosition;
@@ -28,9 +29,10 @@ public class ArmInstructions implements ISlidesInstructions {
         inst.rotationPosition = powers[0];
         inst.basePosition = powers[1];
         inst.jointPosition =  powers[2];
-        inst.clawPosition =  powers[3];
-        inst.slidePower = powers[4];
-        inst.slidePosition = powers[5];
+        inst.wristPosition =  powers[3];
+        inst.clawPosition =  powers[4];
+        inst.slidePower = powers[5];
+        inst.slidePosition = powers[6];
         return inst;
     }
 
@@ -70,6 +72,12 @@ public class ArmInstructions implements ISlidesInstructions {
         return jointPosition;
     }
 
+    /**
+     * @return The targeted position of the wrist servo
+     */
+    public double getWristPosition() {
+        return wristPosition;
+    }
     /**
      * @return The targeted position of the claw servo
      */

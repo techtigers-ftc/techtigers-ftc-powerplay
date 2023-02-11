@@ -40,6 +40,7 @@ public class HardwareManager implements IHardwareManager {
     private Servo leftBaseServo;
     private Servo rightBaseServo;
     private Servo jointServo;
+    private Servo wristServo;
     private Servo clawServo;
     private Servo leftIntakeServo;
     private Servo rightIntakeServo;
@@ -189,7 +190,7 @@ public class HardwareManager implements IHardwareManager {
         }
 
         if (requiredHardware.contains(Hardware.RIGHT_ENCODER)){
-            hardware.put(Hardware.RIGHT_ENCODER, leftFront);
+            hardware.put(Hardware.RIGHT_ENCODER, rightBack);
         }
 
         if (requiredHardware.contains(Hardware.LEFT_ENCODER)){
@@ -197,7 +198,7 @@ public class HardwareManager implements IHardwareManager {
         }
 
         if (requiredHardware.contains(Hardware.BACK_ENCODER)){
-            hardware.put(Hardware.BACK_ENCODER, leftFront);
+            hardware.put(Hardware.BACK_ENCODER, leftBack);
         }
 
         // Horizontal slides
@@ -268,6 +269,11 @@ public class HardwareManager implements IHardwareManager {
             clawServo = hardwareMap.get(Servo.class, "claw");
             clawServo.scaleRange(0.3, 0.5);
             hardware.put(Hardware.CLAW_SERVO, clawServo);
+        }
+        if (requiredHardware.contains(Hardware.WRIST_SERVO)) {
+            wristServo = hardwareMap.get(Servo.class, "wrist");
+            wristServo.scaleRange(0.45, 0.65);
+            hardware.put(Hardware.WRIST_SERVO, wristServo);
         }
 
         if (requiredHardware.contains(Hardware.INTAKE_SERVO_1)) {
@@ -379,6 +385,9 @@ public class HardwareManager implements IHardwareManager {
         return clawServo;
     }
 
+    public Servo getWristServo() {
+        return wristServo;
+    }
     public Servo getLeftIntakeServo() {
         return leftIntakeServo;
     }

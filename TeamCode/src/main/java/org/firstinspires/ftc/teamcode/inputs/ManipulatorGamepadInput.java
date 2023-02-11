@@ -164,6 +164,7 @@ public class ManipulatorGamepadInput implements IInput {
            armZ += (gamepad.left_bumper ? -5 : 0) + (gamepad.right_bumper ? 5 : 0);
            armZ = Math.max(Math.min(armZ, 75), 0);
 
+//           state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (gamepad.left_bumper)? -0.1: 0 + ((gamepad.right_bumper)? 0.1: 0));
            time.reset();
        }
 
@@ -172,9 +173,6 @@ public class ManipulatorGamepadInput implements IInput {
        } else {
            state.setValue(StateKeys.IK_HEIGHT, 0);
        }
-
-       state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger + gamepad.right_trigger)*10);
-
        setStateValues(state);
     }
 

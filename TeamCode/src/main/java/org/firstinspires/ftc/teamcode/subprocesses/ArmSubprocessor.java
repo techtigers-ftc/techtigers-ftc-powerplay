@@ -39,8 +39,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
-        // Rotation, Base, Joint, Claw, Slide Power, Slide Position
-        outputValues = new double[]{0.5, 0, 0, 0, SLIDE_POWER, 0};
+        // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
+        outputValues = new double[]{0.5, 0, 0, 0, 0, SLIDE_POWER, 0};
         this.lastX = 0;
         this.lastY = 0;
         this.lastZ = 0;
@@ -117,7 +117,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
             double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
 
-            outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
+//            outputValues[3] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 //
 //            if (lastX != stateArmX || lastY != stateArmY || lastZ != stateArmZ) {
 //                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
@@ -147,15 +147,16 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[0] = profileState.containsKey("rotation") ? profileState.get("rotation") : outputValues[0];
             outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
             outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
-            outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
-            outputValues[4] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[4];
-            outputValues[5] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[5];
+            outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
+            outputValues[4] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
+            outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
+            outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
 
         }
 
         // TODO: Implement min and max values as constants
-        outputValues[5] = Math.max(outputValues[5], 0);
-        outputValues[5] = Math.min(outputValues[5], 1250);
+        outputValues[5] = Math.max(outputValues[6], 0);
+        outputValues[5] = Math.min(outputValues[6], 1250);
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }

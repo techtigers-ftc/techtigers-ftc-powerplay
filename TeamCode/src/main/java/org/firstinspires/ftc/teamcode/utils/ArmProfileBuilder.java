@@ -17,10 +17,12 @@ public class ArmProfileBuilder {
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI/2.0 - targetArmState.basePos);
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
+        double wristDegrees = -baseDegrees + jointDegrees;
 
         double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
         double baseTarget = Math.max(baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE, 0);
         double jointTarget = Math.max(jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE, 0);
+        double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 
         double slideTarget = targetArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
@@ -67,6 +69,11 @@ public class ArmProfileBuilder {
                                 jointDuration,
                                 currentArmState.jointPos,
                                 "joint"),
+                        new MotorAction(
+                                wristTarget,
+                                Math.max(baseDuration, jointDuration),
+                                0,
+                                "wrist"),
                 }),
         }));
     }
