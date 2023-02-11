@@ -38,7 +38,6 @@ public class ManipulatorGamepadInput implements IInput {
         this.armSlidePos = 0;
         this.time = new ElapsedTime();
 
-        System.out.println(config);
         if (config.equals("left")) {
             this.currentConfig = config1;
         } else if (config.equals("right")) {
