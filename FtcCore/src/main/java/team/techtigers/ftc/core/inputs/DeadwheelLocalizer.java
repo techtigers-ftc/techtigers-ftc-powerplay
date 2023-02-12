@@ -75,11 +75,9 @@ public class DeadwheelLocalizer implements IInput {
 
         //calculates movements in robot centric POV
         double rTheta = (dn2 - dn1) / lateralDistance;
-//        double rTheta = 0;
         double rX = (dn1 + dn2) / 2;
         double rY = (dn3 - (dn2 - dn1) * verticalDistance / lateralDistance);
 
-        //Convert to field centric using matrix rotation
         double theta = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + (rTheta / 2);
         double fX = state.getValue(StateKeys.DEADWHEEL_ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
         double fY = state.getValue(StateKeys.DEADWHEEL_ROBOT_Y) - (rX * Math.sin(theta) + rY * Math.cos(theta));

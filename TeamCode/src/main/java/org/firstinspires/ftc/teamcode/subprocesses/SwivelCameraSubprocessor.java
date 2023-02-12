@@ -8,6 +8,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.processors.ISubprocessor;
 
 public class SwivelCameraSubprocessor implements ISubprocessor<SwivelCameraInstructions> {
+    private final static double TICKS_PER_DEGREE = 1/180; // 1 is 180 degrees of motion, therefore 1/180 is ticks per degree
     /**
      * Computes necessary values and sets them to the instructions
      *

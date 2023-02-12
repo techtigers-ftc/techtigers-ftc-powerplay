@@ -91,19 +91,6 @@ public abstract class BaseOpMode extends LinearOpMode {
                 rootInput.update(state);
                 rootSubsystem.process(state);
                 rootSubsystem.update();
-                telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-                telemetry.addData("Robot Y: ", state.getValue(StateKeys.ROBOT_Y));
-                telemetry.addData("Robot Heading: ", Math.toDegrees(state.getValue(StateKeys.ROBOT_HEADING)));
-
-
-                telemetry.addData("Vuf X: ", state.getValue(StateKeys.RIGHT_CAM_ROBOT_X));
-                telemetry.addData("Vuf Y: ", state.getValue(StateKeys.RIGHT_CAM_ROBOT_Y));
-
-                telemetry.addData("Cycle Time (MS): ", timer.milliseconds() - currentTime);
-                telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180/Math.PI);
-                telemetry.addData("Left Swivel: ", state.getValue(StateKeys.LEFT_SWIVEL_ANGLE));
-                telemetry.addData("Right Swivel: ", state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE));
-
                 setLogs();
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
