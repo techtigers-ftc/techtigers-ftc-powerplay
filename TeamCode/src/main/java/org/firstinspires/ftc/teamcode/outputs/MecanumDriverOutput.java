@@ -19,61 +19,39 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
     private  DcMotor leftBack;
     private  DcMotor rightFront;
     private  DcMotor rightBack;
+    private static final double WHEEL_BASE = 29;
+    private static final double TRACK_WIDTH = 30;
+    private static final double ANGULAR_VELOCITY_CONST = (WHEEL_BASE + TRACK_WIDTH)/2;
 
     /**
      * Compute the drive without turn
      *
      * @param xPower This is the x-power given from the gamepad
      * @param yPower This is the y-power given from the gamepad
-     * @return Return a list of doubles representing the individual powers for the motors without turn
+     * @param turnPower The turn power given to the output
+     * @return Return a list of doubles representing the individual powers for the motors
      */
-    private double[] computeDrive(double xPower, double yPower) {
+    private double[] computeDrive(double xPower, double yPower, double turnPower) {
 
-        double[] rawValues = new double[]{
-                yPower - xPower,
-                yPower + xPower,
-                yPower + xPower,
-                yPower - xPower
+        double[] powers = new double[]{
+                xPower + yPower + ANGULAR_VELOCITY_CONST * turnPower,
+                xPower - yPower - ANGULAR_VELOCITY_CONST * turnPower,
+                xPower + yPower - ANGULAR_VELOCITY_CONST * turnPower,
+                xPower - yPower + ANGULAR_VELOCITY_CONST * turnPower
         };
-        double absMax = Math.abs(rawValues[0]);
-        for (double value : rawValues) {
-            absMax = Math.max(Math.abs(value), absMax);
-        }
-        double drivePower = Math.sqrt(Math.pow(xPower, 2) + Math.pow(yPower, 2));
-        double[] driveValues = new double[rawValues.length];
-        for (int index = 0; index < rawValues.length; index++) {
-            if (absMax != 0) {
-                driveValues[index] = (rawValues[index] * drivePower) / absMax;
-            } else {
-                driveValues[index] = 0;
+
+        double absMax = 1;
+        for (double power: powers) {
+            if (Math.abs(power) > absMax) {
+                absMax = Math.abs(power);
             }
         }
-        return driveValues;
-    }
 
-    /**
-     * Computes the required motor powers for a given turn
-     *
-     * @param motorPowers Motor powers from computeDrive
-     * @param turnPower   The x coordinate of the
-     * @return The final motor powers for the drive
-     */
-    private double[] computeTurn(double[] motorPowers, double turnPower) {
-        double[] turnValues = new double[motorPowers.length];
-
-        for (int index = 0; index < motorPowers.length; index++) {
-            double motorPower = motorPowers[index];
-            int sign = (motorPower == 0) ? 1 : (int) Math.signum(motorPower);
-
-            // The last two array values are the right wheels, so they must be turned in the
-            // opposite direction.
-            if (index > 1) {
-                sign *= -1;
-            }
-            turnValues[index] = Range.clip(motorPower + (sign * turnPower), -1, 1);
+        for (int index = 0; index < powers.length; index++) {
+            powers[index] /= absMax;
         }
 
-        return turnValues;
+        return powers;
     }
 
     /**
@@ -85,11 +63,10 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
         double xPower = instructions.getDrivePowerX();
         double yPower = instructions.getDrivePowerY();
         double turnPower = instructions.getTurnPower();
-        double[] motorPowers = this.computeDrive(xPower, yPower);
-        motorPowers = this.computeTurn(motorPowers, turnPower);
-        this.leftFront.setPower(motorPowers[0]);
-        this.leftBack.setPower(motorPowers[1]);
-        this.rightFront.setPower(motorPowers[2]);
+        double[] motorPowers = this.computeDrive(xPower, yPower, turnPower);
+        this.rightFront.setPower(motorPowers[0]);
+        this.leftFront.setPower(motorPowers[1]);
+        this.leftBack.setPower(motorPowers[2]);
         this.rightBack.setPower(motorPowers[3]);
     }
 
