@@ -20,31 +20,11 @@ import team.techtigers.ftc.core.processors.ISubsystem;
 import team.techtigers.ftc.core.processors.Subsystem;
 
 @TeleOp(name = "Inverse Kinematics Test", group = "TEST")
-public class IKTestOpmode extends BaseOpMode {
-    @Override
-    protected IHardwareManager createHardwareManager() {
-        return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-    }
-
-    @Override
-    protected IInput configInputs() {
-        return new InputSet(new IInput[] {
-                new InputSet(new IInput[] {
-                        new ManipulatorGamepadInput("red")
-                })
-        });
-    }
-
-    @Override
-    protected ISubsystem configSubsystems() {
-        return new Subsystem(new ArmSubprocessor(), new IOutput[]{
-                new ArmOutput(),
-                new SlidesManipulatorOutput("vertical")
-        });
-    }
+public class IKTestOpmode extends DefaultOpmode {
 
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
+        super.setLogs();
         telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
         telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));

@@ -10,6 +10,8 @@ import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.SwivelCameraSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
+import java.util.ArrayList;
+
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -19,9 +21,13 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.ImuInput;
 import team.techtigers.ftc.core.inputs.InputSet;
+import team.techtigers.ftc.core.inputs.SwivelCameraTargetingInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.VuforiaLocalizer;
+import team.techtigers.ftc.core.opmodes.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
+import team.techtigers.ftc.core.opmodes.steps.IKStep;
+import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.processors.ISubsystem;
 import team.techtigers.ftc.core.processors.Subsystem;
@@ -31,70 +37,26 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
  * Test Opmode with default inputs and subprocessors for the entire robot
  */
 @TeleOp(name = "LocalizerOpmode", group = "Test")
-public class LocalizerOpmode extends BaseOpMode {
-    @Override
-    protected IHardwareManager createHardwareManager() {
-        try {
-            return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("HARDWAREMANAGER EXCEPTION");
-        }
-    }
+public class LocalizerOpmode extends DefaultOpmode {
 
     @Override
     protected IInput configInputs() {
-
-        double INITIAL_X = 0;
-        double INITIAL_Y = 0;
-        double INITIAL_HEADING = 0;
-//        return InputBuilder.createInputs("left");
-        return new InputSet(new IInput[]{
-                new TimeInput(),
-                new DriverGamepadInput(),
-                new ImuInput(),
-                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new DeadwheelLocalizer(30.525, 6.904, INITIAL_X, INITIAL_Y, INITIAL_HEADING),
-//                new SwivelServoTestGamepadInput(),
-//                new VuforiaLocalizer("left"),
-//                new VuforiaLocalizer("right"),
-                new CombinedLocalizer(INITIAL_X, INITIAL_Y, INITIAL_HEADING),
-////                new SwivelCameraTargetingInput()
+        IInput  baseInputs = super.configInputs();
+        IInput layer2 = new InputSet(new IInput[]{
+                new VuforiaLocalizer("left"),
+                new SwivelCameraTargetingInput()
         });
+        return new InputSet(new IInput[]{baseInputs, layer2});
     }
     @Override
     protected ISubsystem configSubsystems() {
-        return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
-//
-//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
-//                }),
-                new Subsystem(new DriverSubprocessor(), new IOutput[]{
-                        new MecanumDriverOutput(),
-                }),
+        ISubsystem baseSubsystem = super.configSubsystems();
 
+        return new SubsystemSet(new ISubsystem[]{
+                baseSubsystem,
                 new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
                         new SwivelCameraOutput(),
                 })
         });
-    }
-
-    /**
-     * Sets any logs needed in code
-     */
-    @Override
-    protected void setLogs() throws StatePropertyNotFoundException {
-        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180/Math.PI);
-
-        telemetry.addData("Right Swivel Angle: ", state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE));
-        telemetry.addData("Left Swivel Angle: ", state.getValue(StateKeys.LEFT_SWIVEL_ANGLE));
     }
 }

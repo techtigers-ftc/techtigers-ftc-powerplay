@@ -29,37 +29,23 @@ import team.techtigers.ftc.core.processors.ISubsystem;
 import team.techtigers.ftc.core.processors.Subsystem;
 
 @Autonomous(name = "Inverse Kinematics Auto", group = "TEST")
-public class IKAutoTestOpmode extends BaseOpMode {
-    @Override
-    protected IHardwareManager createHardwareManager() {
-        return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-    }
+public class IKAutoTestOpmode extends DefaultOpmode {
 
     @Override
     protected IInput configInputs() {
+        IInput  baseInputs = super.configInputs();
         IStep[] steps;
         steps = new IStep[] {
                 new IKStep(35, -35, 10, 3)
         };
 
-        IInput layer1 = new InputSet(new IInput[]{
-                new TimeInput(),
-//                new VuforiaLocalizer("left")
-        });
         IInput layer2 = new InputSet(new IInput[]{new AutoOpInput(steps)});
-        return new InputSet(new IInput[]{layer1, layer2});
-    }
-
-    @Override
-    protected ISubsystem configSubsystems() {
-        return new Subsystem(new ArmSubprocessor(), new IOutput[]{
-                new ArmOutput(),
-                new SlidesManipulatorOutput("vertical")
-        });
+        return new InputSet(new IInput[]{baseInputs, layer2});
     }
 
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
+        super.setLogs();
         telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
         telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));

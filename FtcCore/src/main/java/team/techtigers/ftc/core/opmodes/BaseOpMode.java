@@ -98,8 +98,6 @@ public abstract class BaseOpMode extends LinearOpMode {
                 rootSubsystem.process(state);
                 rootSubsystem.update();
                 setLogs();
-                telemetry.addData("X position", state.getValue(StateKeys.DEADWHEEL_ROBOT_X));
-                telemetry.addData("Y position", state.getValue(StateKeys.DEADWHEEL_ROBOT_Y));
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("A state property was not found: " + e.getMessage());

@@ -27,41 +27,20 @@ import team.techtigers.ftc.core.processors.Subsystem;
 import team.techtigers.ftc.core.processors.SubsystemSet;
 
 @Autonomous(name = "PointToPointTestOpMode", group = "test")
-public class PointToPointTestOpMode extends BaseOpMode {
-
-    @Override
-    protected IHardwareManager createHardwareManager() {
-        HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        return HardwareManager.getInstance();
-    }
+public class PointToPointTestOpMode extends DefaultOpmode {
 
     @Override
     protected IInput configInputs() {
-        TelemetryWriter.setTelemetry(telemetry);
         IStep[] steps;
+
         try {
-//            new ImuTurnStep(new Pid(1, 0, 0), 30, 2)
             steps = new IStep[] {new P2PDriveStep(5, 0, 120)};
         } catch (ProfileCalculationException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
 
-        IInput layer1 = new InputSet(new IInput[]{
-                new TimeInput(),
-                new ImuInput(),
-                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-                new EncoderInput(StateKeys.DELTA_LEFT_DIST)});
-        IInput layer2 = new InputSet(new IInput[]{new DeadwheelLocalizer(30.525, 6.904, 0, 0, 0)});
-        IInput layer3 = new InputSet(new IInput[]{new AutoOpInput(steps)});
-        return new InputSet(new IInput[]{layer1, layer2, layer3});
+        IInput layer1 = super.configInputs();
+        IInput layer2 = new InputSet(new IInput[]{new AutoOpInput(steps)});
+        return new InputSet(new IInput[]{layer1, layer2});
     }
-
-    @Override
-    protected ISubsystem configSubsystems () {
-        return new SubsystemSet(new Subsystem[]{new Subsystem(new DriverSubprocessor(), new IOutput[]{new MecanumDriverOutput()})});
-    }
-
-    @Override
-    protected void setLogs() throws StatePropertyNotFoundException {}
 }

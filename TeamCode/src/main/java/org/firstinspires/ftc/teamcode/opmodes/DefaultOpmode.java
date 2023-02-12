@@ -42,54 +42,38 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 public class DefaultOpmode extends BaseOpMode {
     @Override
     protected IHardwareManager createHardwareManager() {
-        try {
-            return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("HARDWAREMANAGER EXCEPTION");
-        }
+        return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
     }
 
     @Override
     protected IInput configInputs() {
-
-        double INITIAL_X = 88;
-        double INITIAL_Y = 114;
-        double INITIAL_HEADING = 0;
-//        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[]{
                 new TimeInput(),
                 new DriverGamepadInput(),
+                new ManipulatorGamepadInput("red"),
                 new ImuInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new DeadwheelLocalizer(30.525, 6.904, INITIAL_X, INITIAL_Y, INITIAL_HEADING),
-                new SwivelServoTestGamepadInput(),
-//                new VuforiaLocalizer("left"),
-                new VuforiaLocalizer("right"),
-                new CombinedLocalizer(INITIAL_X, INITIAL_Y, INITIAL_HEADING),
-////                new SwivelCameraTargetingInput()
+                new DeadwheelLocalizer(30.525, 6.904, 0, 0, 0),
+                new CombinedLocalizer(0, 0, 0),
         });
     }
+
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
-//
-//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
-//                }),
+                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
+                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
-
-                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
-                        new SwivelCameraOutput(),
-                })
         });
     }
 
@@ -98,8 +82,8 @@ public class DefaultOpmode extends BaseOpMode {
      */
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-        telemetry.addData("X power", state.getValue(StateKeys.DRIVE_POWER_X));
-        telemetry.addData("Y power", state.getValue(StateKeys.DRIVE_POWER_Y));
-        telemetry.addData("Turn power", state.getValue(StateKeys.TURN_POWER));
+        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
     }
 }
