@@ -68,10 +68,10 @@ public class DefaultOpmode extends BaseOpMode {
                         new SlidesManipulatorOutput("vertical")
                 }),
                 //TODO: uncomment once intake servos r installed
-//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
 //                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
-//                }),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),

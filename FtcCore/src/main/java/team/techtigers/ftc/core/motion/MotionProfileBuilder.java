@@ -26,7 +26,6 @@ public class MotionProfileBuilder {
         double timeForAcceleration = duration - distance/maxVelocity;
         double effectiveAcceleration = maxVelocity/timeForAcceleration;
 
-
         // Calculate jerk (When assuming the discriminant of the acceleration quadratic is 0)
         double jerk = (4 * effectiveAcceleration) / timeForAcceleration;
 
@@ -54,6 +53,12 @@ public class MotionProfileBuilder {
         double timeForJerk = durations[0];
         double timeForConstantVelocity = durations[1];
         double jerk = durations[2];
+
+        if (Double.isNaN(jerk) || Double.isNaN(timeForJerk) || Double.isNaN(timeForConstantVelocity)) {
+            jerk = 0;
+            timeForJerk = 0;
+            timeForConstantVelocity = 0;
+        }
 
         MotionSegment m0 = new MotionSegment(0, 0, 0, 0, 0);
         MotionSegment m1 = m0.getNextSegment(timeForJerk, jerk);

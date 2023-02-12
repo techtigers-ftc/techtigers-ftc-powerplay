@@ -30,8 +30,8 @@ public class P2PDriveStep implements IStep {
         this.yDelta = yDelta;
         this.xProfile = MotionProfileBuilder.build(xDelta, time, 80, 100);
         this.yProfile = MotionProfileBuilder.build(yDelta, time, 80, 100);
-        this.xTracker = new MotionTracker(xProfile, 1, 0.001, 1500);
-        this.yTracker = new MotionTracker(yProfile, 1, 0.001, 0);
+        this.xTracker = new MotionTracker(xProfile, 0.01, 0.000002, 2);
+        this.yTracker = new MotionTracker(yProfile, 0.01, 0, 0);
 
         this.currTime = 0;
     }
@@ -53,11 +53,10 @@ public class P2PDriveStep implements IStep {
     public void update(State state) {
         try {
 
-            System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.time)) {
 
-                double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
+                double xPower = -this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
                 double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)));
 
                 state.setValue(StateKeys.DRIVE_POWER_X, xPower);
