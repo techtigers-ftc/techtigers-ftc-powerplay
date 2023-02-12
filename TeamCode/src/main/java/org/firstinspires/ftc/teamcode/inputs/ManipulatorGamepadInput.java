@@ -20,11 +20,11 @@ public class ManipulatorGamepadInput implements IInput {
     private Gamepad gamepad;
     private final ElapsedTime time;
     private StateKeys[] currentConfig;
-    private double armSlidePos;
+    private final double armSlidePos;
     private double armX;
     private double armY;
     private double armZ;
-    private int multiplier;
+    private final int multiplier;
 
     private final Quadrant Q1 = new Quadrant(Junction.V1, Junction.X3, new Junction[] {
            Junction.Z2, Junction.Y1, Junction.Y2, Junction.Y3, Junction.X2

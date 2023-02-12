@@ -46,14 +46,14 @@ public class HardwareManager implements IHardwareManager {
     private Servo rightIntakeServo;
     private Gamepad gamepad1;
     private Gamepad gamepad2;
-    private Telemetry telemetry;
+    private final Telemetry telemetry;
     private WebcamName camera;
     private boolean isCameraReady;
     private static HardwareManager instance;
     private BNO055IMU imu;
     private List<Hardware> requiredHardware;
     private HashMap<Hardware, Object> hardware;
-    private HardwareMap hardwareMap;
+    private final HardwareMap hardwareMap;
 
     /**
      * Initialize motors in HardwareManager

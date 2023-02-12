@@ -26,9 +26,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private final ElapsedTime timer;
     private ArticulationProfile profile;
     private final double[] outputValues;
-    private double lastX;
-    private double lastY;
-    private double lastZ;
+    private final double lastX;
+    private final double lastY;
+    private final double lastZ;
     private static final double SLIDE_POWER = 0.85;
 
     /**

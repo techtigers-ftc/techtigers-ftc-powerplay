@@ -9,9 +9,12 @@ import team.techtigers.ftc.core.StateKeys;
  * Executes an Inverse Kinematics profile using robot centric coordinates
  */
 public class IKStep implements IStep{
-    private ElapsedTime currTime;
+    private final ElapsedTime currTime;
     private boolean isFinished;
-    private double x, y, height, duration;
+    private final double x;
+    private final double y;
+    private final double height;
+    private final double duration;
     private double counter;
 
     /**

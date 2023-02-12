@@ -6,8 +6,8 @@ import java.util.HashMap;
  * Articulates the arm by calculating servo positions for each joint
  */
 public class ArticulationProfile {
-    private IAction servoAction;
-    private HashMap<String, Double> outputPowers;
+    private final IAction servoAction;
+    private final HashMap<String, Double> outputPowers;
 
     /**
      * Initializes output powers

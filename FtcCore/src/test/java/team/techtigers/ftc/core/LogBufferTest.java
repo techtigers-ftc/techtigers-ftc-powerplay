@@ -111,7 +111,7 @@ public class LogBufferTest {
             Class[] args = new Class[]{int.class};
             Constructor<LogBuffer> constructor = LogBuffer.class.getDeclaredConstructor(args);
             constructor.setAccessible(true);
-            return constructor.newInstance((Object) bufferSize);
+            return constructor.newInstance(bufferSize);
         } catch (Exception e) {
             throw new RuntimeException("Unable to create LogBuffer using reflection");
         }

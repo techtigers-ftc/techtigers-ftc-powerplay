@@ -8,10 +8,10 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Computes an output based input and PID values
  */
 public class Pid {
-    private ElapsedTime runTime;
-    private double kp;
-    private double ki;
-    private double kd;
+    private final ElapsedTime runTime;
+    private final double kp;
+    private final double ki;
+    private final double kd;
 
     private double lastError;
     private double lastTime;
