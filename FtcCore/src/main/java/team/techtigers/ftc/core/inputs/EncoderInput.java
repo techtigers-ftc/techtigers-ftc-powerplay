@@ -118,8 +118,21 @@ public class EncoderInput implements IInput, IUseHardware {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{};
-//        Hardware.LEFT_ENCODER, Hardware.RIGHT_ENCODER, Hardware.BACK_ENCODER, Hardware.RIGHT_HORIZONTAL_SLIDE
+        Hardware[] returnVal = new Hardware[] {};
+        if (name == StateKeys.DELTA_BACK_DIST){
+            returnVal = new Hardware[] {Hardware.BACK_ENCODER};
+        }
+        if (name == StateKeys.DELTA_RIGHT_DIST){
+            returnVal = new Hardware[] {Hardware.RIGHT_ENCODER};
+        }
+        if (name == StateKeys.DELTA_LEFT_DIST){
+            returnVal = new Hardware[] {Hardware.LEFT_ENCODER};
+        }
+        if (name == StateKeys.RIGHT_HORIZONTAL_SLIDE_POS){
+            returnVal = new Hardware[] {Hardware.RIGHT_HORIZONTAL_SLIDE};
+        }
+        return returnVal;
+
     }
 
     @Override

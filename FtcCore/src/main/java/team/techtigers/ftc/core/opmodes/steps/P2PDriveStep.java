@@ -28,10 +28,10 @@ public class P2PDriveStep implements IStep {
         this.time = time;
         this.xDelta = xDelta;
         this.yDelta = yDelta;
-        this.xProfile = MotionProfileBuilder.build(xDelta, time, 20, 10);
-        this.yProfile = MotionProfileBuilder.build(yDelta, time, 20, 10);
+        this.xProfile = MotionProfileBuilder.build(xDelta, time, 80, 100);
+        this.yProfile = MotionProfileBuilder.build(yDelta, time, 80, 100);
         this.xTracker = new MotionTracker(xProfile, 1, 0.001, 1500);
-        this.yTracker = new MotionTracker(yProfile, 0.8, 0.001, 1500);
+        this.yTracker = new MotionTracker(yProfile, 1, 0.001, 0);
 
         this.currTime = 0;
     }
@@ -56,10 +56,10 @@ public class P2PDriveStep implements IStep {
             if (this.currTime < (this.initialTime + this.time)) {
 
                 // Switching X and Y to account for reversed directions in localization
-                double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)));
-                double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
+                double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.DEADWHEEL_ROBOT_Y)));
+                double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.DEADWHEEL_ROBOT_X)));
 
-                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80 * 2*Math.sqrt(2));
+//                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80 * 2*Math.sqrt(2));
                 state.setValue(StateKeys.DRIVE_POWER_Y, -yPower/80);
             } else {
                 state.setValue(StateKeys.DRIVE_POWER_X, 0);

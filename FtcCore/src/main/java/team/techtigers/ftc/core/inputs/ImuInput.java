@@ -49,6 +49,6 @@ public class ImuInput implements IInput{
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        imu = (BNO055IMU) hardwareManager.getHardware(Hardware.IMU);
+        this.imu = (BNO055IMU) hardwareManager.getHardware(Hardware.IMU);
     }
 }
