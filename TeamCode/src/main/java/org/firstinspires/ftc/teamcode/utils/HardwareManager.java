@@ -44,18 +44,13 @@ public class HardwareManager implements IHardwareManager {
     private Servo clawServo;
     private Servo leftIntakeServo;
     private Servo rightIntakeServo;
-    private Gamepad gamepad1;
-    private Gamepad gamepad2;
+    private final Gamepad gamepad1;
+    private final Gamepad gamepad2;
     private final Telemetry telemetry;
     private WebcamName camera;
     private boolean isCameraReady;
     private static HardwareManager instance;
-    private BNO055IMU imu;
-    private List<Hardware> requiredHardware;
     private HashMap<Hardware, Object> hardware;
-    private HardwareMap hardwareMap;
-    private Servo leftSwivelServo;
-    private Servo rightSwivelServo;
     private final HardwareMap hardwareMap;
 
     /**
@@ -138,7 +133,7 @@ public class HardwareManager implements IHardwareManager {
     }
 
     public void init(IUseHardware[] hardwareUsers) {
-        this.requiredHardware = new ArrayList<>();
+        ArrayList<Hardware> requiredHardware = new ArrayList<>();
 
         for (IUseHardware user : hardwareUsers) {
             for (Hardware hardware : user.getRequiredHardware()) {
@@ -203,6 +198,7 @@ public class HardwareManager implements IHardwareManager {
             leftHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            leftHorizontalSlide.setPower(1);
             leftHorizontalSlide.setTargetPosition(0);
             leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
             hardware.put(Hardware.LEFT_HORIZONTAL_SLIDE, leftHorizontalSlide);
@@ -213,6 +209,7 @@ public class HardwareManager implements IHardwareManager {
             rightHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
             rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            leftHorizontalSlide.setPower(0.99);
             rightHorizontalSlide.setTargetPosition(0);
             hardware.put(Hardware.RIGHT_HORIZONTAL_SLIDE, rightHorizontalSlide);
             rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
@@ -283,13 +280,13 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.INTAKE_SERVO_2, rightIntakeServo);
         }
         if (requiredHardware.contains(Hardware.RIGHT_SWIVEL_CAM_SERVO)){
-            rightSwivelServo = hardwareMap.get(Servo.class, "right_swivel");
+            Servo rightSwivelServo = hardwareMap.get(Servo.class, "right_swivel");
             rightSwivelServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.RIGHT_SWIVEL_CAM_SERVO, rightSwivelServo);
             rightSwivelServo.scaleRange(0, 0.6);
         }
         if (requiredHardware.contains(Hardware.LEFT_SWIVEL_CAM_SERVO)){
-            leftSwivelServo = hardwareMap.get(Servo.class, "left_swivel");
+            Servo leftSwivelServo = hardwareMap.get(Servo.class, "left_swivel");
             leftSwivelServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.LEFT_SWIVEL_CAM_SERVO, leftSwivelServo);
             leftSwivelServo.scaleRange(0, 0.6);
@@ -302,8 +299,8 @@ public class HardwareManager implements IHardwareManager {
             parameters.calibrationDataFile = "AdafruitIMUCalibration.json";
             parameters.loggingEnabled = true;
             parameters.loggingTag = "IMU";
-            this.imu = hardwareMap.get(BNO055IMU.class, "imu");
-            this.imu.initialize(parameters);
+            BNO055IMU imu = hardwareMap.get(BNO055IMU.class, "imu");
+            imu.initialize(parameters);
             hardware.put(Hardware.IMU, imu);
         }
 
@@ -328,11 +325,9 @@ public class HardwareManager implements IHardwareManager {
         }
 
         if (requiredHardware.contains(Hardware.GAMEPAD1)) {
-            this.gamepad1 = gamepad1;
             hardware.put(Hardware.GAMEPAD1, gamepad1);
         }
         if (requiredHardware.contains(Hardware.GAMEPAD2)) {
-            this.gamepad2 = gamepad2;
             hardware.put(Hardware.GAMEPAD2, gamepad2);
         }
 
@@ -405,6 +400,7 @@ public class HardwareManager implements IHardwareManager {
     public Servo getWristServo() {
         return wristServo;
     }
+
     public Servo getLeftIntakeServo() {
         return leftIntakeServo;
     }
