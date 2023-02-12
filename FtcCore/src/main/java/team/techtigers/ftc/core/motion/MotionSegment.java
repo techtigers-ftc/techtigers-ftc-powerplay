@@ -45,7 +45,7 @@ public class MotionSegment {
                 this.jerk * Math.pow(time, 2);
         double position = this.initialPosition + this.initialVelocity * time + 0.5 *
                 this.initialAcceleration * Math.pow(time, 2) + 1/3.0 * this.jerk * Math.pow(time, 3);
-        return new MotionState(acceleration, velocity, position);
+        return new MotionState(velocity, acceleration, position);
     }
 
     /**

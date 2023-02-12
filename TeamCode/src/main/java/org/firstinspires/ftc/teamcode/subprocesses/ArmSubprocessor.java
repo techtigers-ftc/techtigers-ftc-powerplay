@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import java.util.HashMap;
 
-import team.techtigers.ftc.core.exceptions.InvalidMotionCalculationException;
+import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
@@ -80,7 +80,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param height The height of the target
      * @param state The robot's state
      */
-    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException, InvalidMotionCalculationException {
+    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException, ProfileCalculationException {
         // TODO: Add in Robot Orientation
         Pose2D pose = getRobotPose(state);
         ArmState currentArmState = getCurrentArmState();
@@ -101,7 +101,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param y The amount in the y-direction for the arm to extend
      * @param z The amount vertically for the arm to extend
      */
-    private void startRobotCenteredIKProfile(double x, double y, double z) throws InvalidMotionCalculationException {
+    private void startRobotCenteredIKProfile(double x, double y, double z) throws ProfileCalculationException {
         ArmState currentArmState = getCurrentArmState();
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z);
 
@@ -128,7 +128,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
                 try {
                     startIKProfile(stateArmX, stateArmY, stateArmZ, state);
-                } catch (InvalidMotionCalculationException e) {
+                } catch (ProfileCalculationException e) {
                     throw new RuntimeException(e.getMessage());
                 }
             }
