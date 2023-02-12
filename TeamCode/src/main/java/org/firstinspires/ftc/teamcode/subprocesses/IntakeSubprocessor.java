@@ -58,7 +58,7 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
             outputPowers[0] = SLIDE_POWER;
             outputPowers[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
             outputPowers[1] = Math.max(outputPowers[1], 0);
-            outputPowers[1] = Math.min(outputPowers[1], 4400);
+            outputPowers[1] = Math.min(outputPowers[1], 3000);
 
             outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
 

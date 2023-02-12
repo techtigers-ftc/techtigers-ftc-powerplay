@@ -209,7 +209,7 @@ public class HardwareManager implements IHardwareManager {
             rightHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
             rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-            leftHorizontalSlide.setPower(0.99);
+            rightHorizontalSlide.setPower(1);
             rightHorizontalSlide.setTargetPosition(0);
             hardware.put(Hardware.RIGHT_HORIZONTAL_SLIDE, rightHorizontalSlide);
             rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
