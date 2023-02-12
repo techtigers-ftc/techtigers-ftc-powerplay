@@ -26,6 +26,6 @@ public class SwivelCameraSubprocessor implements ISubprocessor<SwivelCameraInstr
     }
 
     private double angleToPower(double angle){
-        return 0.0056 * angle;
+        return TICKS_PER_DEGREE * angle;
     }
 }
