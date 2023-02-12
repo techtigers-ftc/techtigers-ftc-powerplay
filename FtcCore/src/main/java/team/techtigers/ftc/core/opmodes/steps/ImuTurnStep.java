@@ -47,6 +47,8 @@ public class ImuTurnStep implements IStep {
         pid.reset();
         this.runtime.reset();
         state.setValue(StateKeys.TURN_POWER, 0);
+        state.setValue(StateKeys.DRIVE_POWER_X, 0);
+        state.setValue(StateKeys.DRIVE_POWER_Y, 0);
     }
 
     /**
@@ -77,6 +79,8 @@ public class ImuTurnStep implements IStep {
         }
 
         state.setValue(StateKeys.TURN_POWER, turnPower);
+        state.setValue(StateKeys.DRIVE_POWER_X, 0);
+        state.setValue(StateKeys.DRIVE_POWER_Y, 0);
     }
 
     /**

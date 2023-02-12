@@ -2,6 +2,7 @@ package team.techtigers.ftc.core.inputs;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -15,7 +16,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 /**
  * Puts the heading of the robot into state
  */
-public class ImuInput implements IInput{
+public class ImuInput implements IInput, IUseHardware {
     private BNO055IMU imu;
     Orientation imuOrientation;
     /**
@@ -49,6 +50,6 @@ public class ImuInput implements IInput{
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        imu = (BNO055IMU) hardwareManager.getHardware(Hardware.IMU);
+        this.imu = (BNO055IMU) hardwareManager.getHardware(Hardware.IMU);
     }
 }
