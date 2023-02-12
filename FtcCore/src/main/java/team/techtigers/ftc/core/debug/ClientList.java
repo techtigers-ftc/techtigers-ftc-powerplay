@@ -60,7 +60,6 @@ public class ClientList {
                 try {
                     ws.send(str);
                 } catch (IOException e) {
-                    System.out.println("sending error.....");
                     try {
                         ws.close(NanoWSD.WebSocketFrame.CloseCode.InvalidFramePayloadData, "reqrement", false);
                     } catch (IOException e1) {

@@ -29,8 +29,6 @@ public class AutoOpInput implements IInput {
 
     @Override
     public void init(State state) {
-        state.setValue(StateKeys.AUTO_LEFT_POSITION, 0);
-        state.setValue(StateKeys.AUTO_RIGHT_POSITION, 0);
         goToNextStep(state);
     }
 

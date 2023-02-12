@@ -150,39 +150,24 @@ public enum StateKeys {
     INTAKE_GOTO_RECEIVE,
 
     /**
-     * If the arm should go to receive position
+     * The quadrant the robot is in based on the position. Will be 0 if not in  a quadrant
      */
-    ARM_GOTO_POS_RECEIVE,
+    ROBOT_QUADRANT,
 
     /**
-     * Drops the element on the bottom right high pole (Config 1)
+     * The targeted x position of the arm
      */
-    ARM_GOTO_BOTTOM_RIGHT_HIGH,
+    ARM_POS_X,
 
     /**
-     * Drops the element on the top left high pole (Config 1)
+     * The targeted y position of the arm
      */
-    ARM_GOTO_TOP_LEFT_HIGH,
+    ARM_POS_Y,
 
     /**
-     * Drops the element on the top right medium pole (Config 1)
+     * The targeted z (height) position of the arm
      */
-    ARM_GOTO_TOP_RIGHT_MEDIUM,
-
-     /**
-     * Drops the element on the top right high pole (Config 2)
-     */
-    ARM_GOTO_TOP_RIGHT_HIGH,
-
-     /**
-     * Drops the element on the bottom left high pole (Config 2)
-     */
-    ARM_GOTO_BOTTOM_LEFT_HIGH,
-
-    /**
-     * Drops the element on the top left medium pole (Config 2)
-     */
-    ARM_GOTO_TOP_LEFT_MEDIUM,
+    ARM_POS_Z,
 
     /**
      * User controlled rotation servo position
@@ -202,17 +187,8 @@ public enum StateKeys {
     /**
      * Makes the claw open
      */
-    ARM_CLAW_OPEN,
+    ARM_CLAW,
 
-    /**
-     * Makes the claw close
-     */
-    ARM_CLAW_CLOSE,
-
-    /**
-     * Makes the claw flex
-     */
-    ARM_CLAW_FLEX,
     /**
      * Heading of the robot according to the IMU
      */
@@ -254,4 +230,9 @@ public enum StateKeys {
 
     LEFT_SWIVEL_ANGLE,
     RIGHT_SWIVEL_ANGLE,
+
+    /**
+     * Command to start an IK profile
+     */
+    START_IK_PROFILE,
 }

@@ -95,7 +95,6 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
 
     @Override
     public Hardware[] getRequiredHardware() {
-        System.out.println("Mecanum Driver output gives hardware");
         return new Hardware[]{
                 Hardware.LEFT_BACK,
                 Hardware.LEFT_FRONT,

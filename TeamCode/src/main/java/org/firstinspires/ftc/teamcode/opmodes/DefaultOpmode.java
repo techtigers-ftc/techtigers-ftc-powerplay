@@ -1,26 +1,18 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.SwivelServoTestGamepadInput;
+import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
-import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
-import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
 import org.firstinspires.ftc.teamcode.outputs.SwivelCameraOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.SwivelCameraSubprocessor;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.utils.InputBuilder;
-
-import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
-import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.CameraInput;
@@ -84,11 +76,10 @@ public class DefaultOpmode extends BaseOpMode {
 //                        new SlidesManipulatorOutput("vertical")
 //                }),
 //
-//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
 //                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
-//                }),
-
+                        new SlidesManipulatorOutput("horizontal")
+                }),
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -97,5 +88,8 @@ public class DefaultOpmode extends BaseOpMode {
                         new SwivelCameraOutput(),
                 })
         });
+    @Override
+    protected void setLogs() throws StatePropertyNotFoundException {
+
     }
 }

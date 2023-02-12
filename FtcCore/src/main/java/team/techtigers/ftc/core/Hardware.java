@@ -30,9 +30,13 @@ public enum Hardware {
      */
     JOIN_SERVO,
     /**
-     *  Claw Servo
+     * Claw Servo
      */
     CLAW_SERVO,
+    /**
+     * Wrist Servo
+     */
+    WRIST_SERVO,
     /**
      * Rotation Servo
      */

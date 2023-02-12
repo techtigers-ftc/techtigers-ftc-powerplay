@@ -6,7 +6,7 @@ import java.util.HashMap;
  * Executes an array of actions parallelly
  */
 public class ParallelAction implements IAction {
-    private IAction[] actions;
+    private final IAction[] actions;
     private double duration;
 
     /**

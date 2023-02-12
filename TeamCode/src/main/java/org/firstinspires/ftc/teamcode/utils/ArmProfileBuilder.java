@@ -1,12 +1,11 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Servo;
+import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
+import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
-import team.techtigers.ftc.core.motion.NothingAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
 
@@ -14,236 +13,60 @@ import team.techtigers.ftc.core.motion.SerialAction;
  * Creates Articulation Profiles to perform tasks on the robot
  */
 public class ArmProfileBuilder {
-    /**
-     * Returns a profile based on the name of the profile
-     * @param profile The name of the profile
-     * @param outputValues
-     * @return A profile that moves the arm
-     */
-    public static ArticulationProfile createProfile(String profile, double[] outputValues) {
-        HardwareManager hwManager = HardwareManager.getInstance();
+    public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState) {
+        double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
+        double baseDegrees = Math.toDegrees(Math.PI/2.0 - targetArmState.basePos);
+        double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
+        double wristDegrees = -baseDegrees + jointDegrees;
 
-        final double TORQUE_SECONDS_PER_DEGREE = 0.012;
+        double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
+        double baseTarget = Math.max(baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE, 0);
+        double jointTarget = Math.max(jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE, 0);
+        double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 
-        double rotation = outputValues[0];
-        double base = outputValues[1];
-        double joint = outputValues[2];
-        double claw = outputValues[3];
-        double slide = outputValues[5];
+        double slideTarget = targetArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
+        double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
 
+        // DOUBLE CHECK THESE CALCS
+        double slideDuration = Math.abs(Math.max((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM, 0));
 
-        switch (profile) {
+        double rotationDuration = Math.abs(Math.max((rotationTarget - currentArmState.rotationPos) *
+                ArmProfileConstants.ROTATION_SECONDS_PER_POWER, 0));
+        double baseDuration = Math.abs(Math.max((baseTarget - currentArmState.basePos) *
+                ArmProfileConstants.BASE_SECONDS_PER_POWER, 0));
+        double jointDuration = Math.abs(Math.max((jointTarget - currentArmState.jointPos) *
+                ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0));
 
-            /*
-             * Moves the arm to the position to receive cones from the intake
-             */
-            case "receive":
-                return new ArticulationProfile(
-                        new SerialAction( new IAction[]{
-                                new MotorAction(slide - 200, 0.25, slide, "slidePosition"),
-                                new MotorAction(0, 0.4, claw, "claw"),
-                                new MotorAction(0.5,0.75, rotation, "rotation"),
-                                new ParallelAction( new IAction[]{
-                                        new MotorAction(0.18, 1.25, base, "base"),
-                                        new MotorAction(0.125, 1.25, joint, "joint"),
-                                        new MotorAction(0, 1.25, claw, "claw"),
-                                        new MotorAction(0, 1.25, slide, "slidePosition"),
-                                }),
-                        }));
-            /*
-             * Moves the arm to the position to receive cones from the intake from the farthest position
-             */
-            case "long_receive":
-                return new ArticulationProfile(
-                        new SerialAction( new IAction[]{
-                                new MotorAction(slide - 200, 0.25, slide, "slidePosition"),
-                                new MotorAction(0, 0.25, claw, "claw"),
-                                new NothingAction(0.25),
-                                new MotorAction(slide + 200, 0.25, slide, "slidePosition"),
-                                new MotorAction(0.5,2.25, rotation, "rotation"),
-                                new ParallelAction( new IAction[]{
-                                        new MotorAction(0.18, 1.5, base, "base"),
-                                        new MotorAction(0.125, 1.5, joint, "joint"),
-                                        new MotorAction(0, 1.5, claw, "claw"),
-                                        new MotorAction(0, 1.5, slide, "slidePosition"),
-                                }),
-                        }));
-            /*
-             * Moves the arm to a position to drop on top right medium pole
-             */
-            case "top_right_medium":
-                return new ArticulationProfile(
-                    new SerialAction(new IAction[] {
-                        new ParallelAction(new IAction[] {
-                                new MotorAction(887, 1, slide, "slidePosition"),
-                                new MotorAction(0, 1, base, "base"),
-                                new MotorAction(0.139, 1, joint, "joint"),
-                                new SerialAction(new IAction[] {
-                                        new NothingAction(0.5),
-                                        new MotorAction(0.5965, 0.5, rotation, "rotation")
-                                })
-                        }),
-                    })
-                );
-            /*
-             * Moves the arm to a position to drop on bottom right high pole
-             */
-            case "bottom_right_high":
-                return new ArticulationProfile(
-                        new SerialAction(new IAction[] {
-                                new ParallelAction(new IAction[] {
-                                        new MotorAction(900, 1.5, slide, "slidePosition"),
-                                        new MotorAction(0.138, 1.5, base, "base"),
-                                        new MotorAction(0.5, 1.5, joint, "joint"),
-                                }),
-                                new MotorAction(0.715, 2, rotation, "rotation")
-                        })
-                );
-            case "top_left_high":
-                return new ArticulationProfile(
-                        new SerialAction(new IAction[] {
-                                new ParallelAction(new IAction[] {
-                                        new MotorAction(1000, 1.25, slide, "slidePosition"),
-                                        new MotorAction(0, 1.25, base, "base"),
-                                        new MotorAction(0.367, 1.25, joint, "joint"),
-                                        new SerialAction(new IAction[] {
-                                            new NothingAction(0.5),
-                                            new MotorAction(0.4009, 0.5, rotation, "rotation")
-                                        })
-                                }),
-                        })
-                );
-            /*
-             * Moves the arm to a position to drop on top left medium pole
-             */
-            case "top_left_medium":
-                return new ArticulationProfile(
-                        new SerialAction(new IAction[] {
-                                new ParallelAction(new IAction[] {
-                                        new MotorAction(846, 1, slide, "slidePosition"),
-                                        new MotorAction(0.038, 1, base, "base"),
-                                        new MotorAction(0.228, 1, joint, "joint"),
-                                        new SerialAction(new IAction[] {
-                                                new NothingAction(0.5),
-                                                new MotorAction(0.3971, 0.5, rotation, "rotation")
-                                        })
-                                }),
-                        })
-                );
-            /*
-             * Moves the arm to a position to drop on bottom right high pole
-             */
-            case "bottom_left_high":
-                return new ArticulationProfile(
-                        new SerialAction(new IAction[] {
-                                new ParallelAction(new IAction[] {
-                                        new MotorAction(1050, 1.5, slide, "slidePosition"),
-                                        new MotorAction(0.524, 1.5, joint, "joint"),
-                                }),
-                                new MotorAction(0.2922, 2, rotation, "rotation"),
-                                new MotorAction(0.199, 1.5, base, "base"),
-                        })
-                );
-            case "top_right_high":
-                return new ArticulationProfile(
-                        new SerialAction(new IAction[] {
-                                new ParallelAction(new IAction[] {
-                                        new MotorAction(1000, 1.25, slide, "slidePosition"),
-                                        new MotorAction(0, 1.25, base, "base"),
-                                        new MotorAction(0.31, 1.25, joint, "joint"),
-                                        new SerialAction(new IAction[] {
-                                                new NothingAction(0.5),
-                                                new MotorAction(0.5955, 0.5, rotation, "rotation")
-                                        })
-                                }),
-                        })
-                );
-            /*
-             * Drops the element
-             */
-            case "drop_element":
-                return new ArticulationProfile(
-                        new MotorAction(0, 0.5, claw, "claw")
-                );
-            /*
-             * Used to manually rotate the arm to the right
-             */
-            case "manual_rotation_right":
-                return new ArticulationProfile(
-                        new MotorAction(Math.min(rotation + 0.00475, 1),
-                                TORQUE_SECONDS_PER_DEGREE * 10, rotation, "rotation")
-                );
-            /*
-             * Used to manually rotate the arm to the left
-             */
-            case "manual_rotation_left":
-                return new ArticulationProfile(
-                        new MotorAction(Math.max(rotation - 0.00475, 0),
-                                TORQUE_SECONDS_PER_DEGREE * 10, rotation, "rotation")
-                );
-            /*
-             * Used to manually move the base servo forwards
-             */
-            case "manual_base_forward":
-                return new ArticulationProfile(
-                    new MotorAction(Math.min(base - 0.019, 1),
-                            TORQUE_SECONDS_PER_DEGREE * 5, base, "base")
-                );
-            /*
-             * Used to manually move the base servo backwards
-             */
-            case "manual_base_backward":
-                return new ArticulationProfile(
-                    new MotorAction(Math.max(base + 0.019, 0),
-                            TORQUE_SECONDS_PER_DEGREE * 5, base, "base")
-                );
-            /*
-             * Used to manually move the joint servo forwards
-             */
-            case "manual_joint_forward":
-                return new ArticulationProfile(
-                        new MotorAction(Math.min(joint + (0.019) * 3, 1),
-                                TORQUE_SECONDS_PER_DEGREE * 5, joint, "joint")
-                );
-            /*
-             * Used to manually move the joint servo backwards
-             */
-            case "manual_joint_backward":
-                return new ArticulationProfile(
-                        new MotorAction(Math.min(joint - (0.019) * 3, 1),
-                                TORQUE_SECONDS_PER_DEGREE * 5, joint, "joint")
-                );
-
-            case "auto_right_position":
-                return new ArticulationProfile(
-                        new SerialAction(new IAction[] {
-                                new ParallelAction(new IAction[] {
-                                        new MotorAction(400, 1, slide, "slidePosition"),
-                                        new MotorAction(0.19, 1, base, "base"),
-                                        new MotorAction(0.481, 1, joint, "joint"),
-                                        new SerialAction(new IAction[] {
-                                                new NothingAction(0.5),
-                                                new MotorAction(0.5482, 0.5, rotation, "rotation")
-                                        })
-                                }),
-                        })
-                );
-            case "auto_left_position":
-                return new ArticulationProfile(
-                        new SerialAction(new IAction[] {
-                                new ParallelAction(new IAction[] {
-                                        new MotorAction(700, 1, slide, "slidePosition"),
-                                        new MotorAction(0.323, 1, base, "base"),
-                                        new MotorAction(0.424, 1, joint, "joint"),
-                                        new SerialAction(new IAction[] {
-                                                new NothingAction(0.5),
-                                                new MotorAction(0.4435, 0.5, rotation, "rotation")
-                                        })
-                                }),
-                        })
-                );
-            default:
-                throw new IllegalArgumentException("Unknown profile: " + profile);
-        }
+        return new ArticulationProfile(new SerialAction(new IAction[]{
+                new ParallelAction(new IAction[]{
+                        new MotorAction(
+                                rotationTarget,
+                                rotationDuration,
+                                currentArmState.rotationPos,
+                                "rotation"),
+                        new MotorAction(
+                                targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                slideDuration,
+                                currentArmState.slidePos,
+                                "slidePosition"),
+                }),
+                new ParallelAction(new IAction[]{
+                        new MotorAction(
+                                baseTarget,
+                                baseDuration,
+                                currentArmState.basePos,
+                                "base"),
+                        new MotorAction(
+                                jointTarget,
+                                jointDuration,
+                                currentArmState.jointPos,
+                                "joint"),
+                        new MotorAction(
+                                wristTarget,
+                                Math.max(baseDuration, jointDuration),
+                                0,
+                                "wrist"),
+                }),
+        }));
     }
 }

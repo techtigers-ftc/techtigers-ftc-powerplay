@@ -10,9 +10,12 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.debug.DebugServer;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.logging.TelemetryWriter;
 import team.techtigers.ftc.core.processors.ISubsystem;
 
 public abstract class BaseOpMode extends LinearOpMode {
+    protected State state;
+
     /**
      * Creates the HardwareManager
      *
@@ -33,6 +36,11 @@ public abstract class BaseOpMode extends LinearOpMode {
      * @return The subsystems
      */
     protected abstract ISubsystem configSubsystems();
+
+    /**
+     * Sets any logs needed in code
+     */
+    protected abstract void setLogs() throws StatePropertyNotFoundException;
 
     /**
      * Get whether a debug server should be running
@@ -59,7 +67,7 @@ public abstract class BaseOpMode extends LinearOpMode {
         });
 
         // Create state
-        State state = new State();
+        state = new State();
 
         // Start Debug Server if necessary
         if (enableDebugMode()) {
@@ -70,17 +78,16 @@ public abstract class BaseOpMode extends LinearOpMode {
         // Initialize all inputs
         rootInput.init(state);
 
+        // Set Telemetry Logger
+        TelemetryWriter.setTelemetry(telemetry);
+
         telemetry.addLine("Ready to go!");
         telemetry.update();
 
         waitForStart();
-        ElapsedTime timer = new ElapsedTime();
-        timer.reset();
-        double currentTime;
 
         while (opModeIsActive()) {
             try {
-                currentTime = timer.milliseconds();
                 rootInput.update(state);
                 rootSubsystem.process(state);
                 rootSubsystem.update();
@@ -96,6 +103,8 @@ public abstract class BaseOpMode extends LinearOpMode {
                 telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180/Math.PI);
                 telemetry.addData("Left Swivel: ", state.getValue(StateKeys.LEFT_SWIVEL_ANGLE));
                 telemetry.addData("Right Swivel: ", state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE));
+
+                setLogs();
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("A state property was not found: " + e.getMessage());

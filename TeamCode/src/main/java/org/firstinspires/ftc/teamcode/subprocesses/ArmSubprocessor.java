@@ -2,10 +2,14 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.inversekinematics.ArmPositionsCalculator;
+import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import java.util.HashMap;
 
+import team.techtigers.ftc.core.exceptions.InvalidMotionCalculationException;
+import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
@@ -21,8 +25,10 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
     private final ElapsedTime timer;
     private ArticulationProfile profile;
-    private String lastPos;
     private final double[] outputValues;
+    private final double lastX;
+    private final double lastY;
+    private final double lastZ;
     private static final double SLIDE_POWER = 0.85;
 
     /**
@@ -31,87 +37,100 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     public ArmSubprocessor() {
         isInAutoMode = false;
         timer = new ElapsedTime();
-        outputValues = new double[]{0.5, 0.18, 0.125, 0, SLIDE_POWER, 0};
-        lastPos = "receive";
+        // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
+        outputValues = new double[]{0.5, 0, 0, 0, 0, SLIDE_POWER, 0};
+        this.lastX = 0;
+        this.lastY = 0;
+        this.lastZ = 0;
     }
 
     /**
-     * Overload to start an arm profile
-     * @param profileName The name of the profile to be started
+     * Returns the current pose of the robot
+     * @param state The state
+     * @return The current pose
+     * @throws StatePropertyNotFoundException When a state property is not found
      */
-    private void startProfile(String profileName) {
-        startProfile(profileName, true);
+    private Pose2D getRobotPose(State state) throws StatePropertyNotFoundException {
+        return new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
+                0);
     }
 
     /**
-     * Function to start an arm profile
-     * @param profileName The name of the profile to be started
-     * @param recordPos Whether to record the position
+     * @return The current arm state of the robot
      */
-    private void startProfile(String profileName, boolean recordPos) {
-        profile = ArmProfileBuilder.createProfile(profileName, outputValues);
+    private ArmState getCurrentArmState() {
+        return new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
+    }
+
+    /**
+     * Starts an Articulation Profile on the robot
+     * @param targetArmState The target arm state of the profile
+     * @param currentArmState The current arm state of the profile
+     */
+    private void startProfile(ArmState targetArmState, ArmState currentArmState) {
+        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
         timer.reset();
         isInAutoMode = true;
-        if (recordPos) {
-            lastPos = profileName;
-        }
     }
 
     /**
-     * Computes necessary values and sets them to the instructions
-     *
-     * @param state object that represents current status of the robot
+     * Function to create and start a motion profile to go to a spot using inverse kinematics
+     * @param x The x-position of the target
+     * @param y The y-position of the target
+     * @param height The height of the target
+     * @param state The robot's state
      */
+    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException, InvalidMotionCalculationException {
+        // TODO: Add in Robot Orientation
+        Pose2D pose = getRobotPose(state);
+        ArmState currentArmState = getCurrentArmState();
+
+        double deltaX = x - pose.x;
+        double deltaY = y - pose.y;
+
+        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height);
+        ArmState adjTargetArmState = new ArmState(targetArmState.slidePos,
+                targetArmState.rotationPos - pose.orientation, targetArmState.basePos, targetArmState.jointPos);
+
+        startProfile(adjTargetArmState, currentArmState);
+    }
+
+    /**
+     * Starts an IK profile where you can give relative values to the robot's position
+     * @param x The amount in the x-direction for the arm to extend
+     * @param y The amount in the y-direction for the arm to extend
+     * @param z The amount vertically for the arm to extend
+     */
+    private void startRobotCenteredIKProfile(double x, double y, double z) throws InvalidMotionCalculationException {
+        ArmState currentArmState = getCurrentArmState();
+        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z);
+
+        startProfile(targetArmState, currentArmState);
+    }
+
     @Override
     public ArmInstructions process(State state) throws StatePropertyNotFoundException {
         if (!isInAutoMode) {
-            outputValues[5] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
+            double stateArmX = state.getValue(StateKeys.ARM_POS_X);
+            double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
+            double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
+            outputValues[4] = state.getValue(StateKeys.ARM_CLAW);
+//            outputValues[4] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
+//
+//            if (lastX != stateArmX || lastY != stateArmY || lastZ != stateArmZ) {
+//                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
+//            }
+//
+//            lastX = stateArmX;
+//            lastY = stateArmY;
+//            lastZ = stateArmZ;
 
-            if (state.getValue(StateKeys.ARM_CLAW_OPEN) == 1) {
-                outputValues[3] = 0;
-            } else if (state.getValue(StateKeys.ARM_CLAW_CLOSE) == 1) {
-                outputValues[3] = 1;
-            }
-
-            if (state.getValue(StateKeys.ARM_GOTO_POS_RECEIVE) == 1) {
-                if (lastPos.equals("bottom_right_high") || lastPos.equals("bottom_left_high")) {
-                    startProfile("long_receive");
-                } else {
-                    startProfile("receive");
+            if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
+                try {
+                    startIKProfile(stateArmX, stateArmY, stateArmZ, state);
+                } catch (InvalidMotionCalculationException e) {
+                    throw new RuntimeException(e.getMessage());
                 }
-            } else if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_MEDIUM) == 1) {
-                startProfile("top_right_medium");
-//            } else if (state.getValue(StateKeys.ARM_GOTO_BOTTOM_RIGHT_HIGH) == 1) {
-//                startProfile("bottom_right_high");
-            } else if (state.getValue(StateKeys.ARM_GOTO_TOP_LEFT_HIGH) == 1) {
-                startProfile("top_left_high");
-
-            } else if (state.getValue(StateKeys.ARM_GOTO_TOP_LEFT_MEDIUM) == 1) {
-                startProfile("top_left_medium");
-//            } else if (state.getValue(StateKeys.ARM_GOTO_BOTTOM_LEFT_HIGH) == 1) {
-//                startProfile("bottom_left_high");
-            } else if (state.getValue(StateKeys.ARM_GOTO_TOP_RIGHT_HIGH) == 1) {
-                startProfile("top_right_high");
-// auto positions
-            } else if (state.getValue(StateKeys.AUTO_RIGHT_POSITION) == 1) {
-                startProfile("auto_right_position");
-            } else if (state.getValue(StateKeys.AUTO_LEFT_POSITION) == 1) {
-                startProfile("auto_left_position");
-
-            } else if (state.getValue(StateKeys.ARM_ROTATION_POS) > 0) {
-                startProfile("manual_rotation_right", false);
-            } else if (state.getValue(StateKeys.ARM_ROTATION_POS) < 0) {
-                startProfile("manual_rotation_left", false);
-
-            } else if (state.getValue(StateKeys.ARM_BASE_POS) > 0) {
-                startProfile("manual_base_forward", false);
-            } else if (state.getValue(StateKeys.ARM_BASE_POS) < 0) {
-                startProfile("manual_base_backward", false);
-
-            } else if (state.getValue(StateKeys.ARM_JOINT_POS) > 0) {
-                startProfile("manual_joint_forward", false);
-            } else if (state.getValue(StateKeys.ARM_JOINT_POS) < 0) {
-                startProfile("manual_joint_backward", false);
             }
         } else {
             HashMap<String, Double> profileState;
@@ -126,14 +145,16 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[0] = profileState.containsKey("rotation") ? profileState.get("rotation") : outputValues[0];
             outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
             outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
-            outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
-            outputValues[4] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[4];
-            outputValues[5] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[5];
+            outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
+            outputValues[4] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
+            outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
+            outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
+
         }
 
         // TODO: Implement min and max values as constants
-        outputValues[5] = Math.max(outputValues[5], 0);
-        outputValues[5] = Math.min(outputValues[5], 1050);
+        outputValues[5] = Math.max(outputValues[6], 0);
+        outputValues[5] = Math.min(outputValues[6], 1250);
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }

@@ -9,12 +9,12 @@ import static java.lang.Math.min;
  * Is a buffer to hold all the log statements that are outputted by the logger
  */
 public class LogBuffer extends Observable {
-    private String[] logs;
+    private final String[] logs;
 
     private int totalItemCount;
     private int startIndex;
 
-    private int bufferSize;
+    private final int bufferSize;
     private static LogBuffer instance;
 
     private static final int DEFAULT_BUFFER_SIZE = 5000;

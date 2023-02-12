@@ -25,7 +25,6 @@ public class TelemetryWriter extends AbstractFormatPatternWriter {
             telemetry.addLine(logEntry.getMessage());
             telemetry.addLine("Telemetry writer");
         }
-        System.out.println("Message Written");
     }
 
     @Override

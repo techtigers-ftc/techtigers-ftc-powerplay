@@ -11,7 +11,7 @@ import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
- * Controls the vertical slides on the robot
+ * Controls the slides on the robot
  */
 public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
     private DcMotor leftSlide;
@@ -20,7 +20,6 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     /**
      * Initializes slide motors
-     *
      */
     public SlidesManipulatorOutput(String name) {
         this.name = name;

@@ -20,15 +20,13 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 public class InputBuilder {
     /**
      * Returns the first level of the inputs to the robot
-     * @param config The side the robot is on. Either left or right.
      * @return An array of inputs that represent the first level of inputs
      */
-    public static IInput[] getBaselevel1(String config) {
+    public static IInput[] getBaselevel1() {
         return new IInput[]{
                         new TimeInput(),
 
                         new DriverGamepadInput(),
-                        new ManipulatorGamepadInput(config),
 
                         new EncoderInput(StateKeys.DELTA_LEFT_DIST),
                         new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
@@ -46,14 +44,18 @@ public class InputBuilder {
      * @return the root node, which is an IInput
      */
     public static IInput createAutoOpInputs(IStep[] steps, CameraInput cameraInput, String config) {
-        InputSet level1 = new InputSet(push(push(getBaselevel1(config), new AutoOpInput(steps)),
+        InputSet level1 = new InputSet(push(push(getBaselevel1(), new AutoOpInput(steps)),
                 cameraInput));
 
         InputSet level2 = new InputSet(new IInput[]{
                 new DeadwheelLocalizer()
         });
 
-        return new InputSet(new IInput[]{level1, level2});
+        InputSet level3 = new InputSet(new IInput[]{
+                new ManipulatorGamepadInput(config)
+        });
+
+        return new InputSet(new IInput[]{level1, level2, level3});
     }
 
     /**
@@ -62,7 +64,7 @@ public class InputBuilder {
      * @return An InputSet with all inputs necessary
      */
     public static IInput createInputs(String config) {
-        InputSet level1 = new InputSet(getBaselevel1(config));
+        InputSet level1 = new InputSet(getBaselevel1());
 
         InputSet level2 = new InputSet(new IInput[]{
                 new DeadwheelLocalizer(),
