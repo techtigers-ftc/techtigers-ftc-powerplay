@@ -10,11 +10,21 @@ import team.techtigers.ftc.core.motion.MotionState;
 import team.techtigers.ftc.core.motion.MotionTracker;
 import org.tinylog.Logger;
 
+/**
+ * Class to move a certain distance in the X and/or Y directions using PIDs and Localization
+ */
 public class P2PDriveStep implements IStep {
     double initialTime, time, xDelta, yDelta, currTime;
     MotionProfile xProfile, yProfile;
     MotionTracker xTracker, yTracker;
 
+    /**
+     * Construct a P2PDriveStep robotcentric
+     * @param time The duration
+     * @param xDelta The change in X position
+     * @param yDelta The change in Y position
+     * @throws InvalidMotionProfileCalculationException
+     */
     public P2PDriveStep(double time, double xDelta, double yDelta) throws InvalidMotionProfileCalculationException {
         this.time = time;
         this.xDelta = xDelta;
@@ -63,6 +73,10 @@ public class P2PDriveStep implements IStep {
         }
     }
 
+    /**
+     * Method for debug purposes
+     * @param time Some given time
+     */
     void getPredictedVelocity(double time) {
         Logger.tag("telemetry").debug("time:" + String.valueOf(time));
         Logger.tag("telemetry").debug("Predicted x power:" + String.valueOf(this.xProfile.getMotionState(time).velocity));
