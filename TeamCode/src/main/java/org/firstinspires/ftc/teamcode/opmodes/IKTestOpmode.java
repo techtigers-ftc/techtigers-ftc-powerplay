@@ -30,9 +30,6 @@ public class IKTestOpmode extends BaseOpMode {
     protected IInput configInputs() {
         return new InputSet(new IInput[] {
                 new InputSet(new IInput[] {
-                        new VuforiaLocalizer("left")
-                }),
-                new InputSet(new IInput[] {
                         new ManipulatorGamepadInput("red")
                 })
         });
