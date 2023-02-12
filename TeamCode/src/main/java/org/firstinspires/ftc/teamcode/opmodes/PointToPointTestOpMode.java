@@ -13,6 +13,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.inputs.ImuInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.logging.TelemetryWriter;
@@ -39,13 +40,15 @@ public class PointToPointTestOpMode extends BaseOpMode {
         TelemetryWriter.setTelemetry(telemetry);
         IStep[] steps;
         try {
-            steps = new IStep[] {new P2PDriveStep(5, 0, 0)};
+//            new ImuTurnStep(new Pid(1, 0, 0), 30, 2)
+            steps = new IStep[] {new P2PDriveStep(5, 0, 120)};
         } catch (ProfileCalculationException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
 
         IInput layer1 = new InputSet(new IInput[]{
                 new TimeInput(),
+                new ImuInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST)});

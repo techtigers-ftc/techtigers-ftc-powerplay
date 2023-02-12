@@ -174,7 +174,6 @@ public class HardwareManager implements IHardwareManager {
         }
 
         if (requiredHardware.contains(Hardware.RIGHT_ENCODER)){
-//            TODO: Chanhe rightBack to rightFront
             hardware.put(Hardware.RIGHT_ENCODER, rightBack);
             rightBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);

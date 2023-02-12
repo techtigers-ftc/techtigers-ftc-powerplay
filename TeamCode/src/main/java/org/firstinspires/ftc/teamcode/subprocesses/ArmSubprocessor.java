@@ -82,7 +82,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      */
     private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException, ProfileCalculationException {
         // TODO: Add in Robot Orientation
-        Pose2D pose = getRobotPose(state);
+//        Pose2D pose = getRobotPose(state);
+        Pose2D pose = new Pose2D(0, 0,0);
         ArmState currentArmState = getCurrentArmState();
 
         double deltaX = x - pose.x;

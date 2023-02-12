@@ -18,7 +18,7 @@ public class MotionProfileBuilder {
         double maxVelocity = Math.min(peakVelocity, limitVelocity);
 
         // Check if peakVelocity is too high
-        if (peakVelocity >= 2 * maxVelocity) {
+        if (peakVelocity > 2 * maxVelocity) {
             throw new ProfileCalculationException("Peak Velocity is too high");
         }
 
