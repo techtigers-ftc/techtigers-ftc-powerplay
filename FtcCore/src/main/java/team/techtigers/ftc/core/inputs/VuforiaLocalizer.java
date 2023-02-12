@@ -1,6 +1,7 @@
 package team.techtigers.ftc.core.inputs;
 
 import static org.firstinspires.ftc.robotcore.external.navigation.AngleUnit.DEGREES;
+import static org.firstinspires.ftc.robotcore.external.navigation.AngleUnit.RADIANS;
 import static org.firstinspires.ftc.robotcore.external.navigation.AxesOrder.XYZ;
 import static org.firstinspires.ftc.robotcore.external.navigation.AxesOrder.XZY;
 import static org.firstinspires.ftc.robotcore.external.navigation.AxesReference.EXTRINSIC;
@@ -211,6 +212,7 @@ public class VuforiaLocalizer implements IInput {
                 if (! Double.isNaN(state.getValue(StateKeys.LEFT_SWIVEL_ANGLE))) {
                     theta = state.getValue(StateKeys.ROBOT_HEADING) - (state.getValue(StateKeys.LEFT_SWIVEL_ANGLE) * Math.PI / 180);
                 }
+                System.out.println(theta);
 
                 double xPrime = deltaX*Math.cos(theta) - (-1 *deltaY) * Math.sin(theta);
                 double yPrime = deltaX*Math.sin(theta) + (-1 *deltaY) * Math.cos(theta);

@@ -60,17 +60,17 @@ public class CombinedLocalizer implements IInput{
         double x = 0;
         double y = 0;
 
-        if (state.getValue(StateKeys.IS_LEFT_CAMERA_DETECTING) == 1){
-            x = x + state.getValue(StateKeys.LEFT_CAM_ROBOT_X);
-            y = y + state.getValue(StateKeys.LEFT_CAM_ROBOT_Y);
-
-            divisor++;
-        } else if (state.getValue(StateKeys.IS_RIGHT_CAMERA_DETECTING) == 1){
-            x = x + state.getValue(StateKeys.RIGHT_CAM_ROBOT_X);
-            y = y + state.getValue(StateKeys.RIGHT_CAM_ROBOT_Y);
-
-            divisor++;
-        }
+//        if (state.getValue(StateKeys.IS_LEFT_CAMERA_DETECTING) == 1){
+//            x = x + state.getValue(StateKeys.LEFT_CAM_ROBOT_X);
+//            y = y + state.getValue(StateKeys.LEFT_CAM_ROBOT_Y);
+//
+//            divisor++;
+//        } else if (state.getValue(StateKeys.IS_RIGHT_CAMERA_DETECTING) == 1){
+//            x = x + state.getValue(StateKeys.RIGHT_CAM_ROBOT_X);
+//            y = y + state.getValue(StateKeys.RIGHT_CAM_ROBOT_Y);
+//
+//            divisor++;
+//        }
 
         x = x + state.getValue(StateKeys.DEADWHEEL_ROBOT_X);
         y = y + state.getValue(StateKeys.DEADWHEEL_ROBOT_Y);

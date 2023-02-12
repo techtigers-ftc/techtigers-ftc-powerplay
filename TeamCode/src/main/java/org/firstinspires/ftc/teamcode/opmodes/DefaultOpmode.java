@@ -57,17 +57,17 @@ public class DefaultOpmode extends BaseOpMode {
         double INITIAL_HEADING = 0;
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[]{
-//                new TimeInput(),
+                new TimeInput(),
                 new DriverGamepadInput(),
-//                new ImuInput(),
-//                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-//                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-//                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-//                new DeadwheelLocalizer(30.525, 6.904, INITIAL_X, INITIAL_Y, INITIAL_HEADING),
-//                new SwivelServoTestGamepadInput(),
-////                new VuforiaLocalizer("left"),
-//                new VuforiaLocalizer("right"),
-//                new CombinedLocalizer(INITIAL_X, INITIAL_Y, INITIAL_HEADING),
+                new ImuInput(),
+                new EncoderInput(StateKeys.DELTA_BACK_DIST),
+                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+                new DeadwheelLocalizer(30.525, 6.904, INITIAL_X, INITIAL_Y, INITIAL_HEADING),
+                new SwivelServoTestGamepadInput(),
+//                new VuforiaLocalizer("left"),
+                new VuforiaLocalizer("right"),
+                new CombinedLocalizer(INITIAL_X, INITIAL_Y, INITIAL_HEADING),
 ////                new SwivelCameraTargetingInput()
         });
     }
@@ -86,10 +86,10 @@ public class DefaultOpmode extends BaseOpMode {
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
-//
-//                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
-//                        new SwivelCameraOutput(),
-//                })
+
+                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
+                        new SwivelCameraOutput(),
+                })
         });
     }
 
