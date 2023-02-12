@@ -47,10 +47,13 @@ public class SwivelCameraTargetingInput implements IInput{
     public void update(State state) throws StatePropertyNotFoundException {
        double deltaX = TOP_LEFT[0] - state.getValue(StateKeys.ROBOT_X);
        double deltaY = TOP_LEFT[1] - state.getValue(StateKeys.ROBOT_Y);
+        System.out.println("dX: " + deltaX + "dY: " + deltaY);
 
        double theta = Math.atan(deltaX/deltaY);
+        System.out.println("theta: " + theta);
 
-       double rightAngle = theta - state.getValue(StateKeys.ROBOT_HEADING);
+       double rightAngle = -1*(theta - state.getValue(StateKeys.ROBOT_HEADING));
+        System.out.println("rightAngle: " + Math.toDegrees(rightAngle));
 
        if (rightAngle > 180){
            rightAngle = 180;
@@ -58,9 +61,6 @@ public class SwivelCameraTargetingInput implements IInput{
         if (rightAngle < 0){
             rightAngle = 0;
         }
-
-
-
         state.setValue(StateKeys.RIGHT_SWIVEL_ANGLE, Math.toDegrees(rightAngle));
 
 

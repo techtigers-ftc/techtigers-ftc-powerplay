@@ -56,8 +56,8 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected IInput configInputs() {
 
-        double INITIAL_X = 0;
-        double INITIAL_Y = 0;
+        double INITIAL_X = 88;
+        double INITIAL_Y = 114;
         double INITIAL_HEADING = 0;
 //        return InputBuilder.createInputs("left");
         return new InputSet(new IInput[]{
@@ -70,7 +70,7 @@ public class DefaultOpmode extends BaseOpMode {
                 new DeadwheelLocalizer(30.525, 6.904, INITIAL_X,INITIAL_Y,INITIAL_HEADING),
                 new SwivelServoTestGamepadInput(),
 //                new VuforiaLocalizer("left"),
-//                new VuforiaLocalizer("right"),
+                new VuforiaLocalizer("right"),
                 new CombinedLocalizer(INITIAL_X,INITIAL_Y,INITIAL_HEADING),
 //                new SwivelCameraTargetingInput()
         });

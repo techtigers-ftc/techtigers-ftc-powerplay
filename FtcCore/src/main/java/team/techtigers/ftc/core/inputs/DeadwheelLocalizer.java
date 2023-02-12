@@ -51,9 +51,9 @@ public class DeadwheelLocalizer implements IInput {
             throw new IllegalArgumentException("State is null");
         }
 
-        state.setValue(StateKeys.DEADWHEEL_ROBOT_X, 0);
-        state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, 0);
-        state.setValue(StateKeys.DEADWHEEL_ROBOT_HEADING, 0);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_X, initialX);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, initialY);
+        state.setValue(StateKeys.DEADWHEEL_ROBOT_HEADING, initalHeading);
     }
 
     /**
@@ -80,29 +80,22 @@ public class DeadwheelLocalizer implements IInput {
         double rY = (dn3 - (dn2 - dn1) * verticalDistance / lateralDistance);
 
         //Convert to field centric using matrix rotation
-        double theta = state.getValue(StateKeys.ROBOT_HEADING) + (rTheta / 2);
-        double fX = state.getValue(StateKeys.ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
-        double fY = state.getValue(StateKeys.ROBOT_Y) - (rX * Math.sin(theta) + rY * Math.cos(theta));
-        double fH = state.getValue(StateKeys.ROBOT_HEADING) + rTheta;
+        double theta = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + (rTheta / 2);
+        double fX = state.getValue(StateKeys.DEADWHEEL_ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
+        double fY = state.getValue(StateKeys.DEADWHEEL_ROBOT_Y) - (rX * Math.sin(theta) + rY * Math.cos(theta));
+        double fH = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta;
 
         if (fH > 0){
             fH = fH %-180;
         } else {
             fH = fH % 180;
         }
-
-
-
-
         //set values
         state.setValue(StateKeys.DEADWHEEL_ROBOT_X, fX);
         state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, fY);
         state.setValue(StateKeys.DEADWHEEL_ROBOT_HEADING, fH);
 
         Logger.tag("Localization").info("{\"robotX\":" + fX + ", \"robotY\":" + fY + ", \"robotH\":" + fH + "}");
-
-
-
     }
 
 

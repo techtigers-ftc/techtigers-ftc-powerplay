@@ -8,9 +8,6 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.processors.ISubprocessor;
 
 public class SwivelCameraSubprocessor implements ISubprocessor<SwivelCameraInstructions> {
-
-
-    double MULTIPLYING_CONSTANT = 0.00555555555;
     /**
      * Computes necessary values and sets them to the instructions
      *
@@ -22,12 +19,12 @@ public class SwivelCameraSubprocessor implements ISubprocessor<SwivelCameraInstr
         double right = state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE);
 
         if (!Double.isNaN(right)) {
-            return new SwivelCameraInstructions(angleToPower(100 - left * 100/90), angleToPower(90 - right * 100/90));
+            return new SwivelCameraInstructions(angleToPower(90 - left), angleToPower(90 - right));
         }
-        return new SwivelCameraInstructions(angleToPower(100), angleToPower(100));
+        return new SwivelCameraInstructions(angleToPower(90), angleToPower(90));
     }
 
     private double angleToPower(double angle){
-        return 0.005556 * angle;
+        return 0.0056 * angle;
     }
 }

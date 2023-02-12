@@ -189,8 +189,8 @@ public class VuforiaLocalizer implements IInput {
                 double xPrime = deltaX*Math.cos(theta) - deltaY * Math.sin(theta);
                 double yPrime = deltaX*Math.sin(theta) + deltaY * Math.cos(theta);
 
-                xC = x + xPrime;
-                yC = y + yPrime;
+                xC = x; //+ xPrime;
+                yC = y; //+ yPrime;
 
                 state.setValue(StateKeys.RIGHT_CAM_ROBOT_X, xC * 2.54);
                 state.setValue(StateKeys.RIGHT_CAM_ROBOT_Y, yC * 2.54);

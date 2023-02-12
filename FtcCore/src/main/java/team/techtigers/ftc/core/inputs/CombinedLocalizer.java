@@ -59,7 +59,6 @@ public class CombinedLocalizer implements IInput{
         int divisor = 0;
         double x = 0;
         double y = 0;
-        double h = 0;
 
         if (state.getValue(StateKeys.IS_LEFT_CAMERA_DETECTING) == 1){
             x = x + state.getValue(StateKeys.LEFT_CAM_ROBOT_X);
@@ -75,17 +74,16 @@ public class CombinedLocalizer implements IInput{
             divisor++;
         }
 
-        x = x + state.getValue(StateKeys.DEADWHEEL_ROBOT_X);
-        y = y + state.getValue(StateKeys.DEADWHEEL_ROBOT_Y);
-
-        divisor++;
+//        x = x + state.getValue(StateKeys.DEADWHEEL_ROBOT_X);
+//        y = y + state.getValue(StateKeys.DEADWHEEL_ROBOT_Y);
+//        divisor++;
 
         state.setValue(StateKeys.ROBOT_X, Math.floor(x/divisor));
         state.setValue(StateKeys.ROBOT_Y, Math.floor(y/divisor));
 
         double finalH = initalHeading + (state.getValue(StateKeys.IMU_ROBOT_HEADING) + state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING))/2;
 
-        state.setValue(StateKeys.ROBOT_HEADING,  Math.floor(finalH));
+        state.setValue(StateKeys.ROBOT_HEADING,  finalH);
 
         if (this.velocityKeyX != null) {
             double currTime = state.getValue(StateKeys.TIME);
