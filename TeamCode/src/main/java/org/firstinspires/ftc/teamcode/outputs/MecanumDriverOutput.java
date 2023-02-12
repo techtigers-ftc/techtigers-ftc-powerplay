@@ -106,10 +106,6 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
         this.rightBack.setPower(motorPowers[3]);
 
         Logger.tag("telemetry").debug("Turn Power: " + turnPower);
-//        System.out.println("Left Front Power: " + leftFront.getPower());
-//        System.out.println("Left Back Power: " + leftBack.getPower());
-//        System.out.println("Right Front Power: " + rightFront.getPower());
-//        System.out.println("Right Back Power: " + rightBack.getPower());
     }
 
     @Override

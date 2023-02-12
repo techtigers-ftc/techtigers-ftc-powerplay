@@ -57,9 +57,7 @@ public class P2PDriveStep implements IStep {
             if (this.currTime < (this.initialTime + this.time)) {
 
                 // Switching X and Y to account for reversed directions in localization
-                System.out.println("X Error");
                 double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)));
-                System.out.println("Y Error");
                 double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
 
                 state.setValue(StateKeys.DRIVE_POWER_X, xPower/80 * 2*Math.sqrt(2));
