@@ -27,8 +27,8 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     @Override
     public void update(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
-        leftSlide.setPower(instructions.getSlidePower());
-        rightSlide.setPower(instructions.getSlidePower());
+//        leftSlide.setPower(instructions.getSlidePower());
+//        rightSlide.setPower(instructions.getSlidePower());
 
         leftSlide.setTargetPosition((int) instructions.getSlidePosition());
         rightSlide.setTargetPosition((int) instructions.getSlidePosition());
@@ -36,9 +36,9 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        if (name == "horizontal") {
+        if (name.equals("horizontal")) {
             return new Hardware[]{Hardware.LEFT_HORIZONTAL_SLIDE, Hardware.RIGHT_HORIZONTAL_SLIDE};
-        } else if (name == "vertical") {
+        } else if (name.equals("vertical")) {
             return new Hardware[]{Hardware.LEFT_VERTICAL_SLIDE, Hardware.RIGHT_VERTICAL_SLIDE};
         }
         return new Hardware[]{
@@ -50,10 +50,10 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        if (name == "horizontal"){
+        if (name.equals("horizontal")){
             leftSlide = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_HORIZONTAL_SLIDE);
             rightSlide = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
-        } else if (name == "vertical"){
+        } else if (name.equals("vertical")){
             leftSlide = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_VERTICAL_SLIDE);
             rightSlide = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_VERTICAL_SLIDE);
         }

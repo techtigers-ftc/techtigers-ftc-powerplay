@@ -3,15 +3,12 @@ package org.firstinspires.ftc.teamcode.outputinstructions;
 import team.techtigers.ftc.core.IInstructions;
 
 public class SwivelCameraInstructions implements IInstructions {
+    private final double left;
+    private final double right;
 
     /**
-     * Will return the command that is passed to the instructions
-     *
-     * @return A string that represents a command
+     * Instructions for swiveling cameras
      */
-    private double left;
-    private double right;
-
     public SwivelCameraInstructions(double left, double right){
         this.left = left;
         this.right = right;
