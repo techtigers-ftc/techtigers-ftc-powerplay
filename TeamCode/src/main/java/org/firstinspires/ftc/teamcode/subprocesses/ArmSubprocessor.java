@@ -4,7 +4,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmPositionsCalculator;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
-import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import java.util.HashMap;
@@ -18,7 +17,6 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 
 import org.firstinspires.ftc.teamcode.utils.ArmProfileBuilder;
-import org.tinylog.Logger;
 
 /**
  * Subprocessor controlling the instructions to the arm
@@ -127,7 +125,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 //            lastY = stateArmY;
 //            lastZ = stateArmZ;
 
-            if (state.getValue(StateKeys.IK_HEIGHT) == 1) {
+            if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
                 try {
                     startIKProfile(stateArmX, stateArmY, stateArmZ, state);
                 } catch (InvalidMotionCalculationException e) {

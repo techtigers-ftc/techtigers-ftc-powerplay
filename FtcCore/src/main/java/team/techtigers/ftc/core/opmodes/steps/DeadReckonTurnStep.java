@@ -36,6 +36,6 @@ public class DeadReckonTurnStep implements IStep {
 
     @Override
     public boolean isFinished() {
-        return this.currTime.milliseconds() >= this.time;
+        return this.currTime.seconds() >= this.time;
     }
 }

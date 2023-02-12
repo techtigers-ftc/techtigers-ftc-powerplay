@@ -35,7 +35,7 @@ public class ActionStep implements IStep{
     @Override
     public void update(State state) {
         state.setValue(key, 1);
-        if (currTime.milliseconds() > time){
+        if (currTime.seconds() > time){
             state.setValue(key, 0);
             this.isFinished = true;
         }

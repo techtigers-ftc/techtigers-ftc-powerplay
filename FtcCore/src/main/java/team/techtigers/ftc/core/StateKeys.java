@@ -210,12 +210,7 @@ public enum StateKeys {
     CONE_POSITION,
 
     /**
-     * The amount of x value to give to the IK profile
+     * Command to start an IK profile
      */
-    IK_X,
-
-    /**
-     * The amount of height to give to the IK profile
-     */
-    IK_HEIGHT,
+    START_IK_PROFILE,
 }

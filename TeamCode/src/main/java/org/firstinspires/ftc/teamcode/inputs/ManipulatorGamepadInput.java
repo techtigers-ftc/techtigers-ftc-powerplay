@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
 import org.firstinspires.ftc.teamcode.inversekinematics.Quadrant;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
@@ -123,7 +122,7 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_POS_Y, 0);
         state.setValue(StateKeys.ARM_POS_Z, 0);
 
-        state.setValue(StateKeys.IK_HEIGHT, 0);
+        state.setValue(StateKeys.START_IK_PROFILE, 0);
     }
 
     @Override
@@ -185,9 +184,9 @@ public class ManipulatorGamepadInput implements IInput {
        }
 
        if (gamepad.a) {
-           state.setValue(StateKeys.IK_HEIGHT, 1);
+           state.setValue(StateKeys.START_IK_PROFILE, 1);
        } else {
-           state.setValue(StateKeys.IK_HEIGHT, 0);
+           state.setValue(StateKeys.START_IK_PROFILE, 0);
        }
        setStateValues(state);
     }

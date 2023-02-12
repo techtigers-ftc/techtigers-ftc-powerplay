@@ -30,9 +30,7 @@ public class WebSocket extends NanoWSD.WebSocket {
     }
 
     @Override
-    protected void onPong(NanoWSD.WebSocketFrame pongFrame) {
-        System.out.println("onpong ");
-    }
+    protected void onPong(NanoWSD.WebSocketFrame pongFrame) {}
 
     @Override
     protected void onMessage(NanoWSD.WebSocketFrame messageFrame) {
@@ -42,7 +40,6 @@ public class WebSocket extends NanoWSD.WebSocket {
 
     @Override
     protected void onOpen() {
-        System.out.println("socket opened");
         client = new Client();
         client.webSocket = this;
         clientList.addUser(client);
@@ -51,12 +48,10 @@ public class WebSocket extends NanoWSD.WebSocket {
     @Override
     protected void onClose(NanoWSD.WebSocketFrame.CloseCode code, String reason,
                            boolean initiatedByRemote) {
-        System.out.println("connection closed");
     }
 
     @Override
     protected void onException(IOException e) {
-        System.out.println("exception thrown");
         e.printStackTrace();
     }
 }
