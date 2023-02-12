@@ -41,20 +41,19 @@ public class VuforiaLocalizer implements IInput {
     private static final float halfField = (float) (70.25 * mmPerInch);
     private static final float halfTile = 12 * mmPerInch;
     private static final float oneAndHalfTile = (float) (35.125 * mmPerInch);
-    private final double deltaX = 7 /2.54;
-    private final double deltaY = 20 /2.54;// 4
+
 
     // Class Members
     private OpenGLMatrix lastLocation = null;
-    private org.firstinspires.ftc.robotcore.external.navigation.VuforiaLocalizer vuforia = null;
+
     private VuforiaTrackables targets = null;
     private WebcamName webcamName = null;
     private int cameraMonitorViewId = 0;
     private List<VuforiaTrackable> allTrackables;
 
-    private boolean targetVisible = false;
 
-    private String pos;
+
+    private final String pos;
 
     public VuforiaLocalizer(String pos) {
         this.pos = pos;
@@ -62,10 +61,10 @@ public class VuforiaLocalizer implements IInput {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        if (pos == "right") {
+        if (pos.equals("right")) {
             return new Hardware[]{Hardware.RIGHT_CAMERA_REF, Hardware.RIGHT_CAMERA_ID};
         }
-        if (pos == "left") {
+        if (pos.equals("left")) {
             return new Hardware[]{Hardware.LEFT_CAMERA_REF, Hardware.LEFT_CAMERA_ID};
         }
         return new Hardware[]{};
@@ -74,11 +73,11 @@ public class VuforiaLocalizer implements IInput {
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
 
-        if (pos == "right") {
+        if (pos.equals("right")) {
             this.webcamName = (WebcamName) hardwareManager.getHardware(Hardware.RIGHT_CAMERA_REF);
             this.cameraMonitorViewId = (int) hardwareManager.getHardware(Hardware.RIGHT_CAMERA_ID);
         }
-        if (pos == "left") {
+        if (pos.equals("left")) {
             this.webcamName = (WebcamName) hardwareManager.getHardware(Hardware.LEFT_CAMERA_REF);
             this.cameraMonitorViewId = (int) hardwareManager.getHardware(Hardware.LEFT_CAMERA_ID);
         }
@@ -112,14 +111,14 @@ public class VuforiaLocalizer implements IInput {
         parameters.useExtendedTracking = false;
 
         //  Instantiate the Vuforia engine
-        vuforia = ClassFactory.getInstance().createVuforia(parameters);
+        org.firstinspires.ftc.robotcore.external.navigation.VuforiaLocalizer vuforia = ClassFactory.getInstance().createVuforia(parameters);
 
         // Load the data sets for the trackable objects. These particular data
         // sets are stored in the 'assets' part of our application.
-        targets = this.vuforia.loadTrackablesFromAsset("PowerPlay");
+        targets = vuforia.loadTrackablesFromAsset("PowerPlay");
 
         // For convenience, gather together all the trackable objects in one easily-iterable collection */
-        this.allTrackables = new ArrayList<VuforiaTrackable>();
+        this.allTrackables = new ArrayList<>();
         allTrackables.addAll(targets);
 
 
@@ -137,7 +136,6 @@ public class VuforiaLocalizer implements IInput {
                 .translation(CAMERA_FORWARD_DISPLACEMENT, CAMERA_LEFT_DISPLACEMENT, CAMERA_VERTICAL_DISPLACEMENT)
                 .multiplied(Orientation.getRotationMatrix(EXTRINSIC, XZY, DEGREES, 90, 90, 0));
 
-        /**  Let all the trackable listeners know where the camera is.  */
         for (VuforiaTrackable trackable : allTrackables) {
             ((VuforiaTrackableDefaultListener) trackable.getListener()).setCameraLocationOnRobot(parameters.cameraName, cameraLocationOnRobot);
         }
@@ -146,13 +144,16 @@ public class VuforiaLocalizer implements IInput {
     /**
      * Used to update the state object with new values
      *
-     * @param state
+     * @param state current state of the robot
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
+        final double deltaX = 7 /2.54;
+        final double deltaY = 20 /2.54;
+
         targets.activate();
         // check all the trackable targets to see which one (if any) is visible.
-        targetVisible = false;
+        boolean targetVisible = false;
         for (VuforiaTrackable trackable : allTrackables) {
             if (((VuforiaTrackableDefaultListener) trackable.getListener()).isVisible()) {
                 targetVisible = true;
@@ -166,13 +167,12 @@ public class VuforiaLocalizer implements IInput {
                 break;
             }
         }
-
         // Provide feedback as to where the robot is located (if we know).
         if (targetVisible) {
-            double xC = 0;
-            double yC = 0;
+            double xC;
+            double yC;
 
-            if (pos == "right") {
+            if (pos.equals("right")) {
                 state.setValue(StateKeys.IS_RIGHT_CAMERA_DETECTING, 1);
 
                 VectorF translation = lastLocation.getTranslation();
@@ -189,8 +189,8 @@ public class VuforiaLocalizer implements IInput {
                 double xPrime = deltaX*Math.cos(theta) - deltaY * Math.sin(theta);
                 double yPrime = deltaX*Math.sin(theta) + deltaY * Math.cos(theta);
 
-                xC = x; //+ xPrime;
-                yC = y; //+ yPrime;
+                xC = x + xPrime;
+                yC = y + yPrime;
 
                 state.setValue(StateKeys.RIGHT_CAM_ROBOT_X, xC * 2.54);
                 state.setValue(StateKeys.RIGHT_CAM_ROBOT_Y, yC * 2.54);
@@ -199,7 +199,7 @@ public class VuforiaLocalizer implements IInput {
                 state.setValue(StateKeys.RIGHT_CAM_ROBOT_HEADING, Math.toRadians(rotation.thirdAngle));
             }
 
-            if (pos == "left") {
+            if (pos.equals("left")) {
                 state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 1);
 
                 VectorF translation = lastLocation.getTranslation();
@@ -229,10 +229,10 @@ public class VuforiaLocalizer implements IInput {
             // express the rotation of the robot in degrees.
 
         } else {
-            if (pos == "left") {
+            if (pos.equals("left")) {
                 state.setValue(StateKeys.IS_LEFT_CAMERA_DETECTING, 0);
             }
-            if (pos == "right") {
+            if (pos.equals("right")) {
                 state.setValue(StateKeys.IS_RIGHT_CAMERA_DETECTING, 0);
             }
         }

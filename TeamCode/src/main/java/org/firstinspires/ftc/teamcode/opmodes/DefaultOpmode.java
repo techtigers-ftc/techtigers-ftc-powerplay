@@ -71,7 +71,6 @@ public class DefaultOpmode extends BaseOpMode {
 //                new SwivelCameraTargetingInput()
         });
     }
-
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
