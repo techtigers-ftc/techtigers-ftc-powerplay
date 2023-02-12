@@ -56,7 +56,6 @@ public class HardwareManager implements IHardwareManager {
     private HardwareMap hardwareMap;
     private Servo leftSwivelServo;
     private Servo rightSwivelServo;
-    private final HardwareMap hardwareMap;
 
     /**
      * Initialize motors in HardwareManager
