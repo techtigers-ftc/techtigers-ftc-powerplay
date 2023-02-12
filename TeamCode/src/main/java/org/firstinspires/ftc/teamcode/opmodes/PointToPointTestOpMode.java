@@ -34,7 +34,7 @@ public class PointToPointTestOpMode extends DefaultOpmode {
         IStep[] steps;
 
         try {
-            steps = new IStep[] {new P2PDriveStep(5, 0, 120)};
+            steps = new IStep[] {new P2PDriveStep(8, 120, 0)};
         } catch (ProfileCalculationException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
