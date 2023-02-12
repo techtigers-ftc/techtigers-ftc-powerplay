@@ -38,8 +38,7 @@ public class PointToPointTestOpMode extends BaseOpMode {
         TelemetryWriter.setTelemetry(telemetry);
         IStep[] steps;
         try {
-            // TODO: Fix Turn Profiles, they don't work
-            steps = new IStep[] {new P2PDriveStep(5, 0, 0, 30)};
+            steps = new IStep[] {new P2PDriveStep(5, 0, 0)};
         } catch (InvalidMotionProfileCalculationException e) {
             throw new IllegalArgumentException(e.getMessage());
         }

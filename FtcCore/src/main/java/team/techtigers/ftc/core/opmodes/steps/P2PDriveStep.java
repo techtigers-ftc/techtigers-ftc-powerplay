@@ -11,19 +11,16 @@ import team.techtigers.ftc.core.motion.MotionTracker;
 import org.tinylog.Logger;
 
 public class P2PDriveStep implements IStep {
-    double initialTime, time, xDelta, yDelta, thetaDelta, currTime;
-    MotionProfile xProfile, yProfile, thetaProfile;
-    MotionTracker xTracker, yTracker, thetaTracker;
+    double initialTime, time, xDelta, yDelta, currTime;
+    MotionProfile xProfile, yProfile;
+    MotionTracker xTracker, yTracker;
 
-    public P2PDriveStep(double time, double xDelta, double yDelta, double thetaDelta) throws InvalidMotionProfileCalculationException {
+    public P2PDriveStep(double time, double xDelta, double yDelta) throws InvalidMotionProfileCalculationException {
         this.time = time;
         this.xDelta = xDelta;
         this.yDelta = yDelta;
-        this.thetaDelta = thetaDelta;
-        this.thetaProfile = MotionProfileBuilder.build(thetaDelta, time, 20, 100);
         this.xProfile = MotionProfileBuilder.build(xDelta, time, 20, 10);
         this.yProfile = MotionProfileBuilder.build(yDelta, time, 20, 10);
-        this.thetaTracker = new MotionTracker(thetaProfile, 1, 0, 0);
         this.xTracker = new MotionTracker(xProfile, 1, 0.001, 1500);
         this.yTracker = new MotionTracker(yProfile, 0.8, 0.001, 1500);
 
@@ -48,8 +45,6 @@ public class P2PDriveStep implements IStep {
         try {
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.time)) {
-                System.out.println("Turn Error");
-                double turnPower = this.thetaTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_HEADING)));
 
                 // Switching X and Y to account for reversed directions in localization
                 System.out.println("X Error");
@@ -57,13 +52,11 @@ public class P2PDriveStep implements IStep {
                 System.out.println("Y Error");
                 double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
 
-                state.setValue(StateKeys.TURN_POWER, turnPower/10);
-//                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80 * 2*Math.sqrt(2));
-//                state.setValue(StateKeys.DRIVE_POWER_Y, -yPower/80);
+                state.setValue(StateKeys.DRIVE_POWER_X, xPower/80 * 2*Math.sqrt(2));
+                state.setValue(StateKeys.DRIVE_POWER_Y, -yPower/80);
             } else {
-//                state.setValue(StateKeys.DRIVE_POWER_X, 0);
-//                state.setValue(StateKeys.DRIVE_POWER_Y, 0);
-                state.setValue(StateKeys.TURN_POWER, 0);
+                state.setValue(StateKeys.DRIVE_POWER_X, 0);
+                state.setValue(StateKeys.DRIVE_POWER_Y, 0);
             }
         } catch (Exception e) {
             throw new RuntimeException(e.getMessage());
