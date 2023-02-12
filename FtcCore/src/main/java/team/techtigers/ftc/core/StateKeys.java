@@ -209,26 +209,72 @@ public enum StateKeys {
      */
     CONE_POSITION,
 
-    IS_RIGHT_CAMERA_DETECTING,
+    /**
+     * Whether the right camera is detecting
+     */
 
+    IS_RIGHT_CAMERA_DETECTING,
+    /**
+     * Whether the left camera is detecting
+     */
     IS_LEFT_CAMERA_DETECTING,
 
+    /**
+     * Robot X according to the left camera
+     */
     LEFT_CAM_ROBOT_X,
+
+    /**
+     * Robot Y according to the left camera
+     */
     LEFT_CAM_ROBOT_Y,
+    /**
+     * Robot Heading according to the left camera
+     */
     LEFT_CAM_ROBOT_HEADING,
 
+    /**
+     * Robot Velocity in the X direction
+     */
     ROBOT_VELOCITY_X,
+    /**
+     * Robot velocity in the Y direction
+     */
     ROBOT_VELOCITY_Y,
 
+    /**
+     * Robot X according to the right camera
+     */
     RIGHT_CAM_ROBOT_X,
+    /**
+     * Robot Y according to the right camera
+     */
     RIGHT_CAM_ROBOT_Y,
+    /**
+     * Robot heading according to the right camera
+     */
     RIGHT_CAM_ROBOT_HEADING,
 
+    /**
+     * Robot X according to the deadwheels
+     */
     DEADWHEEL_ROBOT_X,
+    /**
+     * Robot Y according to the deadwheels
+     */
     DEADWHEEL_ROBOT_Y,
+    /**
+     * Robot Heading according to the deadwheels
+     */
     DEADWHEEL_ROBOT_HEADING,
 
+    /**
+     * Left swivel servo angle
+     */
     LEFT_SWIVEL_ANGLE,
+    /**
+     * Right swivel servo angle
+     */
     RIGHT_SWIVEL_ANGLE,
 
     /**
