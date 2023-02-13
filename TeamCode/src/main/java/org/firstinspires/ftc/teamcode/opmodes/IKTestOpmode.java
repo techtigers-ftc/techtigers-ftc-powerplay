@@ -28,6 +28,6 @@ public class IKTestOpmode extends DefaultOpmode {
         telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
         telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));
-        telemetry.addData("Claw pos:", HardwareManager.getInstance().getClawServo().getPosition());
+        telemetry.addData("SLIDE power:", state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE));
     }
 }

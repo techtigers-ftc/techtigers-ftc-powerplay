@@ -36,7 +36,8 @@ public class IKAutoTestOpmode extends DefaultOpmode {
         IInput  baseInputs = super.configInputs();
         IStep[] steps;
         steps = new IStep[] {
-                new IKStep(35, -35, 10, 3)
+                new IKStep(27.5, -24, 20, 3),
+//                new IKStep(0, 64, 70, 3)
         };
 
         IInput layer2 = new InputSet(new IInput[]{new AutoOpInput(steps)});

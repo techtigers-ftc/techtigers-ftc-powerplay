@@ -59,7 +59,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @return The current arm state of the robot
      */
     private ArmState getCurrentArmState() {
-        return new ArmState(outputValues[5], outputValues[0], outputValues[1], outputValues[2]);
+        return new ArmState(outputValues[6], outputValues[0], outputValues[1], outputValues[2]);
     }
 
     /**
@@ -116,7 +116,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
             double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
             outputValues[4] = state.getValue(StateKeys.ARM_CLAW);
-//            outputValues[4] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
+            outputValues[6] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 //
 //            if (lastX != stateArmX || lastY != stateArmY || lastZ != stateArmZ) {
 //                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
@@ -154,8 +154,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         }
 
         // TODO: Implement min and max values as constants
-        outputValues[5] = Math.max(outputValues[6], 0);
-        outputValues[5] = Math.min(outputValues[6], 1250);
+        outputValues[6] = Math.max(outputValues[6], 0);
+        outputValues[6] = Math.min(outputValues[6], 1250);
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }

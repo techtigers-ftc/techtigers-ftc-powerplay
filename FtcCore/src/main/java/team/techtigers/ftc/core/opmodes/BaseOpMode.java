@@ -77,9 +77,9 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         // Initialize all inputs
         rootInput.init(state);
-
         try {
             rootSubsystem.process(state);
+            rootSubsystem.update();
         } catch (StatePropertyNotFoundException e) {
             throw new IllegalArgumentException("A state property was not found: " + e.getMessage());
         }
