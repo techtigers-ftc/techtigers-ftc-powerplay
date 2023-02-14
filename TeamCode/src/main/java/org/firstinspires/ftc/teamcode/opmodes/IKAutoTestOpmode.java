@@ -21,8 +21,10 @@ import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.VuforiaLocalizer;
 import team.techtigers.ftc.core.opmodes.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
+import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.IKStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
+import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.processors.ISubsystem;
@@ -36,8 +38,15 @@ public class IKAutoTestOpmode extends DefaultOpmode {
         IInput  baseInputs = super.configInputs();
         IStep[] steps;
         steps = new IStep[] {
-                new IKStep(27.5, -24, 20, 3),
-//                new IKStep(0, 64, 70, 3)
+                new IKStep(0, 0, 20, 2),
+                new IKStep(31, -35, 20, 2),
+                new IKStep(31, -35, 5.5, 1),
+                new NoOpStep(1),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                new IKStep(31, -35, 20, 1),
+                new IKStep(-6, 44, 88, 2),
+                new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
+                new IKStep(31, -35, 20, 2),
         };
 
         IInput layer2 = new InputSet(new IInput[]{new AutoOpInput(steps)});

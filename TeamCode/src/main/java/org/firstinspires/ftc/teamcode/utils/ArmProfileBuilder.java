@@ -40,17 +40,15 @@ public class ArmProfileBuilder {
         return new ArticulationProfile(new SerialAction(new IAction[]{
                 new ParallelAction(new IAction[]{
                         new MotorAction(
-                                rotationTarget,
-                                rotationDuration,
-                                currentArmState.rotationPos,
-                                "rotation"),
-                        new MotorAction(
                                 targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_PER_TICK,
                                 slideDuration,
                                 currentArmState.slidePos,
                                 "slidePosition"),
-                }),
-                new ParallelAction(new IAction[]{
+                        new MotorAction(
+                                rotationTarget,
+                                rotationDuration,
+                                currentArmState.rotationPos,
+                                "rotation"),
                         new MotorAction(
                                 baseTarget,
                                 baseDuration,
@@ -63,7 +61,7 @@ public class ArmProfileBuilder {
                                 "joint"),
                         new MotorAction(
                                 wristTarget,
-                                Math.max(baseDuration, jointDuration),
+                                Math.max(Math.max(baseDuration, jointDuration), rotationDuration),
                                 0,
                                 "wrist"),
                 }),

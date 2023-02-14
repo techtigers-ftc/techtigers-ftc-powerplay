@@ -11,16 +11,19 @@ import team.techtigers.ftc.core.StateKeys;
 public class ActionStep implements IStep{
     ElapsedTime currTime;
     double time;
+    double value;
     StateKeys key;
     boolean isFinished;
 
     /**
      * Initializes the step
      * @param key The Statekey to set
+     * @param key The value to set the set the Statekey to
      * @param time The duration of the step
      */
-    public ActionStep(StateKeys key, double time){
+    public ActionStep(StateKeys key, double value, double time){
         this.key = key;
+        this.value = value;
         this.time = time;
         currTime = new ElapsedTime();
     }
@@ -34,9 +37,8 @@ public class ActionStep implements IStep{
 
     @Override
     public void update(State state) {
-        state.setValue(key, 1);
+        state.setValue(key, value);
         if (currTime.seconds() > time){
-            state.setValue(key, 0);
             this.isFinished = true;
         }
     }

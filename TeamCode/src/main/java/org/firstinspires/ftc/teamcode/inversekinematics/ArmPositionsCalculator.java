@@ -10,7 +10,8 @@ public class ArmPositionsCalculator {
     // TODO: Tune these values
     private static final double L1 = 25.5;
     private static final double L2 = 25.5;
-    private static final double SLIDE_HEIGHT_PERCENT = 1;
+    private static final double SLIDE_MAX = 80;
+    private static final double SLIDE_MIN = 0;
 
     /**
      * Returns the motor values for the arm given a target spot and the current pose of the robot
@@ -20,7 +21,7 @@ public class ArmPositionsCalculator {
      * @return An ArmState containing the target values for the arm
      */
     public static ArmState getArmPositions(double x, double y, double height) throws ProfileCalculationException {
-        double slidePos = height * SLIDE_HEIGHT_PERCENT;
+        double slidePos = Math.min(SLIDE_MAX, height);
 
         double rotationValue = InverseKinematicsPositionCalculator.calculateRotation(x, y);
 

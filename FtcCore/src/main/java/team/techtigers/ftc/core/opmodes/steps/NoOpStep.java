@@ -60,6 +60,6 @@ public class NoOpStep implements IStep{
      */
     @Override
     public boolean isFinished() {
-        return this.requiredTime > this.time.seconds();
+        return this.requiredTime < this.time.seconds();
     }
 }

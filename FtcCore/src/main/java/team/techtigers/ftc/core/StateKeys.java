@@ -190,6 +190,11 @@ public enum StateKeys {
     ARM_CLAW,
 
     /**
+     * Controls slide position
+     */
+    ARM_SLIDE_POS,
+
+    /**
      * Heading of the robot according to the IMU
      */
     IMU_ROBOT_HEADING,
@@ -212,8 +217,8 @@ public enum StateKeys {
     /**
      * Whether the right camera is detecting
      */
-
     IS_RIGHT_CAMERA_DETECTING,
+
     /**
      * Whether the left camera is detecting
      */

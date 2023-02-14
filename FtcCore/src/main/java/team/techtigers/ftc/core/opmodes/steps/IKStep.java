@@ -35,7 +35,6 @@ public class IKStep implements IStep{
 
     @Override
     public void init(State state) {
-        state.setValue(StateKeys.ARM_CLAW, 0);
         state.setValue(StateKeys.ARM_POS_X, x);
         state.setValue(StateKeys.ARM_POS_Y, y);
         state.setValue(StateKeys.ARM_POS_Z, height);
