@@ -25,6 +25,9 @@ public class IKTestOpmode extends DefaultOpmode {
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
         super.setLogs();
+        telemetry.addData("Delta Right Ticks", state.getValue(StateKeys.DELTA_RIGHT_DIST));
+        telemetry.addData("Delta Left Ticks", state.getValue(StateKeys.DELTA_LEFT_DIST));
+        telemetry.addData("Delta Back Ticks", state.getValue(StateKeys.DELTA_BACK_DIST));
         telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
         telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));

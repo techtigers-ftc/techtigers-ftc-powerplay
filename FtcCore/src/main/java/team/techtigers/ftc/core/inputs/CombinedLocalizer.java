@@ -79,7 +79,7 @@ public class CombinedLocalizer implements IInput{
         state.setValue(StateKeys.ROBOT_X, x/divisor);
         state.setValue(StateKeys.ROBOT_Y, y/divisor);
 
-        double finalHeading = initalHeading + (state.getValue(StateKeys.IMU_ROBOT_HEADING) + state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING))/2;
+        double finalHeading = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING);
 
         state.setValue(StateKeys.ROBOT_HEADING,  finalHeading);
 
