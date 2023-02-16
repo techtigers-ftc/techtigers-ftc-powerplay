@@ -52,7 +52,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      */
     private Pose2D getRobotPose(State state) throws StatePropertyNotFoundException {
         return new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
-                0);
+                state.getValue(StateKeys.ROBOT_HEADING));
     }
 
     /**
@@ -82,12 +82,13 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      */
     private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException, ProfileCalculationException {
         // TODO: Add in Robot Orientation
-//        Pose2D pose = getRobotPose(state);
-        Pose2D pose = new Pose2D(0, 0,0);
+        Pose2D pose = getRobotPose(state);
         ArmState currentArmState = getCurrentArmState();
 
         double deltaX = x - pose.x;
-        double deltaY = y - pose.y;
+        double deltaY = -(y - pose.y);
+        double distance = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
+        distance -= 16;
 
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height);
         ArmState adjTargetArmState = new ArmState(targetArmState.slidePos,

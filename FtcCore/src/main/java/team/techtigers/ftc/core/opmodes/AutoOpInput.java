@@ -35,6 +35,7 @@ public class AutoOpInput implements IInput {
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
         if (currentStep.isFinished()) {
+            System.out.println("GOING TO NEXT STEP");
             goToNextStep(state);
         }
         currentStep.update(state);

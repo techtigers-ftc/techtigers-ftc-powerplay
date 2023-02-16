@@ -13,25 +13,29 @@ import org.tinylog.Logger;
  * Class to move a certain distance in the X and/or Y directions using PIDs and Localization
  */
 public class P2PDriveStep implements IStep {
-    double initialTime, time, xDelta, yDelta, currTime;
+    double initialTime, time, xTarget, yTarget, currTime, xStart, yStart;
     MotionProfile xProfile, yProfile;
     MotionTracker xTracker, yTracker;
 
     /**
      * Construct a P2PDriveStep robot centric
      * @param time The duration
-     * @param xDelta The change in X position
-     * @param yDelta The change in Y position
+     * @param xStart The starting x pos of the robot
+     * @param xTarget The target x pos of the robot
+     * @param yStart The starting y pos of the robot
+     * @param yTarget The target y pos of the robot
      * @throws ProfileCalculationException Thrown when a calculation error happens in the IK profiles
      */
-    public P2PDriveStep(double time, double xDelta, double yDelta) throws ProfileCalculationException {
+    public P2PDriveStep(double time, double xStart, double xTarget, double yStart, double yTarget) throws ProfileCalculationException {
         this.time = time;
-        this.xDelta = xDelta;
-        this.yDelta = yDelta;
-        this.xProfile = MotionProfileBuilder.build(xDelta, time, 80, 100);
-        this.yProfile = MotionProfileBuilder.build(yDelta, time, 80, 100);
-        this.xTracker = new MotionTracker(xProfile, 0.01, 0.000002, 2);
-        this.yTracker = new MotionTracker(yProfile, 0.01, 0, 0);
+        this.xStart = xStart;
+        this.yStart = yStart;
+        this.xTarget = xTarget;
+        this.yTarget = yTarget;
+        this.xProfile = MotionProfileBuilder.build(xTarget-xStart, time, 80, 500);
+        this.yProfile = MotionProfileBuilder.build(yTarget-yStart, time, 80, 100);
+        this.xTracker = new MotionTracker(xProfile, 0.02, 0.000003, 0);
+        this.yTracker = new MotionTracker(yProfile, 0.2, 0.0000003, 0);
 
         this.currTime = 0;
     }
@@ -42,6 +46,8 @@ public class P2PDriveStep implements IStep {
         state.setValue(StateKeys.DRIVE_POWER_Y, 0);
         state.setValue(StateKeys.TURN_POWER, 0);
         state.setValue(StateKeys.ROBOT_HEADING, 0);
+        xTracker.init();
+        yTracker.init();
         try {
             this.initialTime = state.getValue(StateKeys.TIME);
         } catch (Exception e) {
@@ -53,11 +59,16 @@ public class P2PDriveStep implements IStep {
     public void update(State state) {
         try {
 
+            System.out.println();
+
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.time)) {
 
-                double xPower = -this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)));
-                double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)));
+                double xPower = -this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)-xStart));
+                double yPower = -this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)-yStart));
+
+                System.out.println("X: " + state.getValue(StateKeys.ROBOT_X) + ", " + xPower + ", " + this.xProfile.getMotionState(currTime-initialTime).position);
+                System.out.println("Y: " + state.getValue(StateKeys.ROBOT_Y) + ", " + yPower + ", " + this.yProfile.getMotionState(currTime-initialTime).position);
 
                 state.setValue(StateKeys.DRIVE_POWER_X, xPower);
                 state.setValue(StateKeys.DRIVE_POWER_Y, yPower);
