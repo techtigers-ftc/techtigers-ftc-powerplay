@@ -6,7 +6,7 @@ public class ArmProfileConstants {
     private static final double JOINT_TORQUE = 5.0/8.0;
 
     public static final double SLIDE_CM_PER_TICK = 44.8/751.8;
-    public static final double ROTATION_POWER_PER_DEGREE = 1/(300 * ROTATION_TORQUE); // Multiplied by torque reciprocal
+    public static final double ROTATION_POWER_PER_DEGREE = 1/(285 * ROTATION_TORQUE); // Multiplied by torque reciprocal
     public static final double BASE_POWER_PER_DEGREE = 1/(300 * BASE_TORQUE); // Multiplied by torque reciprocal
     public static final double JOINT_POWER_PER_DEGREE = 1/(270 * JOINT_TORQUE); // Multiplied by torque reciprocal
     public static final double WRIST_POWER_PER_DEGREE = 1.0/90.0; // Multiplied by torque reciprocal

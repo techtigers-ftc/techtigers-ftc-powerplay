@@ -19,6 +19,8 @@ import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.logging.TelemetryWriter;
 import team.techtigers.ftc.core.opmodes.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
+import team.techtigers.ftc.core.opmodes.steps.ActionStep;
+import team.techtigers.ftc.core.opmodes.steps.IKStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
@@ -30,8 +32,8 @@ import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "PointToPointTestOpMode", group = "test")
 public class PointToPointTestOpMode extends DefaultOpmode {
-    private static final Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 0.000003, 0), new Pid(0.2, 0, 0)};
-    private static final Pid[] SHORT_Y_PID = new Pid[] {new Pid(0.02, 0, 0), new Pid(0.5, 0, 0)};
+    private static final Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 0.000001, 1), new Pid(0.2, 0, 0)};
+    private static final Pid[] SHORT_Y_PID = new Pid[] {new Pid(0.02, 0, 0), new Pid(0.08, 0.00001, 0)};
 
     @Override
     protected IInput configInputs() {
@@ -39,12 +41,18 @@ public class PointToPointTestOpMode extends DefaultOpmode {
 
         try {
             steps = new IStep[] {
-                    new NoOpStep(0.1),
-                    new P2PDriveStep(4, 0, 122, 0, 0),
-                    new P2PDriveStep(5, 122, 122, 0, -22.5)
+            new NoOpStep(0.1),
+            new P2PDriveStep(3, 0, 122, 0, 0, LONG_X_PID),
+            new P2PDriveStep(1, 122, 122, 0, 24.5, SHORT_Y_PID),
+            new IKStep(122, 24.5, 20, 2),
+            new IKStep(122, 48, 6, 2),
+            new IKStep(122, 68, 6, 0.75),
+            new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+//            new NoOpStep(5),
+//            new IKStep(156, -8.5, 80, 1),
             };
         } catch (ProfileCalculationException e) {
-            throw new IllegalArgumentException(e.getMessage());
+            throw new RuntimeException(e.getMessage());
         }
 
         IInput layer1 = super.configInputs();

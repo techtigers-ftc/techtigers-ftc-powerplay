@@ -24,10 +24,11 @@ public class ArmProfileBuilder {
         double jointTarget = Math.max(jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE, 0);
         double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 
+        System.out.println("Targets" + rotationTarget + ", " + baseTarget + ", " + jointTarget + ", " + wristTarget);
+
         double slideTarget = targetArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
 
-        // DOUBLE CHECK THESE CALCS
         double slideDuration = Math.abs(Math.max((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM, 0));
 
         double rotationDuration = Math.abs(Math.max((rotationTarget - currentArmState.rotationPos) *

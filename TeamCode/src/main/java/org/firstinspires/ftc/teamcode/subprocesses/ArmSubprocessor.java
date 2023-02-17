@@ -80,21 +80,20 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param height The height of the target
      * @param state The robot's state
      */
-    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException, ProfileCalculationException {
+    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException {
         // TODO: Add in Robot Orientation
         Pose2D pose = getRobotPose(state);
         ArmState currentArmState = getCurrentArmState();
+        System.out.println("robot pose: " + pose.x + ", " + pose.y + ", " + pose.orientation);
 
         double deltaX = x - pose.x;
         double deltaY = -(y - pose.y);
         double distance = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
         distance -= 16;
 
-        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height);
-        ArmState adjTargetArmState = new ArmState(targetArmState.slidePos,
-                targetArmState.rotationPos - pose.orientation, targetArmState.basePos, targetArmState.jointPos);
+        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height, pose.orientation);
 
-        startProfile(adjTargetArmState, currentArmState);
+        startProfile(targetArmState, currentArmState);
     }
 
     /**
@@ -105,9 +104,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      */
     private void startRobotCenteredIKProfile(double x, double y, double z) throws ProfileCalculationException {
         ArmState currentArmState = getCurrentArmState();
-        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z);
+//        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z, p);
 
-        startProfile(targetArmState, currentArmState);
+//        startProfile(targetArmState, currentArmState);
     }
 
     @Override
@@ -128,11 +127,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 //            lastZ = stateArmZ;
 
             if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
-                try {
-                    startIKProfile(stateArmX, stateArmY, stateArmZ, state);
-                } catch (ProfileCalculationException e) {
-                    throw new RuntimeException(e.getMessage());
-                }
+                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
             }
         } else {
             HashMap<String, Double> profileState;

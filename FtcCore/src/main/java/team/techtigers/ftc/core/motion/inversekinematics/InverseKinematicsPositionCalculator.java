@@ -20,7 +20,6 @@ public class InverseKinematicsPositionCalculator {
         double q2dem = 2*l1*l2;
         double ratio = Math.min(q2num/q2dem, 1);
         double q2 = Math.PI + Math.acos(-ratio);
-        // TODO: Fix problems with 0 distance
 
         double q1 = Math.atan2(y, x) - Math.atan2(l2 * Math.sin(q2), (l1 + l2 * Math.cos(q2)));
 
@@ -31,11 +30,12 @@ public class InverseKinematicsPositionCalculator {
      * Will calculate servo values for a rotation to a specific point
      * @param x The delta x value of the target point
      * @param y The delta y value of the target point
+     * @param currentHeading The current heading of the robot
      * @return An angle for the system to orient to (in radians)
      */
-    public static double calculateRotation(double x, double y) {
+    public static double calculateRotation(double x, double y, double currentHeading) {
 
-        double totalAngle = Math.atan2(y, x);
+        double totalAngle = Math.atan2(y, x) + currentHeading;
 
         return totalAngle;
     }

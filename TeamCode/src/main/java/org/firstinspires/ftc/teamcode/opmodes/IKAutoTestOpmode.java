@@ -38,15 +38,14 @@ public class IKAutoTestOpmode extends DefaultOpmode {
         IInput  baseInputs = super.configInputs();
         IStep[] steps;
         steps = new IStep[] {
-                new IKStep(0, 0, 20, 2),
-                new IKStep(31, -35, 20, 2),
-                new IKStep(31, -35, 5.5, 1),
-                new NoOpStep(1),
+                new NoOpStep(0.1),
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
-                new IKStep(31, -35, 20, 1),
-                new IKStep(-6, 44, 88, 2),
-                new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
-                new IKStep(31, -35, 20, 2),
+                new IKStep(30, -33, 85, 2),
+                new ActionStep(StateKeys.ARM_CLAW, 0, 0.2),
+//                new IKStep(20, 0, 15, 0.5),
+//                new IKStep(0, 45.5, 15, 1),
+//                new IKStep(0, 45.5, 6, 0.25),
+//                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
         };
 
         IInput layer2 = new InputSet(new IInput[]{new AutoOpInput(steps)});

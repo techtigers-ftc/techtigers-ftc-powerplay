@@ -7,6 +7,8 @@ import team.techtigers.ftc.core.motion.MotionProfile;
 import team.techtigers.ftc.core.motion.MotionProfileBuilder;
 import team.techtigers.ftc.core.motion.MotionState;
 import team.techtigers.ftc.core.motion.MotionTracker;
+import team.techtigers.ftc.core.utils.Pid;
+
 import org.tinylog.Logger;
 
 /**
@@ -24,18 +26,19 @@ public class P2PDriveStep implements IStep {
      * @param xTarget The target x pos of the robot
      * @param yStart The starting y pos of the robot
      * @param yTarget The target y pos of the robot
+     * @param pids The pids for the motion profiles. An array with x first, then y
      * @throws ProfileCalculationException Thrown when a calculation error happens in the IK profiles
      */
-    public P2PDriveStep(double time, double xStart, double xTarget, double yStart, double yTarget) throws ProfileCalculationException {
+    public P2PDriveStep(double time, double xStart, double xTarget, double yStart, double yTarget, Pid[] pids) throws ProfileCalculationException {
         this.time = time;
         this.xStart = xStart;
         this.yStart = yStart;
         this.xTarget = xTarget;
         this.yTarget = yTarget;
         this.xProfile = MotionProfileBuilder.build(xTarget-xStart, time, 80, 500);
-        this.yProfile = MotionProfileBuilder.build(yTarget-yStart, time, 80, 100);
-        this.xTracker = new MotionTracker(xProfile, 0.02, 0.000003, 0);
-        this.yTracker = new MotionTracker(yProfile, 0.2, 0.0000003, 0);
+        this.yProfile = MotionProfileBuilder.build(yTarget-yStart, time, 80, 500);
+        this.xTracker = new MotionTracker(xProfile, pids[0]);
+        this.yTracker = new MotionTracker(yProfile, pids[1]);
 
         this.currTime = 0;
     }
@@ -66,9 +69,6 @@ public class P2PDriveStep implements IStep {
 
                 double xPower = -this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)-xStart));
                 double yPower = -this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)-yStart));
-
-                System.out.println("X: " + state.getValue(StateKeys.ROBOT_X) + ", " + xPower + ", " + this.xProfile.getMotionState(currTime-initialTime).position);
-                System.out.println("Y: " + state.getValue(StateKeys.ROBOT_Y) + ", " + yPower + ", " + this.yProfile.getMotionState(currTime-initialTime).position);
 
                 state.setValue(StateKeys.DRIVE_POWER_X, xPower);
                 state.setValue(StateKeys.DRIVE_POWER_Y, yPower);
