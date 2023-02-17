@@ -50,13 +50,13 @@ public class DefaultOpmode extends BaseOpMode {
         return new InputSet(new IInput[]{
                 new TimeInput(),
                 new DriverGamepadInput(),
+                new ManipulatorGamepadInput("red"),
                 new ImuInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
                 new DeadwheelLocalizer(30.525, 6.904, 0, 0, 0),
                 new CombinedLocalizer(0, 0, 0),
-                new ManipulatorGamepadInput("red"),
         });
     }
 
