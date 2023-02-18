@@ -26,6 +26,8 @@ public class SwivelCameraOutput implements IOutput<SwivelCameraInstructions> {
     public void setHardware(IHardwareManager hardwareManager) {
         rightServo = (Servo) hardwareManager.getHardware(Hardware.RIGHT_SWIVEL_CAM_SERVO);
         leftServo = (Servo) hardwareManager.getHardware(Hardware.LEFT_SWIVEL_CAM_SERVO);
+        leftServo.setPosition(1);
+        rightServo.setPosition(1);
     }
 
     /**

@@ -344,7 +344,7 @@ public class HardwareManager implements IHardwareManager {
                 public void onError(int errorCode) {}
             });
 
-            hardware.put(Hardware.OPENCV_CAMERA, camera);
+            hardware.put(Hardware.OPENCV_CAMERA, openCvCamera);
         }
         if (requiredHardware.contains(Hardware.GAMEPAD1)) {
             hardware.put(Hardware.GAMEPAD1, gamepad1);

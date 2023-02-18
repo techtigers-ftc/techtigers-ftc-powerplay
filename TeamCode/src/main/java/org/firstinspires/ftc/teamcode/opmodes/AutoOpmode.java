@@ -3,20 +3,27 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
+import org.firstinspires.ftc.teamcode.outputs.SwivelCameraOutput;
+import org.firstinspires.ftc.teamcode.subprocesses.SwivelCameraSubprocessor;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
+import team.techtigers.ftc.core.inputs.SwivelCameraTargetingInput;
 import team.techtigers.ftc.core.opmodes.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.IKStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
+import team.techtigers.ftc.core.outputs.IOutput;
+import team.techtigers.ftc.core.processors.ISubsystem;
+import team.techtigers.ftc.core.processors.Subsystem;
+import team.techtigers.ftc.core.processors.SubsystemSet;
 
-@Autonomous(name = "Inverse Kinematics Auto", group = "TEST")
+@Autonomous(name = "Auto Opmode", group = "TEST")
 public class AutoOpmode extends DefaultOpmode {
     private SleeveDetection sleeveDetection;
     private SerialStep coneDrop(double dropHeight) {
@@ -59,5 +66,16 @@ public class AutoOpmode extends DefaultOpmode {
         telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
         telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));
+    }
+    @Override
+    protected ISubsystem configSubsystems() {
+        ISubsystem baseSubsystem = super.configSubsystems();
+
+        return new SubsystemSet(new ISubsystem[]{
+                baseSubsystem,
+                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
+                        new SwivelCameraOutput(),
+                })
+        });
     }
 }

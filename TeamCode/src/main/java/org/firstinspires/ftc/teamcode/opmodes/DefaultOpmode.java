@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.SwivelServoTestGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
@@ -18,6 +19,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.cv.BasePipeline;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.CombinedLocalizer;
@@ -47,7 +49,10 @@ public class DefaultOpmode extends BaseOpMode {
 
     @Override
     protected IInput configInputs() {
+
+        SleeveDetection sleeveDetection = new SleeveDetection();
         return new InputSet(new IInput[]{
+
                 new TimeInput(),
                 new DriverGamepadInput(),
                 new ManipulatorGamepadInput("blue"),
@@ -55,8 +60,10 @@ public class DefaultOpmode extends BaseOpMode {
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+                new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
                 new DeadwheelLocalizer(30.525, 6.904, 121, 21, 0),
                 new CombinedLocalizer(121, 21, 0),
+
         });
     }
 
@@ -74,6 +81,9 @@ public class DefaultOpmode extends BaseOpMode {
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
+                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
+                        new SwivelCameraOutput(),
+                }),
         });
     }
 
@@ -82,6 +92,8 @@ public class DefaultOpmode extends BaseOpMode {
      */
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
+        SleeveDetection sleeveDetection = new SleeveDetection();
+        telemetry.addData("Color", state.getValue(StateKeys.CONE_POSITION));
         telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
         telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
         telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);

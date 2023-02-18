@@ -16,8 +16,12 @@ public class SwivelCameraSubprocessor implements ISubprocessor<SwivelCameraInstr
      */
     @Override
     public SwivelCameraInstructions process(State state) throws StatePropertyNotFoundException {
-        double left = state.getValue(StateKeys.LEFT_SWIVEL_ANGLE);
-        double right = state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE);
+//        double left = state.getValue(StateKeys.LEFT_SWIVEL_ANGLE);
+//        double right = state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE);
+
+        //TODO: make this back to the normal thing
+        double left = 0;
+        double right = 0;
 
         return new SwivelCameraInstructions(angleToPower(90 - left), angleToPower(90 - right));
     }
