@@ -106,4 +106,9 @@ public enum Hardware {
      */
     GAMEPAD2,
 
+    /**
+     * Open CV camera
+     */
+    OPENCV_CAMERA
+
 }

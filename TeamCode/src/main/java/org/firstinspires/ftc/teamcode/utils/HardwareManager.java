@@ -11,8 +11,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.openftc.easyopencv.OpenCvCamera;
 import org.openftc.easyopencv.OpenCvCameraFactory;
+import org.openftc.easyopencv.OpenCvCameraRotation;
 import org.openftc.easyopencv.OpenCvInternalCamera;
 
 import java.util.ArrayList;
@@ -52,6 +54,7 @@ public class HardwareManager implements IHardwareManager {
     private static HardwareManager instance;
     private HashMap<Hardware, Object> hardware;
     private final HardwareMap hardwareMap;
+    private OpenCvCamera openCvCamera;
 
     /**
      * Initialize motors in HardwareManager
@@ -106,7 +109,7 @@ public class HardwareManager implements IHardwareManager {
      *
      * @throws TimeoutException When there is an interruption during the wait
      */
-    public void waitForCamera() throws TimeoutException {
+    private void waitForCamera() {
         for (int i = 0; i < 10; i++) {
             if (isCameraReady) {
                 return;
@@ -118,7 +121,6 @@ public class HardwareManager implements IHardwareManager {
             }
 
         }
-        throw new TimeoutException("Cam Newton Retired AKA Camera was not initialized");
     }
 
 
@@ -134,6 +136,7 @@ public class HardwareManager implements IHardwareManager {
 
     public void init(IUseHardware[] hardwareUsers) {
         ArrayList<Hardware> requiredHardware = new ArrayList<>();
+        isCameraReady = false;
 
         for (IUseHardware user : hardwareUsers) {
             for (Hardware hardware : user.getRequiredHardware()) {
@@ -323,6 +326,26 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.LEFT_CAMERA_ID, cameraMonitorViewId);
         }
 
+        if (requiredHardware.contains(Hardware.OPENCV_CAMERA)){
+            int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
+            openCvCamera = OpenCvCameraFactory.getInstance().createWebcam(hardwareMap.get(WebcamName.class, "right_camera"), cameraMonitorViewId);
+            SleeveDetection sleeveDetection = new SleeveDetection();
+            openCvCamera.setPipeline(sleeveDetection);
+            openCvCamera.openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener()
+            {
+                @Override
+                public void onOpened()
+                {
+                    openCvCamera.startStreaming(320,240, OpenCvCameraRotation.SIDEWAYS_LEFT);
+                    isCameraReady = true;
+                }
+
+                @Override
+                public void onError(int errorCode) {}
+            });
+
+            hardware.put(Hardware.OPENCV_CAMERA, camera);
+        }
         if (requiredHardware.contains(Hardware.GAMEPAD1)) {
             hardware.put(Hardware.GAMEPAD1, gamepad1);
         }
@@ -330,11 +353,22 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.GAMEPAD2, gamepad2);
         }
 
+        if (requiredHardware.contains(Hardware.OPENCV_CAMERA)) {
+            waitForCamera();
+        }
         for (IUseHardware hardwareUser : hardwareUsers) {
             hardwareUser.setHardware(this);
         }
     }
 
+    /**
+     * Releases any resources that may have been allocated during initalization
+     */
+    public void cleanup(){
+        if (openCvCamera != null) {
+            this.openCvCamera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
+        }
+    }
 
     public Telemetry getTelemetry() {
         return telemetry;

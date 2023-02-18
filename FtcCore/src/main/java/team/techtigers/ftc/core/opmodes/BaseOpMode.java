@@ -103,5 +103,6 @@ public abstract class BaseOpMode extends LinearOpMode {
                 throw new IllegalArgumentException("A state property was not found: " + e.getMessage());
             }
         }
+        hwManager.cleanup();
     }
 }
