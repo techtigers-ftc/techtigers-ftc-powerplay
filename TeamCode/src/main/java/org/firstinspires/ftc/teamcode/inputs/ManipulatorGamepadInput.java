@@ -143,26 +143,26 @@ public class ManipulatorGamepadInput implements IInput {
 //           time.reset();
 //       }
 
-       if (gamepad.start) {
+       if (gamepad.a) {
            state.setValue(StateKeys.ARM_CLAW, 1);
-       } else if (gamepad.back) {
-           state.setValue(StateKeys.ARM_CLAW, 0);
+       } else if (gamepad.b) {
+           state.setValue(StateKeys.ARM_CLAW, 0.5);
        }
 
        if (gamepad.dpad_right) {
            armX = 0;//0
            armY = -14;
-           armZ = (multiplier == -1) ? 85: 50;
+           armZ = (multiplier == -1) ? 98: 60;
            state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
        } else if (gamepad.dpad_left) {
            armX = 0;//1
            armY = 14;
-           armZ = (multiplier == -1) ? 50 : 85;
+           armZ = (multiplier == -1) ? 60 : 98;
            state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
        } else if (gamepad.dpad_down) {
-           armX = 5;
+           armX = 20;
            armY = 0;
-           armZ = 0;
+           armZ = -4;
            state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
        } else {
            state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
@@ -171,6 +171,8 @@ public class ManipulatorGamepadInput implements IInput {
        if (gamepad.dpad_up) {
            multiplier = -multiplier;
        }
+
+       state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger + gamepad.right_trigger)*10);
 
        Logger.tag("telemetry").debug("Multiplier: " + multiplier);
        setStateValues(state);

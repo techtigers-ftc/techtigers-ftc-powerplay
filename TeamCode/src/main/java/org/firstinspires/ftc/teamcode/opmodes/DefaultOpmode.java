@@ -67,9 +67,8 @@ public class DefaultOpmode extends BaseOpMode {
                         new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),
-                //TODO: uncomment once intake servos r installed
                 new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
+                        new IntakeOutput(),
                         new SlidesManipulatorOutput("horizontal")
                 }),
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
@@ -86,5 +85,8 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
         telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
         telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+        telemetry.addData("INTAKE SLIDES", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
+        telemetry.addData("Vertical SLIDES", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
+        telemetry.addData("Spinner Power", state.getValue(StateKeys.INTAKE_SPINNER_POWER));
     }
 }

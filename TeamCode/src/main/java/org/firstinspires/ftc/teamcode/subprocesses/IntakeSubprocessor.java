@@ -60,17 +60,17 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
             outputPowers[1] = Math.max(outputPowers[1], 0);
             outputPowers[1] = Math.min(outputPowers[1], 3000);
 
-//            outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
+            outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
 
             if (profileName.equals("receive")) {
                 outputPowers[2] = 0;
             }
 
-//            if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
-//                startProfile("transfer");
-//            } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1){
-//                startProfile("receive");
-//            }
+            if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
+                startProfile("transfer");
+            } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1){
+                startProfile("receive");
+            }
         } else {
             HashMap<String, Double> profileState;
             if (timer.seconds() > profile.getDuration()) {
