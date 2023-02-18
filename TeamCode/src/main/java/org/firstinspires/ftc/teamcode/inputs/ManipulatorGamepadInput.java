@@ -130,47 +130,44 @@ public class ManipulatorGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-//       if (time.seconds() > 0.3) {
-//           armX = (gamepad.dpad_left ? -5 : 0) + (gamepad.dpad_right ? 5 : 0);
-////           armX = Math.max(Math.min(armX, 51), 0);
-//
-//           armY += (gamepad.dpad_down ? -5 : 0) + (gamepad.dpad_up ? 5 : 0);
-////           armY = Math.max(Math.min(armY, 51), -51);
-//
-//           armZ += (gamepad.left_bumper ? -5 : 0) + (gamepad.right_bumper ? 5 : 0);
-////           armZ = Math.max(Math.min(armZ, 75), 0);
-//
-//           time.reset();
-//       }
-
        if (gamepad.a) {
            state.setValue(StateKeys.ARM_CLAW, 1);
        } else if (gamepad.b) {
-           state.setValue(StateKeys.ARM_CLAW, 0.5);
+           state.setValue(StateKeys.ARM_CLAW, 0);
        }
 
-       if (gamepad.dpad_right) {
-           armX = 0;//0
-           armY = -14;
-           armZ = (multiplier == -1) ? 98: 60;
-           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-       } else if (gamepad.dpad_left) {
-           armX = 0;//1
-           armY = 14;
-           armZ = (multiplier == -1) ? 60 : 98;
-           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-       } else if (gamepad.dpad_down) {
-           armX = 20;
-           armY = 0;
-           armZ = -4;
-           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-       } else {
-           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
-       }
+       if (time.seconds() > 0.3) {
+           if (gamepad.dpad_right) {
+               armX = 0;//0
+               armY = -14;
+               armZ = (multiplier == -1) ? 98 : 63;
+               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+               time.reset();
+           } else if (gamepad.dpad_left) {
+               armX = 0;//1
+               armY = 14;
+               armZ = (multiplier == -1) ? 63 : 98;
+               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+               time.reset();
+           } else if (gamepad.dpad_down) {
+               if (armZ < 25) {
+                   armX = 20;
+                   armY = 0;
+                   armZ = -4;
+               } else {
+                   armX = 20;
+                   armY = 0;
+                   armZ = 10;
+               }
+               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+               time.reset();
+           } else if (gamepad.dpad_up) {
+               multiplier = -multiplier;
+               time.reset();
+           } else {
+               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
+           }
 
-       if (gamepad.dpad_up && time.seconds() > 0.3) {
-           multiplier = -multiplier;
-           time.reset();
        }
 
        state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger + gamepad.right_trigger)*10);

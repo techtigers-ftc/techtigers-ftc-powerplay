@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 
@@ -16,7 +17,8 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
-@Autonomous(name = "Inverse Kinematics Auto", group = "TEST")
+@Autonomous(name = "BAD", group = "TEST")
+@Disabled
 public class AutoOpmode extends DefaultOpmode {
     private SleeveDetection sleeveDetection;
     private SerialStep coneDrop(double dropHeight) {
