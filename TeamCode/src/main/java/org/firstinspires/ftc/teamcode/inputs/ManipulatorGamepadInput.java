@@ -168,7 +168,7 @@ public class ManipulatorGamepadInput implements IInput {
            state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
        }
 
-       if (gamepad.dpad_up && time.seconds() < 0.3) {
+       if (gamepad.dpad_up && time.seconds() > 0.3) {
            multiplier = -multiplier;
            time.reset();
        }
