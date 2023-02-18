@@ -291,4 +291,9 @@ public enum StateKeys {
      * Command to start an IK profile
      */
     START_IK_PROFILE,
+
+    /**
+     * Command to start a robot centric IK profile
+     */
+    START_ROBOT_IK_PROFILE,
 }

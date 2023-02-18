@@ -81,15 +81,11 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param state The robot's state
      */
     private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException {
-        // TODO: Add in Robot Orientation
         Pose2D pose = getRobotPose(state);
         ArmState currentArmState = getCurrentArmState();
-        System.out.println("robot pose: " + pose.x + ", " + pose.y + ", " + pose.orientation);
 
         double deltaX = x - pose.x;
         double deltaY = -(y - pose.y);
-        double distance = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
-        distance -= 16;
 
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height, pose.orientation);
 
@@ -102,11 +98,11 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param y The amount in the y-direction for the arm to extend
      * @param z The amount vertically for the arm to extend
      */
-    private void startRobotCenteredIKProfile(double x, double y, double z) throws ProfileCalculationException {
+    private void startRobotCenteredIKProfile(double x, double y, double z) {
         ArmState currentArmState = getCurrentArmState();
-//        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z, p);
+        ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z, 0);
 
-//        startProfile(targetArmState, currentArmState);
+        startProfile(targetArmState, currentArmState);
     }
 
     @Override
@@ -119,6 +115,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 
             if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
                 startIKProfile(stateArmX, stateArmY, stateArmZ, state);
+            } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
+                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ);
             }
         } else {
             HashMap<String, Double> profileState;

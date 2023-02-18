@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
 import org.firstinspires.ftc.teamcode.inversekinematics.Quadrant;
+import org.tinylog.Logger;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
@@ -24,7 +25,7 @@ public class ManipulatorGamepadInput implements IInput {
     private double armX;
     private double armY;
     private double armZ;
-    private final int multiplier;
+    private int multiplier;
 
     private final Quadrant Q1 = new Quadrant(Junction.V1, Junction.X3, new Junction[] {
            Junction.Z2, Junction.Y1, Junction.Y2, Junction.Y3, Junction.X2
@@ -47,7 +48,7 @@ public class ManipulatorGamepadInput implements IInput {
         this.armSlidePos = 0;
         this.time = new ElapsedTime();
 
-        this.multiplier = config.equals("red")? 1: -1;
+        this.multiplier = config.equals("right")? 1: -1;
 
         armX = 0;
         armZ = 0;
@@ -123,23 +124,24 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.ARM_POS_Y, 0);
         state.setValue(StateKeys.ARM_POS_Z, 0);
 
+        state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
         state.setValue(StateKeys.START_IK_PROFILE, 0);
     }
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-       if (time.seconds() > 0.3) {
-           armX = (gamepad.dpad_left ? -5 : 0) + (gamepad.dpad_right ? 5 : 0);
-//           armX = Math.max(Math.min(armX, 51), 0);
-
-           armY += (gamepad.dpad_down ? -5 : 0) + (gamepad.dpad_up ? 5 : 0);
-//           armY = Math.max(Math.min(armY, 51), -51);
-
-           armZ += (gamepad.left_bumper ? -5 : 0) + (gamepad.right_bumper ? 5 : 0);
-//           armZ = Math.max(Math.min(armZ, 75), 0);
-
-           time.reset();
-       }
+//       if (time.seconds() > 0.3) {
+//           armX = (gamepad.dpad_left ? -5 : 0) + (gamepad.dpad_right ? 5 : 0);
+////           armX = Math.max(Math.min(armX, 51), 0);
+//
+//           armY += (gamepad.dpad_down ? -5 : 0) + (gamepad.dpad_up ? 5 : 0);
+////           armY = Math.max(Math.min(armY, 51), -51);
+//
+//           armZ += (gamepad.left_bumper ? -5 : 0) + (gamepad.right_bumper ? 5 : 0);
+////           armZ = Math.max(Math.min(armZ, 75), 0);
+//
+//           time.reset();
+//       }
 
        if (gamepad.start) {
            state.setValue(StateKeys.ARM_CLAW, 1);
@@ -147,11 +149,30 @@ public class ManipulatorGamepadInput implements IInput {
            state.setValue(StateKeys.ARM_CLAW, 0);
        }
 
-        if (gamepad.a) {
-           state.setValue(StateKeys.START_IK_PROFILE, 1);
+       if (gamepad.dpad_right) {
+           armX = 0;//0
+           armY = -14;
+           armZ = (multiplier == -1) ? 85: 50;
+           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+       } else if (gamepad.dpad_left) {
+           armX = 0;//1
+           armY = 14;
+           armZ = (multiplier == -1) ? 50 : 85;
+           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+       } else if (gamepad.dpad_down) {
+           armX = 5;
+           armY = 0;
+           armZ = 0;
+           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
        } else {
-           state.setValue(StateKeys.START_IK_PROFILE, 0);
+           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
        }
+
+       if (gamepad.dpad_up) {
+           multiplier = -multiplier;
+       }
+
+       Logger.tag("telemetry").debug("Multiplier: " + multiplier);
        setStateValues(state);
     }
 
