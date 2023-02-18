@@ -51,6 +51,6 @@ public class CameraInput implements IInput {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        //TODO:fix this
+        //
     }
 }
