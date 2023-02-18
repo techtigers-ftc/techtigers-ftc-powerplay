@@ -1,5 +1,7 @@
 package team.techtigers.ftc.core.inputs;
 
+import org.openftc.easyopencv.OpenCvCamera;
+
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
@@ -14,6 +16,7 @@ import team.techtigers.ftc.core.cv.BasePipeline;
 public class CameraInput implements IInput {
     BasePipeline pipeline;
     StateKeys key;
+    OpenCvCamera openCvCamera;
 
     /**
      * Initialize the input with a specific pipeline and key where values will be set
@@ -46,11 +49,12 @@ public class CameraInput implements IInput {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.LEFT_CAMERA_REF};
+        return new Hardware[]{Hardware.OPENCV_CAMERA};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        //TODO:fix this
+        this.openCvCamera = (OpenCvCamera) hardwareManager.getHardware(Hardware.OPENCV_CAMERA);
+        openCvCamera.setPipeline(pipeline);
     }
 }

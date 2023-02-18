@@ -109,7 +109,7 @@ public class HardwareManager implements IHardwareManager {
      *
      * @throws TimeoutException When there is an interruption during the wait
      */
-    public void waitForCamera() throws TimeoutException {
+    private void waitForCamera() {
         for (int i = 0; i < 10; i++) {
             if (isCameraReady) {
                 return;
@@ -121,7 +121,6 @@ public class HardwareManager implements IHardwareManager {
             }
 
         }
-        throw new TimeoutException("Cam Newton Retired AKA Camera was not initialized");
     }
 
 
@@ -354,13 +353,21 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.GAMEPAD2, gamepad2);
         }
 
+        if (requiredHardware.contains(Hardware.OPENCV_CAMERA)) {
+            waitForCamera();
+        }
         for (IUseHardware hardwareUser : hardwareUsers) {
             hardwareUser.setHardware(this);
         }
     }
 
+    /**
+     * Releases any resources that may have been allocated during initalization
+     */
     public void cleanup(){
-        this.openCvCamera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
+        if (openCvCamera != null) {
+            this.openCvCamera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
+        }
     }
 
     public Telemetry getTelemetry() {

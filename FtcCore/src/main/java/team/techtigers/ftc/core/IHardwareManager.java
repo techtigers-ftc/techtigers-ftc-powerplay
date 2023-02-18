@@ -15,4 +15,6 @@ public interface IHardwareManager {
     Object getHardware(Hardware key);
 
     void init(IUseHardware[] iUseHardware);
+
+    void cleanup();
 }
