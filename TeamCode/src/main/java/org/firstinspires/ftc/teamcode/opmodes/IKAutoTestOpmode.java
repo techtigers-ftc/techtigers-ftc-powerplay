@@ -26,12 +26,23 @@ import team.techtigers.ftc.core.opmodes.steps.IKStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
+import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.processors.ISubsystem;
 import team.techtigers.ftc.core.processors.Subsystem;
 
 @Autonomous(name = "Inverse Kinematics Auto", group = "TEST")
 public class IKAutoTestOpmode extends DefaultOpmode {
+    private SerialStep coneDrop(double dropHeight) {
+        return new SerialStep(new IStep[] {
+                new IKStep(121, 46.5, 15, 2),
+                new IKStep(121, 66.5, dropHeight, 2),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
+                new IKStep(121, 66.5, 20, 2),
+                new IKStep(153, -13, 90, 2),
+                new ActionStep(StateKeys.ARM_CLAW, 0, 2),
+        });
+    }
 
     @Override
     protected IInput configInputs() {
@@ -39,13 +50,13 @@ public class IKAutoTestOpmode extends DefaultOpmode {
         IStep[] steps;
         steps = new IStep[] {
                 new NoOpStep(0.1),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
-                new IKStep(30, -33, 85, 2),
+//                new NoOpStep(5),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
+                new IKStep(153, -13, 85, 2),
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.2),
-//                new IKStep(20, 0, 15, 0.5),
-//                new IKStep(0, 45.5, 15, 1),
-//                new IKStep(0, 45.5, 6, 0.25),
-//                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+//                new IKStep(141, 21, 15, 0.5),
+                coneDrop(4),
+                coneDrop(2)
         };
 
         IInput layer2 = new InputSet(new IInput[]{new AutoOpInput(steps)});

@@ -190,6 +190,11 @@ public enum StateKeys {
     ARM_CLAW,
 
     /**
+     * Controls the rotation servo
+     */
+    ARM_ROTATION,
+
+    /**
      * Controls slide position
      */
     ARM_SLIDE_POS,

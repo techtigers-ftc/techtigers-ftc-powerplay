@@ -128,34 +128,8 @@ public class ManipulatorGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-//        Quadrant quadrant = getQuadrant(state);
-//
-//        if (quadrant != null) {
-//            if (gamepad.dpad_up && gamepad.dpad_down && gamepad.dpad_left && gamepad.dpad_right) {
-//                int poleIndex = 2;
-//                setIKValues(quadrant, poleIndex);
-//            } else if (gamepad.dpad_right) {
-//                int poleIndex = (1 * multiplier) + 2;
-//                setIKValues(quadrant, poleIndex);
-//            } else if (gamepad.dpad_left) {
-//                int poleIndex = (-1 * multiplier) + 2;
-//                setIKValues(quadrant, poleIndex);
-//            } else if (gamepad.dpad_down) {
-//                int poleIndex = (-2 * multiplier) + 2;
-//                setIKValues(quadrant, poleIndex);
-//            } else if (gamepad.dpad_up) {
-//                int poleIndex = (2 * multiplier) + 2;
-//                setIKValues(quadrant, poleIndex);
-//            }
-//        }
-//
-//        armX += gamepad.left_stick_y;
-//        armY += gamepad.right_stick_x;
-//        armZ += (-gamepad.left_trigger + gamepad.right_trigger) * 10;
-//        setStateValues(state);
-
        if (time.seconds() > 0.3) {
-           armX += (gamepad.dpad_left ? -5 : 0) + (gamepad.dpad_right ? 5 : 0);
+           armX = (gamepad.dpad_left ? -5 : 0) + (gamepad.dpad_right ? 5 : 0);
 //           armX = Math.max(Math.min(armX, 51), 0);
 
            armY += (gamepad.dpad_down ? -5 : 0) + (gamepad.dpad_up ? 5 : 0);
@@ -171,17 +145,6 @@ public class ManipulatorGamepadInput implements IInput {
            state.setValue(StateKeys.ARM_CLAW, 1);
        } else if (gamepad.back) {
            state.setValue(StateKeys.ARM_CLAW, 0);
-       }
-
-       // Target robot Pose (111, 37, 90)
-       if (gamepad.x) {
-           armX = 155;
-           armY = 32;
-           armZ = 20;
-       } else if (gamepad.y) {
-           armX = 0;
-           armY = 40;
-           armZ = 75;
        }
 
         if (gamepad.a) {

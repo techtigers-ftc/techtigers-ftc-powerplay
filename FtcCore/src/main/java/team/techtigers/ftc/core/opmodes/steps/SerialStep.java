@@ -9,6 +9,7 @@ public class SerialStep implements IStep {
     IStep[] steps;
     private int currentIndex;
     private IStep currentStep;
+    private boolean isFinished;
 
     /**
      * Initializes the SerialStep
@@ -49,12 +50,16 @@ public class SerialStep implements IStep {
      */
     @Override
     public boolean isFinished() {
-        return false;
+        return isFinished;
     }
 
     private void goToNextStep(State state) {
         this.currentIndex += 1;
-        this.currentStep = currentIndex >= this.steps.length ? new NoOpStep() : this.steps[this.currentIndex];
+        if (currentIndex >= steps.length) {
+            this.isFinished = true;
+        } else {
+            this.currentStep = this.steps[this.currentIndex];
+        }
         this.currentStep.init(state);
     }
 }
