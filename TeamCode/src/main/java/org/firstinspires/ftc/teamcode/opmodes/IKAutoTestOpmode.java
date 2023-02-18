@@ -35,12 +35,12 @@ import team.techtigers.ftc.core.processors.Subsystem;
 public class IKAutoTestOpmode extends DefaultOpmode {
     private SerialStep coneDrop(double dropHeight) {
         return new SerialStep(new IStep[] {
-                new IKStep(121, 46.5, 15, 2),
-                new IKStep(121, 66.5, dropHeight, 2),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
-                new IKStep(121, 66.5, 20, 2),
-                new IKStep(153, -13, 90, 2),
-                new ActionStep(StateKeys.ARM_CLAW, 0, 2),
+                new IKStep(121, 46.5, 15, 1.5),
+                new IKStep(121, 66.5, dropHeight, 0.5),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                new IKStep(121, 66.5, 30, 0.5),
+                new IKStep(153, -13, 87, 1.5),
+                new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
         });
     }
 
@@ -52,11 +52,14 @@ public class IKAutoTestOpmode extends DefaultOpmode {
                 new NoOpStep(0.1),
 //                new NoOpStep(5),
                 new ActionStep(StateKeys.ARM_CLAW, 1, 1),
-                new IKStep(153, -13, 85, 2),
+                new IKStep(153, -13, 85, 1.5),
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.2),
 //                new IKStep(141, 21, 15, 0.5),
                 coneDrop(4),
-                coneDrop(2)
+                coneDrop(2),
+                coneDrop(-6),
+                coneDrop(-10),
+
         };
 
         IInput layer2 = new InputSet(new IInput[]{new AutoOpInput(steps)});

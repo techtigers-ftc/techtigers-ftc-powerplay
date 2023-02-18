@@ -22,7 +22,7 @@ public class ArmPositionsCalculator {
      * @return An ArmState containing the target values for the arm
      */
     public static ArmState getArmPositions(double x, double y, double height, double currentHeading) {
-        double slidePos = Math.min(SLIDE_MAX, height);
+        double slidePos = Math.max(Math.min(SLIDE_MAX, height), SLIDE_MIN);
 
         double rotationValue = InverseKinematicsPositionCalculator.calculateRotation(x, y, currentHeading);
 
