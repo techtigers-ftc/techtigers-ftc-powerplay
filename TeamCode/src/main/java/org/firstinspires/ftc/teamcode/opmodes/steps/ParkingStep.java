@@ -10,6 +10,7 @@ import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
+import team.techtigers.ftc.core.opmodes.steps.IKStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
@@ -39,21 +40,26 @@ public class ParkingStep implements IStep {
      * @param pos The parking position
      * @return A Serial Step for the parking movement
      */
-    private IStep getParkingMovement(int pos) throws ProfileCalculationException {
+    private IStep getParkingMovement(int pos, State state) throws ProfileCalculationException, StatePropertyNotFoundException {
         Pid[] SHORT_Y_PID = new Pid[] {new Pid(0.02, 0, 0), new Pid(0.08, 0.00001, 0), new Pid(-1, 0, 0)};
+
+        double robotX = state.getValue(StateKeys.ROBOT_X);
+        double robotY = state.getValue(StateKeys.ROBOT_Y);
 
         switch (pos) {
             case ConePositions.CONE_LEFT:
                 return new SerialStep(new IStep[]{
-                        new P2PDriveStep(2, new Pose2D(71, 0, 0), new Pose2D(71, 65, 0), SHORT_Y_PID)
+                        new IKStep(robotX+5, robotY, 0, 2),
+                        new P2PDriveStep(2, new Pose2D(robotX, robotY, 0), new Pose2D(robotX, robotY + 60, 0), SHORT_Y_PID),
                 });
             case ConePositions.CONE_MIDDLE:
                 return new SerialStep(new IStep[]{
-                        new ActionStep(StateKeys.ARM_CLAW, 0, 0.1)
+                        new IKStep(robotX+5, robotY, 0, 2)
                 });
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
-                        new P2PDriveStep(2, new Pose2D(71, 0, 0), new Pose2D(71, -65, 0), SHORT_Y_PID)
+                        new IKStep(robotX+5, robotY, 0, 2),
+                        new P2PDriveStep(2, new Pose2D(robotX, robotY, 0), new Pose2D(robotX, robotY - 60, 0), SHORT_Y_PID),
                 });
             default:
                 return new SerialStep(new IStep[]{
@@ -65,7 +71,7 @@ public class ParkingStep implements IStep {
     @Override
     public void init(State state) {
         try {
-            step = getParkingMovement((int) state.getValue(key));
+            step = getParkingMovement((int) state.getValue(key), state);
         } catch (Exception e) {
             throw new IllegalArgumentException(e.getMessage());
         }

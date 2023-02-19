@@ -44,12 +44,12 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
         IStep[] steps;
         try {
             steps = new IStep[] {
-//                    new NoOpStep(0.1),
-//                    new ActionStep(StateKeys.ARM_CLAW, 1, 1),
+                    new NoOpStep(0.1),
+                    new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
                     new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(121, 0, 0), LONG_X_PID),
-////                    new P2PDriveStep(2, new Pose2D(121, 0, 0), new Pose2D(121, 21, 0), SHORT_Y_PID),
-//                    new IKStep(143, -18, 85, 4),
-//                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
+                    new IKStep(143, -18, 85, 4),
+                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
+                    new ParkingStep(StateKeys.CONE_POSITION, "left")
 ////                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.2),
 ////                    coneDrop(4),
 ////                    coneDrop(2),
