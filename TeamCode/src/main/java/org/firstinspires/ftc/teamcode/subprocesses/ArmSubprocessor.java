@@ -38,7 +38,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         isInAutoMode = false;
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
-        outputValues = new double[]{0.5, 0, 0, 0, 0.5, SLIDE_POWER, 0};
+        outputValues = new double[]{0.5, 0, 0, 0, 0, SLIDE_POWER, 0};
         this.lastX = 0;
         this.lastY = 0;
         this.lastZ = 0;
@@ -72,9 +72,13 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 ArmProfileBuilder.createProfile(targetArmState, currentArmState);
         if (targetArmState.slidePos < currentArmState.slidePos) {
             SLIDE_POWER = 0.6;
-            outputValues[4] = 0;
+            profile = ArmProfileBuilder.createReceiveProfile(currentArmState, targetArmState);
+        } else if (currentArmState.slidePos<100) {
+            profile = ArmProfileBuilder.createRobotProfile(currentArmState, targetArmState);
+            SLIDE_POWER = 1;
         } else {
             SLIDE_POWER = 1;
+            profile = ArmProfileBuilder.createProfile(currentArmState, targetArmState);
         }
         timer.reset();
         isInAutoMode = true;
@@ -140,7 +144,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
             outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
             outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
-//            outputValues[4] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
+            outputValues[4] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
             outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
             outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
 

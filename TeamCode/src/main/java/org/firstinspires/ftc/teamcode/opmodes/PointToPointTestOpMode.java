@@ -10,6 +10,7 @@ import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -59,7 +60,9 @@ public class PointToPointTestOpMode extends DefaultOpmode {
         }
 
         IInput layer1 = super.configInputs();
-        IInput layer2 = new InputSet(new IInput[]{new AutoOpInput(steps)});
+        IInput layer2 = new InputSet(new IInput[]{
+                new AutoOpInput(steps)}
+        );
         return new InputSet(new IInput[]{layer1, layer2});
     }
 }

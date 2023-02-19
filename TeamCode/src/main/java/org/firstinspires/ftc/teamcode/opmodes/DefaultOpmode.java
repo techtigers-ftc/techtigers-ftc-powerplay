@@ -52,7 +52,6 @@ public class DefaultOpmode extends BaseOpMode {
 
         SleeveDetection sleeveDetection = new SleeveDetection();
         return new InputSet(new IInput[]{
-
                 new TimeInput(),
                 new DriverGamepadInput(),
                 new ManipulatorGamepadInput("blue"),
@@ -61,9 +60,8 @@ public class DefaultOpmode extends BaseOpMode {
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
                 new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
-                new DeadwheelLocalizer(30.525, 6.904, 121, 21, 0),
-                new CombinedLocalizer(121, 21, 0),
-
+                new DeadwheelLocalizer(30.525, 6.904, 0, 0, 0),
+                new CombinedLocalizer(0, 0, 0),
         });
     }
 
