@@ -17,6 +17,7 @@ public class CameraInput implements IInput {
     BasePipeline pipeline;
     StateKeys key;
     OpenCvCamera openCvCamera;
+    boolean writePos;
 
     /**
      * Initialize the input with a specific pipeline and key where values will be set
@@ -27,6 +28,7 @@ public class CameraInput implements IInput {
     public CameraInput(BasePipeline pipeline, StateKeys key) {
         this.pipeline = pipeline;
         this.key = key;
+        this.writePos = true;
     }
 
     /**
@@ -44,7 +46,10 @@ public class CameraInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        state.setValue(this.key, this.pipeline.getData());
+        if (writePos) {
+            state.setValue(this.key, this.pipeline.getData());
+            writePos = false;
+        }
     }
 
     @Override

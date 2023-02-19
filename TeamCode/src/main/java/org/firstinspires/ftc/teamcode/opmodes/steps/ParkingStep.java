@@ -4,11 +4,16 @@ import org.firstinspires.ftc.teamcode.cv.ConePositions;
 
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
+import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
+import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
+import team.techtigers.ftc.core.utils.Pid;
 
 /**
  * Step that runs a different serial step based on the parking spot
@@ -34,38 +39,25 @@ public class ParkingStep implements IStep {
      * @param pos The parking position
      * @return A Serial Step for the parking movement
      */
-    private IStep getParkingMovement(int pos) {
-        double forwardVelocity = -0.3;
-        double adjustAngle = Math.toRadians(7);
-        double turnMultiplier = config.equals("right")? 1: -1;
-
-        double yForward = forwardVelocity * Math.cos(adjustAngle);
-        double xForward = forwardVelocity * Math.sin(adjustAngle);
+    private IStep getParkingMovement(int pos) throws ProfileCalculationException {
+        Pid[] SHORT_Y_PID = new Pid[] {new Pid(0.02, 0, 0), new Pid(0.08, 0.00001, 0), new Pid(-1, 0, 0)};
 
         switch (pos) {
             case ConePositions.CONE_LEFT:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(3350, xForward, yForward),
-                        new DeadReckonDriveStep(700, xForward, -yForward),
-                        new DeadReckonTurnStep(1100, 0.5 * turnMultiplier),
-                        new DeadReckonDriveStep(3000, xForward,
-                                turnMultiplier * yForward),
+                        new P2PDriveStep(2, new Pose2D(71, 0, 0), new Pose2D(71, 65, 0), SHORT_Y_PID)
                 });
             case ConePositions.CONE_MIDDLE:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2750, xForward, yForward),
+                        new ActionStep(StateKeys.ARM_CLAW, 0, 0.1)
                 });
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(3350, xForward, yForward),
-                        new DeadReckonDriveStep(600, xForward, -yForward),
-                        new DeadReckonTurnStep(1100, 0.5 * turnMultiplier),
-                        new DeadReckonDriveStep(2000 + (turnMultiplier) * 200, xForward,
-                                turnMultiplier * -yForward),
+                        new P2PDriveStep(2, new Pose2D(71, 0, 0), new Pose2D(71, -65, 0), SHORT_Y_PID)
                 });
             default:
                 return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2750, xForward, yForward),
+                        new ActionStep(StateKeys.ARM_CLAW, 0, 0.1)
                 });
         }
     }
@@ -74,8 +66,8 @@ public class ParkingStep implements IStep {
     public void init(State state) {
         try {
             step = getParkingMovement((int) state.getValue(key));
-        } catch (StatePropertyNotFoundException e) {
-            throw new IllegalArgumentException("Key is not set in ParkingStep");
+        } catch (Exception e) {
+            throw new IllegalArgumentException(e.getMessage());
         }
         step.init(state);
     }

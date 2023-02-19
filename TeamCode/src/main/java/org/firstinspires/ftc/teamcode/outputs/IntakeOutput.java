@@ -35,5 +35,7 @@ public class IntakeOutput implements IOutput<IntakeInstructions>, IUseHardware {
     public void setHardware(IHardwareManager hardwareManager) {
         leftSpinner = (Servo) hardwareManager.getHardware(Hardware.INTAKE_SERVO_1);
         rightSpinner = (Servo) hardwareManager.getHardware(Hardware.INTAKE_SERVO_2);
+        leftSpinner.setPosition(0.5);
+        rightSpinner.setPosition(0.5);
     }
 }

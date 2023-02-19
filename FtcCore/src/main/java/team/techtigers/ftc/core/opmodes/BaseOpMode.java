@@ -1,8 +1,10 @@
 package team.techtigers.ftc.core.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
@@ -83,6 +85,14 @@ public abstract class BaseOpMode extends LinearOpMode {
         } catch (StatePropertyNotFoundException e) {
             throw new IllegalArgumentException("A state property was not found: " + e.getMessage());
         }
+
+        Servo clawServo = (Servo) hwManager.getHardware(Hardware.CLAW_SERVO);
+        Servo leftIntake = (Servo) hwManager.getHardware(Hardware.INTAKE_SERVO_1);
+        Servo rightIntake = (Servo) hwManager.getHardware(Hardware.INTAKE_SERVO_2);
+
+        clawServo.setPosition(1);
+        leftIntake.setPosition(0.5);
+        rightIntake.setPosition(0.5);
 
         // Set Telemetry Logger
         TelemetryWriter.setTelemetry(telemetry);
