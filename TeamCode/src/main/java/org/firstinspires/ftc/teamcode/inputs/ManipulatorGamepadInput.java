@@ -138,13 +138,13 @@ public class ManipulatorGamepadInput implements IInput {
 
        if (time.seconds() > 0.3) {
            if (gamepad.dpad_right) {
-               armX = 0;//0
+               armX = 0;
                armY = -14;
                armZ = (multiplier == -1) ? 98 : 63;
                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
                time.reset();
            } else if (gamepad.dpad_left) {
-               armX = 0;//1
+               armX = 0;
                armY = 14;
                armZ = (multiplier == -1) ? 63 : 98;
                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
@@ -172,7 +172,6 @@ public class ManipulatorGamepadInput implements IInput {
 
        state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger + gamepad.right_trigger)*10);
 
-       Logger.tag("telemetry").debug("Multiplier: " + multiplier);
        setStateValues(state);
     }
 

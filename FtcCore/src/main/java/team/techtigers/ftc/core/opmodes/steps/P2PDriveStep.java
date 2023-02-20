@@ -60,9 +60,6 @@ public class P2PDriveStep implements IStep {
     @Override
     public void update(State state) {
         try {
-
-            System.out.println();
-
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.time)) {
 

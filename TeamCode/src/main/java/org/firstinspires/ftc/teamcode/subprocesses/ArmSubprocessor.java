@@ -30,7 +30,6 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private final double lastX;
     private final double lastY;
     private final double lastZ;
-    private double SLIDE_POWER = 1;
 
     /**
      * Initializes the arm subprocessor
@@ -39,7 +38,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         isInAutoMode = false;
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
-        outputValues = new double[]{0.5, 0, 0, 0, 0, SLIDE_POWER, 0};
+        outputValues = new double[]{0.5, 0, 0, 0, 0, 1, 0};
         this.lastX = 0;
         this.lastY = 0;
         this.lastZ = 0;
@@ -69,19 +68,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param currentArmState The current arm state of the profile
      */
     private void startProfile(ArmState targetArmState, ArmState currentArmState) {
-        if (targetArmState.slidePos < 5) {
-            SLIDE_POWER = 0.6;
-            profile = ArmProfileBuilder.createExtremeReceiveProfile(currentArmState, targetArmState);
-        } else if (targetArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK < currentArmState.slidePos) {
-            SLIDE_POWER = 0.6;
-            profile = ArmProfileBuilder.createReceiveProfile(currentArmState, targetArmState);
-        } else if (currentArmState.slidePos<50) {
-            profile = ArmProfileBuilder.createRobotProfile(currentArmState, targetArmState);
-            SLIDE_POWER = 1;
-        } else {
-            SLIDE_POWER = 1;
-            profile = ArmProfileBuilder.createProfile(currentArmState, targetArmState);
-        }
+        profile = ArmProfileBuilder.createProfile(currentArmState, targetArmState);
         timer.reset();
         isInAutoMode = true;
     }
@@ -155,7 +142,6 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         // TODO: Implement min and max values as constants
         outputValues[6] = Math.max(outputValues[6], 0);
         outputValues[6] = Math.min(outputValues[6], 1390);
-        outputValues[5] = SLIDE_POWER;
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }
