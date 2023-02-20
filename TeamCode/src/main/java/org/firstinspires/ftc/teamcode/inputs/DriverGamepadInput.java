@@ -39,7 +39,7 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.TURN_POWER, 0);
 
         state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
-        state.setValue(StateKeys.INTAKE_SPINNER_POWER, 0);
+        state.setValue(StateKeys.INTAKE_SPINNER_POWER, 0.5);
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
         state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
 

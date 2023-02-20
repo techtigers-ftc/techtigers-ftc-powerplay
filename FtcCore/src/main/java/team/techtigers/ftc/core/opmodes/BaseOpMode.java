@@ -79,20 +79,13 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         // Initialize all inputs
         rootInput.init(state);
+        state.setValue(StateKeys.ARM_CLAW, 1);
         try {
             rootSubsystem.process(state);
             rootSubsystem.update();
         } catch (StatePropertyNotFoundException e) {
             throw new IllegalArgumentException("A state property was not found: " + e.getMessage());
         }
-
-        Servo clawServo = (Servo) hwManager.getHardware(Hardware.CLAW_SERVO);
-        Servo leftIntake = (Servo) hwManager.getHardware(Hardware.INTAKE_SERVO_1);
-        Servo rightIntake = (Servo) hwManager.getHardware(Hardware.INTAKE_SERVO_2);
-
-        clawServo.setPosition(1);
-        leftIntake.setPosition(0.5);
-        rightIntake.setPosition(0.5);
 
         // Set Telemetry Logger
         TelemetryWriter.setTelemetry(telemetry);
