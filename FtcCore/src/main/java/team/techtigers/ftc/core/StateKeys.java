@@ -296,4 +296,10 @@ public enum StateKeys {
      * Command to start a robot centric IK profile
      */
     START_ROBOT_IK_PROFILE,
+
+    TUNER_PARAM_1,
+    TUNER_PARAM_2,
+    TUNER_ACTION,
+    TUNER_STATUS,
+    TUNER_RESET,
 }
