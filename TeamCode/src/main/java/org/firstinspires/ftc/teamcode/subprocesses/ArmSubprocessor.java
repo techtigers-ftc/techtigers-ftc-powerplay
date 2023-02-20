@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmPositionsCalculator;
+import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
@@ -68,12 +69,13 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param currentArmState The current arm state of the profile
      */
     private void startProfile(ArmState targetArmState, ArmState currentArmState) {
-        profile = (currentArmState.slidePos<300)? ArmProfileBuilder.createRobotProfile(currentArmState, targetArmState):
-                ArmProfileBuilder.createProfile(targetArmState, currentArmState);
-        if (targetArmState.slidePos < currentArmState.slidePos) {
+        if (targetArmState.slidePos < 5) {
+            SLIDE_POWER = 0.6;
+            profile = ArmProfileBuilder.createExtremeReceiveProfile(currentArmState, targetArmState);
+        } else if (targetArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK < currentArmState.slidePos) {
             SLIDE_POWER = 0.6;
             profile = ArmProfileBuilder.createReceiveProfile(currentArmState, targetArmState);
-        } else if (currentArmState.slidePos<100) {
+        } else if (currentArmState.slidePos<50) {
             profile = ArmProfileBuilder.createRobotProfile(currentArmState, targetArmState);
             SLIDE_POWER = 1;
         } else {

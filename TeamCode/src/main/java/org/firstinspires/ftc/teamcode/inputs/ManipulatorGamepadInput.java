@@ -153,7 +153,7 @@ public class ManipulatorGamepadInput implements IInput {
                if (armZ < 25) {
                    armX = 20;
                    armY = 0;
-                   armZ = -4;
+                   armZ = -6;
                } else {
                    armX = 20;
                    armY = 0;

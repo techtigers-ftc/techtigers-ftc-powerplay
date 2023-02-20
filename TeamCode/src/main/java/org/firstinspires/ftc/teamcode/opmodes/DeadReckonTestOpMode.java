@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -11,6 +12,7 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 
 @Autonomous(name = "DeadOpMode", group = "test")
+@Disabled
 public class DeadReckonTestOpMode extends DefaultOpmode {
 
     @Override

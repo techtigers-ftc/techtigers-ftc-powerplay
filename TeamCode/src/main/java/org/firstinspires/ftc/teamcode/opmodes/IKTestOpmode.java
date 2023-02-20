@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
@@ -20,6 +21,7 @@ import team.techtigers.ftc.core.processors.ISubsystem;
 import team.techtigers.ftc.core.processors.Subsystem;
 
 @TeleOp(name = "Inverse Kinematics Test", group = "TEST")
+@Disabled
 public class IKTestOpmode extends DefaultOpmode {
 
     @Override

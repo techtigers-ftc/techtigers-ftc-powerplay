@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
@@ -33,6 +34,7 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "PointToPointTestOpMode", group = "test")
+@Disabled
 public class PointToPointTestOpMode extends DefaultOpmode {
     private static final Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 0.000001, 1), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
     private static final Pid[] SHORT_Y_PID = new Pid[] {new Pid(0.02, 0, 0), new Pid(0.08, 0.00001, 0), new Pid(-1, 0, 0)};

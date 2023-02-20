@@ -32,7 +32,7 @@ public class IntakeProfileBuilder {
                 return new ArticulationProfile(
                         new ParallelAction(new IAction[] {
                                 new ContinuousServoAction(0.5, 0.1, "spinner"),
-                                new MotorAction(735, 1.2, leftSlide.getCurrentPosition(), "slides")
+                                new MotorAction(842, 1.2, leftSlide.getCurrentPosition(), "slides")
                         })
                 );
             /*
