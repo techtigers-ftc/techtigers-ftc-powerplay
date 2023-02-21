@@ -18,8 +18,8 @@ public class TunerGamepadInput implements IInput {
 
     private int stateKeyIndex;
 
-    private int profileCount;
-    private int profileIndex;
+    private int actionCount;
+    private int actionIndex;
 
     private ElapsedTime debounceTimer;
 
@@ -30,15 +30,15 @@ public class TunerGamepadInput implements IInput {
      *
      * @param stateKeys A map of state keys that will be mapped to parameters. Each parameter
      *                  will be mapped to the state key at the appropriate index.
-     * @param profileCount The maximum number of profiles supported by the tuner.
+     * @param actionCount The maximum number of profiles supported by the tuner.
      */
-    public TunerGamepadInput(StateKeys[] stateKeys, double[] initialValues, int profileCount) {
+    public TunerGamepadInput(StateKeys[] stateKeys, double[] initialValues, int actionCount) {
         this.debounceTimer = new ElapsedTime();
         this.paramStateKeys = stateKeys;
         this.stateKeyIndex = 0;
 
-        this.profileCount = profileCount;
-        this.profileIndex = 0;
+        this.actionCount = actionCount;
+        this.actionIndex = 0;
         this.paramDefaults = initialValues;
     }
 
@@ -121,9 +121,9 @@ public class TunerGamepadInput implements IInput {
         } else if(gamepad.b) {
             state.setValue(StateKeys.TUNER_CANCEL,1);
         } else if (gamepad.left_trigger > 0.5) {
-            state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + profileCount - 1)%profileCount);
+            state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + actionCount - 1)% actionCount);
         } else if (gamepad.right_trigger > 0.5) {
-            state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + 1) %profileCount);
+            state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + 1) % actionCount);
         } else if (gamepad.y){
             factorIndex = (factorIndex + 1) % 6;
         }else {
