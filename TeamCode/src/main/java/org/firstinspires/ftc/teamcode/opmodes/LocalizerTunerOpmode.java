@@ -39,12 +39,17 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
             0.1,
             0.1
     };
+    private static final double[] PARAM_DEFAULTS = new double[]{
+            2,
+            0.2,
+            0
+    };
     private static final int PROFILE_COUNT = 2;
 
     @Override
     protected IInput configInputs() {
         SleeveDetection sleeveDetection = new SleeveDetection();
-        this.gamepadInput = new TunerGamepadInput(TUNER_KEYS, PARAM_DELTAS, PROFILE_COUNT);
+        this.gamepadInput = new TunerGamepadInput(TUNER_KEYS, PARAM_DELTAS, PARAM_DEFAULTS, PROFILE_COUNT);
 
         return new InputSet(new IInput[]{
                 new TimeInput(),

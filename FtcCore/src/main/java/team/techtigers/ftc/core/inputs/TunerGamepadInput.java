@@ -11,6 +11,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 public class TunerGamepadInput implements IInput {
     private static final double DEBOUNCE_SECONDS = 0.3;
+    private final double[] paramDefaults;
     private Gamepad gamepad;
 
     private StateKeys[] paramStateKeys;
@@ -33,6 +34,10 @@ public class TunerGamepadInput implements IInput {
      * @param profileCount The maximum number of profiles supported by the tuner.
      */
     public TunerGamepadInput(StateKeys[] stateKeys, double[] paramDeltas, int profileCount) {
+        this(stateKeys, paramDeltas, new double[paramDeltas.length], profileCount);
+    }
+
+    public TunerGamepadInput(StateKeys[] stateKeys, double[] paramDeltas, double[] initialValues, int profileCount) {
         this.debounceTimer = new ElapsedTime();
         this.paramStateKeys = stateKeys;
         this.paramDeltas = paramDeltas;
@@ -40,6 +45,7 @@ public class TunerGamepadInput implements IInput {
 
         this.profileCount = profileCount;
         this.profileIndex = 0;
+        this.paramDefaults = initialValues;
     }
 
     @Override
@@ -60,8 +66,8 @@ public class TunerGamepadInput implements IInput {
     @Override
     public void init(State state) {
         this.debounceTimer.reset();
-        for (StateKeys paramStateKey : this.paramStateKeys) {
-            state.setValue(paramStateKey, 0.0);
+        for (int index = 0; index < paramStateKeys.length; index++) {
+            state.setValue(paramStateKeys[index], paramDefaults[index]);
         }
         state.setValue(StateKeys.TUNER_STATUS, 0);
         state.setValue(StateKeys.TUNER_ACTION, 0);
