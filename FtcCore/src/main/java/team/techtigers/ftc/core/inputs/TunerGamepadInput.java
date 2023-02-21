@@ -10,7 +10,7 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 public class TunerGamepadInput implements IInput {
-    private static final int DEBOUNCE_MILLIS = 100;
+    private static final double DEBOUNCE_SECONDS = 0.3;
     private Gamepad gamepad;
 
     private StateKeys[] paramStateKeys;
@@ -59,6 +59,7 @@ public class TunerGamepadInput implements IInput {
      */
     @Override
     public void init(State state) {
+        this.debounceTimer.reset();
         for (StateKeys paramStateKey : this.paramStateKeys) {
             state.setValue(paramStateKey, 0.0);
         }
@@ -98,7 +99,7 @@ public class TunerGamepadInput implements IInput {
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        if(this.debounceTimer.milliseconds() < DEBOUNCE_MILLIS) {
+        if(this.debounceTimer.seconds() < DEBOUNCE_SECONDS) {
             // It has been less than debounce time since the last input was received. Don't accept
             // anything for now
             return;
@@ -113,7 +114,6 @@ public class TunerGamepadInput implements IInput {
             double multiplier = gamepad.dpad_up?1.0:-1.0;
             StateKeys targetKey = this.paramStateKeys[this.stateKeyIndex];
             double targetValue = state.getValue(targetKey) + multiplier * this.paramDeltas[this.stateKeyIndex];
-            System.out.println(targetKey + "----------------------------------------" + targetValue);
             state.setValue(targetKey, targetValue);
         } else if(gamepad.a ) {
             state.setValue(StateKeys.TUNER_STATUS,1);
