@@ -79,7 +79,6 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         // Initialize all inputs
         rootInput.init(state);
-        state.setValue(StateKeys.ARM_CLAW, 1);
         try {
             rootSubsystem.process(state);
             rootSubsystem.update();
