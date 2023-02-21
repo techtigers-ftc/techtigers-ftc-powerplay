@@ -15,7 +15,6 @@ public class TunerGamepadInput implements IInput {
     private Gamepad gamepad;
 
     private StateKeys[] paramStateKeys;
-    private double[] paramDeltas;
 
     private int stateKeyIndex;
 
@@ -24,23 +23,18 @@ public class TunerGamepadInput implements IInput {
 
     private ElapsedTime debounceTimer;
 
+    private double[] deltaFactor = new double[]{ 10, 1,0.1,0.01,0.001};
+    private int factorIndex = 0;
     /**
      * Initialize a new gamepad input for opmode tuner controls.
      *
      * @param stateKeys A map of state keys that will be mapped to parameters. Each parameter
      *                  will be mapped to the state key at the appropriate index.
-     * @param paramDeltas The delta value to be added/subtracted from the param for a specific state
-     *                    key.
      * @param profileCount The maximum number of profiles supported by the tuner.
      */
-    public TunerGamepadInput(StateKeys[] stateKeys, double[] paramDeltas, int profileCount) {
-        this(stateKeys, paramDeltas, new double[paramDeltas.length], profileCount);
-    }
-
-    public TunerGamepadInput(StateKeys[] stateKeys, double[] paramDeltas, double[] initialValues, int profileCount) {
+    public TunerGamepadInput(StateKeys[] stateKeys, double[] initialValues, int profileCount) {
         this.debounceTimer = new ElapsedTime();
         this.paramStateKeys = stateKeys;
-        this.paramDeltas = paramDeltas;
         this.stateKeyIndex = 0;
 
         this.profileCount = profileCount;
@@ -118,8 +112,9 @@ public class TunerGamepadInput implements IInput {
             this.stateKeyIndex = (this.stateKeyIndex + this.paramStateKeys.length - 1) % this.paramStateKeys.length;
         } else if(gamepad.dpad_left || gamepad.dpad_right) {
             double multiplier = gamepad.dpad_right?1.0:-1.0;
+            multiplier = multiplier * deltaFactor[factorIndex];
             StateKeys targetKey = this.paramStateKeys[this.stateKeyIndex];
-            double targetValue = state.getValue(targetKey) + multiplier * this.paramDeltas[this.stateKeyIndex];
+            double targetValue = state.getValue(targetKey) + multiplier;
             state.setValue(targetKey, targetValue);
         } else if(gamepad.a ) {
             state.setValue(StateKeys.TUNER_STATUS,1);
@@ -129,7 +124,9 @@ public class TunerGamepadInput implements IInput {
             state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + profileCount - 1)%profileCount);
         } else if (gamepad.right_trigger > 0.5) {
             state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + 1) %profileCount);
-        } else {
+        } else if (gamepad.y){
+            factorIndex = (factorIndex + 1) % 6;
+        }else {
             inputReceived = false;
         }
 
@@ -150,5 +147,9 @@ public class TunerGamepadInput implements IInput {
      */
     public StateKeys getStateKey() {
         return paramStateKeys[stateKeyIndex];
+    }
+
+    public double getMultiplier(){
+        return deltaFactor[factorIndex];
     }
 }

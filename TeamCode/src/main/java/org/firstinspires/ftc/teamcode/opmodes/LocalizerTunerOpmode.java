@@ -55,7 +55,7 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     @Override
     protected IInput configInputs() {
         SleeveDetection sleeveDetection = new SleeveDetection();
-        this.gamepadInput = new TunerGamepadInput(TUNER_KEYS, PARAM_DELTAS, PARAM_DEFAULTS, PROFILE_COUNT);
+        this.gamepadInput = new TunerGamepadInput(TUNER_KEYS, PARAM_DEFAULTS, PROFILE_COUNT);
 
         return new InputSet(new IInput[]{
                 new TimeInput(),
@@ -95,6 +95,7 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     protected void setLogs(){
         telemetry.addLine("------ TUNER ------");
         try {
+            telemetry.addData("Multiplier ", gamepadInput.getMultiplier());
             telemetry.addData("Action", state.getValue(StateKeys.TUNER_ACTION));
             telemetry.addData("Selected Param", gamepadInput.getStateKey());
             for (StateKeys tunerKey : TUNER_KEYS) {
