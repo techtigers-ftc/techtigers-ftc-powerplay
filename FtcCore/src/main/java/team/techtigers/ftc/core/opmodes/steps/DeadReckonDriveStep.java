@@ -33,8 +33,14 @@ public class DeadReckonDriveStep implements IStep {
 
     @Override
     public void update(State state) {
-        state.setValue(StateKeys.DRIVE_POWER_X, this.xVel);
-        state.setValue(StateKeys.DRIVE_POWER_Y, this.yVel);
+        if (this.isFinished()) {
+            state.setValue(StateKeys.DRIVE_POWER_X, 0);
+            state.setValue(StateKeys.DRIVE_POWER_Y, 0);
+        } else {
+            state.setValue(StateKeys.DRIVE_POWER_X, this.xVel);
+            state.setValue(StateKeys.DRIVE_POWER_Y, this.yVel);
+        }
+        System.out.println("Drive Finished: " + this.isFinished());
     }
 
     @Override

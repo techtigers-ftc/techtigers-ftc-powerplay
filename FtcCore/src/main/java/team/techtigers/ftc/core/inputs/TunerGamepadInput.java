@@ -65,7 +65,7 @@ public class TunerGamepadInput implements IInput {
         }
         state.setValue(StateKeys.TUNER_STATUS, 0);
         state.setValue(StateKeys.TUNER_ACTION, 0);
-        state.setValue(StateKeys.TUNER_RESET, 0);
+        state.setValue(StateKeys.TUNER_CANCEL, 0);
 
         //HACK: set defaults for params that subsystems use
         state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
@@ -106,21 +106,19 @@ public class TunerGamepadInput implements IInput {
         }
         boolean inputReceived = true;
 
-        if(gamepad.dpad_right) {
+        if(gamepad.dpad_up) {
             this.stateKeyIndex = ++this.stateKeyIndex %this.paramStateKeys.length;
-        } else if(gamepad.dpad_left) {
+        } else if(gamepad.dpad_down) {
             this.stateKeyIndex = (this.stateKeyIndex + this.paramStateKeys.length - 1) % this.paramStateKeys.length;
-        } else if(gamepad.dpad_up || gamepad.dpad_down) {
-            double multiplier = gamepad.dpad_up?1.0:-1.0;
+        } else if(gamepad.dpad_left || gamepad.dpad_right) {
+            double multiplier = gamepad.dpad_right?1.0:-1.0;
             StateKeys targetKey = this.paramStateKeys[this.stateKeyIndex];
             double targetValue = state.getValue(targetKey) + multiplier * this.paramDeltas[this.stateKeyIndex];
             state.setValue(targetKey, targetValue);
         } else if(gamepad.a ) {
             state.setValue(StateKeys.TUNER_STATUS,1);
         } else if(gamepad.b) {
-            state.setValue(StateKeys.TUNER_STATUS,0);
-        } else if (gamepad.x) {
-            state.setValue(StateKeys.TUNER_RESET, 1);
+            state.setValue(StateKeys.TUNER_CANCEL,1);
         } else if (gamepad.left_trigger > 0.5) {
             state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + profileCount - 1)%profileCount);
         } else if (gamepad.right_trigger > 0.5) {
