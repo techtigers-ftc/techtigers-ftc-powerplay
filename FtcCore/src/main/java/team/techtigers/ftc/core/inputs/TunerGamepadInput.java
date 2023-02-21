@@ -9,12 +9,13 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
-public class GamepadTunerInput implements IInput {
+public class TunerGamepadInput implements IInput {
     private static final int DEBOUNCE_MILLIS = 100;
     private Gamepad gamepad;
 
     private StateKeys[] paramStateKeys;
     private double[] paramDeltas;
+
     private int stateKeyIndex;
 
     private int profileCount;
@@ -31,7 +32,7 @@ public class GamepadTunerInput implements IInput {
      *                    key.
      * @param profileCount The maximum number of profiles supported by the tuner.
      */
-    public GamepadTunerInput(StateKeys[] stateKeys, double[] paramDeltas, int profileCount) {
+    public TunerGamepadInput(StateKeys[] stateKeys, double[] paramDeltas, int profileCount) {
         this.debounceTimer = new ElapsedTime();
         this.paramStateKeys = stateKeys;
         this.paramDeltas = paramDeltas;
@@ -58,7 +59,36 @@ public class GamepadTunerInput implements IInput {
      */
     @Override
     public void init(State state) {
-        // Don't init anything here - allow the opmode to do it.
+        for (StateKeys paramStateKey : this.paramStateKeys) {
+            state.setValue(paramStateKey, 0.0);
+        }
+        state.setValue(StateKeys.TUNER_STATUS, 0);
+        state.setValue(StateKeys.TUNER_ACTION, 0);
+        state.setValue(StateKeys.TUNER_RESET, 0);
+
+        //HACK: set defaults for params that subsystems use
+        state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
+        state.setValue(StateKeys.ARM_BASE_POS, 0);
+        state.setValue(StateKeys.ARM_JOINT_POS, 0);
+        state.setValue(StateKeys.ARM_CLAW, 0);
+        state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, 0);
+
+        state.setValue(StateKeys.ARM_POS_X, 0);
+        state.setValue(StateKeys.ARM_POS_Y, 0);
+        state.setValue(StateKeys.ARM_POS_Z, 0);
+
+        state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
+        state.setValue(StateKeys.START_IK_PROFILE, 0);
+
+        state.setValue(StateKeys.DRIVE_POWER_X, 0);
+        state.setValue(StateKeys.DRIVE_POWER_Y, 0);
+        state.setValue(StateKeys.TURN_POWER, 0);
+
+        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
+        state.setValue(StateKeys.INTAKE_SPINNER_POWER, 0.5);
+        state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+        // HACK: end
     }
 
     /**
@@ -75,14 +105,15 @@ public class GamepadTunerInput implements IInput {
         }
         boolean inputReceived = true;
 
-        if(gamepad.right_bumper) {
+        if(gamepad.dpad_right) {
             this.stateKeyIndex = ++this.stateKeyIndex %this.paramStateKeys.length;
-        } else if(gamepad.left_bumper) {
+        } else if(gamepad.dpad_left) {
             this.stateKeyIndex = (this.stateKeyIndex + this.paramStateKeys.length - 1) % this.paramStateKeys.length;
         } else if(gamepad.dpad_up || gamepad.dpad_down) {
             double multiplier = gamepad.dpad_up?1.0:-1.0;
             StateKeys targetKey = this.paramStateKeys[this.stateKeyIndex];
             double targetValue = state.getValue(targetKey) + multiplier * this.paramDeltas[this.stateKeyIndex];
+            System.out.println(targetKey + "----------------------------------------" + targetValue);
             state.setValue(targetKey, targetValue);
         } else if(gamepad.a ) {
             state.setValue(StateKeys.TUNER_STATUS,1);
@@ -90,9 +121,9 @@ public class GamepadTunerInput implements IInput {
             state.setValue(StateKeys.TUNER_STATUS,0);
         } else if (gamepad.x) {
             state.setValue(StateKeys.TUNER_RESET, 1);
-        } else if (gamepad.dpad_left) {
+        } else if (gamepad.left_trigger > 0.5) {
             state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + profileCount - 1)%profileCount);
-        } else if (gamepad.dpad_right) {
+        } else if (gamepad.right_trigger > 0.5) {
             state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + 1) %profileCount);
         } else {
             inputReceived = false;
@@ -109,4 +140,11 @@ public class GamepadTunerInput implements IInput {
         state.setValue(targetKey, targetValue);
     }
 
+    /**
+     * Gets current state key that is under edit
+     * @return current state key
+     */
+    public StateKeys getStateKey() {
+        return paramStateKeys[stateKeyIndex];
+    }
 }
