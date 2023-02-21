@@ -1,13 +1,10 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
-import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
-import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
+import org.firstinspires.ftc.teamcode.inputs.TunerInput;
 
-import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
@@ -34,11 +31,13 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     private TunerGamepadInput gamepadInput;
     private static final StateKeys[] TUNER_KEYS = new StateKeys[]{
             StateKeys.TUNER_PARAM_1,
-            StateKeys.TUNER_PARAM_2
+            StateKeys.TUNER_PARAM_2,
+            StateKeys.TUNER_PARAM_3
     };
     private static final double[] PARAM_DELTAS = new double[]{
-            0.01,
-            0.01
+            0.5,
+            0.1,
+            0.1
     };
     private static final int PROFILE_COUNT = 2;
 
@@ -50,12 +49,13 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
         return new InputSet(new IInput[]{
                 new TimeInput(),
                 this.gamepadInput,
+                new TunerInput(),
                 new ImuInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
                 new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
-                new DeadwheelLocalizer(30.525, 6.904, 0, 0, 0),
+                new DeadwheelLocalizer(30.525, 7.3, 0, 0, 0),
                 new CombinedLocalizer(0, 0, 0),
         });
     }
@@ -69,7 +69,7 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
                 telemetry.addData("" + tunerKey, state.getValue(tunerKey));
             }
             telemetry.addData("Tuner Status", state.getValue(StateKeys.TUNER_STATUS));
-            telemetry.addData("Tuner Reset", state.getValue(StateKeys.TUNER_RESET));
+            telemetry.addData("Tuner Cancel", state.getValue(StateKeys.TUNER_CANCEL));
             telemetry.addLine("------ RUN VALUES ------");
             telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
             telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));

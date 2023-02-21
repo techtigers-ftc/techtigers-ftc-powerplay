@@ -12,7 +12,7 @@ import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
-import team.techtigers.ftc.core.opmodes.AutoOpInput;
+import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.IKStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;

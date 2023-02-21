@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 
 import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.TimeInput;
-import team.techtigers.ftc.core.opmodes.AutoOpInput;
+import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 
 /**
