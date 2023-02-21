@@ -13,11 +13,12 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
 public class DeadwheelLocalizer implements IInput {
-    private final double lateralDistance;
-    private final double verticalDistance;
+    private double lateralDistance;
+    private double verticalDistance;
     double initialX;
     double initialY;
     double initalHeading;
+    double gain;
 
 //    TelemetryWriter telemetryWriter;
 
@@ -30,15 +31,16 @@ public class DeadwheelLocalizer implements IInput {
         this.initalHeading = initalHeading;
         this.initialX = initialX;
         this.initialY = initialY;
+        this.gain = 1;
     }
 
     /**
      * Constructor that uses default distances
      */
-    public DeadwheelLocalizer() {
-        // TODO: Tune these values
-        this(1, 1, 0,0,0);
-    }
+//    public DeadwheelLocalizer() {
+//        // TODO: Tune these values
+//        this(1, 1, 0,0,0);
+//    }
 
     /**
      * Initializes the values so that we dont get an arg not found error
@@ -63,14 +65,16 @@ public class DeadwheelLocalizer implements IInput {
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-
         if (state == null) {
             throw new IllegalArgumentException("State is null");
         }
 
+        // TUNER STUFF: Delete Later
+        this.gain = state.getValue(StateKeys.TUNER_PARAM_1);
+
         //gets delta distance
         double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);
-        double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST);
+        double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST) * gain;
         double dn3 = state.getValue(StateKeys.DELTA_BACK_DIST);
 
         //calculates movements in robot centric POV

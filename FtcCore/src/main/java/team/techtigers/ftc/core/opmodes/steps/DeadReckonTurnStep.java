@@ -31,7 +31,11 @@ public class DeadReckonTurnStep implements IStep {
 
     @Override
     public void update(State state) {
-        state.setValue(StateKeys.TURN_POWER, turnPower);
+        if (currTime.seconds() >= time) {
+            state.setValue(StateKeys.TURN_POWER, 0);
+        } else {
+            state.setValue(StateKeys.TURN_POWER, turnPower);
+        }
     }
 
     @Override

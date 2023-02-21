@@ -300,6 +300,8 @@ public enum StateKeys {
     TUNER_PARAM_1,
     TUNER_PARAM_2,
     TUNER_PARAM_3,
+    TUNER_PARAM_4,
+    TUNER_PARAM_5,
     TUNER_ACTION,
     TUNER_STATUS,
     TUNER_CANCEL,

@@ -4,6 +4,15 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.TunerInput;
+import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
+import org.firstinspires.ftc.teamcode.outputs.SwivelCameraOutput;
+import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.SwivelCameraSubprocessor;
 
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
@@ -21,7 +30,10 @@ import team.techtigers.ftc.core.inputs.TunerGamepadInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.logging.TelemetryWriter;
+import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.processors.ISubsystem;
+import team.techtigers.ftc.core.processors.Subsystem;
+import team.techtigers.ftc.core.processors.SubsystemSet;
 
 /**
  * Test Opmode with default inputs and subprocessors for the entire robot
@@ -31,20 +43,14 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     private TunerGamepadInput gamepadInput;
     private static final StateKeys[] TUNER_KEYS = new StateKeys[]{
             StateKeys.TUNER_PARAM_1,
-            StateKeys.TUNER_PARAM_2,
-            StateKeys.TUNER_PARAM_3
     };
     private static final double[] PARAM_DELTAS = new double[]{
-            0.5,
-            0.1,
-            0.1
+            0.001,
     };
     private static final double[] PARAM_DEFAULTS = new double[]{
-            2,
-            0.2,
-            0
+            1.01
     };
-    private static final int PROFILE_COUNT = 2;
+    private static final int PROFILE_COUNT = 1;
 
     @Override
     protected IInput configInputs() {
@@ -64,6 +70,27 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
                 new CombinedLocalizer(0, 0, 0),
         });
     }
+
+    @Override
+    protected ISubsystem configSubsystems() {
+        return new SubsystemSet(new ISubsystem[]{
+//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+//                        new ArmOutput(),
+//                        new SlidesManipulatorOutput("vertical")
+//                }),
+//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+//                        new IntakeOutput(),
+//                        new SlidesManipulatorOutput("horizontal")
+//                }),
+                new Subsystem(new DriverSubprocessor(), new IOutput[]{
+                        new MecanumDriverOutput(),
+                }),
+//                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
+//                        new SwivelCameraOutput(),
+//                }),
+        });
+    }
+
     @Override
     protected void setLogs(){
         telemetry.addLine("------ TUNER ------");

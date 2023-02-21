@@ -48,7 +48,7 @@ public class InputBuilder {
                 cameraInput));
 
         InputSet level2 = new InputSet(new IInput[]{
-                new DeadwheelLocalizer()
+//                new DeadwheelLocalizer()
         });
 
         InputSet level3 = new InputSet(new IInput[]{
@@ -67,7 +67,7 @@ public class InputBuilder {
         InputSet level1 = new InputSet(getBaselevel1());
 
         InputSet level2 = new InputSet(new IInput[]{
-                new DeadwheelLocalizer(),
+//                new DeadwheelLocalizer(),
         });
 
         return new InputSet(new IInput[]{level1, level2});
