@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import android.os.DropBoxManager;
-
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -15,11 +13,9 @@ import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.openftc.easyopencv.OpenCvCamera;
 import org.openftc.easyopencv.OpenCvCameraFactory;
 import org.openftc.easyopencv.OpenCvCameraRotation;
-import org.openftc.easyopencv.OpenCvInternalCamera;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.concurrent.TimeoutException;
 
 import team.techtigers.ftc.core.Hardware;
@@ -38,7 +34,8 @@ public class HardwareManager implements IHardwareManager {
     private DcMotor rightHorizontalSlide;
     private DcMotor leftVerticalSlide;
     private DcMotor rightVerticalSlide;
-    private Servo rotationServo;
+    private Servo rotationServo1;
+    private Servo rotationServo2;
     private Servo leftBaseServo;
     private Servo rightBaseServo;
     private Servo jointServo;
@@ -170,7 +167,7 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.RIGHT_BACK)) {
             rightBack = hardwareMap.get(DcMotor.class, "right_back");
-            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+            rightBack.setDirection(DcMotorSimple.Direction.FORWARD);
             hardware.put(Hardware.RIGHT_BACK, rightBack);
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
@@ -240,10 +237,15 @@ public class HardwareManager implements IHardwareManager {
         }
 
         // Servos
-        if (requiredHardware.contains(Hardware.ROTATION_SERVO)) {
-            rotationServo = hardwareMap.get(Servo.class, "rotation");
-            rotationServo.setDirection(Servo.Direction.REVERSE);
-            hardware.put(Hardware.ROTATION_SERVO, rotationServo);
+        if (requiredHardware.contains(Hardware.ROTATION_SERVO_1)) {
+            rotationServo1 = hardwareMap.get(Servo.class, "rotation_1");
+            rotationServo1.setDirection(Servo.Direction.REVERSE);
+            hardware.put(Hardware.ROTATION_SERVO_1, rotationServo1);
+        }
+        if (requiredHardware.contains(Hardware.ROTATION_SERVO_2)) {
+            rotationServo2 = hardwareMap.get(Servo.class, "rotation_2");
+            rotationServo2.setDirection(Servo.Direction.REVERSE);
+            hardware.put(Hardware.ROTATION_SERVO_2, rotationServo2);
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");
@@ -410,8 +412,12 @@ public class HardwareManager implements IHardwareManager {
         return rightVerticalSlide;
     }
 
-    public Servo getRotationServo() {
-        return rotationServo;
+    public Servo getFirstRotationServo() {
+        return rotationServo1;
+    }
+
+    public Servo getSecondRotationServo() {
+        return rotationServo2;
     }
 
     public Servo getLeftBaseServo() {

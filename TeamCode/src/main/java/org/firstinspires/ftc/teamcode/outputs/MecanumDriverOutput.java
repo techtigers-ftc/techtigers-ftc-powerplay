@@ -64,10 +64,12 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
         double yPower = instructions.getDrivePowerY();
         double turnPower = instructions.getTurnPower();
         double[] motorPowers = this.computeDrive(xPower, yPower, turnPower);
-        this.rightFront.setPower(motorPowers[0]);
-        this.leftFront.setPower(motorPowers[1]);
-        this.leftBack.setPower(motorPowers[2]);
-        this.rightBack.setPower(motorPowers[3]);
+
+        double[] motorFactors = new double[] {0.95, 0.95, 0.85, 1};
+        this.rightFront.setPower(motorPowers[0] * motorFactors[0]);
+        this.leftFront.setPower(motorPowers[1] * motorFactors[1]);
+        this.leftBack.setPower(motorPowers[2] * motorFactors[2]);
+        this.rightBack.setPower(motorPowers[3] * motorFactors[3]);
     }
 
     @Override

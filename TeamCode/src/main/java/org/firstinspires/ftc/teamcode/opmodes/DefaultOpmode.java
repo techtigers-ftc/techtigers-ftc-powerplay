@@ -54,12 +54,12 @@ public class DefaultOpmode extends BaseOpMode {
         return new InputSet(new IInput[]{
                 new TimeInput(),
                 new DriverGamepadInput(),
-                new ManipulatorGamepadInput("blue"),
+//                new ManipulatorGamepadInput("blue"),
                 new ImuInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
+//                new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
                 new DeadwheelLocalizer(30.525, 6.904, 0, 0, 0),
                 new CombinedLocalizer(0, 0, 0),
         });
@@ -68,20 +68,20 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-                new Subsystem(new ArmSubprocessor(), new IOutput[]{
-                        new ArmOutput(),
-                        new SlidesManipulatorOutput("vertical")
-                }),
-                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-                        new IntakeOutput(),
-                        new SlidesManipulatorOutput("horizontal")
-                }),
+//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+//                        new ArmOutput(),
+//                        new SlidesManipulatorOutput("vertical")
+//                }),
+//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+//                        new IntakeOutput(),
+//                        new SlidesManipulatorOutput("horizontal")
+//                }),
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
-                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
-                        new SwivelCameraOutput(),
-                }),
+//                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
+//                        new SwivelCameraOutput(),
+//                }),
         });
     }
 
@@ -90,13 +90,13 @@ public class DefaultOpmode extends BaseOpMode {
      */
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-        SleeveDetection sleeveDetection = new SleeveDetection();
-        telemetry.addData("Color", state.getValue(StateKeys.CONE_POSITION));
+//        SleeveDetection sleeveDetection = new SleeveDetection();
+//        telemetry.addData("Color", state.getValue(StateKeys.CONE_POSITION));
         telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
         telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
         telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
-        telemetry.addData("INTAKE SLIDES", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
-        telemetry.addData("Vertical SLIDES", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
-        telemetry.addData("Spinner Power", state.getValue(StateKeys.INTAKE_SPINNER_POWER));
+//        telemetry.addData("INTAKE SLIDES", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
+//        telemetry.addData("Vertical SLIDES", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
+//        telemetry.addData("Spinner Power", state.getValue(StateKeys.INTAKE_SPINNER_POWER));
     }
 }

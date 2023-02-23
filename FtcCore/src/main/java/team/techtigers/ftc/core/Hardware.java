@@ -38,9 +38,13 @@ public enum Hardware {
      */
     WRIST_SERVO,
     /**
-     * Rotation Servo
+     * First Rotation Servo
      */
-    ROTATION_SERVO,
+    ROTATION_SERVO_1,
+    /**
+     * Second Rotation Servo
+     */
+    ROTATION_SERVO_2,
     /**
      * Left Vertical Slide
      */

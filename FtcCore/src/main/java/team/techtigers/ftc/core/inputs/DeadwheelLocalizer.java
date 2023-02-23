@@ -70,7 +70,7 @@ public class DeadwheelLocalizer implements IInput {
         }
 
         // TUNER STUFF: Delete Later
-        this.gain = state.getValue(StateKeys.TUNER_PARAM_1);
+//        this.gain = state.getValue(StateKeys.TUNER_PARAM_1);
 
         //gets delta distance
         double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);
