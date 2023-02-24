@@ -38,7 +38,7 @@ public class DeadwheelLocalizer implements IInput {
      * Constructor that uses default distances
      */
 //    public DeadwheelLocalizer() {
-//        // TODO: Tune these values
+//        // TOe these values
 //        this(1, 1, 0,0,0);
 //    }
 

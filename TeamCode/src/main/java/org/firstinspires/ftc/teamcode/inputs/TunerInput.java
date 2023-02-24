@@ -57,8 +57,8 @@ public class TunerInput implements IInput {
             case 1:
                 return new AutoOpInput(new IStep[]{
                         new DeadReckonDriveStep(3.0, -0.3, 0),
-                        new DeadReckonTurnStep(4.25, -0.3),
-                        new DeadReckonDriveStep(3.5, 0.3, 0),
+                        new DeadReckonTurnStep(4.2, -0.3),
+                        new DeadReckonDriveStep(3.5, 0.4, 0),
                 });
 //            case 0:
 //                return new AutoOpInput(new IStep[]{

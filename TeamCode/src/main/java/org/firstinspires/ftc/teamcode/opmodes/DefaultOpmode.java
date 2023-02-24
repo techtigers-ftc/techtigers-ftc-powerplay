@@ -61,7 +61,7 @@ public class DefaultOpmode extends BaseOpMode {
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
 //                new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
-                new DeadwheelLocalizer(30.525, 6.904, 0, 0, 0),
+                new DeadwheelLocalizer(29.633, 7.3, 0, 0, 0),
                 new CombinedLocalizer(0, 0, 0),
         });
     }
