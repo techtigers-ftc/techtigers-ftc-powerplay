@@ -19,7 +19,7 @@ public class EncoderInput implements IInput, IUseHardware {
     private DcMotor encoder;
     private final StateKeys name;
     private TaggedLogger logger;
-    private final double cmPerTick;
+    private double cmPerTick;
     private StateKeys velocityKey;
     private StateKeys accelerationKey;
     private final double prevTime;
