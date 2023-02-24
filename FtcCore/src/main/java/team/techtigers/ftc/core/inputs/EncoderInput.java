@@ -25,7 +25,7 @@ public class EncoderInput implements IInput, IUseHardware {
     private final double prevTime;
     private double prevVelocity;
     //multiplying by gain
-    private static final double CM_PER_TICK = 0.00134223318 * 1.01874;
+    private static final double CM_PER_TICK = 0.00134223318 * 1.0188;
 
     /**
      * Initializes the last position and sets class variables
