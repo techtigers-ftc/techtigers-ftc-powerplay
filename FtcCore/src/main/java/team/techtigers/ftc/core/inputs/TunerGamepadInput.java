@@ -23,7 +23,7 @@ public class TunerGamepadInput implements IInput {
 
     private ElapsedTime debounceTimer;
 
-    private double[] deltaFactor = new double[]{ 10, 1,0.1,0.01,0.001};
+    private double[] deltaFactor = new double[]{10, 1,0.1,0.01,0.001,0.0001};
     private int factorIndex = 0;
     /**
      * Initialize a new gamepad input for opmode tuner controls.
@@ -119,13 +119,15 @@ public class TunerGamepadInput implements IInput {
         } else if(gamepad.a ) {
             state.setValue(StateKeys.TUNER_STATUS,1);
         } else if(gamepad.b) {
-            state.setValue(StateKeys.TUNER_CANCEL,1);
+            state.setValue(StateKeys.DEADWHEEL_ROBOT_X, 0);
+            state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, 0);
+            state.setValue(StateKeys.DEADWHEEL_ROBOT_HEADING, 0);
         } else if (gamepad.left_trigger > 0.5) {
             state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + actionCount - 1)% actionCount);
         } else if (gamepad.right_trigger > 0.5) {
             state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + 1) % actionCount);
         } else if (gamepad.y){
-            factorIndex = (factorIndex + 1) % 6;
+            factorIndex = (factorIndex + 1) % deltaFactor.length;
         }else {
             inputReceived = false;
         }

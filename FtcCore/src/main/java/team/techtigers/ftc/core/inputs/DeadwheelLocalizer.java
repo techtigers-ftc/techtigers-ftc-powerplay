@@ -18,7 +18,7 @@ public class DeadwheelLocalizer implements IInput {
     double initialX;
     double initialY;
     double initalHeading;
-    double gain;
+    final double gain;
 
 //    TelemetryWriter telemetryWriter;
 
@@ -31,7 +31,7 @@ public class DeadwheelLocalizer implements IInput {
         this.initalHeading = initalHeading;
         this.initialX = initialX;
         this.initialY = initialY;
-        this.gain = 1;
+        this.gain = 0.999;
     }
 
     /**
@@ -68,9 +68,6 @@ public class DeadwheelLocalizer implements IInput {
         if (state == null) {
             throw new IllegalArgumentException("State is null");
         }
-
-        // TUNER STUFF: Delete Later
-//        this.gain = state.getValue(StateKeys.TUNER_PARAM_1);
 
         //gets delta distance
         double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);
