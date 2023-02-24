@@ -54,7 +54,7 @@ public class DefaultOpmode extends BaseOpMode {
         return new InputSet(new IInput[]{
                 new TimeInput(),
                 new DriverGamepadInput(),
-//                new ManipulatorGamepadInput("blue"),
+                new ManipulatorGamepadInput("blue"),
                 new ImuInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
@@ -68,10 +68,10 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
+                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
 //                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
 //                        new IntakeOutput(),
 //                        new SlidesManipulatorOutput("horizontal")
@@ -92,11 +92,13 @@ public class DefaultOpmode extends BaseOpMode {
     protected void setLogs() throws StatePropertyNotFoundException {
 //        SleeveDetection sleeveDetection = new SleeveDetection();
 //        telemetry.addData("Color", state.getValue(StateKeys.CONE_POSITION));
-        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
-//        telemetry.addData("INTAKE SLIDES", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
-//        telemetry.addData("Vertical SLIDES", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
+//        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+//        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+//        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+        telemetry.addData("IK X: ", state.getValue(StateKeys.ARM_POS_X));
+        telemetry.addData("IK Y", state.getValue(StateKeys.ARM_POS_Y));
+        telemetry.addData("IK Z", state.getValue(StateKeys.ARM_POS_Z));
+        telemetry.addData("Vertical SLIDES", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
 //        telemetry.addData("Spinner Power", state.getValue(StateKeys.INTAKE_SPINNER_POWER));
     }
 }

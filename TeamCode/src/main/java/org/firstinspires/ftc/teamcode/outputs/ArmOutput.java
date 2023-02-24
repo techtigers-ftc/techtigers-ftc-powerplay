@@ -25,8 +25,7 @@ public class ArmOutput implements IOutput<ArmInstructions> {
      * Initialized the dropper servos
      *
      */
-    public ArmOutput() {
-    }
+    public ArmOutput() {}
 
     @Override
     public void update(ArmInstructions instructions) throws StatePropertyNotFoundException {

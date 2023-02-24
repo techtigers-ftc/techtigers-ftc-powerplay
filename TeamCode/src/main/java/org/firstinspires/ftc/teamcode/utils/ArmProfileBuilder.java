@@ -28,7 +28,7 @@ public class ArmProfileBuilder {
         double slideTarget = targetArmState.slidePos;
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
 
-        double slideDuration = Math.abs(Math.max((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM, 0));
+        double slideDuration = Math.abs((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM);
 
         double rotationDuration = Math.abs(Math.max((rotationTarget - currentArmState.rotationPos) *
                 ArmProfileConstants.ROTATION_SECONDS_PER_POWER, 0));
@@ -36,6 +36,12 @@ public class ArmProfileBuilder {
                 ArmProfileConstants.BASE_SECONDS_PER_POWER, 0));
         double jointDuration = Math.abs(Math.max((jointTarget - currentArmState.jointPos) *
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0));
+
+        System.out.println("-----------------------------------");
+        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
+        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_PER_TICK);
+        System.out.printf("Durations: %f , %f , %f, %f \n", rotationDuration, baseDuration, jointDuration, slideDuration);
+        System.out.printf("Current: %f, %f, %f, %f \n", currentArmState.rotationPos, currentArmState.basePos, currentArmState.jointPos, slideNow);
 
         return new ArticulationProfile(new SerialAction(new IAction[]{
                 new ParallelAction(new IAction[]{

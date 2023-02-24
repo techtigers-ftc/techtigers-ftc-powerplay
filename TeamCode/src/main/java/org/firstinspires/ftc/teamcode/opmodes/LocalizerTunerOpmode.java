@@ -45,9 +45,9 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
             StateKeys.TUNER_PARAM_1,
     };
     private static final double[] PARAM_DEFAULTS = new double[]{
-            1.01
+            1.02,
     };
-    private static final int PROFILE_COUNT = 1;
+    private static final int PROFILE_COUNT = 2;
 
     @Override
     protected IInput configInputs() {

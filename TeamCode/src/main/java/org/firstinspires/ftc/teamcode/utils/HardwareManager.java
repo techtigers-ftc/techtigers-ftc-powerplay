@@ -167,7 +167,7 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.RIGHT_BACK)) {
             rightBack = hardwareMap.get(DcMotor.class, "right_back");
-            rightBack.setDirection(DcMotorSimple.Direction.FORWARD);
+            rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
             hardware.put(Hardware.RIGHT_BACK, rightBack);
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
@@ -210,8 +210,8 @@ public class HardwareManager implements IHardwareManager {
             rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             rightHorizontalSlide.setPower(1);
             rightHorizontalSlide.setTargetPosition(0);
-            hardware.put(Hardware.RIGHT_HORIZONTAL_SLIDE, rightHorizontalSlide);
             rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            hardware.put(Hardware.RIGHT_HORIZONTAL_SLIDE, rightHorizontalSlide);
 
         }
 
@@ -269,6 +269,7 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.WRIST_SERVO)) {
             wristServo = hardwareMap.get(Servo.class, "wrist");
+            wristServo.setDirection(Servo.Direction.REVERSE);
             wristServo.scaleRange(0.45, 0.65);
             hardware.put(Hardware.WRIST_SERVO, wristServo);
         }

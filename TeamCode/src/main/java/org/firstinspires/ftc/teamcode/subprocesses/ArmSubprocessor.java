@@ -68,7 +68,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param currentArmState The current arm state of the profile
      */
     private void startProfile(ArmState targetArmState, ArmState currentArmState) {
-        profile = ArmProfileBuilder.createProfile(currentArmState, targetArmState);
+        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
         timer.reset();
         isInAutoMode = true;
     }
@@ -111,6 +111,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             double stateArmX = state.getValue(StateKeys.ARM_POS_X);
             double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
             double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
+//            System.out.println("IK VALUES" + stateArmX + ", " + stateArmY + ", " + stateArmZ);
+
             outputValues[4] = state.getValue(StateKeys.ARM_CLAW);
             outputValues[6] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 
@@ -142,6 +144,11 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         // TODO: Implement min and max values as constants
         outputValues[6] = Math.max(outputValues[6], 0);
         outputValues[6] = Math.min(outputValues[6], 1390);
+
+//        System.out.println("VALUES");
+//        for (int index=0; index < outputValues.length; index++) {
+//            System.out.println(index + " " + outputValues[index]);
+//        }
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }

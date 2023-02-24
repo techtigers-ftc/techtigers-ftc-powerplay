@@ -137,7 +137,15 @@ public class ManipulatorGamepadInput implements IInput {
        }
 
        if (time.seconds() > 0.3) {
-           if (gamepad.dpad_right) {
+           if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
+               armX -= gamepad.left_stick_y;
+               armX = Math.min(56.23, Math.max(0, armX));
+               armY += gamepad.left_stick_x;
+               armY = Math.min(56.23, Math.max(0, armY));
+               armZ += (-gamepad.left_trigger + gamepad.right_trigger)*2;
+               armZ = Math.min(100, Math.max(-10, armZ));
+               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+           } else if (gamepad.dpad_right) {
                armX = 0;
                armY = -14;
                armZ = (multiplier == -1) ? 98 : 63;
@@ -167,10 +175,13 @@ public class ManipulatorGamepadInput implements IInput {
            } else {
                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
            }
-
        }
 
-       state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger + gamepad.right_trigger)*10);
+//       if (Math.abs(armX) < 5 && Math.abs(armY) < 5) {
+//           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
+//       }
+
+//       state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger + gamepad.right_trigger)*10);
 
        setStateValues(state);
     }

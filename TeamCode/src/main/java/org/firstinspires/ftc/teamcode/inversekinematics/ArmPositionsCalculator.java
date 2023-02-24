@@ -8,8 +8,8 @@ import team.techtigers.ftc.core.motion.inversekinematics.InverseKinematicsPositi
  */
 public class ArmPositionsCalculator {
     // TODO: Tune these values
-    private static final double L1 = 25.5;
-    private static final double L2 = 25.5;
+    private static final double L1 = 27.280;
+    private static final double L2 = 28.95;
     private static final double SLIDE_MAX = 95;
     private static final double SLIDE_MIN = 0;
 
@@ -38,6 +38,8 @@ public class ArmPositionsCalculator {
             extensionValues[1] = Math.PI;
         }
 
+        System.out.printf("x, y, z = %f, %f, %f \n", x, y, height);
+        System.out.printf("slide, rot, base, joint = %f, %f, %f, %f \n", slidePos, rotationValue, extensionValues[0], extensionValues[1]);
         return new ArmState(slidePos, rotationValue, extensionValues[0], extensionValues[1]);
     }
 }

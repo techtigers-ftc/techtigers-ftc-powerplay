@@ -54,11 +54,10 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
      */
     public IntakeInstructions process(State state) throws StatePropertyNotFoundException{
         if (!isInAutoMode) {
-            // TODO: Implement Spinner power
             outputPowers[0] = SLIDE_POWER;
             outputPowers[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
             outputPowers[1] = Math.max(outputPowers[1], 0);
-            outputPowers[1] = Math.min(outputPowers[1], 3100);
+            outputPowers[1] = Math.min(outputPowers[1], 800);
 
             outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
 
