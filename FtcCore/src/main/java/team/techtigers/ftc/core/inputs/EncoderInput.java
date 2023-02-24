@@ -24,7 +24,8 @@ public class EncoderInput implements IInput, IUseHardware {
     private StateKeys accelerationKey;
     private final double prevTime;
     private double prevVelocity;
-
+    //multiplying by gain
+    private static final double CM_PER_TICK = 0.00134223318 * 1.01874;
 
     /**
      * Initializes the last position and sets class variables
@@ -46,7 +47,7 @@ public class EncoderInput implements IInput, IUseHardware {
      *
      */
     public EncoderInput(StateKeys name) {
-        this(name, 0.00134223318);
+        this(name, CM_PER_TICK);
     }
 
     /**
