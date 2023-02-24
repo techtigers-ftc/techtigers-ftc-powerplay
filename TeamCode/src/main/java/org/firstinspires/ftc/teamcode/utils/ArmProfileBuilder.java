@@ -3,6 +3,9 @@ package org.firstinspires.ftc.teamcode.utils;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 
+import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 import team.techtigers.ftc.core.motion.ContinuousServoAction;
 import team.techtigers.ftc.core.motion.IAction;
@@ -14,15 +17,18 @@ import team.techtigers.ftc.core.motion.SerialAction;
  * Creates Articulation Profiles to perform tasks on the robot
  */
 public class ArmProfileBuilder {
+    private static final double STARTING_OFFSET = Math.toRadians(5);
+
     public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState) {
+        State state = State.getInstance();
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
-        double baseDegrees = Math.toDegrees(Math.PI/2.0 - targetArmState.basePos);
+        double baseDegrees = Math.toDegrees(Math.PI/2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
         double wristDegrees = -baseDegrees + jointDegrees;
 
         double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
-        double baseTarget = Math.max(baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE, 0);
-        double jointTarget = Math.max(jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE, 0);
+        double baseTarget = baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE;
+        double jointTarget = jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE;
         double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 
         double slideTarget = targetArmState.slidePos;

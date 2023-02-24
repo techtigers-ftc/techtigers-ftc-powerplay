@@ -1,5 +1,10 @@
 package team.techtigers.ftc.core;
 
+import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 import java.util.HashMap;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
@@ -9,13 +14,28 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  */
 public class State {
     private final HashMap<StateKeys, Double> state;
+    private static State instance;
 
     /**
      * Initializes an empty state that can hold double values
      */
-    public State() {
+    private State() {
         // Initializes the Hashmap for where all inputs are stored
         state = new HashMap<>();
+    }
+
+    public static State initialize() {
+        if (instance == null) {
+            instance = new State();
+        }
+        return instance;
+    }
+
+    public static State getInstance() {
+        if (instance == null) {
+            throw new IllegalArgumentException("No instance of State created");
+        }
+        return instance;
     }
 
     /**

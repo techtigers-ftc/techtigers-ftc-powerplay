@@ -72,10 +72,10 @@ public class DefaultOpmode extends BaseOpMode {
                         new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),
-//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
-//                }),
+                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -98,7 +98,8 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("IK X: ", state.getValue(StateKeys.ARM_POS_X));
         telemetry.addData("IK Y", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z", state.getValue(StateKeys.ARM_POS_Z));
-        telemetry.addData("Vertical SLIDES", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
+//        telemetry.addData("Vertical SLIDES", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
+        telemetry.addData("HORIZ SLIDES", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
 //        telemetry.addData("Spinner Power", state.getValue(StateKeys.INTAKE_SPINNER_POWER));
     }
 }

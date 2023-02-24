@@ -43,11 +43,13 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     private TunerGamepadInput gamepadInput;
     private static final StateKeys[] TUNER_KEYS = new StateKeys[]{
             StateKeys.TUNER_PARAM_1,
+            StateKeys.TUNER_PARAM_2,
     };
     private static final double[] PARAM_DEFAULTS = new double[]{
-            1.02,
+            300,
+            300
     };
-    private static final int PROFILE_COUNT = 2;
+    private static final int PROFILE_COUNT = 3;
 
     @Override
     protected IInput configInputs() {
@@ -71,10 +73,10 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
+                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
 //                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
 //                        new IntakeOutput(),
 //                        new SlidesManipulatorOutput("horizontal")
@@ -101,9 +103,12 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
             telemetry.addData("Tuner Status", state.getValue(StateKeys.TUNER_STATUS));
             telemetry.addData("Tuner Cancel", state.getValue(StateKeys.TUNER_CANCEL));
             telemetry.addLine("------ RUN VALUES ------");
-            telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-            telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-            telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+            telemetry.addData("IK X: ", state.getValue(StateKeys.ARM_POS_X));
+            telemetry.addData("IK Y", state.getValue(StateKeys.ARM_POS_Y));
+            telemetry.addData("IK Z", state.getValue(StateKeys.ARM_POS_Z));
+//            telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+//            telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+//            telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
         } catch (StatePropertyNotFoundException e) {
             telemetry.addData("Error showing telemetry", e.getMessage());
         }
@@ -124,15 +129,13 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
         });
 
         // Create state
-        state = new State();
+        state = State.initialize();
 
         // Start Debug Server if necessary
         if (enableDebugMode()) {
             DebugServer server = new DebugServer(state);
             server.start();
         }
-
-
 
         // Initialize all inputs
         rootInput.init(state);

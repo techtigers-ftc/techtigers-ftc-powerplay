@@ -141,7 +141,7 @@ public class ManipulatorGamepadInput implements IInput {
                armX -= gamepad.left_stick_y;
                armX = Math.min(56.23, Math.max(0, armX));
                armY += gamepad.left_stick_x;
-               armY = Math.min(56.23, Math.max(0, armY));
+               armY = Math.min(56.23, Math.max(-51, armY));
                armZ += (-gamepad.left_trigger + gamepad.right_trigger)*2;
                armZ = Math.min(100, Math.max(-10, armZ));
                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);

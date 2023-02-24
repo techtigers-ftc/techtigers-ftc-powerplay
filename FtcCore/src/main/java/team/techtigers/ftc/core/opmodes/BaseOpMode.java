@@ -69,7 +69,7 @@ public abstract class BaseOpMode extends LinearOpMode {
         });
 
         // Create state
-        state = new State();
+        state = State.initialize();
 
         // Start Debug Server if necessary
         if (enableDebugMode()) {
