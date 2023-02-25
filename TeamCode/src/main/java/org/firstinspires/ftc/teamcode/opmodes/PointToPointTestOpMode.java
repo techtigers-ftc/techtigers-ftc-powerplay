@@ -1,16 +1,13 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
-import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.inputs.AutoOpInput;
-import team.techtigers.ftc.core.opmodes.steps.ActionStep;
-import team.techtigers.ftc.core.opmodes.steps.IKStep;
+import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
@@ -32,7 +29,7 @@ public class PointToPointTestOpMode extends DefaultOpmode {
            new P2PDriveStep(3.5, new Pose2D(0, 0, 0), new Pose2D(124.6, 0, 0), LONG_X_PID),
             new P2PDriveStep(1, new Pose2D(124.6, 0, 0), new Pose2D(1224.6, 22, 0), SHORT_Y_PID),
 //
-            new IKStep(121, 48, 40, 2),
+            new IKRobotStep(121, 48, 40, 2),
 //            new IKStep(121, 48, 1, 2),
 //            new IKStep(121, 68, 1, 2),
 //            new ActionStep(StateKeys.ARM_CLAW, 1, 1),

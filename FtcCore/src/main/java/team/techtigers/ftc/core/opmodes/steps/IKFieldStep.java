@@ -8,7 +8,7 @@ import team.techtigers.ftc.core.StateKeys;
 /**
  * Executes an Inverse Kinematics profile using robot centric coordinates
  */
-public class IKStep implements IStep{
+public class IKFieldStep implements IStep{
     private final ElapsedTime currTime;
     private boolean isFinished;
     private final double x;
@@ -24,7 +24,7 @@ public class IKStep implements IStep{
      * @param height The targeted height
      * @param duration THe duration of the profile
      */
-    public IKStep(double x, double y, double height, double duration){
+    public IKFieldStep(double x, double y, double height, double duration){
         this.x = x;
         this.y = y;
         this.height = height;
@@ -38,7 +38,7 @@ public class IKStep implements IStep{
         state.setValue(StateKeys.ARM_POS_X, x);
         state.setValue(StateKeys.ARM_POS_Y, y);
         state.setValue(StateKeys.ARM_POS_Z, height);
-        state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+        state.setValue(StateKeys.START_IK_PROFILE, 1);
         this.isFinished = false;
         currTime.reset();
     }
@@ -46,7 +46,7 @@ public class IKStep implements IStep{
     @Override
     public void update(State state) {
         if (counter > 0) {
-            state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
+            state.setValue(StateKeys.START_IK_PROFILE, 0);
         }
         if (currTime.seconds() > duration){
             this.isFinished = true;

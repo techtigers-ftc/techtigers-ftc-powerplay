@@ -10,9 +10,7 @@ import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
-import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
-import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
-import team.techtigers.ftc.core.opmodes.steps.IKStep;
+import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
@@ -75,7 +73,9 @@ public class TunerInput implements IInput {
                             new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
                             new NoOpStep(2),
                             new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), Y_PID),
-                            new NoOpStep(1)
+                            new NoOpStep(1),
+                            new IKRobotStep(143, -18, 85, 4),
+                            new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
                     });
                 } catch (ProfileCalculationException e) {
                     throw new RuntimeException(e.getMessage());

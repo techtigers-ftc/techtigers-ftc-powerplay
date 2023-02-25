@@ -14,7 +14,7 @@ import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
-import team.techtigers.ftc.core.opmodes.steps.IKStep;
+import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
@@ -29,11 +29,11 @@ public class LeftAutoOpmode extends DefaultOpmode {
     private SerialStep coneDrop(double dropHeight) {
         return new SerialStep(new IStep[] {
                 new NoOpStep(0.1),
-                new IKStep(121, 46.5, 15, 1.5),
-                new IKStep(121, 66.5, dropHeight, 0.5),
+                new IKRobotStep(121, 46.5, 15, 1.5),
+                new IKRobotStep(121, 66.5, dropHeight, 0.5),
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
-                new IKStep(121, 66.5, 30, 0.5),
-                new IKStep(153, -13, 87, 1.5),
+                new IKRobotStep(121, 66.5, 30, 0.5),
+                new IKRobotStep(153, -13, 87, 1.5),
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
         });
     }
@@ -59,9 +59,9 @@ public class LeftAutoOpmode extends DefaultOpmode {
 
                     new NoOpStep(0.1),
                     new ActionStep(StateKeys.ARM_CLAW, 1, 1),
-                    new IKStep(28, -21, 35, 3),
+                    new IKRobotStep(28, -21, 35, 3),
                     new ActionStep(StateKeys.ARM_CLAW, 0, 1),
-                    new IKStep(5, 0, 0, 1),
+                    new IKRobotStep(5, 0, 0, 1),
                     new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(71, 0, 0), LONG_X_PID),
                     new ParkingStep(StateKeys.CONE_POSITION, "left")
             };

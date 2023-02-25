@@ -8,9 +8,7 @@ import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
-import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
-import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
-import team.techtigers.ftc.core.opmodes.steps.IKStep;
+import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
@@ -49,16 +47,16 @@ public class ParkingStep implements IStep {
         switch (pos) {
             case ConePositions.CONE_LEFT:
                 return new SerialStep(new IStep[]{
-                        new IKStep(robotX+5, robotY, 0, 2),
+                        new IKRobotStep(robotX+5, robotY, 0, 2),
                         new P2PDriveStep(2, new Pose2D(robotX, robotY, 0), new Pose2D(robotX, robotY + 60, 0), SHORT_Y_PID),
                 });
             case ConePositions.CONE_MIDDLE:
                 return new SerialStep(new IStep[]{
-                        new IKStep(robotX+5, robotY, 0, 2)
+                        new IKRobotStep(robotX+5, robotY, 0, 2)
                 });
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
-                        new IKStep(robotX+5, robotY, 0, 2),
+                        new IKRobotStep(robotX+5, robotY, 0, 2),
                         new P2PDriveStep(2, new Pose2D(robotX, robotY, 0), new Pose2D(robotX, robotY - 60, 0), SHORT_Y_PID),
                 });
             default:
