@@ -18,7 +18,8 @@ public class Rishabh implements ICantSpell {
                 "Ioff (Off)",
                 "Acti9ons (Actions)",
                 "Quiz (Quick)",
-                "Majoruity (Majority)"
+                "Majoruity (Majority)",
+                "Mesore (Measure)"
         };
     }
 }

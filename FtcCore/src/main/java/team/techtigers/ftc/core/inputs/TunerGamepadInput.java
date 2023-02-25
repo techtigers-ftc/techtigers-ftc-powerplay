@@ -23,7 +23,7 @@ public class TunerGamepadInput implements IInput {
 
     private ElapsedTime debounceTimer;
 
-    private double[] deltaFactor = new double[]{10, 1,0.1,0.01,0.001,0.0001};
+    private double[] deltaFactor = new double[]{10, 1,0.1,0.01,0.001,0.0001,0.00001,0.000001,0.000001};
     private int factorIndex = 0;
     /**
      * Initialize a new gamepad input for opmode tuner controls.

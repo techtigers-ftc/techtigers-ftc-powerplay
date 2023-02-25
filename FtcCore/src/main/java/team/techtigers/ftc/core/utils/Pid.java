@@ -28,7 +28,7 @@ public class Pid {
         this.runTime = new ElapsedTime();
 
         this.kp = kp;
-        this.ki = ki;
+        this.ki = ki * 0.000001;
         this.kd = kd;
 
         this.lastError = 0;

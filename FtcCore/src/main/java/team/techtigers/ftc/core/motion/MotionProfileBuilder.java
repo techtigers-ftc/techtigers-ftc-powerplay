@@ -15,6 +15,7 @@ public class MotionProfileBuilder {
                                               double limitAcceleration) throws ProfileCalculationException {
         // Calculate peak and max velocities. Max is the minimum of peak and limit.
         double peakVelocity = 2 * distance / duration;
+        peakVelocity = duration==0? 0: peakVelocity;
         double maxVelocity = Math.min(peakVelocity, limitVelocity);
 
         // Check if peakVelocity is too high
