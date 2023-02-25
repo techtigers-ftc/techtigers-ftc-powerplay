@@ -25,6 +25,8 @@ public class ManipulatorGamepadInput implements IInput {
     private double armX;
     private double armY;
     private double armZ;
+    private double armDegrees;
+    private double armExtension;
     private int multiplier;
 
     private final Quadrant Q1 = new Quadrant(Junction.V1, Junction.X3, new Junction[] {
@@ -51,7 +53,10 @@ public class ManipulatorGamepadInput implements IInput {
         this.multiplier = config.equals("right")? 1: -1;
 
         armX = 0;
+        armY = 0;
         armZ = 0;
+        armDegrees = 0;
+        armExtension = 0;
     }
 
     /**
@@ -131,19 +136,25 @@ public class ManipulatorGamepadInput implements IInput {
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
        if (gamepad.a) {
-           state.setValue(StateKeys.ARM_CLAW, 1);
-       } else if (gamepad.b) {
            state.setValue(StateKeys.ARM_CLAW, 0);
+       } else if (gamepad.b) {
+           state.setValue(StateKeys.ARM_CLAW, 1);
        }
 
        if (time.seconds() > 0.3) {
            if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
-               armX -= gamepad.left_stick_y;
-               armX = Math.min(56.23, Math.max(0, armX));
-               armY += gamepad.left_stick_x;
-               armY = Math.min(56.23, Math.max(-51, armY));
+
+               armExtension += gamepad.left_stick_y;
+               armExtension = Math.min(Math.max(armExtension, 0), 56.23);
+               armDegrees -= gamepad.left_stick_x * 2;
+               armDegrees = Math.min(Math.max(armDegrees, -90), 90);
+
+               armX = armExtension * Math.cos(Math.toRadians(armDegrees));
+               armY = armExtension * Math.sin(Math.toRadians(armDegrees));
+
                armZ += (-gamepad.left_trigger + gamepad.right_trigger)*2;
-               armZ = Math.min(100, Math.max(-10, armZ));
+               armZ = Math.min(90, Math.max(-10, armZ));
+
                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
            } else if (gamepad.dpad_right) {
                armX = 0;
@@ -177,13 +188,9 @@ public class ManipulatorGamepadInput implements IInput {
            }
        }
 
-//       if (Math.abs(armX) < 5 && Math.abs(armY) < 5) {
-//           state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
-//       }
-
-//       state.setValue(StateKeys.ARM_SLIDE_POSITION_CHANGE, (-gamepad.left_trigger + gamepad.right_trigger)*10);
-
-       setStateValues(state);
+        Logger.tag("telemetry").debug("Extension: " + armExtension);
+        Logger.tag("telemetry").debug("Degrees: " + armDegrees);
+        setStateValues(state);
     }
 
     @Override

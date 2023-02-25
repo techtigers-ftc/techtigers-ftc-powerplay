@@ -8,7 +8,6 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import java.util.HashMap;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
-
 /**
  * A class that stores inputs, which are accessible from any area of the code
  */

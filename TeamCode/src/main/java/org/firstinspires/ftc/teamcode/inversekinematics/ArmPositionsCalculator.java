@@ -40,6 +40,6 @@ public class ArmPositionsCalculator {
 
         System.out.printf("x, y, z = %f, %f, %f \n", x, y, height);
         System.out.printf("slide, rot, base, joint = %f, %f, %f, %f \n", slidePos, rotationValue, extensionValues[0], extensionValues[1]);
-        return new ArmState(slidePos, rotationValue, extensionValues[0], extensionValues[1]);
+        return new ArmState(slidePos, rotationValue, extensionValues[0], extensionValues[1], 0);
     }
 }

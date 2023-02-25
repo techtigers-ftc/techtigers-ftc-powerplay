@@ -74,7 +74,7 @@ public class ArmProfileBuilder {
                         new MotorAction(
                                 wristTarget,
                                 Math.max(Math.max(baseDuration, jointDuration), rotationDuration),
-                                0,
+                                currentArmState.wristPos,
                                 "wrist"),
                 }),
         }));

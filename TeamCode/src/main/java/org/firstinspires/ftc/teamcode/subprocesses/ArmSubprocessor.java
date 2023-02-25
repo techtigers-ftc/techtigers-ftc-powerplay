@@ -59,7 +59,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @return The current arm state of the robot
      */
     private ArmState getCurrentArmState() {
-        return new ArmState(outputValues[6], outputValues[0], outputValues[1], outputValues[2]);
+        return new ArmState(outputValues[6], outputValues[0], outputValues[1], outputValues[2], outputValues[3]);
     }
 
     /**
