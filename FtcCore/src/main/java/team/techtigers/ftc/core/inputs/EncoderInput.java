@@ -25,7 +25,7 @@ public class EncoderInput implements IInput, IUseHardware {
     private double prevVelocity;
     //multiplying by gain
     private static final double X_CM_PER_TICK = 0.00134223318 * 1.0188;
-    private double Y_CM_PER_TICK = 0.00134223318;
+    private double Y_CM_PER_TICK = 0.00134223318 * 1.0279;
 
     /**
      * Initializes the last position and sets class variables
@@ -73,7 +73,7 @@ public class EncoderInput implements IInput, IUseHardware {
         if (name == StateKeys.DELTA_RIGHT_DIST || name == StateKeys.DELTA_LEFT_DIST) {
             position = encoder.getCurrentPosition() * X_CM_PER_TICK;
         } else {
-            position = encoder.getCurrentPosition() * Y_CM_PER_TICK * 1; //state.getValue(StateKeys.TUNER_PARAM_1));
+            position = encoder.getCurrentPosition() * Y_CM_PER_TICK; //state.getValue(StateKeys.TUNER_PARAM_1));
         }
 
         double deltaDist = (position - lastPos);

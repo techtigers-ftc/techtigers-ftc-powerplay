@@ -95,8 +95,7 @@ public class DefaultOpmode extends BaseOpMode {
 //        telemetry.addData("Color", state.getValue(StateKeys.CONE_POSITION));
         telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
         telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-
-//        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
 //        telemetry.addData("IK X: ", state.getValue(StateKeys.ARM_POS_X));
 //        telemetry.addData("IK Y", state.getValue(StateKeys.ARM_POS_Y));
 //        telemetry.addData("IK Z", state.getValue(StateKeys.ARM_POS_Z));
