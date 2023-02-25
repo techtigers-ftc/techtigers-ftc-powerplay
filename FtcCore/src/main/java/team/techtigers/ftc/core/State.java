@@ -25,9 +25,7 @@ public class State {
     }
 
     public static State initialize() {
-        if (instance == null) {
-            instance = new State();
-        }
+        instance = new State();
         return instance;
     }
 

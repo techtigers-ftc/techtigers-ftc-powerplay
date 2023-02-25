@@ -32,8 +32,8 @@ public class Pid {
         this.kd = kd;
 
         this.lastError = 0;
-        this.lastTime = 0;
-        this.lastTime = 0;
+        this.lastTime = runTime.milliseconds();
+        System.out.println("New Pid Created!");
     }
 
     /**
@@ -44,7 +44,6 @@ public class Pid {
 
         this.lastError = 0;
         this.lastTime = runTime.milliseconds();
-        this.lastTime = 0;
     }
 
     /**

@@ -18,12 +18,13 @@ import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
+import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Left Bonus Auto", group = "TEST")
 public class LeftBonusAutoOpmode extends DefaultOpmode {
-    private static final Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 3, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
+    private static final Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 1, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
     private static final Pid[] SHORT_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
 
 
@@ -46,11 +47,20 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
         try {
             steps = new IStep[] {
                     new NoOpStep(0.1),
-                    new ActionStep(StateKeys.ARM_CLAW, 0, 1),
-                    new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
-                    new IKFieldStep(145, 0, 90,3 ),
-                    new IKFieldStep(145, -20, 90,3 )
+                    new ParallelStep(new IStep[] {
+                        new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
+                        new SerialStep(new IStep[] {
+                            new IKRobotStep(20, 0, 88,1.5),
+                            new IKRobotStep(20, 5, 88,0.3),
+                            new IKRobotStep(20, 10, 88,0.3),
+                            new IKRobotStep(20, 15, 88,0.3),
+                            new IKRobotStep(20, 20, 88,0.3),
+                            new IKRobotStep(20, 22, 88,0.3),
+                        })
+                    }),
 //                    new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
+                    new IKFieldStep(147, -22, 88,1),
+                    new ActionStep(StateKeys.ARM_CLAW, 1, 1),
 //                    new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
 //                    new NoOpStep(1),
 //                    new IKStep(143, -18, 85, 4),

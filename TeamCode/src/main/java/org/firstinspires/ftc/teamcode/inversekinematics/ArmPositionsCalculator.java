@@ -10,7 +10,7 @@ public class ArmPositionsCalculator {
     // TODO: Tune these values
     private static final double L1 = 27.280;
     private static final double L2 = 27.5;
-    private static final double SLIDE_MAX = 95;
+    private static final double SLIDE_MAX = 78;
     private static final double SLIDE_MIN = 0;
 
     /**

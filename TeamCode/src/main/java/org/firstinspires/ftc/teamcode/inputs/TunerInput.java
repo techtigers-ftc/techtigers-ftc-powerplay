@@ -64,22 +64,27 @@ public class TunerInput implements IInput {
 //                        new DeadReckonDriveStep(3.5, 0.4, 0),
 //                });
             case 0:
-                Pid[] X_PID = new Pid[] {new Pid(0.02, 3, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
-                Pid[] Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
-
-                try {
-                    return new AutoOpInput(new IStep[]{
-                            new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), X_PID),
-                            new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
-                            new NoOpStep(2),
-                            new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), Y_PID),
-                            new NoOpStep(1),
-                            new IKRobotStep(143, -18, 85, 4),
-                            new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
-                    });
-                } catch (ProfileCalculationException e) {
-                    throw new RuntimeException(e.getMessage());
-                }
+                return new AutoOpInput(new IStep[] {
+                        new IKRobotStep(30, 0, 30, 2),
+                        new IKRobotStep(30, state.getValue(StateKeys.TUNER_PARAM_2), 30, 2)
+                });
+//            case 0:
+//                Pid[] X_PID = new Pid[] {new Pid(0.02, 3, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
+//                Pid[] Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
+//
+//                try {
+//                    return new AutoOpInput(new IStep[]{
+//                            new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), X_PID),
+//                            new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
+//                            new NoOpStep(2),
+//                            new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), Y_PID),
+//                            new NoOpStep(1),
+//                            new IKRobotStep(143, -18, 85, 4),
+//                            new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
+//                    });
+//                } catch (ProfileCalculationException e) {
+//                    throw new RuntimeException(e.getMessage());
+//                }
 
             default:
                 return new AutoOpInput(new IStep[]{new NoOpStep()});
