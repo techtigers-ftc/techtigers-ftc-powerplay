@@ -9,6 +9,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
+import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
 import team.techtigers.ftc.core.opmodes.steps.IKStep;
@@ -65,22 +66,16 @@ public class TunerInput implements IInput {
 //                        new DeadReckonDriveStep(3.5, 0.4, 0),
 //                });
             case 0:
-                Pid[] LONG_X_PID = new Pid[]{
-                        new Pid(state.getValue(StateKeys.TUNER_PARAM_1),
-                                state.getValue(StateKeys.TUNER_PARAM_2),
-                                state.getValue(StateKeys.TUNER_PARAM_3)),
-                        new Pid(
-                                0,
-                                0,
-                                0),
-                        new Pid(
-                                -0.2,
-                                0,
-                                0
-                        )};
+                Pid[] X_PID = new Pid[] {new Pid(0.02, 3, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
+                Pid[] Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
+
                 try {
                     return new AutoOpInput(new IStep[]{
-                            new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
+                            new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), X_PID),
+                            new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
+                            new NoOpStep(2),
+                            new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), Y_PID),
+                            new NoOpStep(1)
                     });
                 } catch (ProfileCalculationException e) {
                     throw new RuntimeException(e.getMessage());

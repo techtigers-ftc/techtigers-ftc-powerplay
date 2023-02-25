@@ -1,5 +1,8 @@
 package team.techtigers.ftc.core.icantspell;
 
+/**
+ * An idiot. Does everything but think
+ */
 public class Rishabh implements ICantSpell {
     @Override
     public int getAge() {
@@ -8,7 +11,7 @@ public class Rishabh implements ICantSpell {
 
     @Override
     public int getBrainAge() {
-        return -2;
+        return 9999999;
     }
 
     @Override

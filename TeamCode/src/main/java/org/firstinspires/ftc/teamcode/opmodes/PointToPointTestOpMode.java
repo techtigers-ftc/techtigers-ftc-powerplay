@@ -32,7 +32,7 @@ public class PointToPointTestOpMode extends DefaultOpmode {
            new P2PDriveStep(3.5, new Pose2D(0, 0, 0), new Pose2D(124.6, 0, 0), LONG_X_PID),
             new P2PDriveStep(1, new Pose2D(124.6, 0, 0), new Pose2D(1224.6, 22, 0), SHORT_Y_PID),
 //
-//            new IKStep(121, 48, 40, 2),
+            new IKStep(121, 48, 40, 2),
 //            new IKStep(121, 48, 1, 2),
 //            new IKStep(121, 68, 1, 2),
 //            new ActionStep(StateKeys.ARM_CLAW, 1, 1),

@@ -48,8 +48,8 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     };
     private static final double[] PARAM_DEFAULTS = new double[]{
             0.02,
-            4,
-            1
+            3,
+            2
     };
     private static final int PROFILE_COUNT = 1;
 
