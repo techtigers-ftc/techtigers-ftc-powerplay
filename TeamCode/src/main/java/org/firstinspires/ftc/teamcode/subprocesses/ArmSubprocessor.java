@@ -18,6 +18,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ArticulationProfile;
 
 import org.firstinspires.ftc.teamcode.utils.ArmProfileBuilder;
+import org.tinylog.Logger;
 
 /**
  * Subprocessor controlling the instructions to the arm
@@ -26,10 +27,10 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
     private final ElapsedTime timer;
     private ArticulationProfile profile;
+    private double clawState;
     private final double[] outputValues;
-    private final double lastX;
-    private final double lastY;
-    private final double lastZ;
+    private final double clawOpen = 0.51282;
+    private final double wristSlope = 0.487179 * 0.9;
 
     /**
      * Initializes the arm subprocessor
@@ -39,9 +40,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
         outputValues = new double[]{0.5, 0, 0, 0, 0, 1, 0};
-        this.lastX = 0;
-        this.lastY = 0;
-        this.lastZ = 0;
+        clawState = 1;
     }
 
     /**
@@ -112,14 +111,6 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             double stateArmX = state.getValue(StateKeys.ARM_POS_X);
             double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
             double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
-//            System.out.println("IK VALUES" + stateArmX + ", " + stateArmY + ", " + stateArmZ);
-
-            if (state.getValue(StateKeys.ARM_CLAW) == 1) {
-//                outputValues[4] = outputValues[4]==0? 0.6: 0;
-            }
-
-            outputValues[4] = state.getValue(StateKeys.TUNER_PARAM_1);
-            outputValues[3] = state.getValue(StateKeys.TUNER_PARAM_2);
 
             if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
                 startIKProfile(stateArmX, stateArmY, stateArmZ, state, "regular");
@@ -128,6 +119,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
             }
+
+            clawState = state.getValue(StateKeys.ARM_CLAW);
         } else {
             HashMap<String, Double> profileState;
 
@@ -142,7 +135,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
             outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
             outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
-            outputValues[4] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
+            clawState = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
             outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
             outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
 
@@ -151,6 +144,10 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         // TODO: Implement min and max values as constants
         outputValues[6] = Math.max(outputValues[6], 0);
         outputValues[6] = Math.min(outputValues[6], 1390);
+
+        outputValues[4] = (outputValues[3] * wristSlope) + (clawOpen * clawState);
+        Logger.tag("telemetry").debug("WRIST POS: " + outputValues[3]);
+        Logger.tag("telemetry").debug("Claw POS: " + outputValues[4]);
 
 //        System.out.println("VALUES");
 //        for (int index=0; index < outputValues.length; index++) {

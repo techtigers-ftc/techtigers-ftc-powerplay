@@ -26,13 +26,14 @@ import team.techtigers.ftc.core.utils.Pid;
 public class LeftBonusAutoOpmode extends DefaultOpmode {
     private SerialStep coneDrop(double dropHeight) {
         return new SerialStep(new IStep[] {
-                new NoOpStep(0.1),
-                new IKRobotStep(121, 46.5, 15, 1.5),
-                new IKRobotStep(121, 66.5, dropHeight, 0.5),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
-                new IKRobotStep(121, 66.5, 30, 0.5),
-                new IKRobotStep(153, -13, 87, 1.5),
+                new IKRobotStep(20, 0, 40, 0.75),
+                new IKFieldStep(126, 78, dropHeight, 0.75),
+                new IKFieldStep(126, 88, dropHeight, 0.5),
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
+                new IKFieldStep(126, 88, 37, 0.5),
+                new IKRobotStep(27, 20, 88, 1),
+                new IKFieldStep(159, -28, 88,1),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
         });
     }
 
@@ -56,15 +57,22 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                             new IKRobotStep(20, 22, 83,0.3),
                         })
                     }),
-//                    new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
-                    new IKFieldStep(147, -22, 83,1),
-                    new ActionStep(StateKeys.ARM_CLAW, 1, 1),
-//                    new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
-//                    new NoOpStep(1),
-//                    new IKStep(143, -18, 85, 4),
-//                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
-
-////                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.2),
+                    new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
+                    new IKFieldStep(159, -28, 83,0.5),
+                    new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                    new ParallelStep(new IStep[] {
+                        new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
+                        new IKRobotStep(20, 0, 30, 1),
+                    }),
+                    new IKFieldStep(126, 78, 18, 0.75),
+                    new IKFieldStep(126, 88, 18, 0.5),
+                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
+                    new IKFieldStep(126, 88, 37, 0.75),
+                    new IKRobotStep(27, 20, 88, 1),
+                    new IKFieldStep(159, -28, 88,1),
+                    new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                    coneDrop(15),
+                    coneDrop(12)
 ////                    coneDrop(4),
 ////                    coneDrop(2),
 ////                    coneDrop(-6),

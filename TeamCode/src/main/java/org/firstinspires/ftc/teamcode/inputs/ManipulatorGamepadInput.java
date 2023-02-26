@@ -29,6 +29,7 @@ public class ManipulatorGamepadInput implements IInput {
     private double armZ;
     private double armDegrees;
     private double armExtension;
+    private double clawPos;
     private int multiplier;
     private int selectedHeight;
     private final double[] poleHeights = new double[]{40, 65, 88};
@@ -62,6 +63,7 @@ public class ManipulatorGamepadInput implements IInput {
         armDegrees = 0;
         armExtension = 0;
         selectedHeight = 2;
+        clawPos = 0;
     }
 
     /**
@@ -153,9 +155,8 @@ public class ManipulatorGamepadInput implements IInput {
 
         if (time.seconds() > 0.3) {
             if (gamepad.b) {
-                state.setValue(StateKeys.ARM_CLAW, 1);
-            } else {
-                state.setValue(StateKeys.ARM_CLAW, 0);
+                clawPos = clawPos == 0? 1: 0;
+                state.setValue(StateKeys.ARM_CLAW, clawPos);
             }
             if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
 
@@ -164,8 +165,8 @@ public class ManipulatorGamepadInput implements IInput {
                 armDegrees -= gamepad.left_stick_x * 2;
                 armDegrees = Math.min(Math.max(armDegrees, -90), 90);
 
-                armX = armExtension * Math.cos(Math.toRadians(armDegrees));
-                armY = armExtension * Math.sin(Math.toRadians(armDegrees));
+                armX = (armExtension+10) * Math.cos(Math.toRadians(armDegrees));
+                armY = (armExtension+10) * Math.sin(Math.toRadians(armDegrees));
 
                 armZ += (-gamepad.left_trigger + gamepad.right_trigger) * 2;
                 armZ = Math.min(90, Math.max(-10, armZ));

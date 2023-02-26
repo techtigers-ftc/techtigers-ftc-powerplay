@@ -10,6 +10,7 @@ public class ArmPositionsCalculator {
     // TODO: Tune these values
     private static final double L1 = 27.280;
     private static final double L2 = 27.5;
+    private static final double CLAW_LENGTH = 10;
     private static final double SLIDE_MAX = 78;
     private static final double SLIDE_MIN = 0;
 
@@ -26,7 +27,7 @@ public class ArmPositionsCalculator {
 
         double rotationValue = InverseKinematicsPositionCalculator.calculateRotation(x, y, currentHeading);
 
-        double distance = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
+        double distance = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2)) - CLAW_LENGTH;
         if (distance > L1 + L2) {
             distance = L1 + L2;
         }
@@ -34,6 +35,10 @@ public class ArmPositionsCalculator {
                 InverseKinematicsPositionCalculator.calculateTwoJoints(distance, height - slidePos, L1, L2);
 
         if (Math.abs(x) < 5 && Math.abs(y) < 5) {
+            extensionValues[0] = Math.PI/2;
+            extensionValues[1] = Math.PI;
+        }
+        if (Double.isNaN(extensionValues[0]) || Double.isNaN(extensionValues[1])) {
             extensionValues[0] = Math.PI/2;
             extensionValues[1] = Math.PI;
         }
