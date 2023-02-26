@@ -24,10 +24,6 @@ import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Left Bonus Auto", group = "TEST")
 public class LeftBonusAutoOpmode extends DefaultOpmode {
-    private static final Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 1, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
-    private static final Pid[] SHORT_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
-
-
     private SerialStep coneDrop(double dropHeight) {
         return new SerialStep(new IStep[] {
                 new NoOpStep(0.1),
@@ -42,6 +38,8 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
 
     @Override
     protected IInput configInputs() {
+        Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 2.5, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
+        Pid[] SHORT_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
         IInput  baseInputs = super.configInputs();
         IStep[] steps;
         try {
@@ -50,16 +48,16 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                     new ParallelStep(new IStep[] {
                         new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
                         new SerialStep(new IStep[] {
-                            new IKRobotStep(20, 0, 88,1.5),
-                            new IKRobotStep(20, 5, 88,0.3),
-                            new IKRobotStep(20, 10, 88,0.3),
-                            new IKRobotStep(20, 15, 88,0.3),
-                            new IKRobotStep(20, 20, 88,0.3),
-                            new IKRobotStep(20, 22, 88,0.3),
+                            new IKRobotStep(20, 0, 83,1.5),
+                            new IKRobotStep(20, 5, 83,0.3),
+                            new IKRobotStep(20, 10, 83,0.3),
+                            new IKRobotStep(20, 15, 83,0.3),
+                            new IKRobotStep(20, 20, 83,0.3),
+                            new IKRobotStep(20, 22, 83,0.3),
                         })
                     }),
 //                    new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
-                    new IKFieldStep(147, -22, 88,1),
+                    new IKFieldStep(147, -22, 83,1),
                     new ActionStep(StateKeys.ARM_CLAW, 1, 1),
 //                    new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
 //                    new NoOpStep(1),

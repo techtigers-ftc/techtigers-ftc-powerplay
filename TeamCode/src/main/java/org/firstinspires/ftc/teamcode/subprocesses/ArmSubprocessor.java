@@ -113,7 +113,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
 //            System.out.println("IK VALUES" + stateArmX + ", " + stateArmY + ", " + stateArmZ);
 
-            outputValues[4] = state.getValue(StateKeys.ARM_CLAW);
+            if (state.getValue(StateKeys.ARM_CLAW) == 1) {
+                outputValues[4] = outputValues[4]==0? 1: 0;
+            }
             outputValues[6] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
 
             if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {

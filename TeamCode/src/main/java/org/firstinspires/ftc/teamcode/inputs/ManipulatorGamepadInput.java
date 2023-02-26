@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
 import org.firstinspires.ftc.teamcode.inversekinematics.Quadrant;
+import org.opencv.core.Mat;
 import org.tinylog.Logger;
 
 import team.techtigers.ftc.core.Hardware;
@@ -13,6 +14,7 @@ import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.motion.inversekinematics.InverseKinematicsPositionCalculator;
 
 /**
  * Input for manipulator controller
@@ -28,6 +30,8 @@ public class ManipulatorGamepadInput implements IInput {
     private double armDegrees;
     private double armExtension;
     private int multiplier;
+    private int selectedHeight;
+    private final double[] poleHeights = new double[] {40, 65, 88};
 
     private final Quadrant Q1 = new Quadrant(Junction.V1, Junction.X3, new Junction[] {
            Junction.Z2, Junction.Y1, Junction.Y2, Junction.Y3, Junction.X2
@@ -57,6 +61,7 @@ public class ManipulatorGamepadInput implements IInput {
         armZ = 0;
         armDegrees = 0;
         armExtension = 0;
+        selectedHeight = 2;
     }
 
     /**
@@ -135,10 +140,18 @@ public class ManipulatorGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-       if (gamepad.a) {
-           state.setValue(StateKeys.ARM_CLAW, 0);
-       } else if (gamepad.b) {
+       if (gamepad.b) {
            state.setValue(StateKeys.ARM_CLAW, 1);
+       } else {
+           state.setValue(StateKeys.ARM_CLAW, 0);
+       }
+
+       if (gamepad.y) {
+           selectedHeight = 2;
+       } else if (gamepad.x) {
+           selectedHeight = 1;
+       } else if (gamepad.a) {
+           selectedHeight = 0;
        }
 
        if (time.seconds() > 0.3) {
@@ -159,38 +172,43 @@ public class ManipulatorGamepadInput implements IInput {
            } else if (gamepad.dpad_right) {
                armX = 0;
                armY = -14;
-               armZ = (multiplier == -1) ? 98 : 63;
+               armZ = poleHeights[selectedHeight];
+               armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armY, armX, 0));
+               armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
                time.reset();
            } else if (gamepad.dpad_left) {
                armX = 0;
                armY = 14;
-               armZ = (multiplier == -1) ? 63 : 98;
-               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-               time.reset();
-           } else if (gamepad.dpad_down) {
-               if (armZ < 25) {
-                   armX = 20;
-                   armY = 0;
-                   armZ = -6;
-               } else {
-                   armX = 20;
-                   armY = 0;
-                   armZ = 10;
-               }
+               armZ = poleHeights[selectedHeight];
+               armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armY, armX, 0));
+               armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
                time.reset();
            } else if (gamepad.dpad_up) {
-               multiplier = -multiplier;
+               armX = 0;
+               armY = 14;
+               armZ = poleHeights[selectedHeight];
+               armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armY, armX, 0));
+               armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
+               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+               time.reset();
+           } else if (gamepad.dpad_down) {
+               armX = 21.7;
+               armY = 1.44;
+               armZ = 2.72;
+               armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armY, armX, 0));
+               armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
+               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
                time.reset();
            } else {
                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
            }
        }
 
-        Logger.tag("telemetry").debug("Extension: " + armExtension);
-        Logger.tag("telemetry").debug("Degrees: " + armDegrees);
-        setStateValues(state);
+       Logger.tag("telemetry").debug("Extension: " + armExtension);
+       Logger.tag("telemetry").debug("Degrees: " + armDegrees);
+       setStateValues(state);
     }
 
     @Override
