@@ -66,9 +66,10 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * Starts an Articulation Profile on the robot
      * @param targetArmState The target arm state of the profile
      * @param currentArmState The current arm state of the profile
+     * @param profileName The name of the desired profile
      */
-    private void startProfile(ArmState targetArmState, ArmState currentArmState) {
-        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState);
+    private void startProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
+        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState, profileName);
         timer.reset();
         isInAutoMode = true;
     }
@@ -80,7 +81,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param height The height of the target
      * @param state The robot's state
      */
-    private void startIKProfile(double x, double y, double height, State state) throws StatePropertyNotFoundException {
+    private void startIKProfile(double x, double y, double height, State state, String profileName) throws StatePropertyNotFoundException {
         Pose2D pose = getRobotPose(state);
         ArmState currentArmState = getCurrentArmState();
 
@@ -89,7 +90,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height, pose.orientation);
 
-        startProfile(targetArmState, currentArmState);
+        startProfile(targetArmState, currentArmState, profileName);
     }
 
     /**
@@ -98,11 +99,11 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param y The amount in the y-direction for the arm to extend
      * @param z The amount vertically for the arm to extend
      */
-    private void startRobotCenteredIKProfile(double x, double y, double z) {
+    private void startRobotCenteredIKProfile(double x, double y, double z, String profileName) {
         ArmState currentArmState = getCurrentArmState();
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(x, y, z, 0);
 
-        startProfile(targetArmState, currentArmState);
+        startProfile(targetArmState, currentArmState, profileName);
     }
 
     @Override
@@ -114,14 +115,18 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
 //            System.out.println("IK VALUES" + stateArmX + ", " + stateArmY + ", " + stateArmZ);
 
             if (state.getValue(StateKeys.ARM_CLAW) == 1) {
-                outputValues[4] = outputValues[4]==0? 1: 0;
+//                outputValues[4] = outputValues[4]==0? 0.6: 0;
             }
-            outputValues[6] += state.getValue(StateKeys.ARM_SLIDE_POSITION_CHANGE);
+
+            outputValues[4] = state.getValue(StateKeys.TUNER_PARAM_1);
+            outputValues[3] = state.getValue(StateKeys.TUNER_PARAM_2);
 
             if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
-                startIKProfile(stateArmX, stateArmY, stateArmZ, state);
+                startIKProfile(stateArmX, stateArmY, stateArmZ, state, "regular");
             } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
-                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ);
+                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
+            } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
+                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
             }
         } else {
             HashMap<String, Double> profileState;

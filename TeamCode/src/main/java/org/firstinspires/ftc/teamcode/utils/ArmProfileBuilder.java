@@ -19,10 +19,10 @@ import team.techtigers.ftc.core.motion.SerialAction;
 public class ArmProfileBuilder {
     private static final double STARTING_OFFSET = Math.toRadians(5);
 
-    public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState) {
+    public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
         State state = State.getInstance();
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
-        double baseDegrees = Math.toDegrees(Math.PI/2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
+        double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
         double wristDegrees = -baseDegrees + jointDegrees;
 
@@ -42,41 +42,97 @@ public class ArmProfileBuilder {
                 ArmProfileConstants.BASE_SECONDS_PER_POWER, 0));
         double jointDuration = Math.abs(Math.max((jointTarget - currentArmState.jointPos) *
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0));
+        double wristDuration = Math.max(Math.max(baseDuration, jointDuration), rotationDuration);
 
         System.out.println("-----------------------------------");
         System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
-        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_PER_TICK);
+        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK);
         System.out.printf("Durations: %f , %f , %f, %f \n", rotationDuration, baseDuration, jointDuration, slideDuration);
         System.out.printf("Current: %f, %f, %f, %f \n", currentArmState.rotationPos, currentArmState.basePos, currentArmState.jointPos, slideNow);
 
-        return new ArticulationProfile(new SerialAction(new IAction[]{
-                new ParallelAction(new IAction[]{
-                        new MotorAction(
-                                targetArmState.slidePos/ ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                Math.min(slideDuration, 0.8),
-                                currentArmState.slidePos,
-                                "slidePosition"),
-                        new MotorAction(
-                                rotationTarget,
-                                rotationDuration,
-                                currentArmState.rotationPos,
-                                "rotation"),
-                        new MotorAction(
-                                baseTarget,
-                                baseDuration,
-                                currentArmState.basePos,
-                                "base"),
-                        new MotorAction(
-                                jointTarget,
-                                jointDuration,
-                                currentArmState.jointPos,
-                                "joint"),
-                        new MotorAction(
-                                wristTarget,
-                                Math.max(Math.max(baseDuration, jointDuration), rotationDuration),
-                                currentArmState.wristPos,
-                                "wrist"),
-                }),
-        }));
+        switch (profileName) {
+            case "regular":
+                return new ArticulationProfile(new SerialAction(new IAction[]{
+                        new ParallelAction(new IAction[]{
+                                new MotorAction(
+                                        targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                        slideDuration,
+                                        currentArmState.slidePos,
+                                        "slidePosition"),
+                                new MotorAction(
+                                        rotationTarget,
+                                        rotationDuration,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
+                                new MotorAction(
+                                        baseTarget,
+                                        baseDuration,
+                                        currentArmState.basePos,
+                                        "base"),
+                                new MotorAction(
+                                        jointTarget,
+                                        jointDuration,
+                                        currentArmState.jointPos,
+                                        "joint"),
+                                new MotorAction(
+                                        wristTarget,
+                                        wristDuration,
+                                        currentArmState.wristPos,
+                                        "wrist"),
+                        }),
+                }));
+            case "receive":
+                return new ArticulationProfile(new SerialAction(new IAction[]{
+                        new SerialAction(new IAction[]{
+                                new MotorAction(
+                                        0.4,
+                                        0.5,
+                                        0,
+                                        "claw"
+                                ),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                rotationTarget,
+                                                rotationDuration,
+                                                currentArmState.rotationPos,
+                                                "rotation"),
+                                        new MotorAction(
+                                                0,
+                                                rotationDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                0,
+                                                rotationDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                }),
+                                new MotorAction(
+                                        targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                        0.8,
+                                        currentArmState.slidePos,
+                                        "slidePosition"),
+                                new ParallelAction(new IAction[] {
+                                        new MotorAction(
+                                                baseTarget,
+                                                0.5,
+                                                0,
+                                                "base"),
+                                        new MotorAction(
+                                                jointTarget,
+                                                0.5,
+                                                0,
+                                                "joint"),
+                                })
+                        }),
+                }));
+            default:
+                return new ArticulationProfile(new SerialAction(new IAction[]{}));
+        }
     }
 }

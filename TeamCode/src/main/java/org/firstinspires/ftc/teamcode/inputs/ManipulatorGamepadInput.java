@@ -31,30 +31,30 @@ public class ManipulatorGamepadInput implements IInput {
     private double armExtension;
     private int multiplier;
     private int selectedHeight;
-    private final double[] poleHeights = new double[] {40, 65, 88};
+    private final double[] poleHeights = new double[]{40, 65, 88};
 
-    private final Quadrant Q1 = new Quadrant(Junction.V1, Junction.X3, new Junction[] {
-           Junction.Z2, Junction.Y1, Junction.Y2, Junction.Y3, Junction.X2
+    private final Quadrant Q1 = new Quadrant(Junction.V1, Junction.X3, new Junction[]{
+            Junction.Z2, Junction.Y1, Junction.Y2, Junction.Y3, Junction.X2
     });
-    private final Quadrant Q2 = new Quadrant(Junction.V1, Junction.X3, new Junction[] {
-           Junction.X2, Junction.W1, Junction.W2, Junction.W3, Junction.V2
+    private final Quadrant Q2 = new Quadrant(Junction.V1, Junction.X3, new Junction[]{
+            Junction.X2, Junction.W1, Junction.W2, Junction.W3, Junction.V2
     });
-    private final Quadrant Q3 = new Quadrant(Junction.V1, Junction.X3, new Junction[] {
-           Junction.Z4, Junction.Y3, Junction.Y4, Junction.Y5, Junction.X4
+    private final Quadrant Q3 = new Quadrant(Junction.V1, Junction.X3, new Junction[]{
+            Junction.Z4, Junction.Y3, Junction.Y4, Junction.Y5, Junction.X4
     });
-    private final Quadrant Q4 = new Quadrant(Junction.V1, Junction.X3, new Junction[] {
-           Junction.X4, Junction.W3, Junction.W4, Junction.W5, Junction.V4
+    private final Quadrant Q4 = new Quadrant(Junction.V1, Junction.X3, new Junction[]{
+            Junction.X4, Junction.W3, Junction.W4, Junction.W5, Junction.V4
     });
-    private final Quadrant[] quadrants = new Quadrant[] {Q1, Q2, Q3, Q4};
+    private final Quadrant[] quadrants = new Quadrant[]{Q1, Q2, Q3, Q4};
 
     /**
      * Initialize driver input using HardwareManager
      */
-    public ManipulatorGamepadInput(String config){
+    public ManipulatorGamepadInput(String config) {
         this.armSlidePos = 0;
         this.time = new ElapsedTime();
 
-        this.multiplier = config.equals("right")? 1: -1;
+        this.multiplier = config.equals("right") ? 1 : -1;
 
         armX = 0;
         armY = 0;
@@ -66,6 +66,7 @@ public class ManipulatorGamepadInput implements IInput {
 
     /**
      * Will return the current quadrant the robot is in. Null if not in a quadrant
+     *
      * @param state The state of the robot
      * @return The current quadrant
      * @throws StatePropertyNotFoundException When a state property isn't found
@@ -84,16 +85,16 @@ public class ManipulatorGamepadInput implements IInput {
         double adjRightBoundX = rightBoundX - leftBoundX;
         double adjTopBoundY = topBoundY - bottomBoundY;
 
-        if (adjRobotX < 0 || adjRobotX > adjRightBoundX || adjRobotY < 0 || adjRobotY > adjTopBoundY ) {
+        if (adjRobotX < 0 || adjRobotX > adjRightBoundX || adjRobotY < 0 || adjRobotY > adjTopBoundY) {
             // TODO: Implement Light Warning here
             return null;
         }
 
-        double quadrantXLength = (adjRightBoundX - leftBoundX)/2;
-        double quadrantYLength = (adjTopBoundY - bottomBoundY)/2;
+        double quadrantXLength = (adjRightBoundX - leftBoundX) / 2;
+        double quadrantYLength = (adjTopBoundY - bottomBoundY) / 2;
 
-        int quotientX = (int) (adjRobotX/quadrantXLength);
-        int quotientY = (int) (adjRobotY/quadrantYLength);
+        int quotientX = (int) (adjRobotX / quadrantXLength);
+        int quotientY = (int) (adjRobotY / quadrantYLength);
 
         int quadrantIndex = (2 * quotientX) + quotientY;
 
@@ -102,7 +103,8 @@ public class ManipulatorGamepadInput implements IInput {
 
     /**
      * Sets the IK values given a quadrant and a pole
-     * @param quadrant The quadrant the pole is in
+     *
+     * @param quadrant  The quadrant the pole is in
      * @param poleIndex The index of the required pole
      */
     private void setIKValues(Quadrant quadrant, int poleIndex) {
@@ -114,6 +116,7 @@ public class ManipulatorGamepadInput implements IInput {
 
     /**
      * Will set IK values in state
+     *
      * @param state The state of the robot
      */
     private void setStateValues(State state) {
@@ -140,75 +143,74 @@ public class ManipulatorGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-       if (gamepad.b) {
-           state.setValue(StateKeys.ARM_CLAW, 1);
-       } else {
-           state.setValue(StateKeys.ARM_CLAW, 0);
-       }
+        if (gamepad.y) {
+            selectedHeight = 2;
+        } else if (gamepad.x) {
+            selectedHeight = 1;
+        } else if (gamepad.a) {
+            selectedHeight = 0;
+        }
 
-       if (gamepad.y) {
-           selectedHeight = 2;
-       } else if (gamepad.x) {
-           selectedHeight = 1;
-       } else if (gamepad.a) {
-           selectedHeight = 0;
-       }
+        if (time.seconds() > 0.3) {
+            if (gamepad.b) {
+                state.setValue(StateKeys.ARM_CLAW, 1);
+            } else {
+                state.setValue(StateKeys.ARM_CLAW, 0);
+            }
+            if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
 
-       if (time.seconds() > 0.3) {
-           if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
+                armExtension += gamepad.left_stick_y;
+                armExtension = Math.min(Math.max(armExtension, 0), 56.23);
+                armDegrees -= gamepad.left_stick_x * 2;
+                armDegrees = Math.min(Math.max(armDegrees, -90), 90);
 
-               armExtension += gamepad.left_stick_y;
-               armExtension = Math.min(Math.max(armExtension, 0), 56.23);
-               armDegrees -= gamepad.left_stick_x * 2;
-               armDegrees = Math.min(Math.max(armDegrees, -90), 90);
+                armX = armExtension * Math.cos(Math.toRadians(armDegrees));
+                armY = armExtension * Math.sin(Math.toRadians(armDegrees));
 
-               armX = armExtension * Math.cos(Math.toRadians(armDegrees));
-               armY = armExtension * Math.sin(Math.toRadians(armDegrees));
+                armZ += (-gamepad.left_trigger + gamepad.right_trigger) * 2;
+                armZ = Math.min(90, Math.max(-10, armZ));
 
-               armZ += (-gamepad.left_trigger + gamepad.right_trigger)*2;
-               armZ = Math.min(90, Math.max(-10, armZ));
+                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+            } else if (gamepad.dpad_right) {
+                armX = 0;
+                armY = -14;
+                armZ = poleHeights[selectedHeight];
+                armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
+                armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
+                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+                time.reset();
+            } else if (gamepad.dpad_left) {
+                armX = 0;
+                armY = 14;
+                armZ = poleHeights[selectedHeight];
+                armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
+                armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
+                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+                time.reset();
+            } else if (gamepad.dpad_up) {
+                armX = 0;
+                armY = 14;
+                armZ = poleHeights[selectedHeight];
+                armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
+                armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
+                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+                time.reset();
+            } else if (gamepad.dpad_down) {
+                armX = 15.6;
+                armY = 0;
+                armZ = -3.9;
+                armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
+                armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
+                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 2);
+                time.reset();
+            } else {
+                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
+            }
+        }
 
-               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-           } else if (gamepad.dpad_right) {
-               armX = 0;
-               armY = -14;
-               armZ = poleHeights[selectedHeight];
-               armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armY, armX, 0));
-               armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
-               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-               time.reset();
-           } else if (gamepad.dpad_left) {
-               armX = 0;
-               armY = 14;
-               armZ = poleHeights[selectedHeight];
-               armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armY, armX, 0));
-               armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
-               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-               time.reset();
-           } else if (gamepad.dpad_up) {
-               armX = 0;
-               armY = 14;
-               armZ = poleHeights[selectedHeight];
-               armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armY, armX, 0));
-               armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
-               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-               time.reset();
-           } else if (gamepad.dpad_down) {
-               armX = 21.7;
-               armY = 1.44;
-               armZ = 2.72;
-               armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armY, armX, 0));
-               armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2));
-               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-               time.reset();
-           } else {
-               state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
-           }
-       }
-
-       Logger.tag("telemetry").debug("Extension: " + armExtension);
-       Logger.tag("telemetry").debug("Degrees: " + armDegrees);
-       setStateValues(state);
+        Logger.tag("telemetry").debug("Extension: " + armExtension);
+        Logger.tag("telemetry").debug("Degrees: " + armDegrees);
+        setStateValues(state);
     }
 
     @Override

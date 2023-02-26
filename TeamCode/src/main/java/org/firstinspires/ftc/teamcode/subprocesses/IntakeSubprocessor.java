@@ -23,7 +23,7 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
     private final double[] outputPowers;
     private String profileName;
 
-    private final double SLIDE_POWER = 1;
+    private final double SLIDE_POWER = 0.5;
 
     /**
      * Initializes the Intake Subprocessor
