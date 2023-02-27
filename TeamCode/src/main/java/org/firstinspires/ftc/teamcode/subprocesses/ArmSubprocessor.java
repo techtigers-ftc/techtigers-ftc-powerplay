@@ -118,6 +118,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
             } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
+            } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
+                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
             }
 
             clawState = state.getValue(StateKeys.ARM_CLAW);
@@ -139,6 +141,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
             outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
 
+            state.setValue(StateKeys.ARM_CLAW, clawState);
         }
 
         // TODO: Implement min and max values as constants

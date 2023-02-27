@@ -56,7 +56,7 @@ public class ArmProfileBuilder {
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.4, slideDuration),
+                                        Math.min(0.5, slideDuration),
                                         currentArmState.slidePos,
                                         "slidePosition"),
                                 new MotorAction(
@@ -85,7 +85,7 @@ public class ArmProfileBuilder {
                 return new ArticulationProfile(new SerialAction(new IAction[]{
                         new SerialAction(new IAction[]{
                                 new MotorAction(
-                                        0.4,
+                                        1,
                                         0.5,
                                         0,
                                         "claw"
@@ -114,7 +114,7 @@ public class ArmProfileBuilder {
                                 }),
                                 new MotorAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.8, slideDuration),
+                                        Math.min(0.5, slideDuration),
                                         currentArmState.slidePos,
                                         "slidePosition"),
                                 new ParallelAction(new IAction[] {
@@ -129,6 +129,41 @@ public class ArmProfileBuilder {
                                                 0,
                                                 "joint"),
                                 })
+                        }),
+                }));
+            case "drop":
+                return new ArticulationProfile(new SerialAction(new IAction[]{
+                        new MotorAction(
+                                targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                Math.min(0.5, slideDuration),
+                                currentArmState.slidePos,
+                                "slidePosition"),
+                        new ParallelAction(new IAction[]{
+                                new MotorAction(
+                                        rotationTarget,
+                                        rotationDuration,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
+                                new MotorAction(
+                                        baseTarget,
+                                        rotationDuration,
+                                        currentArmState.basePos,
+                                        "base"),
+                                new MotorAction(
+                                        jointTarget,
+                                        rotationDuration,
+                                        currentArmState.jointPos,
+                                        "joint"),
+                                new MotorAction(
+                                        wristTarget,
+                                        wristDuration,
+                                        currentArmState.wristPos,
+                                        "wrist"),
+                                new MotorAction(
+                                        targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                        Math.min(0.5, slideDuration),
+                                        targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                        "slidePosition"),
                         }),
                 }));
             default:
