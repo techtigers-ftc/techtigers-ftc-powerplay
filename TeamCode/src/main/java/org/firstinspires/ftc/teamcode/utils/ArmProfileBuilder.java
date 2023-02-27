@@ -24,7 +24,7 @@ public class ArmProfileBuilder {
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
-        double wristDegrees = Math.max(Math.min(-baseDegrees + jointDegrees, 90), 0);
+        double wristDegrees = Math.max(Math.min(-baseDegrees + jointDegrees, 70), 0);
 
         double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
         double baseTarget = baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE;
@@ -56,7 +56,7 @@ public class ArmProfileBuilder {
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.4, slideDuration),
+                                        slideDuration,
                                         currentArmState.slidePos,
                                         "slidePosition"),
                                 new MotorAction(
@@ -114,7 +114,7 @@ public class ArmProfileBuilder {
                                 }),
                                 new MotorAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.8, slideDuration),
+                                        slideDuration,
                                         currentArmState.slidePos,
                                         "slidePosition"),
                                 new ParallelAction(new IAction[] {

@@ -24,11 +24,24 @@ import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Left Bonus Auto", group = "TEST")
 public class LeftBonusAutoOpmode extends DefaultOpmode {
-    private SerialStep coneDrop(double dropHeight) {
+    private SerialStep coneDrop() {
         return new SerialStep(new IStep[] {
                 new IKRobotStep(20, 0, 40, 0.75),
-                new IKFieldStep(126, 78, dropHeight, 0.75),
-                new IKFieldStep(126, 88, dropHeight, 0.5),
+//                new IKFieldStep(126, 78, dropHeight, 0.75),
+//                new IKFieldStep(126, 88, dropHeight, 0.5),
+                new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
+                new IKFieldStep(126, 88, 37, 0.5),
+                new IKRobotStep(27, 20, 88, 1),
+                new IKFieldStep(159, -28, 88,1),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+        });
+    }
+
+    private SerialStep coneReceive(double receiveHeight) {
+        return new SerialStep(new IStep[] {
+                new IKRobotStep(20, 0, 40, 0.75),
+                new IKFieldStep(126, 78, receiveHeight, 0.75),
+                new IKFieldStep(126, 88, receiveHeight, 0.5),
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
                 new IKFieldStep(126, 88, 37, 0.5),
                 new IKRobotStep(27, 20, 88, 1),
@@ -62,21 +75,18 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                     new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
                     new ParallelStep(new IStep[] {
                         new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
-                        new IKRobotStep(20, 0, 30, 1),
+                        new SerialStep(new IStep[] {
+                                new IKRobotStep(0, -30, 10, 1),
+                        })
                     }),
-                    new IKFieldStep(126, 78, 18, 0.75),
-                    new IKFieldStep(126, 88, 18, 0.5),
+                    new IKFieldStep(126, 88, 10, 0.95),
                     new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
-                    new IKFieldStep(126, 88, 37, 0.75),
-                    new IKRobotStep(27, 20, 88, 1),
-                    new IKFieldStep(159, -28, 88,1),
+                    new IKFieldStep(126, 88, 35, 0.75),
+                    new IKRobotStep(10, 0, 78, 1),
+                    new IKFieldStep(156, -28, 93,1),
                     new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
-                    coneDrop(15),
-                    coneDrop(12)
-////                    coneDrop(4),
-////                    coneDrop(2),
-////                    coneDrop(-6),
-////                    coneDrop(-10),
+//                    coneDrop(15),
+//                    coneDrop(12)
             };
         } catch (ProfileCalculationException e) {
             throw new RuntimeException(e.getMessage());

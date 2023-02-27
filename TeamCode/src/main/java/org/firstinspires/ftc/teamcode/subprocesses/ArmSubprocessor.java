@@ -146,6 +146,9 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
         outputValues[6] = Math.min(outputValues[6], 1390);
 
         outputValues[4] = (outputValues[3] * wristSlope) + (clawOpen * clawState);
+        if (clawState == 1) {
+            outputValues[4] = 1;
+        }
         Logger.tag("telemetry").debug("WRIST POS: " + outputValues[3]);
         Logger.tag("telemetry").debug("Claw POS: " + outputValues[4]);
 
