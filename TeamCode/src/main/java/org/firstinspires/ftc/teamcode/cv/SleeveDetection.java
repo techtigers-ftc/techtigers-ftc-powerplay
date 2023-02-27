@@ -34,7 +34,7 @@ public class SleeveDetection extends BasePipeline {
     }
 
     // TOPLEFT anchor point for the bounding box
-    private final static Point SLEEVE_TOPLEFT_ANCHOR_POINT = new Point(52.5, 30);
+    private final static Point SLEEVE_TOPLEFT_ANCHOR_POINT = new Point(82.5, 30);
 
     // Width and height for the bounding box
     public static int REGION_WIDTH = 55;
