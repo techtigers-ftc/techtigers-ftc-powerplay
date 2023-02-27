@@ -32,21 +32,7 @@ public class ManipulatorGamepadInput implements IInput {
     private double clawPos;
     private int multiplier;
     private int selectedHeight;
-    private final double[] poleHeights = new double[]{40, 55, 88};
-
-    private final Quadrant Q1 = new Quadrant(Junction.V1, Junction.X3, new Junction[]{
-            Junction.Z2, Junction.Y1, Junction.Y2, Junction.Y3, Junction.X2
-    });
-    private final Quadrant Q2 = new Quadrant(Junction.V1, Junction.X3, new Junction[]{
-            Junction.X2, Junction.W1, Junction.W2, Junction.W3, Junction.V2
-    });
-    private final Quadrant Q3 = new Quadrant(Junction.V1, Junction.X3, new Junction[]{
-            Junction.Z4, Junction.Y3, Junction.Y4, Junction.Y5, Junction.X4
-    });
-    private final Quadrant Q4 = new Quadrant(Junction.V1, Junction.X3, new Junction[]{
-            Junction.X4, Junction.W3, Junction.W4, Junction.W5, Junction.V4
-    });
-    private final Quadrant[] quadrants = new Quadrant[]{Q1, Q2, Q3, Q4};
+    private final double[] poleHeights = new double[]{40, 60, 88};
 
     /**
      * Initialize driver input using HardwareManager
@@ -64,43 +50,6 @@ public class ManipulatorGamepadInput implements IInput {
         armExtension = 0;
         selectedHeight = 2;
         clawPos = 0;
-    }
-
-    /**
-     * Will return the current quadrant the robot is in. Null if not in a quadrant
-     *
-     * @param state The state of the robot
-     * @return The current quadrant
-     * @throws StatePropertyNotFoundException When a state property isn't found
-     */
-    private Quadrant getQuadrant(State state) throws StatePropertyNotFoundException {
-        double leftBoundX = Q1.bottomLeft.x;
-        double bottomBoundY = Q1.bottomLeft.y;
-        double rightBoundX = Q4.bottomLeft.x;
-        double topBoundY = Q4.bottomLeft.y;
-
-        double robotX = state.getValue(StateKeys.ROBOT_X);
-        double robotY = state.getValue(StateKeys.ROBOT_Y);
-
-        double adjRobotX = robotX - leftBoundX;
-        double adjRobotY = robotY - bottomBoundY;
-        double adjRightBoundX = rightBoundX - leftBoundX;
-        double adjTopBoundY = topBoundY - bottomBoundY;
-
-        if (adjRobotX < 0 || adjRobotX > adjRightBoundX || adjRobotY < 0 || adjRobotY > adjTopBoundY) {
-            // TODO: Implement Light Warning here
-            return null;
-        }
-
-        double quadrantXLength = (adjRightBoundX - leftBoundX) / 2;
-        double quadrantYLength = (adjTopBoundY - bottomBoundY) / 2;
-
-        int quotientX = (int) (adjRobotX / quadrantXLength);
-        int quotientY = (int) (adjRobotY / quadrantYLength);
-
-        int quadrantIndex = (2 * quotientX) + quotientY;
-
-        return quadrants[quadrantIndex];
     }
 
     /**
@@ -153,13 +102,15 @@ public class ManipulatorGamepadInput implements IInput {
             selectedHeight = 0;
         }
 
-        if (time.seconds() > 0.3) {
+        if (time.seconds() > 0.5) {
             if (gamepad.b) {
                 clawPos = clawPos == 0? 1: 0;
                 time.reset();
                 state.setValue(StateKeys.ARM_CLAW, clawPos);
             }
+        }
 
+        if (time.seconds() > 0.3) {
             if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
 
                 armExtension += gamepad.left_stick_y;
