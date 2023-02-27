@@ -137,8 +137,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
             outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
             outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
             outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
-            clawState = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
-            outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
+            clawState = profileState.containsKey("claw") ? profileState.get("claw") : clawState;
             outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
 
             state.setValue(StateKeys.ARM_CLAW, clawState);
