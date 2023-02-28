@@ -11,7 +11,7 @@ public class Rishabh implements ICantSpell {
 
     @Override
     public int getBrainAge() {
-        return 9999999;
+        return -9999999;
     }
 
     @Override
@@ -22,7 +22,8 @@ public class Rishabh implements ICantSpell {
                 "Acti9ons (Actions)",
                 "Quiz (Quick)",
                 "Majoruity (Majority)",
-                "Mesore (Measure)"
+                "Mesore (Measure)",
+                "telemtru (Telemetry)"
         };
     }
 }

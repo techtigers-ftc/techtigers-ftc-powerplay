@@ -34,11 +34,11 @@ public class SleeveDetection extends BasePipeline {
     }
 
     // TOPLEFT anchor point for the bounding box
-    private final static Point SLEEVE_TOPLEFT_ANCHOR_POINT = new Point(52.5, 30);
+    private final static Point SLEEVE_TOPLEFT_ANCHOR_POINT = new Point(100, 70);
 
     // Width and height for the bounding box
-    public static int REGION_WIDTH = 55;
-    public static int REGION_HEIGHT = 55;
+    public static int REGION_WIDTH = 10;
+    public static int REGION_HEIGHT = 10;
 
     // Color definitions
     private final Scalar
@@ -98,7 +98,38 @@ public class SleeveDetection extends BasePipeline {
                     2
             );
         }
-
+//        top left
+        Imgproc.rectangle(
+                input,
+                new Point(75, 87),
+                new Point(80, 92),
+                new Scalar(85, 255, 255),
+                2
+        );
+//        top right
+        Imgproc.rectangle(
+                input,
+                new Point(75, 52),
+                new Point(80, 57),
+                new Scalar(85, 255, 255),
+                2
+        );
+//        bottom right
+        Imgproc.rectangle(
+                input,
+                new Point(135, 43),
+                new Point(140, 48),
+                new Scalar(85, 255, 255),
+                2
+        );
+//        bottom left
+        Imgproc.rectangle(
+                input,
+                new Point(135, 100),
+                new Point(140, 105),
+                new Scalar(85, 255, 255),
+                2
+        );
         // Release and return input
         areaMat.release();
         return input;

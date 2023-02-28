@@ -15,7 +15,6 @@ public class Alisha implements ICantSpell {
     public String[] getMisspellings() {
         return new String[] {
                 "Something about Rishabh",
-
         };
     }
 }
