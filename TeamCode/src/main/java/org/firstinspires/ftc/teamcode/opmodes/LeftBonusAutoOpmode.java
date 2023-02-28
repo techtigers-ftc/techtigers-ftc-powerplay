@@ -27,7 +27,7 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
     private SerialStep coneDrop() {
         return new SerialStep(new IStep[] {
                 new IKFieldStep(126, 88, 37, 0.75),
-                new IKRobotStep(27, 20, 88, 1),
+                new IKRobotStep(27, 20, 88, 0.75),
                 new IKFieldStep(154, -28, 88,0.5),
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
         });
@@ -35,7 +35,7 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
 
     private SerialStep coneReceive(double receiveHeight) {
         return new SerialStep(new IStep[] {
-                new IKRobotStep(20, 0, 40, 0.75),
+                new IKRobotStep(20, 0, 40, 0.5),
                 new IKFieldStep(126, 78, receiveHeight, 0.75),
                 new IKFieldStep(126, 88, receiveHeight, 0.5),
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
