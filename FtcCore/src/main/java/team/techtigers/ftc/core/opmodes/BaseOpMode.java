@@ -56,6 +56,7 @@ public abstract class BaseOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
         // Create inputs and subsystems
+        ElapsedTime time = new ElapsedTime();
         IInput rootInput = configInputs();
         ISubsystem rootSubsystem = configSubsystems();
 
@@ -94,12 +95,16 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         waitForStart();
 
+
         while (opModeIsActive()) {
             try {
+                double lastTime = time.milliseconds();
                 rootInput.update(state);
                 rootSubsystem.process(state);
                 rootSubsystem.update();
                 setLogs();
+                double cycleTime = time.milliseconds() - lastTime;
+                telemetry.addData("Cycle Time", cycleTime);
                 telemetry.update();
             } catch (StatePropertyNotFoundException e) {
                 throw new IllegalArgumentException("A state property was not found: " + e.getMessage());

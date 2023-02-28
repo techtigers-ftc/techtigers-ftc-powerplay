@@ -31,6 +31,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private final double[] outputValues;
     private final double clawOpen = 0.51282;
     private final double wristSlope = 0.487179 * 0.9;
+    private int counter = 0;
 
     /**
      * Initializes the arm subprocessor
@@ -68,7 +69,8 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
      * @param profileName The name of the desired profile
      */
     private void startProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
-        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState, profileName);
+        counter++;
+        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState, profileName, counter);
         timer.reset();
         isInAutoMode = true;
     }

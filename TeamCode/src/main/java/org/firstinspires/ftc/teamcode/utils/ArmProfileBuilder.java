@@ -20,7 +20,7 @@ import team.techtigers.ftc.core.motion.SlideAction;
 public class ArmProfileBuilder {
     private static final double STARTING_OFFSET = Math.toRadians(5);
 
-    public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
+    public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName, int counter) {
         State state = State.getInstance();
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
@@ -46,10 +46,11 @@ public class ArmProfileBuilder {
         double wristDuration = Math.max(Math.max(baseDuration, jointDuration), rotationDuration);
 
         System.out.println("-----------------------------------");
-        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
-        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK);
-        System.out.printf("Durations: %f , %f , %f, %f \n", rotationDuration, baseDuration, jointDuration, slideDuration);
-        System.out.printf("Current: %f, %f, %f, %f \n", currentArmState.rotationPos, currentArmState.basePos, currentArmState.jointPos, slideNow);
+//        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
+//        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK);
+//        System.out.printf("Durations: %f , %f , %f, %f \n", rotationDuration, baseDuration, jointDuration, slideDuration);
+//        System.out.printf("Current: %f, %f, %f, %f \n", currentArmState.rotationPos, currentArmState.basePos, currentArmState.jointPos, slideNow);
+        System.out.println(counter + ": " + Math.max(rotationDuration, Math.max(baseDuration, Math.max(jointDuration, Math.min(slideDuration, 0.5)))));
 
         switch (profileName) {
             case "regular":
