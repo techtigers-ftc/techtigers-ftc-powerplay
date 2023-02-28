@@ -32,7 +32,7 @@ public class ManipulatorGamepadInput implements IInput {
     private double clawPos;
     private int multiplier;
     private int selectedHeight;
-    private final double[] poleHeights = new double[]{40, 60, 88};
+    private final double[] poleHeights = new double[]{40, 60, 80};
 
     /**
      * Initialize driver input using HardwareManager
@@ -121,8 +121,8 @@ public class ManipulatorGamepadInput implements IInput {
                 armX = (armExtension+10) * Math.cos(Math.toRadians(armDegrees));
                 armY = (armExtension+10) * Math.sin(Math.toRadians(armDegrees));
 
-                armZ += (-gamepad.left_trigger + gamepad.right_trigger) * 2;
-                armZ = Math.min(90, Math.max(-10, armZ));
+                armZ += (-gamepad.left_trigger + gamepad.right_trigger);
+                armZ = Math.min(85, Math.max(-5, armZ));
 
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
             } else if (gamepad.dpad_right) {

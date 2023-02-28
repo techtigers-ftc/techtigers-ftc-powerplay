@@ -12,6 +12,7 @@ import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
+import team.techtigers.ftc.core.motion.SlideAction;
 
 /**
  * Creates Articulation Profiles to perform tasks on the robot
@@ -59,7 +60,7 @@ public class ArmProfileBuilder {
                                         Math.min(0.5, slideDuration),
                                         currentArmState.slidePos,
                                         "slidePosition"),
-                                new MotorAction(
+                               new MotorAction(
                                         rotationTarget,
                                         rotationDuration,
                                         currentArmState.rotationPos,
@@ -112,10 +113,11 @@ public class ArmProfileBuilder {
                                                 currentArmState.wristPos,
                                                 "wrist"),
                                 }),
-                                new MotorAction(
+                                new SlideAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
                                         Math.min(0.5, slideDuration),
                                         currentArmState.slidePos,
+                                        "slidePower",
                                         "slidePosition"),
                                 new ParallelAction(new IAction[] {
                                         new MotorAction(
@@ -133,10 +135,11 @@ public class ArmProfileBuilder {
                 }));
             case "drop":
                 return new ArticulationProfile(new SerialAction(new IAction[]{
-                        new MotorAction(
+                        new SlideAction(
                                 targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
                                 Math.min(0.5, slideDuration),
                                 currentArmState.slidePos,
+                                "slidePower",
                                 "slidePosition"),
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
@@ -159,10 +162,11 @@ public class ArmProfileBuilder {
                                         wristDuration,
                                         currentArmState.wristPos,
                                         "wrist"),
-                                new MotorAction(
+                                new SlideAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
                                         Math.min(0.5, slideDuration),
                                         targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                        "slidePower",
                                         "slidePosition"),
                         }),
                 }));

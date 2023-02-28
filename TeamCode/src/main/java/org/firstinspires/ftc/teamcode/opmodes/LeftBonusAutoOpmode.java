@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
+import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -35,7 +36,7 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
 
     private SerialStep coneReceive(double receiveHeight) {
         return new SerialStep(new IStep[] {
-                new IKRobotStep(20, 0, 40, 0.5),
+                new IKRobotStep(20, 0, 40, 0.75),
                 new IKFieldStep(126, 78, receiveHeight, 0.75),
                 new IKFieldStep(126, 88, receiveHeight, 0.5),
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
@@ -80,10 +81,7 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                     coneDrop(),
                     coneReceive(7),
                     coneDrop(),
-                    new ParallelStep(new IStep[] {
-                        new IKRobotStep(0, 0, 0, 1),
-                        new P2PDriveStep(1.25, new Pose2D(124, 24, 0), new Pose2D(124, -60, 0), SHORT_Y_PID)
-                    })
+                    new ParkingStep(StateKeys.CONE_POSITION, "left")
 ////                    coneDrop(4),
 ////                    coneDrop(2),
 ////                    coneDrop(-6),
