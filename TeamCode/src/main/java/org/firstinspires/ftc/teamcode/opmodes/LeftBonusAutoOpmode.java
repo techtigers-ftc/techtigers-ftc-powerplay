@@ -24,16 +24,21 @@ import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Left Bonus Auto", group = "TEST")
 public class LeftBonusAutoOpmode extends DefaultOpmode {
-    private SerialStep coneDrop(double dropHeight) {
+    private SerialStep coneDrop() {
+        return new SerialStep(new IStep[] {
+                new IKFieldStep(126, 88, 37, 0.75),
+                new IKRobotStep(27, 20, 88, 1),
+                new IKFieldStep(154, -28, 88,0.5),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+        });
+    }
+
+    private SerialStep coneReceive(double receiveHeight) {
         return new SerialStep(new IStep[] {
                 new IKRobotStep(20, 0, 40, 0.75),
-                new IKFieldStep(126, 78, dropHeight, 0.75),
-                new IKFieldStep(126, 88, dropHeight, 0.5),
-                new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
-                new IKFieldStep(126, 88, 37, 0.5),
-                new IKRobotStep(27, 20, 88, 1),
-                new IKFieldStep(154, -28, 88,1),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                new IKFieldStep(126, 78, receiveHeight, 0.75),
+                new IKFieldStep(126, 88, receiveHeight, 0.5),
+                new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
         });
     }
 
@@ -41,6 +46,7 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
     protected IInput configInputs() {
         Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 2.5, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
         Pid[] SHORT_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
+        Pid[] LONG_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.7, 2, 0), new Pid(-0.2, 0, 0)};
         IInput  baseInputs = super.configInputs();
         IStep[] steps;
         try {
@@ -66,14 +72,18 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                     }),
                     new IKFieldStep(126, 78, 16, 0.75),
                     new IKFieldStep(126, 88, 16, 0.5),
-                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.5),
-                    new IKFieldStep(126, 88, 37, 0.75),
-                    new IKRobotStep(27, 20, 88, 1),
-                    new IKFieldStep(154, -28, 88,1),
-                    new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
-                    coneDrop(13),
-                    coneDrop(10),
-                    coneDrop(7)
+                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
+                    coneDrop(),
+                    coneReceive(13),
+                    coneDrop(),
+                    coneReceive(10),
+                    coneDrop(),
+                    coneReceive(7),
+                    coneDrop(),
+                    new ParallelStep(new IStep[] {
+                        new IKRobotStep(0, 0, 0, 1),
+                        new P2PDriveStep(1.25, new Pose2D(124, 24, 0), new Pose2D(124, -60, 0), SHORT_Y_PID)
+                    })
 ////                    coneDrop(4),
 ////                    coneDrop(2),
 ////                    coneDrop(-6),
