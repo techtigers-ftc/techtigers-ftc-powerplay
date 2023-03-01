@@ -27,7 +27,7 @@ import team.techtigers.ftc.core.utils.Pid;
 public class LeftBonusAutoOpmode extends DefaultOpmode {
     private SerialStep coneDrop() {
         return new SerialStep(new IStep[] {
-                new IKFieldStep(126, 88, 37, 0.75), // 0.5
+                new IKFieldStep(126, 88, 37, 0.65), // 0.5
                 new IKRobotStep(27, 20, 88, 0.75), // 0.67
                 new IKFieldStep(158, -28, 88,0.5), // 0.49
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
@@ -36,8 +36,8 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
 
     private SerialStep coneReceive(double receiveHeight) {
         return new SerialStep(new IStep[] {
-                new IKRobotStep(20, 0, 40, 0.75), // 0.55
-                new IKFieldStep(126, 78, receiveHeight, 0.75), // 0.33
+                new IKRobotStep(20, 0, 40, 0.6), // 0.55
+                new IKFieldStep(126, 78, receiveHeight, 0.65), // 0.57
                 new IKFieldStep(126, 88, receiveHeight, 0.5), // 0.35
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
         });
@@ -71,7 +71,7 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                         new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
                         new IKRobotStep(20, 0, 30, 1), // 0.5
                     }),
-                    new IKFieldStep(126, 78, 19, 0.75), // 0.54
+                    new IKFieldStep(126, 78, 19, 0.65), // 0.54
                     new IKFieldStep(126, 88, 19, 0.5), // 0.34
                     new ActionStep(StateKeys.ARM_CLAW, 0, 0.35), // 0.27
                     coneDrop(),
@@ -80,6 +80,8 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                     coneReceive(15),
                     coneDrop(),
                     coneReceive(11),
+                    coneDrop(),
+                    coneReceive(8),
                     coneDrop(),
                     new ParkingStep(StateKeys.CONE_POSITION, "left")
             };
