@@ -27,18 +27,18 @@ import team.techtigers.ftc.core.utils.Pid;
 public class LeftBonusAutoOpmode extends DefaultOpmode {
     private SerialStep coneDrop() {
         return new SerialStep(new IStep[] {
-                new IKFieldStep(126, 88, 37, 0.75),
-                new IKRobotStep(27, 20, 88, 0.75),
-                new IKFieldStep(154, -28, 88,0.5),
+                new IKFieldStep(126, 88, 37, 0.75), // 0.5
+                new IKRobotStep(27, 20, 88, 0.75), // 0.67
+                new IKFieldStep(158, -28, 88,0.5), // 0.49
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
         });
     }
 
     private SerialStep coneReceive(double receiveHeight) {
         return new SerialStep(new IStep[] {
-                new IKRobotStep(20, 0, 40, 0.75),
-                new IKFieldStep(126, 78, receiveHeight, 0.75),
-                new IKFieldStep(126, 88, receiveHeight, 0.5),
+                new IKRobotStep(20, 0, 40, 0.75), // 0.55
+                new IKFieldStep(126, 78, receiveHeight, 0.75), // 0.33
+                new IKFieldStep(126, 88, receiveHeight, 0.5), // 0.35
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
         });
     }
@@ -56,36 +56,32 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                     new ParallelStep(new IStep[] {
                         new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
                         new SerialStep(new IStep[] {
-                            new IKRobotStep(20, 0, 83,1.5),
-                            new IKRobotStep(20, 5, 83,0.3),
-                            new IKRobotStep(20, 10, 83,0.3),
-                            new IKRobotStep(20, 15, 83,0.3),
-                            new IKRobotStep(20, 20, 83,0.3),
-                            new IKRobotStep(20, 22, 83,0.3),
+                            new IKRobotStep(20, 0, 83,1.5), // 0.5
+                            new IKRobotStep(20, 5, 83,0.3), // 0.05
+                            new IKRobotStep(20, 10, 83,0.3), // 0.06
+                            new IKRobotStep(20, 15, 83,0.3), // 0.08
+                            new IKRobotStep(20, 20, 83,0.3), // 0.08
+                            new IKRobotStep(20, 22, 83,0.3), // 0.03
                         })
                     }),
                     new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
-                    new IKFieldStep(154, -28, 83,0.5),
+                    new IKFieldStep(158, -28, 83,0.5), // 0.3
                     new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
                     new ParallelStep(new IStep[] {
                         new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
-                        new IKRobotStep(20, 0, 30, 1),
+                        new IKRobotStep(20, 0, 30, 1), // 0.5
                     }),
-                    new IKFieldStep(126, 78, 16, 0.75),
-                    new IKFieldStep(126, 88, 16, 0.5),
-                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
+                    new IKFieldStep(126, 78, 19, 0.75), // 0.54
+                    new IKFieldStep(126, 88, 19, 0.5), // 0.34
+                    new ActionStep(StateKeys.ARM_CLAW, 0, 0.35), // 0.27
                     coneDrop(),
-                    coneReceive(13),
+                    coneReceive(17),
                     coneDrop(),
-                    coneReceive(10),
+                    coneReceive(15),
                     coneDrop(),
-                    coneReceive(7),
+                    coneReceive(11),
                     coneDrop(),
                     new ParkingStep(StateKeys.CONE_POSITION, "left")
-////                    coneDrop(4),
-////                    coneDrop(2),
-////                    coneDrop(-6),
-////                    coneDrop(-10),
             };
         } catch (ProfileCalculationException e) {
             throw new RuntimeException(e.getMessage());
