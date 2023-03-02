@@ -144,7 +144,7 @@ public class ManipulatorGamepadInput implements IInput {
             } else if (gamepad.dpad_down) {
                 armX = 34.9;
                 armY = 0;
-                armZ = -4;
+                armZ = 2;
                 armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
                 armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - 10;
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 2);

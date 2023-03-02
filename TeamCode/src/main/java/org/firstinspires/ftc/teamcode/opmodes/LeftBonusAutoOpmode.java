@@ -30,7 +30,7 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                 new IKFieldStep(126, 88, 37, 0.65), // 0.5
                 new IKRobotStep(27, 20, 88, 0.75), // 0.67
                 new IKFieldStep(158, -28, 88,0.5), // 0.49
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
         });
     }
 
@@ -65,23 +65,23 @@ public class LeftBonusAutoOpmode extends DefaultOpmode {
                         })
                     }),
                     new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
-                    new IKFieldStep(158, -28, 83,0.5), // 0.3
-                    new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                    new IKFieldStep(158, -28, 83,0.4), // 0.3
+                    new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
                     new ParallelStep(new IStep[] {
                         new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
                         new IKRobotStep(20, 0, 30, 1), // 0.5
                     }),
-                    new IKFieldStep(126, 78, 19, 0.65), // 0.54
-                    new IKFieldStep(126, 88, 19, 0.5), // 0.34
+                    new IKFieldStep(126, 78, 22, 0.65), // 0.54
+                    new IKFieldStep(126, 88, 22, 0.5), // 0.34
                     new ActionStep(StateKeys.ARM_CLAW, 0, 0.35), // 0.27
+                    coneDrop(),
+                    coneReceive(19),
                     coneDrop(),
                     coneReceive(17),
                     coneDrop(),
-                    coneReceive(15),
+                    coneReceive(14),
                     coneDrop(),
-                    coneReceive(11),
-                    coneDrop(),
-                    coneReceive(8),
+                    coneReceive(12),
                     coneDrop(),
                     new ParkingStep(StateKeys.CONE_POSITION, "left")
             };

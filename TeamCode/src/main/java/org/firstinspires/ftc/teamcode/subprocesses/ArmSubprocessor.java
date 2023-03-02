@@ -30,7 +30,7 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private double clawState;
     private final double[] outputValues;
     private final double clawOpen = 0.51282;
-    private final double wristSlope = 0.487179 * 0.9;
+    private final double wristSlope = 0.487179 * 1;
     private int counter = 0;
 
     /**
