@@ -68,8 +68,10 @@ public class ParkingStep implements IStep {
                 });
             default:
                 return new SerialStep(new IStep[]{
-                        new IKRobotStep(0, 0, 0, 1),
-                        new P2PDriveStep(1.25, new Pose2D(124, 24, 0), new Pose2D(124, 0, 0), SHORT_Y_PID)
+                        new ParallelStep(new IStep[] {
+                                new IKRobotStep(0, 0, 0, 1),
+                                new P2PDriveStep(1.25, new Pose2D(124, 24, 0), new Pose2D(124, 0, 0), SHORT_Y_PID)
+                        })
                 });
         }
     }
