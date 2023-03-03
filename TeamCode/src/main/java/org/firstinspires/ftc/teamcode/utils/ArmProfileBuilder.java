@@ -86,16 +86,10 @@ public class ArmProfileBuilder {
             case "receive":
                 return new ArticulationProfile(new SerialAction(new IAction[]{
                         new SerialAction(new IAction[]{
-                                new MotorAction(
-                                        1,
-                                        0.5,
-                                        0,
-                                        "claw"
-                                ),
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
                                                 rotationTarget,
-                                                rotationDuration,
+                                                rotationDuration + 0.5,
                                                 currentArmState.rotationPos,
                                                 "rotation"),
                                         new MotorAction(

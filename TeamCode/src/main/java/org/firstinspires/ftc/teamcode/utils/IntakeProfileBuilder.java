@@ -31,8 +31,8 @@ public class IntakeProfileBuilder {
             case "transfer":
                 return new ArticulationProfile(
                         new ParallelAction(new IAction[] {
-                                new ContinuousServoAction(0.5, 0.1, "spinner"),
-                                new MotorAction(228, 0.5, leftSlide.getCurrentPosition(), "slides")
+                                new ContinuousServoAction(0.2, 0.1, "spinner"),
+                                new MotorAction(220, 0.5, leftSlide.getCurrentPosition(), "slides")
                         })
                 );
             /*

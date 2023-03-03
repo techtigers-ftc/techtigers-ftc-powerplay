@@ -259,7 +259,7 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.JOIN_SERVO)) {
             jointServo = hardwareMap.get(Servo.class, "joint");
-            jointServo.setDirection(Servo.Direction.FORWARD);
+            jointServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.JOIN_SERVO, jointServo);
         }
         if (requiredHardware.contains(Hardware.CLAW_SERVO)) {
