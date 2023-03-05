@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
@@ -39,6 +40,7 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
  * Test Opmode with default inputs and subprocessors for the entire robot
  */
 @TeleOp(name = "LocalizerTunerOpmode", group = "Test")
+@Disabled
 public class LocalizerTunerOpmode extends DefaultOpmode {
     private TunerGamepadInput gamepadInput;
     private static final StateKeys[] TUNER_KEYS = new StateKeys[]{

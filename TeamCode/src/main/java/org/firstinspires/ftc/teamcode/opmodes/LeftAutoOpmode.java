@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
@@ -22,6 +23,7 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Left Auto", group = "TEST")
+@Disabled
 public class LeftAutoOpmode extends DefaultOpmode {
     private static final Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 0.000004, 1), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
     private static final Pid[] SHORT_Y_PID = new Pid[] {new Pid(0.02, 0, 0), new Pid(0.08, 0.00001, 0), new Pid(-1, 0, 0)};

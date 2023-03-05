@@ -49,27 +49,27 @@ public class LeftParkingStep implements IStep {
             case ConePositions.CONE_LEFT:
                 return new ParallelStep(new IStep[] {
                         new IKRobotStep(0, 0, 0, 1),
-                        new P2PDriveStep(1.25, new Pose2D(124, 22, 0), new Pose2D(124, 60, 0), SHORT_Y_PID)
+                        new P2PDriveStep(1.25, new Pose2D(robotX, robotY, 0), new Pose2D(124, 60, 0), SHORT_Y_PID)
                 });
             case ConePositions.CONE_MIDDLE:
                 return new SerialStep(new IStep[]{
                         new ParallelStep(new IStep[] {
                                 new IKRobotStep(0, 0, 0, 1),
-                                new P2PDriveStep(1.25, new Pose2D(124, 22, 0), new Pose2D(124, 0, 0), SHORT_Y_PID)
+                                new P2PDriveStep(1.25, new Pose2D(robotX, robotY, 0), new Pose2D(124, 0, 0), SHORT_Y_PID)
                         })
                 });
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
                         new ParallelStep(new IStep[] {
                                 new IKRobotStep(0, 0, 0, 1),
-                                new P2PDriveStep(1.25, new Pose2D(124, 22, 0), new Pose2D(124, -60, 0), LONG_Y_PID)
+                                new P2PDriveStep(1.25, new Pose2D(robotX, robotY, 0), new Pose2D(124, -60, 0), LONG_Y_PID)
                         })
                 });
             default:
                 return new SerialStep(new IStep[]{
                         new ParallelStep(new IStep[] {
                                 new IKRobotStep(0, 0, 0, 1),
-                                new P2PDriveStep(1.25, new Pose2D(124, 22, 0), new Pose2D(124, 0, 0), SHORT_Y_PID)
+                                new P2PDriveStep(1.25, new Pose2D(robotX, robotY, 0), new Pose2D(124, 0, 0), SHORT_Y_PID)
                         })
                 });
         }

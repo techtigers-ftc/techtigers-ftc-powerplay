@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
-import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -23,7 +23,7 @@ import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 import team.techtigers.ftc.core.utils.Pid;
 
-@Autonomous(name = "Left Bonus Auto", group = "TEST")
+@Autonomous(name = "Left 1 Cone Auto", group = "TEST")
 public class Left1ConeAutoOpmode extends DefaultOpmode {
     private SerialStep coneDrop() {
         return new SerialStep(new IStep[] {
@@ -67,11 +67,7 @@ public class Left1ConeAutoOpmode extends DefaultOpmode {
                     new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
                     new IKFieldStep(158, -28, 83,0.4), // 0.3
                     new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
-                    new ParallelStep(new IStep[] {
-                        new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
-                        new IKRobotStep(20, 0, 30, 1), // 0.5
-                    }),
-                    new ParkingStep(StateKeys.CONE_POSITION, "left")
+                    new LeftParkingStep(StateKeys.CONE_POSITION, "left")
             };
         } catch (ProfileCalculationException e) {
             throw new RuntimeException(e.getMessage());

@@ -34,8 +34,8 @@ public class P2PDriveStep implements IStep {
         this.time = time;
         this.start = start;
         this.target = target;
-        this.xProfile = MotionProfileBuilder.build(target.x-start.x, time, 80, 900);
-        this.yProfile = MotionProfileBuilder.build(target.y-start.y, time, 80, 900);
+        this.xProfile = MotionProfileBuilder.build(target.x-start.x, time, 80, 999999999);
+        this.yProfile = MotionProfileBuilder.build(target.y-start.y, time, 80, 999999999);
         this.xTracker = new MotionTracker(xProfile, pids[0]);
         this.yTracker = new MotionTracker(yProfile, pids[1]);
         this.headingPid = pids[2];

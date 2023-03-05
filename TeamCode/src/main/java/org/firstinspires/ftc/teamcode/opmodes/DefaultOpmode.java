@@ -41,7 +41,7 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 /**
  * Test Opmode with default inputs and subprocessors for the entire robot
  */
-@TeleOp(name = "DefaultTestOpmode", group = "Test")
+@TeleOp(name = "DefaultOpmode", group = "Test")
 public class DefaultOpmode extends BaseOpMode {
     @Override
     protected IHardwareManager createHardwareManager() {

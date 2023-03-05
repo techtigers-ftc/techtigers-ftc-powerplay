@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -14,6 +15,7 @@ import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "PointToPointTestOpMode", group = "test")
+@Disabled
 public class PointToPointTestOpMode extends DefaultOpmode {
     //THESE PIDS R RIGHT
     private static final Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 3, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
