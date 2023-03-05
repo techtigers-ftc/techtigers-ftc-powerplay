@@ -32,6 +32,7 @@ public class MotionProfileBuilder {
 
         // Check if acceleration is too high
         double requiredAcceleration = (timeForAcceleration * jerk) / 2;
+        System.out.println("Stuff: " + requiredAcceleration + ", " + timeForAcceleration + ", " + jerk);
         if (requiredAcceleration > limitAcceleration) {
             throw new ProfileCalculationException("Acceleration is too high");
         }

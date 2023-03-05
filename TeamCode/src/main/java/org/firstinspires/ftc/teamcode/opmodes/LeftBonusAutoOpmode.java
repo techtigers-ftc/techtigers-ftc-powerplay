@@ -5,12 +5,11 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
-import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
-import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.AutoArmSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
@@ -115,16 +114,14 @@ public class LeftBonusAutoOpmode extends BaseOpMode {
                     new NoOpStep(0.5),
                     new IKFieldStep(126, 88, 14, 0.5), // 0.34
                     new ActionStep(StateKeys.ARM_CLAW, 0, 0.35), // 0.27
-//                    coneDrop(),
-//                    coneReceive(11),
-//                    coneDrop(),
-//                    coneReceive(9),
-//                    coneDrop(),
-//                    coneReceive(7),
-//                    coneDrop(),
-//                    coneReceive(6),
-//                    coneDrop(),
-//                    new ParkingStep(StateKeys.CONE_POSITION, "left")
+                    coneDrop(),
+                    coneReceive(11),
+                    coneDrop(),
+                    coneReceive(9),
+                    coneDrop(),
+                    coneReceive(7),
+                    coneDrop(),
+                    new LeftParkingStep(StateKeys.CONE_POSITION, "left")
             };
         } catch (ProfileCalculationException e) {
             throw new RuntimeException(e.getMessage());
