@@ -61,6 +61,10 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
 
             outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
 
+            if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 2) {
+                profileName = "none";
+            }
+
             if (profileName.equals("receive")) {
                 outputPowers[2] = 0;
             }

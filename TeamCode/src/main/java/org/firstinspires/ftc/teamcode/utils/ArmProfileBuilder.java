@@ -10,6 +10,7 @@ import team.techtigers.ftc.core.motion.ArticulationProfile;
 import team.techtigers.ftc.core.motion.ContinuousServoAction;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
+import team.techtigers.ftc.core.motion.NothingAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
 import team.techtigers.ftc.core.motion.SlideAction;
@@ -88,18 +89,18 @@ public class ArmProfileBuilder {
                         new SerialAction(new IAction[]{
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
-                                                rotationTarget,
-                                                rotationDuration + 0.5,
+                                                0.5,
+                                                rotationDuration + 0.75,
                                                 currentArmState.rotationPos,
                                                 "rotation"),
                                         new MotorAction(
                                                 0,
-                                                rotationDuration,
+                                                baseDuration,
                                                 currentArmState.basePos,
                                                 "base"),
                                         new MotorAction(
                                                 0,
-                                                rotationDuration,
+                                                jointDuration,
                                                 currentArmState.jointPos,
                                                 "joint"),
                                         new MotorAction(
