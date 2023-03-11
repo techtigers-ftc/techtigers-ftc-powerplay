@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
-import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
@@ -27,7 +27,6 @@ import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.ImuInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.inputs.TimeInput;
-import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
@@ -93,7 +92,7 @@ public class LeftBonusAutoOpmode extends BaseOpMode {
             steps = new IStep[] {
                     new NoOpStep(0.1),
                     new ParallelStep(new IStep[] {
-                            new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
+                            new P2PDriveStep(3, 1),
                             new SerialStep(new IStep[] {
                                     new IKRobotStep(20, 0, 83,1.5), // 0.5
                                     new IKRobotStep(20, 5, 83,0.3), // 0.05
@@ -107,7 +106,7 @@ public class LeftBonusAutoOpmode extends BaseOpMode {
                     new IKFieldStep(162, -31, 83,0.4), // 0.3
                     new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
                     new ParallelStep(new IStep[] {
-                            new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 22, 0), SHORT_Y_PID),
+                            new P2PDriveStep(1, 2),
                             new IKRobotStep(20, 0, 30, 1), // 0.5
                     }),
                     new IKFieldStep(126, 78, 14, 0.65), // 0.54
@@ -121,7 +120,7 @@ public class LeftBonusAutoOpmode extends BaseOpMode {
                     coneDrop(),
                     coneReceive(7),
                     coneDrop(),
-                    new LeftParkingStep(StateKeys.CONE_POSITION, "left")
+                    new ParkingStep(StateKeys.CONE_POSITION)
             };
         } catch (ProfileCalculationException e) {
             throw new RuntimeException(e.getMessage());

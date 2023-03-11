@@ -11,13 +11,13 @@ import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.ArticulationProfile;
+import team.techtigers.ftc.core.motion.ActionProfile;
 
 /**
  The subprocessor controlling the intake instructions
  */
 public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
-    private ArticulationProfile profile;
+    private ActionProfile profile;
     private final ElapsedTime timer;
     private boolean isInAutoMode;
     private final double[] outputPowers;

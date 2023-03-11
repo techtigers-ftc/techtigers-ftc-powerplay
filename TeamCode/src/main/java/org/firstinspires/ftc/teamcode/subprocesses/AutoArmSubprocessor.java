@@ -13,7 +13,7 @@ import java.util.HashMap;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.ArticulationProfile;
+import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.processors.ISubprocessor;
 
@@ -23,7 +23,7 @@ import team.techtigers.ftc.core.processors.ISubprocessor;
 public class AutoArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
     private final ElapsedTime timer;
-    private ArticulationProfile profile;
+    private ActionProfile profile;
     private double clawState;
     private final double[] outputValues;
     private final double clawOpen = 0.51282;

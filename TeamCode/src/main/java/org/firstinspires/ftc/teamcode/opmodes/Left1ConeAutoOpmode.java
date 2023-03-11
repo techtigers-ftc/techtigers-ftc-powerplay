@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
-import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -12,7 +12,6 @@ import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
-import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.IKFieldStep;
 import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
@@ -54,7 +53,7 @@ public class Left1ConeAutoOpmode extends DefaultOpmode {
             steps = new IStep[] {
                     new NoOpStep(0.1),
                     new ParallelStep(new IStep[] {
-                            new P2PDriveStep(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
+                            new P2PDriveStep(3, 1),
                             new SerialStep(new IStep[] {
                                     new IKRobotStep(20, 0, 83,1.5), // 0.5
                                     new IKRobotStep(20, 5, 83,0.3), // 0.05
@@ -67,7 +66,7 @@ public class Left1ConeAutoOpmode extends DefaultOpmode {
                     new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
                     new IKFieldStep(162, -31, 83,0.4), // 0.3
                     new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
-                    new LeftParkingStep(StateKeys.CONE_POSITION, "left")
+                    new ParkingStep(StateKeys.CONE_POSITION)
             };
         } catch (ProfileCalculationException e) {
             throw new RuntimeException(e.getMessage());

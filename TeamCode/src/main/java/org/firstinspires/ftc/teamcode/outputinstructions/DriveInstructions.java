@@ -17,10 +17,14 @@ public class DriveInstructions implements IInstructions {
      * @param drivePowerY How much power the robot drives in the Y direction
      * @param turnPower   How much power the robot uses to turn
      */
-    public DriveInstructions(double drivePowerX, double drivePowerY, double turnPower) {
+    private DriveInstructions(double drivePowerX, double drivePowerY, double turnPower) {
         this.drivePowerX = drivePowerX;
         this.drivePowerY = drivePowerY;
         this.turnPower = turnPower;
+    }
+
+    public static DriveInstructions createPowerInstructions(double[] powers) {
+        return new DriveInstructions(powers[0], powers[1], powers[2]);
     }
 
     /**

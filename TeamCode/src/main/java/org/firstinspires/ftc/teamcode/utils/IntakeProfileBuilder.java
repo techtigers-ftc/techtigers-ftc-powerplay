@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-import team.techtigers.ftc.core.motion.ArticulationProfile;
+import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.ContinuousServoAction;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
@@ -18,7 +18,7 @@ public class IntakeProfileBuilder {
      * @param profile The name of the profile
      * @return A profile that moves the intake
      */
-    public static ArticulationProfile createProfile(String profile) {
+    public static ActionProfile createProfile(String profile) {
         HardwareManager hwManager = HardwareManager.getInstance();
 
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
@@ -29,7 +29,7 @@ public class IntakeProfileBuilder {
              * closest to the robot with the slides not extended.
              */
             case "transfer":
-                return new ArticulationProfile(
+                return new ActionProfile(
                         new ParallelAction(new IAction[] {
                                 new ContinuousServoAction(0.2, 0.1, "spinner"),
                                 new MotorAction(220, 0.5, leftSlide.getCurrentPosition(), "slides")
@@ -39,7 +39,7 @@ public class IntakeProfileBuilder {
              * Moves the intake to a position to intake cones. This is the slides fully extended.
              */
             case "receive":
-                return new ArticulationProfile(
+                return new ActionProfile(
                         new ParallelAction(new IAction[] {
                                 new ContinuousServoAction(0, 0.1, "spinner"),
                                 new MotorAction(780, 0.5, leftSlide.getCurrentPosition(), "slides")

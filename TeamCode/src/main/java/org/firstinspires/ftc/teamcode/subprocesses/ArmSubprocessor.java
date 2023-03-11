@@ -3,19 +3,17 @@ package org.firstinspires.ftc.teamcode.subprocesses;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmPositionsCalculator;
-import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 
 import java.util.HashMap;
 
-import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.ArticulationProfile;
+import team.techtigers.ftc.core.motion.ActionProfile;
 
 import org.firstinspires.ftc.teamcode.utils.ArmProfileBuilder;
 import org.tinylog.Logger;
@@ -26,7 +24,7 @@ import org.tinylog.Logger;
 public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
     private final ElapsedTime timer;
-    private ArticulationProfile profile;
+    private ActionProfile profile;
     private double clawState;
     private final double[] outputValues;
     private final double clawOpen = 0.51282;

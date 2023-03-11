@@ -4,13 +4,9 @@ import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.ArticulationProfile;
-import team.techtigers.ftc.core.motion.ContinuousServoAction;
+import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
-import team.techtigers.ftc.core.motion.NothingAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
 import team.techtigers.ftc.core.motion.SlideAction;
@@ -21,7 +17,7 @@ import team.techtigers.ftc.core.motion.SlideAction;
 public class ArmProfileBuilder {
     private static final double STARTING_OFFSET = Math.toRadians(5);
 
-    public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName, int counter) {
+    public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName, int counter) {
         State state = State.getInstance();
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
@@ -55,7 +51,7 @@ public class ArmProfileBuilder {
 
         switch (profileName) {
             case "regular":
-                return new ArticulationProfile(new SerialAction(new IAction[]{
+                return new ActionProfile(new SerialAction(new IAction[]{
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
@@ -85,7 +81,7 @@ public class ArmProfileBuilder {
                         }),
                 }));
             case "receive":
-                return new ArticulationProfile(new SerialAction(new IAction[]{
+                return new ActionProfile(new SerialAction(new IAction[]{
                         new SerialAction(new IAction[]{
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
@@ -130,7 +126,7 @@ public class ArmProfileBuilder {
                         }),
                 }));
             case "drop":
-                return new ArticulationProfile(new SerialAction(new IAction[]{
+                return new ActionProfile(new SerialAction(new IAction[]{
                         new SlideAction(
                                 targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
                                 Math.min(0.5, slideDuration),
@@ -167,7 +163,7 @@ public class ArmProfileBuilder {
                         }),
                 }));
             default:
-                return new ArticulationProfile(new SerialAction(new IAction[]{}));
+                return new ActionProfile(new SerialAction(new IAction[]{}));
         }
     }
 }

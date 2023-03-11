@@ -3,9 +3,9 @@ package team.techtigers.ftc.core.motion;
 import java.util.HashMap;
 
 /**
- * Articulates the arm by calculating servo positions for each joint
+ * Runs a series of actions to control parts of the robot
  */
-public class ArticulationProfile {
+public class ActionProfile {
     private final IAction servoAction;
     private final HashMap<String, Double> outputPowers;
 
@@ -13,7 +13,7 @@ public class ArticulationProfile {
      * Initializes output powers
      * @param servoAction array of actions for the robot to complete
      */
-    public ArticulationProfile(IAction servoAction){
+    public ActionProfile(IAction servoAction){
         this.servoAction = servoAction;
         this.outputPowers = new HashMap<String, Double>();
     }
