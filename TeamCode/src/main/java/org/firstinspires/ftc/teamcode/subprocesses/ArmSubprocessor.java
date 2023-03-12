@@ -21,7 +21,7 @@ import org.tinylog.Logger;
 /**
  * Subprocessor controlling the instructions to the arm
  */
-public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
+public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     private boolean isInAutoMode;
     private final ElapsedTime timer;
     private ActionProfile profile;
@@ -106,56 +106,43 @@ public class ArmSubprocessor implements ISubprocessor<ArmInstructions> {
     }
 
     @Override
-    public ArmInstructions process(State state) throws StatePropertyNotFoundException {
-        if (!isInAutoMode) {
-            double stateArmX = state.getValue(StateKeys.ARM_POS_X);
-            double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
-            double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
+    protected void checkCommands(State state) throws StatePropertyNotFoundException {
+        double stateArmX = state.getValue(StateKeys.ARM_POS_X);
+        double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
+        double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
 
-            if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
-                startIKProfile(stateArmX, stateArmY, stateArmZ, state, "regular");
-            } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
-                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
-            } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
-                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
-            } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
-                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
-            }
-
-            clawState = state.getValue(StateKeys.ARM_CLAW);
-        } else {
-            HashMap<String, Double> profileState;
-
-            if (timer.seconds() > profile.getDuration()) {
-                isInAutoMode = false;
-                profileState = profile.getFinalPosition();
-            } else {
-                profileState = profile.getOutputPowers(timer.seconds());
-            }
-
-            outputValues[0] = profileState.containsKey("rotation") ? profileState.get("rotation") : outputValues[0];
-            outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
-            outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
-            outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
-            clawState = profileState.containsKey("claw") ? profileState.get("claw") : clawState;
-            outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
-            outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
-
-            state.setValue(StateKeys.ARM_CLAW, clawState);
+        if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
+            startIKProfile(stateArmX, stateArmY, stateArmZ, state, "regular");
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
+            startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
+            startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
+            startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
         }
 
+        // TODO: Make this a toggle
+        clawState = state.getValue(StateKeys.ARM_CLAW);
+    }
+
+    @Override
+    protected void setProfileValues(HashMap<String, Double> profileState) {
+        outputValues[0] = profileState.containsKey("rotation") ? profileState.get("rotation") : outputValues[0];
+        outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
+        outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
+        outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
+        clawState = profileState.containsKey("claw") ? profileState.get("claw") : clawState;
+        outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
+        outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
+    }
+
+    @Override
+    protected ArmInstructions getInstructions() {
         // TODO: Implement min and max values as constants
         outputValues[6] = Math.max(outputValues[6], 0);
         outputValues[6] = Math.min(outputValues[6], 1390);
 
         outputValues[4] = (outputValues[3] * wristSlope) + (clawOpen * clawState);
-        Logger.tag("telemetry").debug("WRIST POS: " + outputValues[3]);
-        Logger.tag("telemetry").debug("Claw POS: " + outputValues[4]);
-
-//        System.out.println("VALUES");
-//        for (int index=0; index < outputValues.length; index++) {
-//            System.out.println(index + " " + outputValues[index]);
-//        }
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }

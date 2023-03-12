@@ -6,14 +6,10 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.TunerInput;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
-import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
-import org.firstinspires.ftc.teamcode.outputs.SwivelCameraOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.SwivelCameraSubprocessor;
 
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
@@ -25,7 +21,6 @@ import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.CombinedLocalizer;
 import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
-import team.techtigers.ftc.core.inputs.ImuInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.TunerGamepadInput;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -86,9 +81,6 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
-//                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
-//                        new SwivelCameraOutput(),
-//                }),
         });
     }
 

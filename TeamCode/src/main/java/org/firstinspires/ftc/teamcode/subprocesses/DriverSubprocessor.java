@@ -20,7 +20,7 @@ import team.techtigers.ftc.core.utils.Pid;
 /**
  * The subprocessor controlling the drive instructions
  */
-public class DriverSubprocessor implements ISubprocessor<DriveInstructions> {
+public class DriverSubprocessor extends BaseSubprocessor<DriveInstructions> {
     private boolean isInAutoMode;
     private final ElapsedTime timer;
     private ActionProfile profile;
@@ -46,36 +46,26 @@ public class DriverSubprocessor implements ISubprocessor<DriveInstructions> {
         timer.reset();
     }
 
-    /**
-     * Computes necessary values and sets them to the instructions
-     *
-     * @param state object that represents current status of the robot
-     */
     @Override
-    public DriveInstructions process(State state) throws StatePropertyNotFoundException {
-        if (!isInAutoMode) {
-            outputValues[0] = state.getValue(StateKeys.DRIVE_POWER_X);
-            outputValues[1] = state.getValue(StateKeys.DRIVE_POWER_Y);
-            outputValues[2] = state.getValue(StateKeys.TURN_POWER);
+    protected void checkCommands(State state) throws StatePropertyNotFoundException {
+        outputValues[0] = state.getValue(StateKeys.DRIVE_POWER_X);
+        outputValues[1] = state.getValue(StateKeys.DRIVE_POWER_Y);
+        outputValues[2] = state.getValue(StateKeys.TURN_POWER);
 
-            if (state.getValue(StateKeys.START_P2P_DRIVE) != 0) {
-                startDrive((int) state.getValue(StateKeys.START_P2P_DRIVE));
-            }
-        } else {
-            HashMap<String, Double> profileState;
-
-            if (timer.seconds() > profile.getDuration()) {
-                isInAutoMode = false;
-                profileState = profile.getFinalPosition();
-            } else {
-                profileState = profile.getOutputPowers(timer.seconds());
-            }
-
-            outputValues[0] = profileState.containsKey("xPower") ? profileState.get("xPower") : outputValues[0];
-            outputValues[1] = profileState.containsKey("yPower") ? profileState.get("yPower") : outputValues[1];
-            outputValues[2] = profileState.containsKey("turnPower") ? profileState.get("turnPower") : outputValues[2];
+        if (state.getValue(StateKeys.START_P2P_DRIVE) != 0) {
+            startDrive((int) state.getValue(StateKeys.START_P2P_DRIVE));
         }
+    }
 
+    @Override
+    protected void setProfileValues(HashMap<String, Double> profileState) {
+        outputValues[0] = profileState.containsKey("xPower") ? profileState.get("xPower") : outputValues[0];
+        outputValues[1] = profileState.containsKey("yPower") ? profileState.get("yPower") : outputValues[1];
+        outputValues[2] = profileState.containsKey("turnPower") ? profileState.get("turnPower") : outputValues[2];
+    }
+
+    @Override
+    protected DriveInstructions getInstructions() {
         return DriveInstructions.createPowerInstructions(outputValues);
     }
 }

@@ -16,7 +16,7 @@ import team.techtigers.ftc.core.motion.ActionProfile;
 /**
  The subprocessor controlling the intake instructions
  */
-public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
+public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private ActionProfile profile;
     private final ElapsedTime timer;
     private boolean isInAutoMode;
@@ -47,47 +47,39 @@ public class IntakeSubprocessor implements ISubprocessor<IntakeInstructions> {
         isInAutoMode = true;
     }
 
-    /**
-     * Performs the subprocess' task every cycle
-     *
-     * @param state The state object used to get the slide motor velocities
-     */
-    public IntakeInstructions process(State state) throws StatePropertyNotFoundException{
-        if (!isInAutoMode) {
-            outputPowers[0] = SLIDE_POWER;
-            outputPowers[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
-            outputPowers[1] = Math.max(outputPowers[1], 0);
-            outputPowers[1] = Math.min(outputPowers[1], 1150);
+    @Override
+    protected void checkCommands(State state) throws StatePropertyNotFoundException {
+        outputPowers[0] = SLIDE_POWER;
+        outputPowers[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
+        outputPowers[1] = Math.max(outputPowers[1], 0);
+        outputPowers[1] = Math.min(outputPowers[1], 1150);
 
-            outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
+        outputPowers[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
 
-            if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 2) {
-                profileName = "none";
-            }
-
-            if (profileName.equals("receive")) {
-                outputPowers[2] = 0;
-            }
-
-            if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
-                startProfile("transfer");
-            } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1){
-                startProfile("receive");
-            }
-        } else {
-            HashMap<String, Double> profileState;
-            if (timer.seconds() > profile.getDuration()) {
-                isInAutoMode = false;
-                profileState = profile.getFinalPosition();
-            } else {
-                profileState = profile.getOutputPowers(timer.seconds());
-            }
-
-            outputPowers[0] = SLIDE_POWER;
-            outputPowers[1] = profileState.containsKey("slides")? profileState.get("slides"): outputPowers[1];
-            outputPowers[2] = profileState.containsKey("spinner")? profileState.get("spinner"): outputPowers[2];
+        if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 2) {
+            profileName = "none";
         }
 
+        if (profileName.equals("receive")) {
+            outputPowers[2] = 0;
+        }
+
+        if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
+            startProfile("transfer");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1){
+            startProfile("receive");
+        }
+    }
+
+    @Override
+    protected void setProfileValues(HashMap<String, Double> profileState) {
+        outputPowers[0] = SLIDE_POWER;
+        outputPowers[1] = profileState.containsKey("slides")? profileState.get("slides"): outputPowers[1];
+        outputPowers[2] = profileState.containsKey("spinner")? profileState.get("spinner"): outputPowers[2];
+    }
+
+    @Override
+    protected IntakeInstructions getInstructions() {
         return new IntakeInstructions(outputPowers);
     }
 }
