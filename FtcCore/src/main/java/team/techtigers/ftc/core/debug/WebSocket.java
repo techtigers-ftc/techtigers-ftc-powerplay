@@ -1,5 +1,7 @@
 package team.techtigers.ftc.core.debug;
 
+import org.tinylog.Logger;
+
 import java.io.IOException;
 
 import fi.iki.elonen.NanoHTTPD;
@@ -34,8 +36,8 @@ public class WebSocket extends NanoWSD.WebSocket {
 
     @Override
     protected void onMessage(NanoWSD.WebSocketFrame messageFrame) {
+        System.out.println("Recieved Message --------------------------");
         userDataHandler.updateState(messageFrame.getTextPayload(), state);
-
     }
 
     @Override

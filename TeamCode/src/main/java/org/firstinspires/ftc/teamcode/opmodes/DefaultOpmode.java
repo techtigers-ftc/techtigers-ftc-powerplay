@@ -96,11 +96,13 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
         telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
         telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+        telemetry.addData("Param1",state.getValue(StateKeys.TUNER_PARAM_1));
 //        telemetry.addData("IK X: ", state.getValue(StateKeys.ARM_POS_X));
 //        telemetry.addData("IK Y", state.getValue(StateKeys.ARM_POS_Y));
 //        telemetry.addData("IK Z", state.getValue(StateKeys.ARM_POS_Z));
 //        telemetry.addData("Vertical SLIDES", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
         telemetry.addData("HORIZ SLIDES", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
+
 //        telemetry.addData("Spinner Power", state.getValue(StateKeys.INTAKE_SPINNER_POWER));
     }
 }
