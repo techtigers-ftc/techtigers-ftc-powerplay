@@ -22,11 +22,7 @@ import org.tinylog.Logger;
  * Subprocessor controlling the instructions to the arm
  */
 public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
-    private boolean isInAutoMode;
-    private final ElapsedTime timer;
-    private ActionProfile profile;
     private double clawState;
-    private final double[] outputValues;
     private final double clawOpen = 0.51282;
     private final double wristSlope = 0.487179 * 1;
     private int counter = 0;
@@ -35,11 +31,11 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
      * Initializes the arm subprocessor
      */
     public ArmSubprocessor() {
-        isInAutoMode = false;
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
         outputValues = new double[]{0.5, 0, 0, 0, 0, 1, 0};
         clawState = 1;
+        cancel = false;
     }
 
     /**
@@ -70,7 +66,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         counter++;
         profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState, profileName, counter);
         timer.reset();
-        isInAutoMode = true;
+        cancel = false;
     }
 
     /**
@@ -121,8 +117,9 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
         }
 
-        // TODO: Make this a toggle
-        clawState = state.getValue(StateKeys.ARM_CLAW);
+        if (state.getValue(StateKeys.ARM_CLAW) == 1) {
+            clawState = clawState == 1? 0: 1;
+        }
     }
 
     @Override

@@ -90,6 +90,8 @@ public class ManipulatorGamepadInput implements IInput {
 
         state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
         state.setValue(StateKeys.START_IK_PROFILE, 0);
+
+        state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
     }
 
     @Override
@@ -102,12 +104,11 @@ public class ManipulatorGamepadInput implements IInput {
             selectedHeight = 0;
         }
 
-        if (time.seconds() > 0.5) {
-            if (gamepad.b) {
-                clawPos = clawPos == 0? 1: 0;
-                time.reset();
-                state.setValue(StateKeys.ARM_CLAW, clawPos);
-            }
+        if (time.seconds() > 0.5 && gamepad.b) {
+            state.setValue(StateKeys.ARM_CLAW, 1);
+            time.reset();
+        } else {
+            state.setValue(StateKeys.ARM_CLAW, 0);
         }
 
         if (time.seconds() > 0.3) {
@@ -162,9 +163,12 @@ public class ManipulatorGamepadInput implements IInput {
             }
         }
 
-        Logger.tag("telemetry").debug("Extension: " + armExtension);
-        Logger.tag("telemetry").debug("Degrees: " + armDegrees);
-        Logger.tag("telemetry").debug("Height: " + selectedHeight);
+        if (gamepad.back) {
+            state.setValue(StateKeys.MANIPULATOR_CANCEL, 1);
+        } else {
+            state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
+        }
+
         setStateValues(state);
     }
 

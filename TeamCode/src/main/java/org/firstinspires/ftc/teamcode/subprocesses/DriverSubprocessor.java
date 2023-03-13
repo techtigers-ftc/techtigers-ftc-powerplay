@@ -21,13 +21,8 @@ import team.techtigers.ftc.core.utils.Pid;
  * The subprocessor controlling the drive instructions
  */
 public class DriverSubprocessor extends BaseSubprocessor<DriveInstructions> {
-    private boolean isInAutoMode;
-    private final ElapsedTime timer;
-    private ActionProfile profile;
-    private final double[] outputValues;
 
     public DriverSubprocessor() {
-        isInAutoMode = false;
         timer = new ElapsedTime();
         profile = null;
         outputValues = new double[] {0, 0, 0};
@@ -42,7 +37,6 @@ public class DriverSubprocessor extends BaseSubprocessor<DriveInstructions> {
         outputValues[0] = 0;
         outputValues[1] = 0;
         outputValues[2] = 0;
-        isInAutoMode = true;
         timer.reset();
     }
 

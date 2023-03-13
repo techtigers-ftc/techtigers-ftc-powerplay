@@ -42,12 +42,12 @@ public class ArmProfileBuilder {
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0));
         double wristDuration = Math.max(Math.max(baseDuration, jointDuration), rotationDuration);
 
-        System.out.println("-----------------------------------");
+//        System.out.println("-----------------------------------");
 //        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
 //        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK);
 //        System.out.printf("Durations: %f , %f , %f, %f \n", rotationDuration, baseDuration, jointDuration, slideDuration);
 //        System.out.printf("Current: %f, %f, %f, %f \n", currentArmState.rotationPos, currentArmState.basePos, currentArmState.jointPos, slideNow);
-        System.out.println(counter + ": " + Math.max(rotationDuration, Math.max(baseDuration, Math.max(jointDuration, Math.min(slideDuration, 0.5)))));
+//        System.out.println(counter + ": " + Math.max(rotationDuration, Math.max(baseDuration, Math.max(jointDuration, Math.min(slideDuration, 0.5)))));
 
         switch (profileName) {
             case "regular":

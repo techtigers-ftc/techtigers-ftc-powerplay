@@ -302,6 +302,16 @@ public enum StateKeys {
      */
     START_P2P_DRIVE,
 
+    /**
+     * Cancels profiles running in the drive subsystem
+     */
+    DRIVER_CANCEL,
+
+    /**
+     * Cancels profiles running in the arm and intake subsystems
+     */
+    MANIPULATOR_CANCEL,
+
 
     TUNER_PARAM_1,
     TUNER_PARAM_2,

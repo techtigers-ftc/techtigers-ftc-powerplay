@@ -43,6 +43,9 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
         state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
 
+        state.setValue(StateKeys.START_P2P_DRIVE, 0);
+        state.setValue(StateKeys.DRIVER_CANCEL, 0);
+
         time.reset();
     }
 
@@ -65,10 +68,11 @@ public class DriverGamepadInput implements IInput {
         } else if (gamepad.dpad_down) {
             state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 1);
         } else if (gamepad.b) {
-            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 2);
+            state.setValue(StateKeys.DRIVER_CANCEL, 1);
         } else {
             state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
             state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+            state.setValue(StateKeys.DRIVER_CANCEL, 0);
         }
 
         if (gamepad.x && time.seconds() > 0.5) {
