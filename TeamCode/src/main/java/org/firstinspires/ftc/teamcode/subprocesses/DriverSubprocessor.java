@@ -62,4 +62,9 @@ public class DriverSubprocessor extends BaseSubprocessor<DriveInstructions> {
     protected DriveInstructions getInstructions() {
         return DriveInstructions.createPowerInstructions(outputValues);
     }
+
+    @Override
+    protected boolean cancel(State state) throws StatePropertyNotFoundException {
+        return state.getValue(StateKeys.DRIVER_CANCEL) == 1? true: false;
+    }
 }

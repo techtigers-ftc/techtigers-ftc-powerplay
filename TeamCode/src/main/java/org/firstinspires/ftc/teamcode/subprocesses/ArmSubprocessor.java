@@ -35,7 +35,6 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
         outputValues = new double[]{0.5, 0, 0, 0, 0, 1, 0};
         clawState = 1;
-        cancel = false;
     }
 
     /**
@@ -66,7 +65,6 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         counter++;
         profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState, profileName, counter);
         timer.reset();
-        cancel = false;
     }
 
     /**
@@ -142,5 +140,10 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         outputValues[4] = (outputValues[3] * wristSlope) + (clawOpen * clawState);
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
+    }
+
+    @Override
+    protected boolean cancel(State state) throws StatePropertyNotFoundException {
+        return state.getValue(StateKeys.MANIPULATOR_CANCEL) == 1? true: false;
     }
 }

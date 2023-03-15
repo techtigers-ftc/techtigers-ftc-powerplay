@@ -14,7 +14,6 @@ public abstract class BaseSubprocessor<T> implements ISubprocessor<T> {
     protected ActionProfile profile;
     protected ElapsedTime timer;
     protected double[] outputValues;
-    protected boolean cancel;
 
     /**
      * Will check for commands from the gamepads, and set the necessary values
@@ -33,6 +32,11 @@ public abstract class BaseSubprocessor<T> implements ISubprocessor<T> {
      */
     protected abstract T getInstructions();
 
+    /**
+     * @return true if a cancel is enabled, false otherwise
+     */
+    protected abstract boolean cancel(State state) throws StatePropertyNotFoundException;
+
     @Override
     public T process(State state) throws StatePropertyNotFoundException {
         if (profile == null) {
@@ -41,11 +45,10 @@ public abstract class BaseSubprocessor<T> implements ISubprocessor<T> {
             HashMap<String, Double> profileState;
 
             System.out.println("PROFILE RUNNING");
-            if (timer.seconds() > profile.getDuration() || cancel) {
+            if (timer.seconds() > profile.getDuration() || cancel(state)) {
                 System.out.println("PROFILE STOPPING");
                 profileState = profile.getFinalPosition();
                 profile = null;
-                cancel = false;
             } else {
                 profileState = profile.getOutputPowers(timer.seconds());
             }

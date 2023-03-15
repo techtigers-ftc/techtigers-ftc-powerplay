@@ -76,4 +76,9 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     protected IntakeInstructions getInstructions() {
         return new IntakeInstructions(outputValues);
     }
+
+    @Override
+    protected boolean cancel(State state) throws StatePropertyNotFoundException {
+        return state.getValue(StateKeys.DRIVER_CANCEL) == 1? true: false;
+    }
 }
