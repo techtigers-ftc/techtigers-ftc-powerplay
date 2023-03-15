@@ -1,9 +1,17 @@
-package org.firstinspires.ftc.teamcode.opmodes;
+package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
+import org.firstinspires.ftc.teamcode.opmodes.DefaultOpmode;
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
+import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -20,6 +28,10 @@ import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
+import team.techtigers.ftc.core.outputs.IOutput;
+import team.techtigers.ftc.core.processors.ISubsystem;
+import team.techtigers.ftc.core.processors.Subsystem;
+import team.techtigers.ftc.core.processors.SubsystemSet;
 import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Left 1 Cone Auto", group = "TEST")
@@ -78,6 +90,22 @@ public class Left1ConeAutoOpmode extends DefaultOpmode {
                 new AutoOpInput(steps)
         });
         return new InputSet(new IInput[]{baseInputs, layer2});
+    }
+
+    protected ISubsystem configSubsystems() {
+        return new SubsystemSet(new ISubsystem[]{
+                new Subsystem(new ArmSubprocessor(true), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
+                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
+                new Subsystem(new DriverSubprocessor(), new IOutput[]{
+                        new MecanumDriverOutput(),
+                }),
+        });
     }
 
     @Override

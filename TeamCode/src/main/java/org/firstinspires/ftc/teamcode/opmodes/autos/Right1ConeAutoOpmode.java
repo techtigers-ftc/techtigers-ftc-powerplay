@@ -1,10 +1,11 @@
-package org.firstinspires.ftc.teamcode.opmodes;
+package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
+import org.firstinspires.ftc.teamcode.opmodes.DefaultOpmode;
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
@@ -45,7 +46,7 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Right 1 Cone Auto", group = "TEST")
-public class Right1ConeAutoOpmode extends BaseOpMode {
+public class Right1ConeAutoOpmode extends DefaultOpmode {
     private SerialStep coneDrop() {
         return new SerialStep(new IStep[] {
                 new IKFieldStep(126, -88, 37, 0.65), // 0.5
@@ -64,11 +65,6 @@ public class Right1ConeAutoOpmode extends BaseOpMode {
                 new IKFieldStep(126, -88, receiveHeight, 0.5), // 0.35
                 new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
         });
-    }
-
-    @Override
-    protected IHardwareManager createHardwareManager() {
-        return HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
     }
 
     @Override
@@ -140,12 +136,10 @@ public class Right1ConeAutoOpmode extends BaseOpMode {
 
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+        super.setLogs();
         telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
         telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));
-        telemetry.addData("SLEeve POS:", state.getValue(StateKeys.CONE_POSITION));
+        telemetry.addData("Sleeve POS:", state.getValue(StateKeys.CONE_POSITION));
     }
 }
