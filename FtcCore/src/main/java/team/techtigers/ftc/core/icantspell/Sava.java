@@ -17,6 +17,7 @@ public class Sava implements ICantSpell {
                 "Few (Phew)",
                 "Week (Weak)",
                 "Sell (Spell)",
+                "Way (Weigh)",
         };
     }
 }
