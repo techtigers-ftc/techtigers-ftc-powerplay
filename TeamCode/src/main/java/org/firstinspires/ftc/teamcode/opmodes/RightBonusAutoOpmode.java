@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
+import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.AutoArmSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
@@ -137,7 +138,7 @@ public class RightBonusAutoOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-                new Subsystem(new AutoArmSubprocessor(), new IOutput[]{
+                new Subsystem(new ArmSubprocessor(true), new IOutput[]{
                         new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),

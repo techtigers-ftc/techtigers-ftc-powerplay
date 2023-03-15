@@ -26,15 +26,25 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     private final double clawOpen = 0.51282;
     private final double wristSlope = 0.487179 * 1;
     private int counter = 0;
+    private boolean isAuto;
+
+    private static final long SLIDE_MIN = 0;
+    private static final long SLIDE_MAX = 1390;
+
+    public ArmSubprocessor() {
+        new ArmSubprocessor(false);
+    }
 
     /**
      * Initializes the arm subprocessor
+     * @param isAuto Tells if the subprocessor is in auto-op mode
      */
-    public ArmSubprocessor() {
+    public ArmSubprocessor(boolean isAuto) {
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
         outputValues = new double[]{0.5, 0, 0, 0, 0, 1, 0};
         clawState = 1;
+        this.isAuto = isAuto;
     }
 
     /**
@@ -133,11 +143,13 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
 
     @Override
     protected ArmInstructions getInstructions() {
-        // TODO: Implement min and max values as constants
-        outputValues[6] = Math.max(outputValues[6], 0);
-        outputValues[6] = Math.min(outputValues[6], 1390);
+        outputValues[6] = Math.max(outputValues[6], SLIDE_MIN);
+        outputValues[6] = Math.min(outputValues[6], SLIDE_MAX);
 
         outputValues[4] = (outputValues[3] * wristSlope) + (clawOpen * clawState);
+        if (isAuto && clawState == 1) {
+            outputValues[4] = 1;
+        }
 
         return ArmInstructions.createSetPowerInstructions(outputValues);
     }
