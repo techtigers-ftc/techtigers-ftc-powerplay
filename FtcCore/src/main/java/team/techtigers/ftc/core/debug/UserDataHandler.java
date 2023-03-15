@@ -15,13 +15,14 @@ public class UserDataHandler {
 
     /**
      * Updates the state object
+     *
      * @param message The message from the client
-     * @param state The state object
+     * @param state   The state object
      */
-    public void updateState(String message, State state){
+    public void updateState(String message, State state) {
         try {
             JSONObject obj = new JSONObject(message);
-            switch (obj.getString("name")){
+            switch (obj.getString("name")) {
 
                 case "slide":
                     break;

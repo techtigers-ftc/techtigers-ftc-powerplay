@@ -312,7 +312,9 @@ public enum StateKeys {
      */
     MANIPULATOR_CANCEL,
 
-
+    /**
+     * Parameters used while tuning values on the robot
+     */
     TUNER_PARAM_1,
     TUNER_PARAM_2,
     TUNER_PARAM_3,

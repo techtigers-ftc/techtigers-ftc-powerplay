@@ -6,7 +6,7 @@ import org.opencv.core.Rect;
 import org.opencv.core.Scalar;
 import org.opencv.imgproc.Imgproc;
 
-import team.techtigers.ftc.core.cv.BasePipeline;
+import team.techtigers.ftc.core.debug.cv.BasePipeline;
 
 /**
  * The pipeline for cone placement detection

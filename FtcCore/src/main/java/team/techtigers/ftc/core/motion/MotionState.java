@@ -10,9 +10,10 @@ public class MotionState {
 
     /**
      * Initializes the motion state
-     * @param velocity Velocity of the robot
+     *
+     * @param velocity     Velocity of the robot
      * @param acceleration Acceleration of the robot
-     * @param position Position of the robot
+     * @param position     Position of the robot
      */
     public MotionState(double velocity, double acceleration, double position) {
         this.velocity = velocity;

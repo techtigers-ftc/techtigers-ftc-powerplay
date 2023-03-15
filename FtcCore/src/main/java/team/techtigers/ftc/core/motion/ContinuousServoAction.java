@@ -13,7 +13,7 @@ public class ContinuousServoAction implements IAction {
     /**
      * Initializes values for the continuous servo action
      *
-     * @param power The power the servo will run at
+     * @param power    The power the servo will run at
      * @param duration Duration that the servo will run
      */
     public ContinuousServoAction(double power, double duration, String servoName) {
@@ -26,7 +26,7 @@ public class ContinuousServoAction implements IAction {
     /**
      * Calculates the position of the servo at a given time
      *
-     * @param time Current time in seconds
+     * @param time         Current time in seconds
      * @param outputPowers The hashmap that the action sets powers in
      */
     @Override

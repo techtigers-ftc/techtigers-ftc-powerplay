@@ -47,9 +47,4 @@ public class DriveInstructions implements IInstructions {
     public double getTurnPower() {
         return turnPower;
     }
-
-    @Override
-    public String getCommand() {
-        return null;
-    }
 }

@@ -16,7 +16,7 @@ public class Rishabh implements ICantSpell {
 
     @Override
     public String[] getMisspellings() {
-        return new String[] {
+        return new String[]{
                 "Duirartion (Duration)",
                 "Ioff (Off)",
                 "Acti9ons (Actions)",

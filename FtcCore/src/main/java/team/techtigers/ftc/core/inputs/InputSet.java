@@ -73,7 +73,7 @@ public class InputSet implements IInput {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        for (IUseHardware user : inputs){
+        for (IUseHardware user : inputs) {
             user.setHardware(hardwareManager);
         }
     }

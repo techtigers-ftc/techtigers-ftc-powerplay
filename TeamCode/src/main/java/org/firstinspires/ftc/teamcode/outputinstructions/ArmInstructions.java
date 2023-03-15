@@ -14,13 +14,6 @@ public class ArmInstructions implements ISlidesInstructions {
     private String command;
 
     /**
-     * Constructor to only pass command to output
-     */
-    private ArmInstructions() {
-        this.command = command;
-    }
-
-    /**
      * Returns the servo and motor powers from an array of powers
      * @param powers An array of values with defined positions for each output
      */
@@ -34,11 +27,6 @@ public class ArmInstructions implements ISlidesInstructions {
         inst.slidePower = powers[5];
         inst.slidePosition = powers[6];
         return inst;
-    }
-
-    @Override
-    public String getCommand() {
-        return command;
     }
 
     @Override

@@ -9,27 +9,31 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
+/**
+ * Used to tune values in different classes by using gamepad inputs
+ */
 public class TunerGamepadInput implements IInput {
     private static final double DEBOUNCE_SECONDS = 0.3;
     private final double[] paramDefaults;
     private Gamepad gamepad;
 
-    private StateKeys[] paramStateKeys;
+    private final StateKeys[] paramStateKeys;
 
     private int stateKeyIndex;
 
-    private int actionCount;
-    private int actionIndex;
+    private final int actionCount;
+    private final int actionIndex;
 
-    private ElapsedTime debounceTimer;
+    private final ElapsedTime debounceTimer;
 
-    private double[] deltaFactor = new double[]{10, 1,0.1,0.01,0.001,0.0001,0.00001,0.000001,0.000001};
+    private final double[] deltaFactor = new double[]{10, 1, 0.1, 0.01, 0.001, 0.0001, 0.00001, 0.000001, 0.000001};
     private int factorIndex = 0;
+
     /**
      * Initialize a new gamepad input for opmode tuner controls.
      *
-     * @param stateKeys A map of state keys that will be mapped to parameters. Each parameter
-     *                  will be mapped to the state key at the appropriate index.
+     * @param stateKeys   A map of state keys that will be mapped to parameters. Each parameter
+     *                    will be mapped to the state key at the appropriate index.
      * @param actionCount The maximum number of profiles supported by the tuner.
      */
     public TunerGamepadInput(StateKeys[] stateKeys, double[] initialValues, int actionCount) {
@@ -44,12 +48,12 @@ public class TunerGamepadInput implements IInput {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.GAMEPAD1};
+        return new Hardware[]{Hardware.GAMEPAD_1};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        this.gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD1);
+        this.gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD_1);
     }
 
     /**
@@ -95,63 +99,61 @@ public class TunerGamepadInput implements IInput {
     /**
      * Used to update the state object with new values
      *
-     * @param state
+     * @param state The state of the robot
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        if(this.debounceTimer.seconds() < DEBOUNCE_SECONDS) {
+        if (this.debounceTimer.seconds() < DEBOUNCE_SECONDS) {
             // It has been less than debounce time since the last input was received. Don't accept
             // anything for now
             return;
         }
         boolean inputReceived = true;
 
-        if(gamepad.dpad_up) {
-            this.stateKeyIndex = ++this.stateKeyIndex %this.paramStateKeys.length;
-        } else if(gamepad.dpad_down) {
+        if (gamepad.dpad_up) {
+            this.stateKeyIndex = ++this.stateKeyIndex % this.paramStateKeys.length;
+        } else if (gamepad.dpad_down) {
             this.stateKeyIndex = (this.stateKeyIndex + this.paramStateKeys.length - 1) % this.paramStateKeys.length;
-        } else if(gamepad.dpad_left || gamepad.dpad_right) {
-            double multiplier = gamepad.dpad_right?1.0:-1.0;
+        } else if (gamepad.dpad_left || gamepad.dpad_right) {
+            double multiplier = gamepad.dpad_right ? 1.0 : -1.0;
             multiplier = multiplier * deltaFactor[factorIndex];
             StateKeys targetKey = this.paramStateKeys[this.stateKeyIndex];
             double targetValue = state.getValue(targetKey) + multiplier;
             state.setValue(targetKey, targetValue);
-        } else if(gamepad.a ) {
-            state.setValue(StateKeys.TUNER_STATUS,1);
-        } else if(gamepad.b) {
+        } else if (gamepad.a) {
+            state.setValue(StateKeys.TUNER_STATUS, 1);
+        } else if (gamepad.b) {
             state.setValue(StateKeys.DEADWHEEL_ROBOT_X, 0);
             state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, 0);
             state.setValue(StateKeys.DEADWHEEL_ROBOT_HEADING, 0);
         } else if (gamepad.left_trigger > 0.5) {
-            state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + actionCount - 1)% actionCount);
+            state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + actionCount - 1) % actionCount);
         } else if (gamepad.right_trigger > 0.5) {
             state.setValue(StateKeys.TUNER_ACTION, (state.getValue(StateKeys.TUNER_ACTION) + 1) % actionCount);
-        } else if (gamepad.y){
+        } else if (gamepad.y) {
             factorIndex = (factorIndex + 1) % deltaFactor.length;
-        }else {
+        } else {
             inputReceived = false;
         }
 
-        if(inputReceived){
+        if (inputReceived) {
             this.debounceTimer.reset();
         }
     }
 
-    private void updateStateValue(State state, StateKeys key, double delta) throws StatePropertyNotFoundException {
-        StateKeys targetKey = this.paramStateKeys[this.stateKeyIndex];
-        double targetValue = state.getValue(targetKey) + delta;
-        state.setValue(targetKey, targetValue);
-    }
-
     /**
      * Gets current state key that is under edit
+     *
      * @return current state key
      */
     public StateKeys getStateKey() {
         return paramStateKeys[stateKeyIndex];
     }
 
-    public double getMultiplier(){
+    /**
+     * @return The current adjustment multiplier being used to tune
+     */
+    public double getMultiplier() {
         return deltaFactor[factorIndex];
     }
 }

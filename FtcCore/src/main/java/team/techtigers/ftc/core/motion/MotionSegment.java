@@ -13,11 +13,12 @@ public class MotionSegment {
 
     /**
      * Initializes the motion segment
-     * @param initialVelocity The starting velocity of the segment
+     *
+     * @param initialVelocity     The starting velocity of the segment
      * @param initialAcceleration The starting acceleration of the segment
-     * @param initialPosition The starting position of the segment
-     * @param jerk The jerk applied during the segment
-     * @param duration The duration of the segment
+     * @param initialPosition     The starting position of the segment
+     * @param jerk                The jerk applied during the segment
+     * @param duration            The duration of the segment
      */
     public MotionSegment(double initialVelocity, double initialAcceleration, double initialPosition, double jerk, double duration) {
         this.initialVelocity = initialVelocity;
@@ -36,6 +37,7 @@ public class MotionSegment {
 
     /**
      * Get the required velocity at a given time from the beginning of this segment
+     *
      * @param time The required time
      * @return Return the required velocity
      */
@@ -44,12 +46,13 @@ public class MotionSegment {
         double velocity = this.initialVelocity + this.initialAcceleration * time + 0.5 *
                 this.jerk * Math.pow(time, 2);
         double position = this.initialPosition + this.initialVelocity * time + 0.5 *
-                this.initialAcceleration * Math.pow(time, 2) + 1/3.0 * this.jerk * Math.pow(time, 3);
+                this.initialAcceleration * Math.pow(time, 2) + 1 / 3.0 * this.jerk * Math.pow(time, 3);
         return new MotionState(velocity, acceleration, position);
     }
 
     /**
      * Get the motion state at the end of this segment
+     *
      * @return Return the final motion state
      */
     private MotionState getFinalMotionState() {
@@ -58,8 +61,9 @@ public class MotionSegment {
 
     /**
      * Will return the next segment in a motion profile
+     *
      * @param duration The duration of the next segment
-     * @param jerk The jerk of the next segment
+     * @param jerk     The jerk of the next segment
      * @return The next segment
      */
     public MotionSegment getNextSegment(double duration, double jerk) {

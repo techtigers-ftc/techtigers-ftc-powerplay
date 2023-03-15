@@ -3,8 +3,6 @@ package org.firstinspires.ftc.teamcode.inputs;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -94,11 +92,11 @@ public class DriverGamepadInput implements IInput {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.GAMEPAD1};
+        return new Hardware[]{Hardware.GAMEPAD_1};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD1);
+        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD_1);
     }
 }

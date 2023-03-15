@@ -349,11 +349,11 @@ public class HardwareManager implements IHardwareManager {
 
             hardware.put(Hardware.OPENCV_CAMERA, openCvCamera);
         }
-        if (requiredHardware.contains(Hardware.GAMEPAD1)) {
-            hardware.put(Hardware.GAMEPAD1, gamepad1);
+        if (requiredHardware.contains(Hardware.GAMEPAD_1)) {
+            hardware.put(Hardware.GAMEPAD_1, gamepad1);
         }
-        if (requiredHardware.contains(Hardware.GAMEPAD2)) {
-            hardware.put(Hardware.GAMEPAD2, gamepad2);
+        if (requiredHardware.contains(Hardware.GAMEPAD_2)) {
+            hardware.put(Hardware.GAMEPAD_2, gamepad2);
         }
 
         if (requiredHardware.contains(Hardware.OPENCV_CAMERA)) {

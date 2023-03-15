@@ -8,7 +8,7 @@ import team.techtigers.ftc.core.StateKeys;
 /**
  * Executes an action during the auto-op
  */
-public class ActionStep implements IStep{
+public class ActionStep implements IStep {
     ElapsedTime currTime;
     double time;
     double value;
@@ -17,11 +17,12 @@ public class ActionStep implements IStep{
 
     /**
      * Initializes the step
-     * @param key The Statekey to set
-     * @param key The value to set the set the Statekey to
+     *
+     * @param key  The Statekey to set
+     * @param key  The value to set the set the Statekey to
      * @param time The duration of the step
      */
-    public ActionStep(StateKeys key, double value, double time){
+    public ActionStep(StateKeys key, double value, double time) {
         this.key = key;
         this.value = value;
         this.time = time;
@@ -38,7 +39,7 @@ public class ActionStep implements IStep{
     @Override
     public void update(State state) {
         state.setValue(key, value);
-        if (currTime.seconds() > time){
+        if (currTime.seconds() > time) {
             this.isFinished = true;
         }
     }

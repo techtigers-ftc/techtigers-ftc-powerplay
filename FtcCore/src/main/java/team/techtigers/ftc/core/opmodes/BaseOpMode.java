@@ -15,6 +15,9 @@ import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.logging.TelemetryWriter;
 import team.techtigers.ftc.core.processors.ISubsystem;
 
+/**
+ * Abstract opmode used to base all other opmodes
+ */
 public abstract class BaseOpMode extends LinearOpMode {
     protected State state;
 

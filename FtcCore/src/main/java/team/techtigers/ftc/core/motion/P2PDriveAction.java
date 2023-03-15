@@ -1,7 +1,5 @@
 package team.techtigers.ftc.core.motion;
 
-import org.tinylog.Logger;
-
 import java.util.HashMap;
 
 import team.techtigers.ftc.core.State;
@@ -22,18 +20,19 @@ public class P2PDriveAction implements IAction {
 
     /**
      * Construct a P2PDriveStep robot centric
+     *
      * @param duration The duration
-     * @param start The starting position of the robot
-     * @param target The target position of the robot
-     * @param pids The pids for the motion profiles. An array with x first, then y, then heading
+     * @param start    The starting position of the robot
+     * @param target   The target position of the robot
+     * @param pids     The pids for the motion profiles. An array with x first, then y, then heading
      * @throws ProfileCalculationException Thrown when a calculation error happens in the IK profiles
      */
     public P2PDriveAction(double duration, Pose2D start, Pose2D target, Pid[] pids) throws ProfileCalculationException {
         this.duration = duration;
         this.start = start;
         this.target = target;
-        this.xProfile = MotionProfileBuilder.build(target.x-start.x, duration, 80, 999999999);
-        this.yProfile = MotionProfileBuilder.build(target.y-start.y, duration, 80, 999999999);
+        this.xProfile = MotionProfileBuilder.build(target.x - start.x, duration, 80, 999999999);
+        this.yProfile = MotionProfileBuilder.build(target.y - start.y, duration, 80, 999999999);
         this.xTracker = new MotionTracker(xProfile, pids[0]);
         this.yTracker = new MotionTracker(yProfile, pids[1]);
         this.headingPid = pids[2];
@@ -56,8 +55,8 @@ public class P2PDriveAction implements IAction {
             State state = State.getInstance();
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.duration)) {
-                double xPower = -this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X)-start.x));
-                double yPower = -this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y)-start.y));
+                double xPower = -this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X) - start.x));
+                double yPower = -this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y) - start.y));
                 double turnPower = this.headingPid.calculateOutput(target.orientation - state.getValue(StateKeys.ROBOT_HEADING));
 
                 outputPowers.put("xPower", xPower);

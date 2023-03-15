@@ -13,12 +13,12 @@ public class SwivelServoTestGamepadInput implements IInput {
     private Gamepad gamepad;
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.GAMEPAD1};
+        return new Hardware[]{Hardware.GAMEPAD_1};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD1);
+        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD_1);
     }
 
     /**

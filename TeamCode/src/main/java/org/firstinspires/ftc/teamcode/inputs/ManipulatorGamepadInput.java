@@ -5,8 +5,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
 import org.firstinspires.ftc.teamcode.inversekinematics.Quadrant;
-import org.opencv.core.Mat;
-import org.tinylog.Logger;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
@@ -174,11 +172,11 @@ public class ManipulatorGamepadInput implements IInput {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.GAMEPAD2};
+        return new Hardware[]{Hardware.GAMEPAD_2};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD2);
+        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD_2);
     }
 }

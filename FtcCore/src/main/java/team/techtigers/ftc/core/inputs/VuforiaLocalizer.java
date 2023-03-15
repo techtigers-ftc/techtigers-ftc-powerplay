@@ -26,6 +26,9 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
+/**
+ * Uses the camera and Vuforia VuMarks to localize the robot
+ */
 public class VuforiaLocalizer implements IInput {
 
     private static final String VUFORIA_KEY =
@@ -51,7 +54,6 @@ public class VuforiaLocalizer implements IInput {
     private WebcamName webcamName = null;
     private int cameraMonitorViewId = 0;
     private List<VuforiaTrackable> allTrackables;
-
 
 
     private final String pos;
@@ -149,8 +151,8 @@ public class VuforiaLocalizer implements IInput {
      */
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        final double deltaX = 7 /2.54;
-        final double deltaY = 20 /2.54;
+        final double deltaX = 7 / 2.54;
+        final double deltaY = 20 / 2.54;
 
         targets.activate();
         // check all the trackable targets to see which one (if any) is visible.
@@ -182,13 +184,13 @@ public class VuforiaLocalizer implements IInput {
 
                 double theta = state.getValue(StateKeys.ROBOT_HEADING);
 
-                if (! Double.isNaN(state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE))) {
+                if (!Double.isNaN(state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE))) {
                     theta = state.getValue(StateKeys.ROBOT_HEADING) + (state.getValue(StateKeys.RIGHT_SWIVEL_ANGLE) * Math.PI / 180);
                 }
 
 
-                double xPrime = deltaX*Math.cos(theta) - deltaY * Math.sin(theta);
-                double yPrime = deltaX*Math.sin(theta) + deltaY * Math.cos(theta);
+                double xPrime = deltaX * Math.cos(theta) - deltaY * Math.sin(theta);
+                double yPrime = deltaX * Math.sin(theta) + deltaY * Math.cos(theta);
 
                 xC = x + xPrime;
                 yC = y + yPrime;
@@ -209,12 +211,12 @@ public class VuforiaLocalizer implements IInput {
 
                 double theta = state.getValue(StateKeys.ROBOT_HEADING);
 
-                if (! Double.isNaN(state.getValue(StateKeys.LEFT_SWIVEL_ANGLE))) {
+                if (!Double.isNaN(state.getValue(StateKeys.LEFT_SWIVEL_ANGLE))) {
                     theta = state.getValue(StateKeys.ROBOT_HEADING) - (state.getValue(StateKeys.LEFT_SWIVEL_ANGLE) * Math.PI / 180);
                 }
 
-                double xPrime = deltaX*Math.cos(theta) - (-1 *deltaY) * Math.sin(theta);
-                double yPrime = deltaX*Math.sin(theta) + (-1 *deltaY) * Math.cos(theta);
+                double xPrime = deltaX * Math.cos(theta) - (-1 * deltaY) * Math.sin(theta);
+                double yPrime = deltaX * Math.sin(theta) + (-1 * deltaY) * Math.cos(theta);
 
                 xC = x + xPrime;
                 yC = y + yPrime;

@@ -16,7 +16,8 @@ public class P2PDriveStep implements IStep {
 
     /**
      * Construct a P2PDriveStep robot centric
-     * @param duration The duration
+     *
+     * @param duration   The duration
      * @param driveIndex The index of the desired drive used in the Drive Factory
      * @throws ProfileCalculationException Thrown when a calculation error happens in the IK profiles
      */

@@ -14,6 +14,7 @@ public class SubsystemSet implements ISubsystem, IUseHardware {
 
     /**
      * Initializes the SubsystemSet
+     *
      * @param subsystems The subsystems that will be run
      */
     public SubsystemSet(ISubsystem[] subsystems) {
@@ -22,14 +23,14 @@ public class SubsystemSet implements ISubsystem, IUseHardware {
 
     @Override
     public void process(State state) throws StatePropertyNotFoundException {
-        for (ISubsystem subsystem: subsystems) {
+        for (ISubsystem subsystem : subsystems) {
             subsystem.process(state);
         }
     }
 
     @Override
     public void update() throws StatePropertyNotFoundException {
-        for (ISubsystem subsystem: subsystems) {
+        for (ISubsystem subsystem : subsystems) {
             subsystem.update();
         }
     }
@@ -38,7 +39,7 @@ public class SubsystemSet implements ISubsystem, IUseHardware {
     public Hardware[] getRequiredHardware() {
         Hardware[] hardwares = new Hardware[]{};
 
-        for (IUseHardware subsystem: subsystems) {
+        for (IUseHardware subsystem : subsystems) {
             hardwares = push(hardwares, subsystem.getRequiredHardware());
         }
 
@@ -47,15 +48,16 @@ public class SubsystemSet implements ISubsystem, IUseHardware {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        for (IUseHardware subsystem: subsystems) {
+        for (IUseHardware subsystem : subsystems) {
             subsystem.setHardware(hardwareManager);
         }
     }
 
     /**
      * Extends the length of an array with another Hardware array
+     *
      * @param array The original array
-     * @param push The array to be added
+     * @param push  The array to be added
      * @return The new array with the additional outputs
      */
     private static Hardware[] push(Hardware[] array, Hardware[] push) {

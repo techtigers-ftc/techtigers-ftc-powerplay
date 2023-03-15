@@ -13,7 +13,7 @@ public class Alisha implements ICantSpell {
 
     @Override
     public String[] getMisspellings() {
-        return new String[] {
+        return new String[]{
                 "Something about Rishabh",
         };
     }

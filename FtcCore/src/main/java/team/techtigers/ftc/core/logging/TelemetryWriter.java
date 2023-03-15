@@ -7,6 +7,9 @@ import org.tinylog.writers.AbstractFormatPatternWriter;
 
 import java.util.Map;
 
+/**
+ * Log writer used to output logs to telemetry
+ */
 public class TelemetryWriter extends AbstractFormatPatternWriter {
     private static Telemetry telemetry;
 
@@ -21,7 +24,7 @@ public class TelemetryWriter extends AbstractFormatPatternWriter {
 
     @Override
     public void write(LogEntry logEntry) throws JSONException {
-        if(telemetry != null){
+        if (telemetry != null) {
             telemetry.addLine(logEntry.getMessage());
         }
     }
@@ -32,12 +35,12 @@ public class TelemetryWriter extends AbstractFormatPatternWriter {
     }
 
     @Override
-    public void close() {}
+    public void close() {
+    }
 
 
-    public static void setTelemetry(Telemetry telemetry){
+    public static void setTelemetry(Telemetry telemetry) {
         TelemetryWriter.telemetry = telemetry;
-        telemetry.addLine("Init telemetry in writer");
     }
 
 }

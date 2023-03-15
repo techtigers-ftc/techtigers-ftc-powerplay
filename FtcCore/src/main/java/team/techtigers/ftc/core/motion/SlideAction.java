@@ -15,8 +15,8 @@ public class SlideAction implements IAction {
     /**
      * Initializes values for servo action
      *
-     * @param targetPosition Target position of the servo
-     * @param duration       Duration that the servo should rotate over in seconds
+     * @param targetPosition  Target position of the servo
+     * @param duration        Duration that the servo should rotate over in seconds
      * @param initialPosition Initial postition of the servo
      */
     public SlideAction(double targetPosition, double duration, double initialPosition, String powerKey, String positionKey) {
@@ -30,7 +30,7 @@ public class SlideAction implements IAction {
     /**
      * Calculates the position of the servo at a given time
      *
-     * @param time Current time in seconds
+     * @param time         Current time in seconds
      * @param outputPowers The hashmap that the action sets powers in
      */
     @Override

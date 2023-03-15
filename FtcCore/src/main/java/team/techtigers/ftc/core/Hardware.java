@@ -1,5 +1,8 @@
 package team.techtigers.ftc.core;
 
+/**
+ * Enumeration used to represent hardware on the robot
+ */
 public enum Hardware {
     /**
      * Left Back Motor
@@ -66,16 +69,15 @@ public enum Hardware {
      */
     LEFT_CAMERA_REF,
     /**
-     * Camera ID
+     * Camera IDs and references
      */
     LEFT_CAMERA_ID,
-
     RIGHT_CAMERA_ID,
-
     RIGHT_CAMERA_REF,
-
+    /**
+     * Camera servos
+     */
     LEFT_SWIVEL_CAM_SERVO,
-
     RIGHT_SWIVEL_CAM_SERVO,
     /**
      * Left Encoder
@@ -104,12 +106,11 @@ public enum Hardware {
     /**
      * Gamepad 1
      */
-    GAMEPAD1,
+    GAMEPAD_1,
     /**
      * Gamepad 2
      */
-    GAMEPAD2,
-
+    GAMEPAD_2,
     /**
      * Open CV camera
      */

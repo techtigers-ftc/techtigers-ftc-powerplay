@@ -22,8 +22,8 @@ public class DebugServer extends NanoWSD implements Observer {
     private static final int PORT = 8888;
     ClientList clientList;
     team.techtigers.ftc.core.State state;
-//    TelemetryWriter telemetryWriter;
-    HashMap<String,String> writerProperties= new HashMap<String,String>();
+    //    TelemetryWriter telemetryWriter;
+    HashMap<String, String> writerProperties = new HashMap<String, String>();
 
 
     /**
@@ -34,9 +34,9 @@ public class DebugServer extends NanoWSD implements Observer {
         clientList = new ClientList();
         LogBuffer.getInstance().addObserver(this);
         this.state = state;
-        this.writerProperties.put("telemetryWriter","telemetry");
-        this.writerProperties.put("telemetryWriter.format","{date: HH:mm:ss.SSS},{level},{tag},{message}");
-        this.writerProperties.put("telemetryWriter.level","debug");
+        this.writerProperties.put("telemetryWriter", "telemetry");
+        this.writerProperties.put("telemetryWriter.format", "{date: HH:mm:ss.SSS},{level},{tag},{message}");
+        this.writerProperties.put("telemetryWriter.level", "debug");
 
 
     }
@@ -86,6 +86,7 @@ public class DebugServer extends NanoWSD implements Observer {
 
     /**
      * Function used to test logs in the log buffer
+     *
      * @param session The HTTP session
      * @return The logs
      */

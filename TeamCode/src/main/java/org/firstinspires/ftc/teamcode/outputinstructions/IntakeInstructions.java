@@ -45,9 +45,4 @@ public class IntakeInstructions implements ISlidesInstructions {
     public double getSpinnerPower() {
         return spinnerPower;
     }
-
-    @Override
-    public String getCommand() {
-        return null;
-    }
 }

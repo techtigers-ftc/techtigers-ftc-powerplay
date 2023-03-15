@@ -10,6 +10,7 @@ public class NothingAction implements IAction {
 
     /**
      * Initializes the action
+     *
      * @param duration The duration the action will run
      */
     public NothingAction(double duration) {

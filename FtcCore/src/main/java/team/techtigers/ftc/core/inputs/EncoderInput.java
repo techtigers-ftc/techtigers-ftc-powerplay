@@ -42,7 +42,7 @@ public class EncoderInput implements IInput, IUseHardware {
     }
 
     /**
-     * Initalizes the encoder value in state
+     * Initializes the encoder value in state
      */
     @Override
     public void init(State state) {
