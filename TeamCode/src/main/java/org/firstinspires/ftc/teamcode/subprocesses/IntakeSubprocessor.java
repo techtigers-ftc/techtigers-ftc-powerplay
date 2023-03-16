@@ -14,7 +14,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ActionProfile;
 
 /**
- The subprocessor controlling the intake instructions
+ * The subprocessor controlling the intake instructions
  */
 public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private String profileName;
@@ -74,7 +74,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
 
     @Override
     protected IntakeInstructions getInstructions() {
-        return new IntakeInstructions(outputValues);
+        return IntakeInstructions.createPowerInstructions(outputValues);
     }
 
     @Override

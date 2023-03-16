@@ -25,8 +25,8 @@ public class IntakeInstructions implements ISlidesInstructions {
      * Utility constructor to take an array of powers
      * @param powers The array containing the powers for the intake
      */
-    public IntakeInstructions (double[] powers) {
-        this(powers[0], powers[1], powers[2]);
+    public static IntakeInstructions createPowerInstructions(double[] powers) {
+        return new IntakeInstructions(powers[0], powers[1], powers[2]);
     }
 
     @Override

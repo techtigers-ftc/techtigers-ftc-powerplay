@@ -97,7 +97,5 @@ public class TunerInput implements IInput {
     }
 
     @Override
-    public void setHardware(IHardwareManager hardwareManager) {
-
-    }
+    public void setHardware(IHardwareManager hardwareManager) {}
 }

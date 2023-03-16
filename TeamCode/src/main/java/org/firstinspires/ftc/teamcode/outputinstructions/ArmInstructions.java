@@ -11,13 +11,12 @@ public class ArmInstructions implements ISlidesInstructions {
     private double clawPosition;
     private double slidePower;
     private double slidePosition;
-    private String command;
 
     /**
      * Returns the servo and motor powers from an array of powers
      * @param powers An array of values with defined positions for each output
      */
-    public static ArmInstructions createSetPowerInstructions(double[] powers) {
+    public static ArmInstructions createPowerInstructions(double[] powers) {
         ArmInstructions inst = new ArmInstructions();
         inst.rotationPosition = powers[0];
         inst.basePosition = powers[1];

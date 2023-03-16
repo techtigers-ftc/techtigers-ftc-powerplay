@@ -11,10 +11,10 @@ import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.outputs.IOutput;
 
-public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHardware {
 /**
  * The output controlling the Mecanum drive on the robot
  */
+public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHardware {
     private  DcMotor leftFront;
     private  DcMotor leftBack;
     private  DcMotor rightFront;

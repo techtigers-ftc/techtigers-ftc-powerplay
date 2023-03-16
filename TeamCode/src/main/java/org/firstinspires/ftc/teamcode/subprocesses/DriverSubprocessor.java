@@ -8,26 +8,29 @@ import org.firstinspires.ftc.teamcode.utils.DriveFactory;
 import java.util.HashMap;
 
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
-import team.techtigers.ftc.core.motion.ActionProfile;
-import team.techtigers.ftc.core.motion.P2PDriveAction;
-import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
-import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.utils.Pid;
 
 /**
  * The subprocessor controlling the drive instructions
  */
 public class DriverSubprocessor extends BaseSubprocessor<DriveInstructions> {
 
+    /**
+     * Instantiates the DriverSubprocessor
+     */
     public DriverSubprocessor() {
         timer = new ElapsedTime();
         profile = null;
         outputValues = new double[] {0, 0, 0};
     }
 
+    /**
+     * Starts a drive profile on the robot
+     * @param driveIndex The specified drive wanted based on the config in the DriveFactory
+     * @throws StatePropertyNotFoundException Thrown when a state property isn't found
+     */
     private void startDrive(int driveIndex) throws StatePropertyNotFoundException {
         try {
             profile = DriveFactory.getDrive(driveIndex);

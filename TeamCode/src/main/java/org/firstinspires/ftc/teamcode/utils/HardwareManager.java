@@ -126,11 +126,14 @@ public class HardwareManager implements IHardwareManager {
      *
      * @return A reference to a system on the robot
      */
-
     public Object getHardware(Hardware key) {
         return hardware.get(key);
     }
 
+    /**
+     * Initializes all hardware requested
+     * @param hardwareUsers An array containing all requested hardware
+     */
     public void init(IUseHardware[] hardwareUsers) {
         ArrayList<Hardware> requiredHardware = new ArrayList<>();
         isCameraReady = false;
@@ -373,6 +376,9 @@ public class HardwareManager implements IHardwareManager {
         }
     }
 
+    /**
+     * The following functions are all getters for different hardware properties
+     */
     public Telemetry getTelemetry() {
         return telemetry;
     }

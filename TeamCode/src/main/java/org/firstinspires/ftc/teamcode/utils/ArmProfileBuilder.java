@@ -17,8 +17,14 @@ import team.techtigers.ftc.core.motion.SlideAction;
 public class ArmProfileBuilder {
     private static final double STARTING_OFFSET = Math.toRadians(5);
 
-    public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName, int counter) {
-        State state = State.getInstance();
+    /**
+     * Creates an action profile for the arm
+     * @param targetArmState The state of the targeted position of the arm. In Radians and Cm
+     * @param currentArmState The state of the current position of the arm. In Servo Power and Ticks
+     * @param profileName The name of the desired arm action structure wanted
+     * @return An action profile for the subsystem to run
+     */
+    public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
@@ -42,6 +48,7 @@ public class ArmProfileBuilder {
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0));
         double wristDuration = Math.max(Math.max(baseDuration, jointDuration), rotationDuration);
 
+//        State state = State.getInstance();
 //        System.out.println("-----------------------------------");
 //        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
 //        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK);

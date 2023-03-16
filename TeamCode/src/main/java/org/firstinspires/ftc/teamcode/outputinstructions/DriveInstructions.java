@@ -23,6 +23,11 @@ public class DriveInstructions implements IInstructions {
         this.turnPower = turnPower;
     }
 
+    /**
+     * Creates an instructions given an array of powers
+     * @param powers An array of powers for the drive
+     * @return A DriveInstructions instance
+     */
     public static DriveInstructions createPowerInstructions(double[] powers) {
         return new DriveInstructions(powers[0], powers[1], powers[2]);
     }

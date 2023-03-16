@@ -51,19 +51,6 @@ public class ManipulatorGamepadInput implements IInput {
     }
 
     /**
-     * Sets the IK values given a quadrant and a pole
-     *
-     * @param quadrant  The quadrant the pole is in
-     * @param poleIndex The index of the required pole
-     */
-    private void setIKValues(Quadrant quadrant, int poleIndex) {
-        Junction targetedPole = quadrant.junctions[poleIndex];
-        armX = targetedPole.x;
-        armY = targetedPole.y;
-        armZ = targetedPole.armHeight.height;
-    }
-
-    /**
      * Will set IK values in state
      *
      * @param state The state of the robot
@@ -120,8 +107,8 @@ public class ManipulatorGamepadInput implements IInput {
                 armX = (armExtension+10) * Math.cos(Math.toRadians(armDegrees));
                 armY = (armExtension+10) * Math.sin(Math.toRadians(armDegrees));
 
-                armZ += (-gamepad.left_trigger + gamepad.right_trigger);
-                armZ = Math.min(85, Math.max(-5, armZ));
+                armZ += 10*(-gamepad.left_trigger + gamepad.right_trigger);
+                armZ = Math.min(1000000, Math.max(0, armZ));
 
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
             } else if (gamepad.dpad_right) {

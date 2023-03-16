@@ -9,14 +9,11 @@ import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
 import java.util.HashMap;
 
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
-import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.ActionProfile;
 
 import org.firstinspires.ftc.teamcode.utils.ArmProfileBuilder;
-import org.tinylog.Logger;
 
 /**
  * Subprocessor controlling the instructions to the arm
@@ -25,14 +22,17 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     private double clawState;
     private final double clawOpen = 0.51282;
     private final double wristSlope = 0.487179 * 1;
-    private int counter = 0;
     private boolean isAuto;
 
     private static final long SLIDE_MIN = 0;
-    private static final long SLIDE_MAX = 1390;
+    // 1390
+    private static final long SLIDE_MAX = 2900;
 
+    /**
+     * Overload constructor to initialize ArmSubprocessor not in auto mode
+     */
     public ArmSubprocessor() {
-        new ArmSubprocessor(false);
+        this(false);
     }
 
     /**
@@ -72,8 +72,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
      * @param profileName The name of the desired profile
      */
     private void startProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
-        counter++;
-        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState, profileName, counter);
+        profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState, profileName);
         timer.reset();
     }
 
@@ -151,7 +150,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
             outputValues[4] = 1;
         }
 
-        return ArmInstructions.createSetPowerInstructions(outputValues);
+        return ArmInstructions.createPowerInstructions(outputValues);
     }
 
     @Override

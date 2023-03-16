@@ -42,7 +42,6 @@ public class DefaultOpmode extends BaseOpMode {
 
     @Override
     protected IInput configInputs() {
-        SleeveDetection sleeveDetection = new SleeveDetection();
         return new InputSet(new IInput[]{
                 new TimeInput(),
                 new DriverGamepadInput(),
@@ -51,7 +50,6 @@ public class DefaultOpmode extends BaseOpMode {
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-//                new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
                 new DeadwheelLocalizer(29.633, 7.3, 0, 0, 0),
                 new CombinedLocalizer(0, 0, 0),
         });
@@ -60,14 +58,14 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
-//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
-//                }),
+                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
+                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -85,5 +83,6 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
         telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
         telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
+        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
     }
 }

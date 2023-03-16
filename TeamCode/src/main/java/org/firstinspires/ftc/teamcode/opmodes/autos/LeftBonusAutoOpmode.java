@@ -2,35 +2,11 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
-import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
-import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
-import org.firstinspires.ftc.teamcode.opmodes.DefaultOpmode;
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
-import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
-import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
-import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
-import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
-import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.AutoArmSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
-import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.inputs.CameraInput;
-import team.techtigers.ftc.core.inputs.CombinedLocalizer;
-import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
-import team.techtigers.ftc.core.inputs.EncoderInput;
-import team.techtigers.ftc.core.inputs.IInput;
-import team.techtigers.ftc.core.inputs.ImuInput;
-import team.techtigers.ftc.core.inputs.InputSet;
-import team.techtigers.ftc.core.inputs.TimeInput;
-import team.techtigers.ftc.core.inputs.AutoOpInput;
-import team.techtigers.ftc.core.opmodes.BaseOpMode;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
 import team.techtigers.ftc.core.opmodes.steps.IKFieldStep;
 import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
@@ -39,11 +15,6 @@ import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
-import team.techtigers.ftc.core.outputs.IOutput;
-import team.techtigers.ftc.core.processors.ISubsystem;
-import team.techtigers.ftc.core.processors.Subsystem;
-import team.techtigers.ftc.core.processors.SubsystemSet;
-import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Left Bonus Auto", group = "TEST")
 public class LeftBonusAutoOpmode extends DefaultAutoOpmode {

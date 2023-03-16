@@ -11,7 +11,16 @@ import team.techtigers.ftc.core.motion.SerialAction;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.utils.Pid;
 
+/**
+ * Class containing all pre-programmed drives for the robot
+ */
 public class DriveFactory {
+    /**
+     * @param driveIndex The index of the selected drive
+     * @return An ActionProfile with a drive sequence
+     * @throws StatePropertyNotFoundException when a state property isn't found
+     * @throws ProfileCalculationException when a profile calculation breaks
+     */
     public static ActionProfile getDrive(int driveIndex) throws StatePropertyNotFoundException, ProfileCalculationException {
         Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 2.5, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
         Pid[] SHORT_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, -3), new Pid(-0.2, 0, 0)};
