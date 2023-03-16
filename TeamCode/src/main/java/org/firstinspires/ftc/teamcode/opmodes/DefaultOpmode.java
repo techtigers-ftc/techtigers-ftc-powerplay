@@ -60,14 +60,14 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-                new Subsystem(new ArmSubprocessor(), new IOutput[]{
-                        new ArmOutput(),
-                        new SlidesManipulatorOutput("vertical")
-                }),
-                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-                        new IntakeOutput(),
-                        new SlidesManipulatorOutput("horizontal")
-                }),
+//                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+//                        new ArmOutput(),
+//                        new SlidesManipulatorOutput("vertical")
+//                }),
+//                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+//                        new IntakeOutput(),
+//                        new SlidesManipulatorOutput("horizontal")
+//                }),
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -79,8 +79,11 @@ public class DefaultOpmode extends BaseOpMode {
      */
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+//        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+//        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+//        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
+        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
+        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
     }
 }
