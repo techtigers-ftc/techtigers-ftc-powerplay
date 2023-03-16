@@ -46,92 +46,28 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 import team.techtigers.ftc.core.utils.Pid;
 
 @Autonomous(name = "Right 1 Cone Auto", group = "TEST")
-public class Right1ConeAutoOpmode extends DefaultOpmode {
-    private SerialStep coneDrop() {
-        return new SerialStep(new IStep[] {
-                new IKFieldStep(126, -88, 37, 0.65), // 0.5
-                new IKRobotStep(27, -20, 88, 0.75), // 0.67
-                new IKFieldStep(152, 30, 88,0.5), // 0.49
-                new NoOpStep(0.5),
+public class Right1ConeAutoOpmode extends DefaultAutoOpmode {
+    @Override
+    protected IStep[] configSteps() throws ProfileCalculationException {
+        return new IStep[] {
+                new NoOpStep(0.1),
+                new ParallelStep(new IStep[] {
+                        new P2PDriveStep(3, 1),
+                        new SerialStep(new IStep[] {
+                                new IKRobotStep(20, 0, 83,1.5), // 0.5
+                                new IKRobotStep(20, -5, 83,0.3), // 0.05
+                                new IKRobotStep(20, -10, 83,0.3), // 0.06
+                                new IKRobotStep(20, -15, 83,0.3), // 0.08
+                                new IKRobotStep(20, -20, 83,0.3), // 0.08
+                                new IKRobotStep(20, -22, 83,0.3), // 0.03
+                        })
+                }),
+                new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
+                new IKFieldStep(158, 31, 83,0.4), // 0.3
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
-        });
-    }
 
-    private SerialStep coneReceive(double receiveHeight) {
-        return new SerialStep(new IStep[] {
-                new IKRobotStep(20, 0, 40, 0.6), // 0.55
-                new IKFieldStep(126, -78, receiveHeight, 0.65), // 0.57
-                new NoOpStep(0.5),
-                new IKFieldStep(126, -88, receiveHeight, 0.5), // 0.35
-                new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
-        });
-    }
-
-    @Override
-    protected IInput configInputs() {
-        Pid[] LONG_X_PID = new Pid[] {new Pid(0.02, 2.5, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
-        Pid[] SHORT_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
-        IInput  baseInputs = new InputSet(new IInput[]{
-                new TimeInput(),
-                new DriverGamepadInput(),
-                new ManipulatorGamepadInput("blue"),
-                new ImuInput(),
-                new EncoderInput(StateKeys.DELTA_BACK_DIST),
-                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
-                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-//                new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
-                new DeadwheelLocalizer(29.633, 7.3, 0, 0, 0),
-                new CombinedLocalizer(0, 0, 0),
-        });
-
-        IStep[] steps;
-        try {
-            steps = new IStep[] {
-                    new NoOpStep(0.1),
-                    new ParallelStep(new IStep[] {
-                            new P2PDriveStep(3, 1),
-                            new SerialStep(new IStep[] {
-                                    new IKRobotStep(20, 0, 83,1.5), // 0.5
-                                    new IKRobotStep(20, -5, 83,0.3), // 0.05
-                                    new IKRobotStep(20, -10, 83,0.3), // 0.06
-                                    new IKRobotStep(20, -15, 83,0.3), // 0.08
-                                    new IKRobotStep(20, -20, 83,0.3), // 0.08
-                                    new IKRobotStep(20, -22, 83,0.3), // 0.03
-                            })
-                    }),
-                    new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
-                    new IKFieldStep(158, 31, 83,0.4), // 0.3
-                    new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
-
-                    new ParkingStep(StateKeys.CONE_POSITION)
-            };
-        } catch (ProfileCalculationException e) {
-            throw new RuntimeException(e.getMessage());
-        }
-
-        SleeveDetection sleeveDetection = new SleeveDetection();
-        IInput layer2 = new InputSet(new IInput[]{
-                new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
-                new AutoOpInput(steps)
-        });
-        return new InputSet(new IInput[]{baseInputs, layer2});
-    }
-
-    @Override
-    protected ISubsystem configSubsystems() {
-        return new SubsystemSet(new ISubsystem[]{
-                new Subsystem(new ArmSubprocessor(true), new IOutput[]{
-                        new ArmOutput(),
-                        new SlidesManipulatorOutput("vertical")
-                }),
-                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
-                        new IntakeOutput(),
-                        new SlidesManipulatorOutput("horizontal")
-                }),
-                new Subsystem(new DriverSubprocessor(), new IOutput[]{
-                        new MecanumDriverOutput(),
-                }),
-        });
+                new ParkingStep(StateKeys.CONE_POSITION)
+        };
     }
 
     @Override
