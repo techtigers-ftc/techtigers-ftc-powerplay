@@ -25,6 +25,7 @@ public class DriveInstructions implements IInstructions {
 
     /**
      * Creates an instructions given an array of powers
+     *
      * @param powers An array of powers for the drive
      * @return A DriveInstructions instance
      */

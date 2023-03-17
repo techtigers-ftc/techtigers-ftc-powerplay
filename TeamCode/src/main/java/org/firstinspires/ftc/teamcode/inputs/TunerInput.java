@@ -64,7 +64,7 @@ public class TunerInput implements IInput {
 //                        new DeadReckonDriveStep(3.5, 0.4, 0),
 //                });
             case 0:
-                return new AutoOpInput(new IStep[] {
+                return new AutoOpInput(new IStep[]{
                         new IKRobotStep(30, 0, 30, 2),
                         new IKRobotStep(30, state.getValue(StateKeys.TUNER_PARAM_2), 30, 2)
                 });
@@ -97,5 +97,6 @@ public class TunerInput implements IInput {
     }
 
     @Override
-    public void setHardware(IHardwareManager hardwareManager) {}
+    public void setHardware(IHardwareManager hardwareManager) {
+    }
 }

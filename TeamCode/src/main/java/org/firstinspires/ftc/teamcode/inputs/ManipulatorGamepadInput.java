@@ -105,10 +105,10 @@ public class ManipulatorGamepadInput implements IInput {
                 armDegrees -= gamepad.left_stick_x * 2;
                 armDegrees = Math.min(Math.max(armDegrees, -90), 90);
 
-                armX = (armExtension+10) * Math.cos(Math.toRadians(armDegrees));
-                armY = (armExtension+10) * Math.sin(Math.toRadians(armDegrees));
+                armX = (armExtension + 10) * Math.cos(Math.toRadians(armDegrees));
+                armY = (armExtension + 10) * Math.sin(Math.toRadians(armDegrees));
 
-                armZ += 10*(-gamepad.left_trigger + gamepad.right_trigger);
+                armZ += 10 * (-gamepad.left_trigger + gamepad.right_trigger);
                 armZ = Math.min(SlideConstants.VERTICAL_SLIDE_MAX_CM, Math.max(SlideConstants.VERTICAL_SLIDE_MIN_CM, armZ));
 
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);

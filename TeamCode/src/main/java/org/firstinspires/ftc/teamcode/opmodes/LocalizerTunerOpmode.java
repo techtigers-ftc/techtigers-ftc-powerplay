@@ -84,7 +84,7 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     }
 
     @Override
-    protected void setLogs(){
+    protected void setLogs() {
         telemetry.addLine("------ TUNER ------");
         try {
             telemetry.addData("Multiplier ", gamepadInput.getMultiplier());

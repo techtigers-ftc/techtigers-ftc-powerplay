@@ -17,12 +17,14 @@ public abstract class BaseSubprocessor<T> implements ISubprocessor<T> {
 
     /**
      * Will check for commands from the gamepads, and set the necessary values
+     *
      * @param state The state of the robot
      */
     protected abstract void checkCommands(State state) throws StatePropertyNotFoundException;
 
     /**
      * Sets the values the profile outputs into the outputValues array
+     *
      * @param profileState The output of the profile
      */
     protected abstract void setProfileValues(HashMap<String, Double> profileState);

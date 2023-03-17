@@ -132,6 +132,7 @@ public class HardwareManager implements IHardwareManager {
 
     /**
      * Initializes all hardware requested
+     *
      * @param hardwareUsers An array containing all requested hardware
      */
     public void init(IUseHardware[] hardwareUsers) {
@@ -146,7 +147,8 @@ public class HardwareManager implements IHardwareManager {
             }
         }
 
-        this.hardware = new HashMap<Hardware, Object>() {};
+        this.hardware = new HashMap<Hardware, Object>() {
+        };
 
         if (requiredHardware.contains(Hardware.LEFT_FRONT)) {
             leftFront = hardwareMap.get(DcMotor.class, "left_front");
@@ -176,19 +178,19 @@ public class HardwareManager implements IHardwareManager {
 
         }
 
-        if (requiredHardware.contains(Hardware.RIGHT_ENCODER)){
+        if (requiredHardware.contains(Hardware.RIGHT_ENCODER)) {
             hardware.put(Hardware.RIGHT_ENCODER, rightBack);
             rightBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
 
-        if (requiredHardware.contains(Hardware.LEFT_ENCODER)){
+        if (requiredHardware.contains(Hardware.LEFT_ENCODER)) {
             hardware.put(Hardware.LEFT_ENCODER, leftFront);
             leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         }
 
-        if (requiredHardware.contains(Hardware.BACK_ENCODER)){
+        if (requiredHardware.contains(Hardware.BACK_ENCODER)) {
             hardware.put(Hardware.BACK_ENCODER, leftBack);
             leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -287,13 +289,13 @@ public class HardwareManager implements IHardwareManager {
             rightIntakeServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.INTAKE_SERVO_2, rightIntakeServo);
         }
-        if (requiredHardware.contains(Hardware.RIGHT_SWIVEL_CAM_SERVO)){
+        if (requiredHardware.contains(Hardware.RIGHT_SWIVEL_CAM_SERVO)) {
             Servo rightSwivelServo = hardwareMap.get(Servo.class, "right_swivel");
             rightSwivelServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.RIGHT_SWIVEL_CAM_SERVO, rightSwivelServo);
             rightSwivelServo.scaleRange(0, 0.6);
         }
-        if (requiredHardware.contains(Hardware.LEFT_SWIVEL_CAM_SERVO)){
+        if (requiredHardware.contains(Hardware.LEFT_SWIVEL_CAM_SERVO)) {
             Servo leftSwivelServo = hardwareMap.get(Servo.class, "left_swivel");
             leftSwivelServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.LEFT_SWIVEL_CAM_SERVO, leftSwivelServo);
@@ -332,22 +334,21 @@ public class HardwareManager implements IHardwareManager {
             hardware.put(Hardware.LEFT_CAMERA_ID, cameraMonitorViewId);
         }
 
-        if (requiredHardware.contains(Hardware.OPENCV_CAMERA)){
+        if (requiredHardware.contains(Hardware.OPENCV_CAMERA)) {
             int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
             openCvCamera = OpenCvCameraFactory.getInstance().createWebcam(hardwareMap.get(WebcamName.class, "right_camera"), cameraMonitorViewId);
             SleeveDetection sleeveDetection = new SleeveDetection();
             openCvCamera.setPipeline(sleeveDetection);
-            openCvCamera.openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener()
-            {
+            openCvCamera.openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener() {
                 @Override
-                public void onOpened()
-                {
-                    openCvCamera.startStreaming(320,240, OpenCvCameraRotation.SIDEWAYS_LEFT);
+                public void onOpened() {
+                    openCvCamera.startStreaming(320, 240, OpenCvCameraRotation.SIDEWAYS_LEFT);
                     isCameraReady = true;
                 }
 
                 @Override
-                public void onError(int errorCode) {}
+                public void onError(int errorCode) {
+                }
             });
 
             hardware.put(Hardware.OPENCV_CAMERA, openCvCamera);
@@ -370,7 +371,7 @@ public class HardwareManager implements IHardwareManager {
     /**
      * Releases any resources that may have been allocated during initalization
      */
-    public void cleanup(){
+    public void cleanup() {
         if (openCvCamera != null) {
             this.openCvCamera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
         }

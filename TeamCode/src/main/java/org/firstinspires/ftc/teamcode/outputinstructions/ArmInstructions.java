@@ -14,15 +14,16 @@ public class ArmInstructions implements ISlidesInstructions {
 
     /**
      * Returns the servo and motor powers from an array of powers
+     *
      * @param powers An array of values with defined positions for each output
      */
     public static ArmInstructions createPowerInstructions(double[] powers) {
         ArmInstructions inst = new ArmInstructions();
         inst.rotationPosition = powers[0];
         inst.basePosition = powers[1];
-        inst.jointPosition =  powers[2];
-        inst.wristPosition =  powers[3];
-        inst.clawPosition =  powers[4];
+        inst.jointPosition = powers[2];
+        inst.wristPosition = powers[3];
+        inst.clawPosition = powers[4];
         inst.slidePower = powers[5];
         inst.slidePosition = powers[6];
         return inst;
@@ -65,6 +66,7 @@ public class ArmInstructions implements ISlidesInstructions {
     public double getWristPosition() {
         return wristPosition;
     }
+
     /**
      * @return The targeted position of the claw servo
      */

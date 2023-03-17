@@ -37,6 +37,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
 
     /**
      * Initializes the arm subprocessor
+     *
      * @param isAuto Tells if the subprocessor is in auto-op mode
      */
     public ArmSubprocessor(boolean isAuto) {
@@ -49,6 +50,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
 
     /**
      * Returns the current pose of the robot
+     *
      * @param state The state
      * @return The current pose
      * @throws StatePropertyNotFoundException When a state property is not found
@@ -67,9 +69,10 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
 
     /**
      * Starts an Articulation Profile on the robot
-     * @param targetArmState The target arm state of the profile
+     *
+     * @param targetArmState  The target arm state of the profile
      * @param currentArmState The current arm state of the profile
-     * @param profileName The name of the desired profile
+     * @param profileName     The name of the desired profile
      */
     private void startProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
         profile = ArmProfileBuilder.createProfile(targetArmState, currentArmState, profileName);
@@ -78,10 +81,11 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
 
     /**
      * Function to create and start a motion profile to go to a spot using inverse kinematics
-     * @param x The x-position of the target
-     * @param y The y-position of the target
+     *
+     * @param x      The x-position of the target
+     * @param y      The y-position of the target
      * @param height The height of the target
-     * @param state The robot's state
+     * @param state  The robot's state
      */
     private void startIKProfile(double x, double y, double height, State state, String profileName) throws StatePropertyNotFoundException {
         Pose2D pose = getRobotPose(state);
@@ -97,6 +101,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
 
     /**
      * Starts an IK profile where you can give relative values to the robot's position
+     *
      * @param x The amount in the x-direction for the arm to extend
      * @param y The amount in the y-direction for the arm to extend
      * @param z The amount vertically for the arm to extend
@@ -125,7 +130,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         }
 
         if (state.getValue(StateKeys.ARM_CLAW) == 1) {
-            clawState = clawState == 1? 0: 1;
+            clawState = clawState == 1 ? 0 : 1;
         }
     }
 
@@ -155,6 +160,6 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
 
     @Override
     protected boolean cancel(State state) throws StatePropertyNotFoundException {
-        return state.getValue(StateKeys.MANIPULATOR_CANCEL) == 1? true: false;
+        return state.getValue(StateKeys.MANIPULATOR_CANCEL) == 1 ? true : false;
     }
 }

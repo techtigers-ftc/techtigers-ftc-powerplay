@@ -19,17 +19,17 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 @Autonomous(name = "Right Bonus Auto", group = "TEST")
 public class RightBonusAutoOpmode extends DefaultAutoOpmode {
     private SerialStep coneDrop() {
-        return new SerialStep(new IStep[] {
+        return new SerialStep(new IStep[]{
                 new IKFieldStep(126, -88, 37, 0.65), // 0.5
                 new IKRobotStep(27, -20, 88, 0.75), // 0.67
-                new IKFieldStep(152, 30, 88,0.5), // 0.49
+                new IKFieldStep(152, 30, 88, 0.5), // 0.49
                 new NoOpStep(0.5),
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
         });
     }
 
     private SerialStep coneReceive(double receiveHeight) {
-        return new SerialStep(new IStep[] {
+        return new SerialStep(new IStep[]{
                 new IKRobotStep(20, 0, 40, 0.6), // 0.55
                 new IKFieldStep(126, -78, receiveHeight, 0.65), // 0.57
                 new NoOpStep(0.5),
@@ -40,23 +40,23 @@ public class RightBonusAutoOpmode extends DefaultAutoOpmode {
 
     @Override
     protected IStep[] configSteps() throws ProfileCalculationException {
-        return new IStep[] {
+        return new IStep[]{
                 new NoOpStep(0.1),
-                new ParallelStep(new IStep[] {
+                new ParallelStep(new IStep[]{
                         new P2PDriveStep(3, 1),
-                        new SerialStep(new IStep[] {
-                                new IKRobotStep(20, 0, 83,1.5), // 0.5
-                                new IKRobotStep(20, -5, 83,0.3), // 0.05
-                                new IKRobotStep(20, -10, 83,0.3), // 0.06
-                                new IKRobotStep(20, -15, 83,0.3), // 0.08
-                                new IKRobotStep(20, -20, 83,0.3), // 0.08
-                                new IKRobotStep(20, -22, 83,0.3), // 0.03
+                        new SerialStep(new IStep[]{
+                                new IKRobotStep(20, 0, 83, 1.5), // 0.5
+                                new IKRobotStep(20, -5, 83, 0.3), // 0.05
+                                new IKRobotStep(20, -10, 83, 0.3), // 0.06
+                                new IKRobotStep(20, -15, 83, 0.3), // 0.08
+                                new IKRobotStep(20, -20, 83, 0.3), // 0.08
+                                new IKRobotStep(20, -22, 83, 0.3), // 0.03
                         })
                 }),
-                new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0,0.01),
-                new IKFieldStep(158, 31, 83,0.4), // 0.3
+                new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0, 0.01),
+                new IKFieldStep(158, 31, 83, 0.4), // 0.3
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
-                new ParallelStep(new IStep[] {
+                new ParallelStep(new IStep[]{
                         new P2PDriveStep(1, 3),
                         new IKRobotStep(20, 0, 30, 1), // 0.5
                 }),

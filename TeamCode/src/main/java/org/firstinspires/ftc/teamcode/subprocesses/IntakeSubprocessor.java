@@ -28,12 +28,13 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     public IntakeSubprocessor() {
         timer = new ElapsedTime();
         profile = null;
-        outputValues = new double[] {SLIDE_POWER, 0, 0};
+        outputValues = new double[]{SLIDE_POWER, 0, 0};
         profileName = "none";
     }
 
     /**
      * Function to start an intake profile
+     *
      * @param profileName The name of the profile to be started
      */
     private void startProfile(String profileName) {
@@ -61,7 +62,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
 
         if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
             startProfile("transfer");
-        } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1){
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1) {
             startProfile("receive");
         }
     }
@@ -69,8 +70,8 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     @Override
     protected void setProfileValues(HashMap<String, Double> profileState) {
         outputValues[0] = SLIDE_POWER;
-        outputValues[1] = profileState.containsKey("slides")? profileState.get("slides"): outputValues[1];
-        outputValues[2] = profileState.containsKey("spinner")? profileState.get("spinner"): outputValues[2];
+        outputValues[1] = profileState.containsKey("slides") ? profileState.get("slides") : outputValues[1];
+        outputValues[2] = profileState.containsKey("spinner") ? profileState.get("spinner") : outputValues[2];
     }
 
     @Override
@@ -80,6 +81,6 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
 
     @Override
     protected boolean cancel(State state) throws StatePropertyNotFoundException {
-        return state.getValue(StateKeys.DRIVER_CANCEL) == 1? true: false;
+        return state.getValue(StateKeys.DRIVER_CANCEL) == 1 ? true : false;
     }
 }

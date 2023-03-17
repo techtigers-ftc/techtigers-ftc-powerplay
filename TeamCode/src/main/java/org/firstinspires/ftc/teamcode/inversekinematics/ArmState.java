@@ -12,11 +12,12 @@ public class ArmState {
 
     /**
      * Initializes an ArmState
-     * @param slidePos The position of the vertical slides
+     *
+     * @param slidePos    The position of the vertical slides
      * @param rotationPos The position of the rotation servo
-     * @param basePos The position of the base servo
-     * @param jointPos The position of the joint servo
-     * @param wristPos The position of the wrist servo
+     * @param basePos     The position of the base servo
+     * @param jointPos    The position of the joint servo
+     * @param wristPos    The position of the wrist servo
      */
     public ArmState(double slidePos, double rotationPos, double basePos, double jointPos, double wristPos) {
         this.slidePos = slidePos;

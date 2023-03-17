@@ -17,9 +17,10 @@ public class ArmPositionsCalculator {
 
     /**
      * Returns the motor values for the arm given a target spot and the current pose of the robot
-     * @param x The x-position of the target relative to the field plane
-     * @param y The y-position of the target relative to the field plane
-     * @param height The height of the target
+     *
+     * @param x              The x-position of the target relative to the field plane
+     * @param y              The y-position of the target relative to the field plane
+     * @param height         The height of the target
      * @param currentHeading The current heading of the robot
      * @return An ArmState containing the target values for the arm
      */
@@ -36,11 +37,11 @@ public class ArmPositionsCalculator {
                 InverseKinematicsPositionCalculator.calculateTwoJoints(distance, height - slidePos, L1, L2);
 
         if (Math.abs(x) < 5 && Math.abs(y) < 5) {
-            extensionValues[0] = Math.PI/2;
+            extensionValues[0] = Math.PI / 2;
             extensionValues[1] = Math.PI;
         }
         if (Double.isNaN(extensionValues[0]) || Double.isNaN(extensionValues[1])) {
-            extensionValues[0] = Math.PI/2;
+            extensionValues[0] = Math.PI / 2;
             extensionValues[1] = Math.PI;
         }
 

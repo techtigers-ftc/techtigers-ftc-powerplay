@@ -23,6 +23,7 @@ public class ParkingStep implements IStep {
 
     /**
      * Initializes the parking step
+     *
      * @param key The Statekey to check for the parking position
      */
     public ParkingStep(StateKeys key) {
@@ -32,33 +33,34 @@ public class ParkingStep implements IStep {
 
     /**
      * Returns the Serial Step containing the parking movement for the robot
+     *
      * @param pos The parking position
      * @return A Serial Step for the parking movement
      */
     private IStep getParkingMovement(int pos) throws ProfileCalculationException, StatePropertyNotFoundException {
         switch (pos) {
             case ConePositions.CONE_LEFT:
-                return new ParallelStep(new IStep[] {
+                return new ParallelStep(new IStep[]{
                         new IKRobotStep(0, 0, 0, 1),
                         new P2PDriveStep(1.25, 4)
                 });
             case ConePositions.CONE_MIDDLE:
                 return new SerialStep(new IStep[]{
-                        new ParallelStep(new IStep[] {
+                        new ParallelStep(new IStep[]{
                                 new IKRobotStep(0, 0, 0, 1),
                                 new P2PDriveStep(1.25, 5)
                         })
                 });
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
-                        new ParallelStep(new IStep[] {
+                        new ParallelStep(new IStep[]{
                                 new IKRobotStep(0, 0, 0, 1),
                                 new P2PDriveStep(1.25, 6)
                         })
                 });
             default:
                 return new SerialStep(new IStep[]{
-                        new ParallelStep(new IStep[] {
+                        new ParallelStep(new IStep[]{
                                 new IKRobotStep(0, 0, 0, 1),
                                 new P2PDriveStep(1.25, 5)
                         })

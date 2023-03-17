@@ -11,11 +11,11 @@ public class IntakeInstructions implements ISlidesInstructions {
     /**
      * Initializes the Intake Instructions
      *
-     * @param slidePower How much power the horizontal slides are given
+     * @param slidePower    How much power the horizontal slides are given
      * @param slidePosition What position the slides are told to go to
-     * @param spinnerPower How much power the intake spinners are given
+     * @param spinnerPower  How much power the intake spinners are given
      */
-    public IntakeInstructions(double slidePower, double slidePosition, double spinnerPower){
+    public IntakeInstructions(double slidePower, double slidePosition, double spinnerPower) {
         this.slidePower = slidePower;
         this.slidePosition = slidePosition;
         this.spinnerPower = spinnerPower;
@@ -23,6 +23,7 @@ public class IntakeInstructions implements ISlidesInstructions {
 
     /**
      * Utility constructor to take an array of powers
+     *
      * @param powers The array containing the powers for the intake
      */
     public static IntakeInstructions createPowerInstructions(double[] powers) {

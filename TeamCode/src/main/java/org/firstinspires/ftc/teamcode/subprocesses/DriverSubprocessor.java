@@ -23,11 +23,12 @@ public class DriverSubprocessor extends BaseSubprocessor<DriveInstructions> {
     public DriverSubprocessor() {
         timer = new ElapsedTime();
         profile = null;
-        outputValues = new double[] {0, 0, 0};
+        outputValues = new double[]{0, 0, 0};
     }
 
     /**
      * Starts a drive profile on the robot
+     *
      * @param driveIndex The specified drive wanted based on the config in the DriveFactory
      * @throws StatePropertyNotFoundException Thrown when a state property isn't found
      */
@@ -68,6 +69,6 @@ public class DriverSubprocessor extends BaseSubprocessor<DriveInstructions> {
 
     @Override
     protected boolean cancel(State state) throws StatePropertyNotFoundException {
-        return state.getValue(StateKeys.DRIVER_CANCEL) == 1? true: false;
+        return state.getValue(StateKeys.DRIVER_CANCEL) == 1 ? true : false;
     }
 }

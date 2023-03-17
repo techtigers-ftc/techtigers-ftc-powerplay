@@ -19,9 +19,10 @@ public class ArmProfileBuilder {
 
     /**
      * Creates an action profile for the arm
-     * @param targetArmState The state of the targeted position of the arm. In Radians and Cm
+     *
+     * @param targetArmState  The state of the targeted position of the arm. In Radians and Cm
      * @param currentArmState The state of the current position of the arm. In Servo Power and Ticks
-     * @param profileName The name of the desired arm action structure wanted
+     * @param profileName     The name of the desired arm action structure wanted
      * @return An action profile for the subsystem to run
      */
     public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
@@ -65,7 +66,7 @@ public class ArmProfileBuilder {
                                         Math.min(0.5, slideDuration),
                                         currentArmState.slidePos,
                                         "slidePosition"),
-                               new MotorAction(
+                                new MotorAction(
                                         rotationTarget,
                                         rotationDuration,
                                         currentArmState.rotationPos,
@@ -118,7 +119,7 @@ public class ArmProfileBuilder {
                                         currentArmState.slidePos,
                                         "slidePower",
                                         "slidePosition"),
-                                new ParallelAction(new IAction[] {
+                                new ParallelAction(new IAction[]{
                                         new MotorAction(
                                                 baseTarget,
                                                 0.5,
@@ -135,7 +136,7 @@ public class ArmProfileBuilder {
             case "drop":
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new SlideAction(
-                                targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                targetArmState.slidePos / (2 * ArmProfileConstants.SLIDE_CM_PER_TICK),
                                 Math.min(0.5, slideDuration),
                                 currentArmState.slidePos,
                                 "slidePower",
@@ -164,7 +165,7 @@ public class ArmProfileBuilder {
                                 new SlideAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
                                         Math.min(0.5, slideDuration),
-                                        targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                        targetArmState.slidePos / (2 * ArmProfileConstants.SLIDE_CM_PER_TICK),
                                         "slidePower",
                                         "slidePosition"),
                         }),
