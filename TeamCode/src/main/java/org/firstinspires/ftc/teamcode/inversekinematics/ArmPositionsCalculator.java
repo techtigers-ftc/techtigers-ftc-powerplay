@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.inversekinematics;
 
+import org.firstinspires.ftc.teamcode.utils.SlideConstants;
+
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.motion.inversekinematics.InverseKinematicsPositionCalculator;
 
@@ -10,8 +12,8 @@ public class ArmPositionsCalculator {
     private static final double L1 = 27.280;
     private static final double L2 = 27.5;
     private static final double CLAW_LENGTH = 10;
-    private static final double SLIDE_MAX = 9000;
-    private static final double SLIDE_MIN = 0;
+    private static final double SLIDE_MAX = SlideConstants.VERTICAL_SLIDE_MAX_CM;
+    private static final double SLIDE_MIN = SlideConstants.VERTICAL_SLIDE_MIN_CM;
 
     /**
      * Returns the motor values for the arm given a target spot and the current pose of the robot

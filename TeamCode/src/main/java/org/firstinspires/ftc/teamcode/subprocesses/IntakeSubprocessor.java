@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.utils.IntakeProfileBuilder;
+import org.firstinspires.ftc.teamcode.utils.SlideConstants;
 
 import java.util.HashMap;
 
@@ -45,8 +46,8 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     protected void checkCommands(State state) throws StatePropertyNotFoundException {
         outputValues[0] = SLIDE_POWER;
         outputValues[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
-        outputValues[1] = Math.max(outputValues[1], 0);
-        outputValues[1] = Math.min(outputValues[1], 1150);
+        outputValues[1] = Math.max(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MIN_TICKS);
+        outputValues[1] = Math.min(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MAX_TICKS);
 
         outputValues[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
 

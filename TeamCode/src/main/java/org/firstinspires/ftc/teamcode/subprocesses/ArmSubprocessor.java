@@ -14,6 +14,7 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 import org.firstinspires.ftc.teamcode.utils.ArmProfileBuilder;
+import org.firstinspires.ftc.teamcode.utils.SlideConstants;
 
 /**
  * Subprocessor controlling the instructions to the arm
@@ -24,9 +25,8 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     private final double wristSlope = 0.487179 * 1;
     private boolean isAuto;
 
-    private static final long SLIDE_MIN = 0;
-    // 1390
-    private static final long SLIDE_MAX = 2900;
+    private static final double SLIDE_MIN = SlideConstants.VERTICAL_SLIDE_MIN_TICKS;
+    private static final double SLIDE_MAX = SlideConstants.VERTICAL_SLIDE_MAX_TICKS;
 
     /**
      * Overload constructor to initialize ArmSubprocessor not in auto mode
