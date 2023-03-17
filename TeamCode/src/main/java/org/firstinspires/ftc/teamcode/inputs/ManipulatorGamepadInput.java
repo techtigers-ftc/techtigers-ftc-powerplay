@@ -28,8 +28,8 @@ public class ManipulatorGamepadInput implements IInput {
     private double armZ;
     private double armDegrees;
     private double armExtension;
-    private double clawPos;
-    private int multiplier;
+    private final double clawPos;
+    private final int multiplier;
     private int selectedHeight;
     private final double[] poleHeights = new double[]{40, 60, 80};
 

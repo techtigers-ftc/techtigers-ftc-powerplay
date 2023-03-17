@@ -23,7 +23,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     private double clawState;
     private final double clawOpen = 0.51282;
     private final double wristSlope = 0.487179 * 1;
-    private boolean isAuto;
+    private final boolean isAuto;
 
     private static final double SLIDE_MIN = SlideConstants.VERTICAL_SLIDE_MIN_TICKS;
     private static final double SLIDE_MAX = SlideConstants.VERTICAL_SLIDE_MAX_TICKS;
@@ -160,6 +160,6 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
 
     @Override
     protected boolean cancel(State state) throws StatePropertyNotFoundException {
-        return state.getValue(StateKeys.MANIPULATOR_CANCEL) == 1 ? true : false;
+        return state.getValue(StateKeys.MANIPULATOR_CANCEL) == 1;
     }
 }
