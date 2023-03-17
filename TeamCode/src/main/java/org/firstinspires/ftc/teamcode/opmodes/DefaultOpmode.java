@@ -5,6 +5,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
+import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
 import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
@@ -58,15 +61,15 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-                new Subsystem(new ArmSubprocessor(), new IOutput[]{
+                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
                         new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),
-                new Subsystem(new IntakeSubprocessor(), new IOutput[]{
+                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
                         new IntakeOutput(),
                         new SlidesManipulatorOutput("horizontal")
                 }),
-                new Subsystem(new DriverSubprocessor(), new IOutput[]{
+                new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
         });
@@ -77,12 +80,8 @@ public class DefaultOpmode extends BaseOpMode {
      */
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-//        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-//        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-//        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
-        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
-        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
-        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
-        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
+        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
     }
 }
