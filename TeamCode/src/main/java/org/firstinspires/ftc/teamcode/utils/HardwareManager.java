@@ -153,6 +153,7 @@ public class HardwareManager implements IHardwareManager {
         if (requiredHardware.contains(Hardware.LEFT_FRONT)) {
             leftFront = hardwareMap.get(DcMotor.class, "left_front");
             leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            leftFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             hardware.put(Hardware.LEFT_FRONT, leftFront);
             leftFront.setDirection(DcMotorSimple.Direction.FORWARD);
         }
@@ -160,6 +161,7 @@ public class HardwareManager implements IHardwareManager {
         if (requiredHardware.contains(Hardware.RIGHT_FRONT)) {
             rightFront = hardwareMap.get(DcMotor.class, "right_front");
             rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             hardware.put(Hardware.RIGHT_FRONT, rightFront);
             rightFront.setDirection(DcMotorSimple.Direction.REVERSE);
         }
@@ -167,12 +169,14 @@ public class HardwareManager implements IHardwareManager {
         if (requiredHardware.contains(Hardware.LEFT_BACK)) {
             leftBack = hardwareMap.get(DcMotor.class, "left_back");
             leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             hardware.put(Hardware.LEFT_BACK, leftBack);
             leftBack.setDirection(DcMotorSimple.Direction.FORWARD);
         }
         if (requiredHardware.contains(Hardware.RIGHT_BACK)) {
             rightBack = hardwareMap.get(DcMotor.class, "right_back");
             rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
+            rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             hardware.put(Hardware.RIGHT_BACK, rightBack);
             rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 

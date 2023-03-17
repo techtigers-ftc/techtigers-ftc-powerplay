@@ -46,9 +46,7 @@ public abstract class BaseSubprocessor<T> implements ISubprocessor<T> {
         } else {
             HashMap<String, Double> profileState;
 
-            System.out.println("PROFILE RUNNING");
             if (timer.seconds() > profile.getDuration() || cancel(state)) {
-                System.out.println("PROFILE STOPPING");
                 profileState = profile.getFinalPosition();
                 profile = null;
             } else {
@@ -57,7 +55,6 @@ public abstract class BaseSubprocessor<T> implements ISubprocessor<T> {
 
             setProfileValues(profileState);
         }
-        System.out.println(profile);
 
         return getInstructions();
     }

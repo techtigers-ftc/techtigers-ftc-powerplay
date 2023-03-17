@@ -33,7 +33,6 @@ public class Pid {
 
         this.lastError = 0;
         this.lastTime = runTime.milliseconds();
-        System.out.println("New Pid Created!");
     }
 
     /**
