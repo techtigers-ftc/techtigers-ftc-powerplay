@@ -24,15 +24,17 @@ public class UserDataHandler {
      * @param message The message from the client
      * @param state The state object
      */
-    public void updateState(String message, State state){
 
-        try {
-            JSONObject obj = new JSONObject(message);
-            state.setValue(StateKeys.TUNER_PARAM_1, Double.parseDouble(message));
-            Logger.tag("telemetry").debug("State Updated");
+    public void updateState(String message, State state) throws Exception {
+        System.out.println("Inside Update State");
+        System.out.println("Inside Update State Try Catch");
+        System.out.println("message" + message);
+//            JSONObject obj = new JSONObject(message);
+//
+//            String param1 = obj.getJSONObject("message").getString("param1");
+//            System.out.println(param1 + " param1");
+//            state.setValue(StateKeys.TUNER_PARAM_1, 1);
 
-    } catch (JSONException e) {
-            e.printStackTrace();
-        }
+
     }
 }
