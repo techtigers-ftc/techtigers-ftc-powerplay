@@ -61,8 +61,9 @@ public class WebSocket extends NanoWSD.WebSocket {
             String robotXString = String.valueOf(state.getValue(StateKeys.ROBOT_X));
             String robotYString = String.valueOf(state.getValue(StateKeys.ROBOT_Y));
             String robotHString = String.valueOf(state.getValue(StateKeys.ROBOT_HEADING));
-            System.out.println("{tag: \"Localization\", robotX: \"" + robotXString + "\", robotY: \"" + robotYString + "\", robotH: \"" + robotHString + "\", }");
-        } catch ( StatePropertyNotFoundException e) {
+            System.out.println("{tag: \"Localization\", robotX: \"" + robotXString + "\", robotY: \"" + robotYString + "\", robotH: \"" + robotHString + "\"}");
+            this.send("{\"tag\": \"Localization\", \"robotX\": \"" + robotXString + "\", \"robotY\": \"" + robotYString + "\", \"robotH\": \"" + robotHString + "\"}");
+        } catch ( StatePropertyNotFoundException | IOException e) {
             e.printStackTrace();
         }
     }
