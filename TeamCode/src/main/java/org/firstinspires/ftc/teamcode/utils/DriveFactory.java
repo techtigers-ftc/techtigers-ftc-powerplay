@@ -30,7 +30,7 @@ public class DriveFactory {
                 state.getValue(StateKeys.ROBOT_HEADING));
         switch (driveIndex) {
             case 1:
-                // Auto drive forward
+                // Drive forward
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new P2PDriveAction(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
                 }));
@@ -59,7 +59,6 @@ public class DriveFactory {
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new P2PDriveAction(1.25, robotStart, new Pose2D(124, -60, 0), SHORT_Y_PID)
                 }));
-
             default:
                 return new ActionProfile(new SerialAction(new IAction[]{
                 }));

@@ -323,4 +323,5 @@ public enum StateKeys {
     TUNER_ACTION,
     TUNER_STATUS,
     TUNER_CANCEL,
+    TUNER_AUTO_ADJUST
 }
