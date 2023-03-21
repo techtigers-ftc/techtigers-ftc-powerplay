@@ -7,6 +7,8 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
+import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.opmodes.BaseOpMode;
@@ -31,6 +33,7 @@ public class DefaultOpmodeDebugTest extends BaseOpMode {
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{});
     }
+
 
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {

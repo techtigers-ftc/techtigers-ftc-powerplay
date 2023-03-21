@@ -42,6 +42,16 @@ public class WebSocket extends NanoWSD.WebSocket {
                 state.setValue(StateKeys.TUNER_PARAM_1,param1);
                 System.out.println("Statekeys param1 " + state.getValue(StateKeys.TUNER_PARAM_1));
                 this.send("{\"result\": \"Connected\"}");
+            }else{
+                try {
+                    double robotXString = state.getValue(StateKeys.ROBOT_X);
+                    String robotYString = String.valueOf(state.getValue(StateKeys.ROBOT_Y));
+                    String robotHString = String.valueOf(state.getValue(StateKeys.ROBOT_HEADING));
+                    System.out.println("{tag: \"Localization\", robotX: \"" + robotXString + "\", robotY: \"" + robotYString + "\", robotH: \"" + robotHString + "\"}");
+                    this.send("{\"tag\": \"localization\", \"message\": {\"robotX\": " + robotXString +  ", \"robotY\": " + robotYString + ", \"robotH\": " + robotHString + "}}");
+                } catch ( StatePropertyNotFoundException | IOException e) {
+                    e.printStackTrace();
+                }
             }
 
         } catch (Exception e) {
@@ -54,18 +64,6 @@ public class WebSocket extends NanoWSD.WebSocket {
         System.out.println("Websocket opened");
 
 
-        try {
-            state.setValue(StateKeys.ROBOT_X, 5);
-            state.setValue(StateKeys.ROBOT_Y, 10);
-            state.setValue(StateKeys.ROBOT_HEADING, 15);
-            String robotXString = String.valueOf(state.getValue(StateKeys.ROBOT_X));
-            String robotYString = String.valueOf(state.getValue(StateKeys.ROBOT_Y));
-            String robotHString = String.valueOf(state.getValue(StateKeys.ROBOT_HEADING));
-            System.out.println("{tag: \"Localization\", robotX: \"" + robotXString + "\", robotY: \"" + robotYString + "\", robotH: \"" + robotHString + "\"}");
-            this.send("{\"tag\": \"Localization\", \"robotX\": \"" + robotXString + "\", \"robotY\": \"" + robotYString + "\", \"robotH\": \"" + robotHString + "\"}");
-        } catch ( StatePropertyNotFoundException | IOException e) {
-            e.printStackTrace();
-        }
     }
 
     @Override
