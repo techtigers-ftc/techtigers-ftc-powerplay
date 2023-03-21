@@ -10,13 +10,10 @@ import java.util.Observer;
 import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
 import team.techtigers.ftc.core.logging.LogBuffer;
-import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.logging.TelemetryWriter;
 //import team.techtigers.ftc.core.logging.TelemetryWriter;
 
 import static java.lang.Math.max;
-
-import org.tinylog.Logger;
 
 /**
  * Web Server that provides access to logs and allows setting of runtime parameters
@@ -31,6 +28,8 @@ public class DebugServer extends NanoWSD implements Observer {
     /**
      * Initializes HTTP server running on a default port
      */
+
+
     public DebugServer(team.techtigers.ftc.core.State state) {
         super(PORT);
         LogBuffer.getInstance().addObserver(this);

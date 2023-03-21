@@ -42,6 +42,7 @@ public class WebSocket extends NanoWSD.WebSocket {
                 state.setValue(StateKeys.TUNER_PARAM_1,param1);
                 System.out.println("Statekeys param1 " + state.getValue(StateKeys.TUNER_PARAM_1));
                 this.send("{\"result\": \"Connected\"}");
+                this.send(String.valueOf(DebugValues.getJson()));
             }else{
                 try {
                     double robotXString = state.getValue(StateKeys.ROBOT_X);

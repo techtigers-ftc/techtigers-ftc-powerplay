@@ -6,6 +6,8 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.debug.DebugServer;
+import team.techtigers.ftc.core.debug.DebugValues;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
@@ -38,5 +40,6 @@ public class DefaultOpmodeDebugTest extends BaseOpMode {
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
         telemetry.addData("Param1",state.getValue(StateKeys.TUNER_PARAM_1));
+        DebugValues.Set("potatoes", 2);
     }
 }
