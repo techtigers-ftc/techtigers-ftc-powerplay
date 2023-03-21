@@ -8,11 +8,9 @@ import org.firstinspires.ftc.teamcode.utils.SlideConstants;
 
 import java.util.HashMap;
 
-import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.ActionProfile;
 
 /**
  * The subprocessor controlling the intake instructions
@@ -28,7 +26,8 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     public IntakeSubprocessor() {
         timer = new ElapsedTime();
         profile = null;
-        outputValues = new double[]{SLIDE_POWER, 0, 0};
+        // Slide Power, Slide Position, Intake Servo, Intake Claw
+        outputValues = new double[]{SLIDE_POWER, 0, 0, 0};
         profileName = "none";
     }
 
@@ -46,19 +45,18 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     @Override
     protected void checkCommands(State state) throws StatePropertyNotFoundException {
         outputValues[0] = SLIDE_POWER;
+
         outputValues[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
         outputValues[1] = Math.max(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MIN_TICKS);
         outputValues[1] = Math.min(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MAX_TICKS);
 
-        outputValues[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
+        outputValues[2] += state.getValue(StateKeys.INTAKE_SERVO_POS);
+        outputValues[2] = Math.max(outputValues[2], 0);
+        outputValues[2] = Math.min(outputValues[2], 1);
 
-        if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 2) {
-            profileName = "none";
-        }
-
-        if (profileName.equals("receive")) {
-            outputValues[2] = 0;
-        }
+        outputValues[3] += state.getValue(StateKeys.INTAKE_CLAW);
+        outputValues[3] = Math.max(outputValues[3], 0);
+        outputValues[3] = Math.min(outputValues[3], 1);
 
         if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
             startProfile("transfer");
@@ -71,7 +69,8 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     protected void setProfileValues(HashMap<String, Double> profileState) {
         outputValues[0] = SLIDE_POWER;
         outputValues[1] = profileState.containsKey("slides") ? profileState.get("slides") : outputValues[1];
-        outputValues[2] = profileState.containsKey("spinner") ? profileState.get("spinner") : outputValues[2];
+        outputValues[2] = profileState.containsKey("intake") ? profileState.get("intake") : outputValues[2];
+        outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
     }
 
     @Override

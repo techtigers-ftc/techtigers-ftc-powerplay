@@ -11,16 +11,18 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.outputs.IOutput;
 
 /**
- * Controls the dropper on the robot
+ * Controls the intake on the robot
  */
 public class IntakeOutput implements IOutput<IntakeInstructions>, IUseHardware {
-    private Servo leftSpinner;
-    private Servo rightSpinner;
+    private Servo leftIntake;
+    private Servo rightIntake;
+    private Servo claw;
 
     @Override
     public void update(IntakeInstructions instructions) throws StatePropertyNotFoundException {
-        this.leftSpinner.setPosition(instructions.getSpinnerPower());
-        this.rightSpinner.setPosition(instructions.getSpinnerPower());
+        this.leftIntake.setPosition(instructions.getIntakePosition());
+        this.rightIntake.setPosition(instructions.getIntakePosition());
+        this.claw.setPosition(instructions.getClawPosition());
     }
 
     @Override
@@ -28,14 +30,17 @@ public class IntakeOutput implements IOutput<IntakeInstructions>, IUseHardware {
         return new Hardware[]{
                 Hardware.INTAKE_SERVO_1,
                 Hardware.INTAKE_SERVO_2,
+                Hardware.INTAKE_CLAW,
         };
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        leftSpinner = (Servo) hardwareManager.getHardware(Hardware.INTAKE_SERVO_1);
-        rightSpinner = (Servo) hardwareManager.getHardware(Hardware.INTAKE_SERVO_2);
-        leftSpinner.setPosition(0.5);
-        rightSpinner.setPosition(0.5);
+        leftIntake = (Servo) hardwareManager.getHardware(Hardware.INTAKE_SERVO_1);
+        rightIntake = (Servo) hardwareManager.getHardware(Hardware.INTAKE_SERVO_2);
+        claw = (Servo) hardwareManager.getHardware(Hardware.INTAKE_CLAW);
+        leftIntake.setPosition(0);
+        rightIntake.setPosition(0);
+        claw.setPosition(0);
     }
 }

@@ -96,9 +96,13 @@ public enum Hardware {
      */
     INTAKE_SERVO_1,
     /**
-     * RIght Intake
+     * Right Intake
      */
     INTAKE_SERVO_2,
+    /**
+     * Intake Claw
+     */
+    INTAKE_CLAW,
     /**
      * Imu
      */

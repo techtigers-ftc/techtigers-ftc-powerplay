@@ -32,7 +32,6 @@ public class IntakeProfileBuilder {
             case "transfer":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new ContinuousServoAction(0.2, 0.1, "spinner"),
                                 new MotorAction(220, 0.5, leftSlide.getCurrentPosition(), "slides")
                         })
                 );
@@ -42,7 +41,6 @@ public class IntakeProfileBuilder {
             case "receive":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new ContinuousServoAction(0, 0.1, "spinner"),
                                 new MotorAction(780, 0.5, leftSlide.getCurrentPosition(), "slides")
                         })
                 );

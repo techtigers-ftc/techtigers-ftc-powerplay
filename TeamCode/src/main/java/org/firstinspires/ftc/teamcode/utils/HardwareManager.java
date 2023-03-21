@@ -52,6 +52,7 @@ public class HardwareManager implements IHardwareManager {
     private HashMap<Hardware, Object> hardware;
     private final HardwareMap hardwareMap;
     private OpenCvCamera openCvCamera;
+    private Servo intakeClaw;
 
     /**
      * Initialize motors in HardwareManager
@@ -285,13 +286,18 @@ public class HardwareManager implements IHardwareManager {
 
         if (requiredHardware.contains(Hardware.INTAKE_SERVO_1)) {
             leftIntakeServo = hardwareMap.get(Servo.class, "left_intake_servo");
-            leftIntakeServo.setDirection(Servo.Direction.FORWARD);
+            leftIntakeServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.INTAKE_SERVO_1, leftIntakeServo);
         }
         if (requiredHardware.contains(Hardware.INTAKE_SERVO_2)) {
             rightIntakeServo = hardwareMap.get(Servo.class, "right_intake_servo");
-            rightIntakeServo.setDirection(Servo.Direction.REVERSE);
+            rightIntakeServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.INTAKE_SERVO_2, rightIntakeServo);
+        }
+        if (requiredHardware.contains(Hardware.INTAKE_CLAW)) {
+            intakeClaw = hardwareMap.get(Servo.class, "intake_claw");
+            intakeClaw.setDirection(Servo.Direction.FORWARD);
+            hardware.put(Hardware.INTAKE_CLAW, intakeClaw);
         }
         if (requiredHardware.contains(Hardware.RIGHT_SWIVEL_CAM_SERVO)) {
             Servo rightSwivelServo = hardwareMap.get(Servo.class, "right_swivel");
@@ -458,6 +464,10 @@ public class HardwareManager implements IHardwareManager {
 
     public Servo getRightIntakeServo() {
         return rightIntakeServo;
+    }
+
+    public Servo getIntakeClaw() {
+        return intakeClaw;
     }
 
     public Gamepad getGamepad1() {
