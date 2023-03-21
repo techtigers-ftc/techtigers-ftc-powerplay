@@ -62,6 +62,13 @@ public class WebSocket extends NanoWSD.WebSocket {
     @Override
     protected void onOpen() {
         System.out.println("Websocket opened");
+        try {
+            state.setValue(StateKeys.ROBOT_X,state.getValue(StateKeys.TUNER_PARAM_1));
+        } catch (StatePropertyNotFoundException e) {
+            e.printStackTrace();
+        }
+        state.setValue(StateKeys.ROBOT_Y,100);
+        state.setValue(StateKeys.ROBOT_HEADING,80);
 
 
     }
