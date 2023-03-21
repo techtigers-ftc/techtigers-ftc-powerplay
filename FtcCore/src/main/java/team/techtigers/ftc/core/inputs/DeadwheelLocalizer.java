@@ -7,20 +7,17 @@ import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-//import team.techtigers.ftc.core.logging.TelemetryWriter;
 
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
 public class DeadwheelLocalizer implements IInput {
-    private double lateralDistance;
-    private double verticalDistance;
+    private final double lateralDistance;
+    private final double verticalDistance;
     double initialX;
     double initialY;
     double initalHeading;
     final double gain;
-
-//    TelemetryWriter telemetryWriter;
 
     /**
      * Initializes values so that we don't get null values
@@ -34,13 +31,6 @@ public class DeadwheelLocalizer implements IInput {
         this.gain = 0.999;
     }
 
-    /**
-     * Constructor that uses default distances
-     */
-//    public DeadwheelLocalizer() {
-//        // TOe these values
-//        this(1, 1, 0,0,0);
-//    }
 
     /**
      * Initializes the values so that we dont get an arg not found error
@@ -79,10 +69,10 @@ public class DeadwheelLocalizer implements IInput {
         double rX = (dn1 + dn2) / 2;
         double rY = (dn3 - (dn2 - dn1) * verticalDistance / lateralDistance);
 
-        double theta = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta/2;
+        double theta = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta / 2;
         double fX = state.getValue(StateKeys.DEADWHEEL_ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
         double fY = state.getValue(StateKeys.DEADWHEEL_ROBOT_Y) - (rX * Math.sin(theta) + rY * Math.cos(theta));
-        double fH = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta;;
+        double fH = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta;
 
         //set values
         state.setValue(StateKeys.DEADWHEEL_ROBOT_X, fX);
@@ -100,6 +90,5 @@ public class DeadwheelLocalizer implements IInput {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        return;
     }
 }

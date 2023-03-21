@@ -6,14 +6,10 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.TunerInput;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
-import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
-import org.firstinspires.ftc.teamcode.outputs.SwivelCameraOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
-import org.firstinspires.ftc.teamcode.subprocesses.SwivelCameraSubprocessor;
 
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
@@ -25,7 +21,6 @@ import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.CombinedLocalizer;
 import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
 import team.techtigers.ftc.core.inputs.EncoderInput;
-import team.techtigers.ftc.core.inputs.ImuInput;
 import team.techtigers.ftc.core.inputs.TimeInput;
 import team.techtigers.ftc.core.inputs.TunerGamepadInput;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -62,7 +57,6 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
                 new TimeInput(),
                 this.gamepadInput,
                 new TunerInput(),
-//                new ImuInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
@@ -86,14 +80,11 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
                 new Subsystem(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
-//                new Subsystem(new SwivelCameraSubprocessor(), new IOutput[]{
-//                        new SwivelCameraOutput(),
-//                }),
         });
     }
 
     @Override
-    protected void setLogs(){
+    protected void setLogs() {
         telemetry.addLine("------ TUNER ------");
         try {
             telemetry.addData("Multiplier ", gamepadInput.getMultiplier());
@@ -111,63 +102,8 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
             telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
             telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
             telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
-//            telemetry.addData("IMU Heading", state.getValue(StateKeys.IMU_ROBOT_HEADING) * 180 / Math.PI);
         } catch (StatePropertyNotFoundException e) {
             telemetry.addData("Error showing telemetry", e.getMessage());
         }
-    }
-    @Override
-    public void runOpMode() {
-        // Create inputs and subsystems
-        IInput rootInput = configInputs();
-        ISubsystem rootSubsystem = configSubsystems();
-
-        // Create HardwareManager
-        IHardwareManager hwManager = createHardwareManager();
-
-        // Initialize HardwareManager with the correct configs
-        hwManager.init(new IUseHardware[]{
-                rootInput,
-                rootSubsystem
-        });
-
-        // Create state
-        state = State.initialize();
-
-        // Start Debug Server if necessary
-        if (enableDebugMode()) {
-            DebugServer server = new DebugServer(state);
-            server.start();
-        }
-
-        // Initialize all inputs
-        rootInput.init(state);
-        try {
-            rootSubsystem.process(state);
-            rootSubsystem.update();
-        } catch (StatePropertyNotFoundException e) {
-            throw new IllegalArgumentException("A state property was not found: " + e.getMessage());
-        }
-
-        // Set Telemetry Logger
-        TelemetryWriter.setTelemetry(telemetry);
-
-        telemetry.addLine("Ready to go!");
-        telemetry.update();
-
-        waitForStart();
-
-        while (opModeIsActive()) {
-            try {
-                rootInput.update(state);
-                rootSubsystem.process(state);
-                rootSubsystem.update();
-                setLogs();
-                telemetry.update();
-            } catch (StatePropertyNotFoundException e) {
-                throw new IllegalArgumentException("A state property was not found: " + e.getMessage());
-            }
-        }
-        hwManager.cleanup();
     }
 }

@@ -13,6 +13,7 @@ public class SerialStep implements IStep {
 
     /**
      * Initializes the SerialStep
+     *
      * @param steps The steps to be run
      */
     public SerialStep(IStep[] steps) {

@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.cv;
+
 import org.opencv.core.Core;
 import org.opencv.core.Mat;
 import org.opencv.core.Point;
@@ -6,7 +7,7 @@ import org.opencv.core.Rect;
 import org.opencv.core.Scalar;
 import org.opencv.imgproc.Imgproc;
 
-import team.techtigers.ftc.core.cv.BasePipeline;
+import team.techtigers.ftc.core.debug.cv.BasePipeline;
 
 /**
  * A pipeline to return the custom sleeve's indicated position
@@ -42,8 +43,8 @@ public class SleeveDetection extends BasePipeline {
 
     // Color definitions
     private final Scalar
-            YELLOW  = new Scalar(255, 255, 0),
-            CYAN    = new Scalar(0, 255, 255),
+            YELLOW = new Scalar(255, 255, 0),
+            CYAN = new Scalar(0, 255, 255),
             MAGENTA = new Scalar(255, 0, 255);
 
     // Anchor point definitions

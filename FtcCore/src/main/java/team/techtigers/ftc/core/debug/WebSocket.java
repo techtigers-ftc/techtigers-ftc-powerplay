@@ -29,7 +29,8 @@ public class WebSocket extends NanoWSD.WebSocket {
     }
 
     @Override
-    protected void onPong(NanoWSD.WebSocketFrame pongFrame) {}
+    protected void onPong(NanoWSD.WebSocketFrame pongFrame) {
+    }
 
     @Override
     protected void onMessage(NanoWSD.WebSocketFrame messageFrame) {

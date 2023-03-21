@@ -4,11 +4,10 @@ import org.openftc.easyopencv.OpenCvCamera;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
-import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.cv.BasePipeline;
+import team.techtigers.ftc.core.debug.cv.BasePipeline;
 
 /**
  * The input that takes the result from the camera pipeline and puts it into state
@@ -22,8 +21,9 @@ public class CameraInput implements IInput {
     /**
      * Initialize the input with a specific pipeline and key where values will be set
      * This is to avoid using many pipelines simultaneously
+     *
      * @param pipeline The initial pipeline to be used
-     * @param key The StateKey which will be used
+     * @param key      The StateKey which will be used
      */
     public CameraInput(BasePipeline pipeline, StateKeys key) {
         this.pipeline = pipeline;
@@ -33,6 +33,7 @@ public class CameraInput implements IInput {
 
     /**
      * Set the pipeline
+     *
      * @param pipeline The pipeline that will be set
      */
     public void setPipeline(BasePipeline pipeline) {

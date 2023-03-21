@@ -42,6 +42,7 @@ public class AutoOpInput implements IInput {
 
     /**
      * After a step has been completed, starts the next step
+     *
      * @param state The state object
      */
     private void goToNextStep(State state) {

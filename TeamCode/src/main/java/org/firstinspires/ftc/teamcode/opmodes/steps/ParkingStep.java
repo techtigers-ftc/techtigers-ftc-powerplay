@@ -17,59 +17,52 @@ import team.techtigers.ftc.core.utils.Pid;
 /**
  * Step that runs a different serial step based on the parking spot
  */
-public class LeftParkingStep implements IStep {
+public class ParkingStep implements IStep {
     private final StateKeys key;
     private IStep step;
-    private final String config;
 
     /**
      * Initializes the parking step
+     *
      * @param key The Statekey to check for the parking position
-     * @param config Which side of the field the robot is on. Either left or right
      */
-    public LeftParkingStep(StateKeys key, String config) {
+    public ParkingStep(StateKeys key) {
         this.key = key;
         this.step = null;
-        this.config = config;
     }
 
     /**
      * Returns the Serial Step containing the parking movement for the robot
+     *
      * @param pos The parking position
      * @return A Serial Step for the parking movement
      */
-    private IStep getParkingMovement(int pos, State state) throws ProfileCalculationException, StatePropertyNotFoundException {
-        Pid[] SHORT_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
-        Pid[] LONG_Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.7, 2, 0), new Pid(-0.2, 0, 0)};
-
-        double robotX = state.getValue(StateKeys.ROBOT_X);
-        double robotY = state.getValue(StateKeys.ROBOT_Y);
-
+    private IStep getParkingMovement(int pos) throws ProfileCalculationException, StatePropertyNotFoundException {
         switch (pos) {
             case ConePositions.CONE_LEFT:
-                return new ParallelStep(new IStep[] {
+                return new ParallelStep(new IStep[]{
                         new IKRobotStep(0, 0, 0, 1),
-                        new P2PDriveStep(1.25, new Pose2D(robotX, robotY, 0), new Pose2D(124, 60, 0), SHORT_Y_PID)
+                        new P2PDriveStep(1.25, 4)
                 });
             case ConePositions.CONE_MIDDLE:
                 return new SerialStep(new IStep[]{
-                        new ParallelStep(new IStep[] {
+                        new ParallelStep(new IStep[]{
                                 new IKRobotStep(0, 0, 0, 1),
-                                new P2PDriveStep(1.25, new Pose2D(robotX, robotY, 0), new Pose2D(124, 0, 0), SHORT_Y_PID)
+                                new P2PDriveStep(1.25, 5)
                         })
                 });
             case ConePositions.CONE_RIGHT:
                 return new SerialStep(new IStep[]{
-                        new ParallelStep(new IStep[] {
+                        new ParallelStep(new IStep[]{
                                 new IKRobotStep(0, 0, 0, 1),
-                                new P2PDriveStep(1.25, new Pose2D(robotX, robotY, 0), new Pose2D(124, -60, 0), LONG_Y_PID)
+                                new P2PDriveStep(1.25, 6)
                         })
                 });
             default:
                 return new SerialStep(new IStep[]{
-                        new ParallelStep(new IStep[] {
+                        new ParallelStep(new IStep[]{
                                 new IKRobotStep(0, 0, 0, 1),
-                                new P2PDriveStep(1.25, new Pose2D(robotX, robotY, 0), new Pose2D(124, 0, 0), SHORT_Y_PID)
+                                new P2PDriveStep(1.25, 5)
                         })
                 });
         }
@@ -78,7 +71,7 @@ public class LeftParkingStep implements IStep {
     @Override
     public void init(State state) {
         try {
-            step = getParkingMovement((int) state.getValue(key), state);
+            step = getParkingMovement((int) state.getValue(key));
         } catch (Exception e) {
             throw new IllegalArgumentException(e.getMessage());
         }

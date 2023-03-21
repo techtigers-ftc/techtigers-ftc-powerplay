@@ -3,8 +3,6 @@ package org.firstinspires.ftc.teamcode.inputs;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -21,12 +19,12 @@ public class DriverGamepadInput implements IInput {
     private int gearIndex;
 
     private final ElapsedTime time;
-    private final double[] GEARS = new double[] {1, 0.5};
+    private final double[] GEARS = new double[]{1, 0.5};
 
     /**
      * Initialize driver input using HardwareManager
      */
-    public DriverGamepadInput(){
+    public DriverGamepadInput() {
         this.intakeSlidePos = 0;
         this.gearIndex = 0;
         this.time = new ElapsedTime();
@@ -42,6 +40,9 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_SPINNER_POWER, 0.5);
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
         state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+
+        state.setValue(StateKeys.START_P2P_DRIVE, 0);
+        state.setValue(StateKeys.DRIVER_CANCEL, 0);
 
         time.reset();
     }
@@ -65,10 +66,11 @@ public class DriverGamepadInput implements IInput {
         } else if (gamepad.dpad_down) {
             state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 1);
         } else if (gamepad.b) {
-            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 2);
+            state.setValue(StateKeys.DRIVER_CANCEL, 1);
         } else {
             state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
             state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+            state.setValue(StateKeys.DRIVER_CANCEL, 0);
         }
 
         if (gamepad.x && time.seconds() > 0.5) {
@@ -76,25 +78,28 @@ public class DriverGamepadInput implements IInput {
             time.reset();
         }
 
-        state.setValue(StateKeys.DRIVE_POWER_X, gamepad.left_stick_y * GEARS[gearIndex]);
-        state.setValue(StateKeys.DRIVE_POWER_Y, gamepad.left_stick_x * GEARS[gearIndex]);
-        if (gearIndex == 0) {
-            state.setValue(StateKeys.TURN_POWER, 0.5*gamepad.right_stick_x * GEARS[gearIndex]);
-        } else {
-            state.setValue(StateKeys.TURN_POWER, 0.5*gamepad.right_stick_x * GEARS[gearIndex]);
-        }
+        // Regular Drive (Left Stick)
+//        state.setValue(StateKeys.DRIVE_POWER_X, gamepad.left_stick_y * GEARS[gearIndex]);
+//        state.setValue(StateKeys.DRIVE_POWER_Y, gamepad.left_stick_x * GEARS[gearIndex]);
 
-//        state.setValue(StateKeys.DRIVE_POWER_X, (gamepad.dpad_up? -0.25: 0.0) + (gamepad.dpad_down? 0.25: 0.0));
-//        state.setValue(StateKeys.DRIVE_POWER_Y, (gamepad.dpad_right? 0.5: 0.0) + (gamepad.dpad_left? -0.5: 0.0));
+        // D-Pad Drive
+        state.setValue(StateKeys.DRIVE_POWER_X, (gamepad.dpad_up ? -0.5 : 0.0) + (gamepad.dpad_down ? 0.5 : 0.0));
+        state.setValue(StateKeys.DRIVE_POWER_Y, (gamepad.dpad_right ? 0.5 : 0.0) + (gamepad.dpad_left ? -0.5 : 0.0));
+
+        if (gearIndex == 0) {
+            state.setValue(StateKeys.TURN_POWER, 0.5 * gamepad.right_stick_x * GEARS[gearIndex]);
+        } else {
+            state.setValue(StateKeys.TURN_POWER, 0.5 * gamepad.right_stick_x * GEARS[gearIndex]);
+        }
     }
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.GAMEPAD1};
+        return new Hardware[]{Hardware.GAMEPAD_1};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD1);
+        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD_1);
     }
 }

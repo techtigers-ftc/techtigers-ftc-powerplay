@@ -1,11 +1,7 @@
 package team.techtigers.ftc.core;
 
-import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
-
 import java.util.HashMap;
+
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**

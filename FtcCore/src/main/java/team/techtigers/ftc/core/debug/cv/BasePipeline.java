@@ -1,4 +1,4 @@
-package team.techtigers.ftc.core.cv;
+package team.techtigers.ftc.core.debug.cv;
 
 import org.openftc.easyopencv.OpenCvPipeline;
 
@@ -9,6 +9,7 @@ public abstract class BasePipeline extends OpenCvPipeline {
 
     /**
      * Method to return data after processing an image
+     *
      * @return An integer representing position, image, etc.
      * Constants for these ints MUST be defined in CameraDataConstants
      */

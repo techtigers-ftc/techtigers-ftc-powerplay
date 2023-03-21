@@ -33,7 +33,6 @@ public class Pid {
 
         this.lastError = 0;
         this.lastTime = runTime.milliseconds();
-        System.out.println("New Pid Created!");
     }
 
     /**
@@ -63,7 +62,7 @@ public class Pid {
     /**
      * Calculate the PID output with a given derivative calculation, most likely the velocity
      *
-     * @param error The error reported from an external source
+     * @param error      The error reported from an external source
      * @param deltaError The given derivative calculation, most likely the velocity
      * @return The PID correction
      */

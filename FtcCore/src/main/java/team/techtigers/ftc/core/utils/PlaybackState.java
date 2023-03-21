@@ -8,36 +8,39 @@ import team.techtigers.ftc.core.StateKeys;
 /**
  * Gives the ability to replay states
  */
-public class PlaybackState{
+public class PlaybackState {
     private final HashMap<StateKeys, Double> fakeState;
     double duration;
 
     /**
      * Initializes the fake state and duration
+     *
      * @param duration duration for which the state should run
      */
-    public PlaybackState(double duration){
+    public PlaybackState(double duration) {
         this.fakeState = new HashMap<>();
         this.duration = duration;
     }
 
     /**
      * Sets the given key and value pairs into the fake state
-     * @param key Key of new entry
+     *
+     * @param key   Key of new entry
      * @param value Value of new  entry
      * @return returns instance to make it stackable
      */
     public PlaybackState setValue(StateKeys key, Double value) {
-        fakeState.put(key,value);
+        fakeState.put(key, value);
         return this;
     }
 
     /**
      * Applies the fake state to the real state
+     *
      * @param state state of the robot
      */
-    public void apply(State state){
-        for(StateKeys key :fakeState.keySet()) {
+    public void apply(State state) {
+        for (StateKeys key : fakeState.keySet()) {
             double value = fakeState.get(key);
             state.setValue(key, value);
         }
@@ -45,9 +48,10 @@ public class PlaybackState{
 
     /**
      * Returns the duration that the state should be active for
+     *
      * @return duration Duration that the playback state should be played
      */
-    public double getDuration(){
+    public double getDuration() {
         return duration;
     }
 

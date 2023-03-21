@@ -19,9 +19,10 @@ public class ReplayInput implements IInput {
     /**
      * Input to the robot that allows it to pass a series of states and durations and it will replay
      * them
+     *
      * @param states Array of states
      */
-    public ReplayInput(PlaybackState[] states){
+    public ReplayInput(PlaybackState[] states) {
         this.states = states;
     }
 
@@ -44,11 +45,11 @@ public class ReplayInput implements IInput {
     public void update(State state) throws StatePropertyNotFoundException {
         double elapsedTime = 0;
 
-        for (PlaybackState playbackState :states) {
-            if (elapsedTime + playbackState.getDuration() > time.milliseconds()){
+        for (PlaybackState playbackState : states) {
+            if (elapsedTime + playbackState.getDuration() > time.milliseconds()) {
                 playbackState.apply(state);
                 return;
-            } else{
+            } else {
                 elapsedTime += playbackState.getDuration();
             }
         }

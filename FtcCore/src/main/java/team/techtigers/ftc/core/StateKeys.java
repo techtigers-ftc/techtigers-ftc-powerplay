@@ -297,6 +297,24 @@ public enum StateKeys {
      */
     START_ROBOT_IK_PROFILE,
 
+    /**
+     * Command to start a P2P drive for the robot. Different numbers represent different drives
+     */
+    START_P2P_DRIVE,
+
+    /**
+     * Cancels profiles running in the drive subsystem
+     */
+    DRIVER_CANCEL,
+
+    /**
+     * Cancels profiles running in the arm and intake subsystems
+     */
+    MANIPULATOR_CANCEL,
+
+    /**
+     * Parameters used while tuning values on the robot
+     */
     TUNER_PARAM_1,
     TUNER_PARAM_2,
     TUNER_PARAM_3,

@@ -13,10 +13,11 @@ public class Sava implements ICantSpell {
 
     @Override
     public String[] getMisspellings() {
-        return new String[] {
+        return new String[]{
                 "Few (Phew)",
                 "Week (Weak)",
                 "Sell (Spell)",
+                "Way (Weigh)",
         };
     }
 }

@@ -5,8 +5,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
 import org.firstinspires.ftc.teamcode.inversekinematics.Quadrant;
-import org.opencv.core.Mat;
-import org.tinylog.Logger;
+import org.firstinspires.ftc.teamcode.utils.SlideConstants;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
@@ -29,8 +28,8 @@ public class ManipulatorGamepadInput implements IInput {
     private double armZ;
     private double armDegrees;
     private double armExtension;
-    private double clawPos;
-    private int multiplier;
+    private final double clawPos;
+    private final int multiplier;
     private int selectedHeight;
     private final double[] poleHeights = new double[]{40, 60, 80};
 
@@ -50,19 +49,6 @@ public class ManipulatorGamepadInput implements IInput {
         armExtension = 0;
         selectedHeight = 2;
         clawPos = 0;
-    }
-
-    /**
-     * Sets the IK values given a quadrant and a pole
-     *
-     * @param quadrant  The quadrant the pole is in
-     * @param poleIndex The index of the required pole
-     */
-    private void setIKValues(Quadrant quadrant, int poleIndex) {
-        Junction targetedPole = quadrant.junctions[poleIndex];
-        armX = targetedPole.x;
-        armY = targetedPole.y;
-        armZ = targetedPole.armHeight.height;
     }
 
     /**
@@ -90,6 +76,8 @@ public class ManipulatorGamepadInput implements IInput {
 
         state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
         state.setValue(StateKeys.START_IK_PROFILE, 0);
+
+        state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
     }
 
     @Override
@@ -102,12 +90,11 @@ public class ManipulatorGamepadInput implements IInput {
             selectedHeight = 0;
         }
 
-        if (time.seconds() > 0.5) {
-            if (gamepad.b) {
-                clawPos = clawPos == 0? 1: 0;
-                time.reset();
-                state.setValue(StateKeys.ARM_CLAW, clawPos);
-            }
+        if (time.seconds() > 0.5 && gamepad.b) {
+            state.setValue(StateKeys.ARM_CLAW, 1);
+            time.reset();
+        } else {
+            state.setValue(StateKeys.ARM_CLAW, 0);
         }
 
         if (time.seconds() > 0.3) {
@@ -118,11 +105,11 @@ public class ManipulatorGamepadInput implements IInput {
                 armDegrees -= gamepad.left_stick_x * 2;
                 armDegrees = Math.min(Math.max(armDegrees, -90), 90);
 
-                armX = (armExtension+10) * Math.cos(Math.toRadians(armDegrees));
-                armY = (armExtension+10) * Math.sin(Math.toRadians(armDegrees));
+                armX = (armExtension + 10) * Math.cos(Math.toRadians(armDegrees));
+                armY = (armExtension + 10) * Math.sin(Math.toRadians(armDegrees));
 
-                armZ += (-gamepad.left_trigger + gamepad.right_trigger);
-                armZ = Math.min(85, Math.max(-5, armZ));
+                armZ += 10 * (-gamepad.left_trigger + gamepad.right_trigger);
+                armZ = Math.min(SlideConstants.VERTICAL_SLIDE_MAX_CM, Math.max(SlideConstants.VERTICAL_SLIDE_MIN_CM, armZ));
 
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
             } else if (gamepad.dpad_right) {
@@ -162,19 +149,22 @@ public class ManipulatorGamepadInput implements IInput {
             }
         }
 
-        Logger.tag("telemetry").debug("Extension: " + armExtension);
-        Logger.tag("telemetry").debug("Degrees: " + armDegrees);
-        Logger.tag("telemetry").debug("Height: " + selectedHeight);
+        if (gamepad.back) {
+            state.setValue(StateKeys.MANIPULATOR_CANCEL, 1);
+        } else {
+            state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
+        }
+
         setStateValues(state);
     }
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.GAMEPAD2};
+        return new Hardware[]{Hardware.GAMEPAD_2};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD2);
+        gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD_2);
     }
 }

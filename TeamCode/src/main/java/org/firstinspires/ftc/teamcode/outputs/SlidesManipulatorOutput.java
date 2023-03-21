@@ -50,10 +50,10 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        if (name.equals("horizontal")){
+        if (name.equals("horizontal")) {
             leftSlide = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_HORIZONTAL_SLIDE);
             rightSlide = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
-        } else if (name.equals("vertical")){
+        } else if (name.equals("vertical")) {
             leftSlide = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_VERTICAL_SLIDE);
             rightSlide = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_VERTICAL_SLIDE);
         }

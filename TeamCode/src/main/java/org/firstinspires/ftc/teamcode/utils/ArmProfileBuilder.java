@@ -4,13 +4,9 @@ import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.ArticulationProfile;
-import team.techtigers.ftc.core.motion.ContinuousServoAction;
+import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
-import team.techtigers.ftc.core.motion.NothingAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
 import team.techtigers.ftc.core.motion.SlideAction;
@@ -21,8 +17,15 @@ import team.techtigers.ftc.core.motion.SlideAction;
 public class ArmProfileBuilder {
     private static final double STARTING_OFFSET = Math.toRadians(5);
 
-    public static ArticulationProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName, int counter) {
-        State state = State.getInstance();
+    /**
+     * Creates an action profile for the arm
+     *
+     * @param targetArmState  The state of the targeted position of the arm. In Radians and Cm
+     * @param currentArmState The state of the current position of the arm. In Servo Power and Ticks
+     * @param profileName     The name of the desired arm action structure wanted
+     * @return An action profile for the subsystem to run
+     */
+    public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
@@ -46,23 +49,24 @@ public class ArmProfileBuilder {
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0));
         double wristDuration = Math.max(Math.max(baseDuration, jointDuration), rotationDuration);
 
-        System.out.println("-----------------------------------");
+//        State state = State.getInstance();
+//        System.out.println("-----------------------------------");
 //        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
 //        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK);
 //        System.out.printf("Durations: %f , %f , %f, %f \n", rotationDuration, baseDuration, jointDuration, slideDuration);
 //        System.out.printf("Current: %f, %f, %f, %f \n", currentArmState.rotationPos, currentArmState.basePos, currentArmState.jointPos, slideNow);
-        System.out.println(counter + ": " + Math.max(rotationDuration, Math.max(baseDuration, Math.max(jointDuration, Math.min(slideDuration, 0.5)))));
+//        System.out.println(counter + ": " + Math.max(rotationDuration, Math.max(baseDuration, Math.max(jointDuration, Math.min(slideDuration, 0.5)))));
 
         switch (profileName) {
             case "regular":
-                return new ArticulationProfile(new SerialAction(new IAction[]{
+                return new ActionProfile(new SerialAction(new IAction[]{
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
                                         Math.min(0.5, slideDuration),
                                         currentArmState.slidePos,
                                         "slidePosition"),
-                               new MotorAction(
+                                new MotorAction(
                                         rotationTarget,
                                         rotationDuration,
                                         currentArmState.rotationPos,
@@ -85,7 +89,7 @@ public class ArmProfileBuilder {
                         }),
                 }));
             case "receive":
-                return new ArticulationProfile(new SerialAction(new IAction[]{
+                return new ActionProfile(new SerialAction(new IAction[]{
                         new SerialAction(new IAction[]{
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
@@ -115,7 +119,7 @@ public class ArmProfileBuilder {
                                         currentArmState.slidePos,
                                         "slidePower",
                                         "slidePosition"),
-                                new ParallelAction(new IAction[] {
+                                new ParallelAction(new IAction[]{
                                         new MotorAction(
                                                 baseTarget,
                                                 0.5,
@@ -130,9 +134,9 @@ public class ArmProfileBuilder {
                         }),
                 }));
             case "drop":
-                return new ArticulationProfile(new SerialAction(new IAction[]{
+                return new ActionProfile(new SerialAction(new IAction[]{
                         new SlideAction(
-                                targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                targetArmState.slidePos / (2 * ArmProfileConstants.SLIDE_CM_PER_TICK),
                                 Math.min(0.5, slideDuration),
                                 currentArmState.slidePos,
                                 "slidePower",
@@ -161,13 +165,13 @@ public class ArmProfileBuilder {
                                 new SlideAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
                                         Math.min(0.5, slideDuration),
-                                        targetArmState.slidePos / (2*ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                        targetArmState.slidePos / (2 * ArmProfileConstants.SLIDE_CM_PER_TICK),
                                         "slidePower",
                                         "slidePosition"),
                         }),
                 }));
             default:
-                return new ArticulationProfile(new SerialAction(new IAction[]{}));
+                return new ActionProfile(new SerialAction(new IAction[]{}));
         }
     }
 }

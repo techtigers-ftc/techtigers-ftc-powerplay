@@ -1,0 +1,86 @@
+package org.firstinspires.ftc.teamcode.opmodes.autos;
+
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+
+import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.opmodes.steps.ActionStep;
+import team.techtigers.ftc.core.opmodes.steps.IKFieldStep;
+import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
+import team.techtigers.ftc.core.opmodes.steps.IStep;
+import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
+import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
+import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
+import team.techtigers.ftc.core.opmodes.steps.SerialStep;
+
+@Autonomous(name = "Left Bonus Auto", group = "TEST")
+public class LeftBonusAutoOpmode extends DefaultAutoOpmode {
+    private SerialStep coneDrop() {
+        return new SerialStep(new IStep[]{
+                new IKFieldStep(126, 88, 37, 0.65), // 0.5
+                new IKRobotStep(27, 20, 88, 0.75), // 0.67
+                new IKFieldStep(162, -31, 88, 0.5), // 0.49
+                new NoOpStep(0.5),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
+        });
+    }
+
+    private SerialStep coneReceive(double receiveHeight) {
+        return new SerialStep(new IStep[]{
+                new IKRobotStep(20, 0, 40, 0.6), // 0.55
+                new IKFieldStep(126, 78, receiveHeight, 0.65), // 0.57
+                new NoOpStep(0.5),
+                new IKFieldStep(126, 88, receiveHeight, 0.5), // 0.35
+                new ActionStep(StateKeys.ARM_CLAW, 0, 0.35),
+        });
+    }
+
+    @Override
+    protected IStep[] configSteps() throws ProfileCalculationException {
+        return new IStep[]{
+                new NoOpStep(0.1),
+                new ParallelStep(new IStep[]{
+                        new P2PDriveStep(3, 1),
+                        new SerialStep(new IStep[]{
+                                new IKRobotStep(20, 0, 83, 1.5), // 0.5
+                                new IKRobotStep(20, 5, 83, 0.3), // 0.05
+                                new IKRobotStep(20, 10, 83, 0.3), // 0.06
+                                new IKRobotStep(20, 15, 83, 0.3), // 0.08
+                                new IKRobotStep(20, 20, 83, 0.3), // 0.08
+                                new IKRobotStep(20, 22, 83, 0.3), // 0.03
+                        })
+                }),
+                new ActionStep(StateKeys.DEADWHEEL_ROBOT_Y, 0, 0.01),
+                new IKFieldStep(162, -31, 83, 0.4), // 0.3
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.45),
+                new ParallelStep(new IStep[]{
+                        new P2PDriveStep(1, 2),
+                        new IKRobotStep(20, 0, 30, 1), // 0.5
+                }),
+                new IKFieldStep(126, 78, 14, 0.65), // 0.54
+                new NoOpStep(0.5),
+                new IKFieldStep(126, 88, 14, 0.5), // 0.34
+                new ActionStep(StateKeys.ARM_CLAW, 0, 0.35), // 0.27
+                coneDrop(),
+                coneReceive(11),
+                coneDrop(),
+                coneReceive(9),
+                coneDrop(),
+                coneReceive(7),
+                coneDrop(),
+                new ParkingStep(StateKeys.CONE_POSITION)
+        };
+    }
+
+    @Override
+    protected void setLogs() throws StatePropertyNotFoundException {
+        super.setLogs();
+        telemetry.addData("IK X:", state.getValue(StateKeys.ARM_POS_X));
+        telemetry.addData("IK Y:", state.getValue(StateKeys.ARM_POS_Y));
+        telemetry.addData("IK Z:", state.getValue(StateKeys.ARM_POS_Z));
+        telemetry.addData("SLEeve POS:", state.getValue(StateKeys.CONE_POSITION));
+    }
+}

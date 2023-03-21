@@ -25,7 +25,7 @@ public class EncoderInput implements IInput, IUseHardware {
     private double prevVelocity;
     //multiplying by gain (1.0188)
     private static final double X_CM_PER_TICK = 0.00134223318 * 1.01453;
-    private double Y_CM_PER_TICK = 0.00134223318 * 1.0279;
+    private final double Y_CM_PER_TICK = 0.00134223318 * 1.0279;
 
     /**
      * Initializes the last position and sets class variables
@@ -42,7 +42,7 @@ public class EncoderInput implements IInput, IUseHardware {
     }
 
     /**
-     * Initalizes the encoder value in state
+     * Initializes the encoder value in state
      */
     @Override
     public void init(State state) {

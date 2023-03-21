@@ -11,23 +11,23 @@ import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
 import team.techtigers.ftc.core.outputs.IOutput;
 
-public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHardware {
 /**
  * The output controlling the Mecanum drive on the robot
  */
-    private  DcMotor leftFront;
-    private  DcMotor leftBack;
-    private  DcMotor rightFront;
-    private  DcMotor rightBack;
+public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHardware {
+    private DcMotor leftFront;
+    private DcMotor leftBack;
+    private DcMotor rightFront;
+    private DcMotor rightBack;
     private static final double WHEEL_BASE = 29;
     private static final double TRACK_WIDTH = 30;
-    private static final double ANGULAR_VELOCITY_CONST = 0.05*(WHEEL_BASE + TRACK_WIDTH)/2;
+    private static final double ANGULAR_VELOCITY_CONST = 0.05 * (WHEEL_BASE + TRACK_WIDTH) / 2;
 
     /**
      * Compute the drive without turn
      *
-     * @param xPower This is the x-power given from the gamepad
-     * @param yPower This is the y-power given from the gamepad
+     * @param xPower    This is the x-power given from the gamepad
+     * @param yPower    This is the y-power given from the gamepad
      * @param turnPower The turn power given to the output
      * @return Return a list of doubles representing the individual powers for the motors
      */
@@ -41,7 +41,7 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
         };
 
         double absMax = 1;
-        for (double power: powers) {
+        for (double power : powers) {
             if (Math.abs(power) > absMax) {
                 absMax = Math.abs(power);
             }
@@ -65,7 +65,7 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
         double turnPower = instructions.getTurnPower();
         double[] motorPowers = this.computeDrive(xPower, yPower, turnPower);
 
-        double[] motorFactors = new double[] {0.95, 0.95, 0.8, 1};
+        double[] motorFactors = new double[]{1, 1, 1, 1};
         this.rightFront.setPower(motorPowers[0] * motorFactors[0]);
         this.leftFront.setPower(motorPowers[1] * motorFactors[1]);
         this.leftBack.setPower(motorPowers[2] * motorFactors[2]);
