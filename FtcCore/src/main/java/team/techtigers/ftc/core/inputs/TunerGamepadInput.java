@@ -92,7 +92,7 @@ public class TunerGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
         state.setValue(StateKeys.INTAKE_SERVO_POS, 0.5);
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
-        state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
         // HACK: end
     }
 

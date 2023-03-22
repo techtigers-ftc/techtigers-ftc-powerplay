@@ -145,12 +145,12 @@ public enum StateKeys {
     ARM_SLIDE_POSITION_CHANGE,
 
     /**
-     * If the intake should go to the position to transfer the cone to the arm (Fully retracted)
+     * Tells what position the intake should go to
      */
-    INTAKE_GOTO_TRANSFER,
+    INTAKE_GOTO_POS,
 
     /**
-     * If the intake should go to the position to receive cones (Fully extended)
+     * Tells if the intake should receive a cone
      */
     INTAKE_GOTO_RECEIVE,
 

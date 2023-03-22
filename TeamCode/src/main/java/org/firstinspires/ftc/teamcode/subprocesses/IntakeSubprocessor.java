@@ -42,6 +42,17 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         this.profileName = profileName;
     }
 
+    /**
+     * Function to start a receive profile
+     *
+     * @param height The height of the intended receive
+     */
+    private void startReceiveProfile(int height) {
+        profile = IntakeProfileBuilder.createReceiveProfile(height);
+        timer.reset();
+        this.profileName = "receive";
+    }
+
     @Override
     protected void checkCommands(State state) throws StatePropertyNotFoundException {
         outputValues[0] = SLIDE_POWER;
@@ -58,10 +69,16 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[3] = Math.max(outputValues[3], 0);
         outputValues[3] = Math.min(outputValues[3], 1);
 
-        if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
-            startProfile("transfer");
-        } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1) {
-            startProfile("receive");
+        if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
+            startProfile("tuck");
+        } if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
+                startProfile("transfer");
+        } if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
+            startProfile("base");
+        } if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {
+            startProfile("wait");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
+            startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
         }
     }
 

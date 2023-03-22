@@ -17,6 +17,7 @@ public class DriverGamepadInput implements IInput {
     private Gamepad gamepad;
     private double intakeSlidePos;
     private int gearIndex;
+    private boolean isWaiting;
 
     private final ElapsedTime time;
     private final double[] GEARS = new double[]{1, 0.5};
@@ -28,6 +29,7 @@ public class DriverGamepadInput implements IInput {
         this.intakeSlidePos = 0;
         this.gearIndex = 0;
         this.time = new ElapsedTime();
+        this.isWaiting = false;
     }
 
     @Override
@@ -39,7 +41,7 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
         state.setValue(StateKeys.INTAKE_SERVO_POS, 0);
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
-        state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
         state.setValue(StateKeys.INTAKE_CLAW, 0);
 
         state.setValue(StateKeys.START_P2P_DRIVE, 0);
@@ -75,16 +77,17 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_SERVO_POS, intakePos);
         state.setValue(StateKeys.INTAKE_CLAW, clawPos);
 
-//        if (gamepad.dpad_up) {
-//            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 1);
-//        } else if (gamepad.dpad_down) {
-//            state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 1);
-//        } else if (gamepad.b) {
-//            state.setValue(StateKeys.DRIVER_CANCEL, 1);
+//        if (gamepad.dpad_down) {
+//            state.setValue(StateKeys.INTAKE_GOTO_POS, 2);
+//        } else if (gamepad.dpad_up) {
+//            if (isWaiting) {
+//                state.setValue(StateKeys.INTAKE_GOTO_POS, 4);
+//            } else {
+//                state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 1);
+//            }
 //        } else {
+//            state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
 //            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
-//            state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
-//            state.setValue(StateKeys.DRIVER_CANCEL, 0);
 //        }
 
         if (gamepad.x && time.seconds() > 0.5) {

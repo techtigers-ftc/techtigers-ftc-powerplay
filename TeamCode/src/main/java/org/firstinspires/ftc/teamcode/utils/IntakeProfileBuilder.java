@@ -1,12 +1,14 @@
 package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.ContinuousServoAction;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
+import team.techtigers.ftc.core.motion.SerialAction;
 
 /**
  * Creates Articulation Profiles to perform tasks on the intake
@@ -23,29 +25,77 @@ public class IntakeProfileBuilder {
         HardwareManager hwManager = HardwareManager.getInstance();
 
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
+        Servo leftIntake = hwManager.getLeftIntakeServo();
+        Servo claw = hwManager.getIntakeClaw();
 
         switch (profile) {
             /*
-             * Moves the intake to the position to transfer the cone to the arm. Also is the base position
-             * closest to the robot with the slides not extended.
+             * Tucks the intake in as far as possible
              */
-            case "transfer":
+            case "tuck":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new MotorAction(220, 0.5, leftSlide.getCurrentPosition(), "slides")
+                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(0.1, 0.5, leftIntake.getPosition(), "intake"),
                         })
                 );
             /*
-             * Moves the intake to a position to intake cones. This is the slides fully extended.
+             * Moves the intake to the position to transfer the cone to the nest, and then goes to base
              */
-            case "receive":
+            case "transfer":
+                return new ActionProfile(
+                        new SerialAction(new IAction[] {
+                            new ParallelAction(new IAction[]{
+                                    new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                    new MotorAction(0.1, 0.5, leftIntake.getPosition(), "intake"),
+                            }),
+                            new MotorAction(0, 0.5, claw.getPosition(), "claw"),
+                            new MotorAction(0.4, 0.5, leftIntake.getPosition(), "intake"),
+                        })
+                );
+            /*
+             * The base position for the intake so it doesn't interfere with the arm picking up the cone
+             * from the nest
+             */
+            case "base":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new MotorAction(780, 0.5, leftSlide.getCurrentPosition(), "slides")
+                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(0.4, 0.5, leftIntake.getPosition(), "intake"),
+                        })
+                );
+            /*
+             * Moves the intake to a position just before the cone(s).
+             */
+            case "wait":
+                return new ActionProfile(
+                        new ParallelAction(new IAction[]{
+                                new MotorAction(580, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(0.5, 0.5, leftIntake.getPosition(), "intake"),
+                                new MotorAction(0, 0.5, claw.getPosition(), "claw"),
                         })
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);
         }
+    }
+
+    /**
+     * Method to create a profile to receive a cone
+     * @param height The index in the heights array for a height of a cone
+     * @return An action profile to go to the position to grab a cone
+     */
+    public static ActionProfile createReceiveProfile(int height) {
+        double[] heights = new double[] {0, 1, 0.9, 0.8, 0.7, 0.6};
+        HardwareManager hwManager = HardwareManager.getInstance();
+        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
+        Servo leftIntake = hwManager.getLeftIntakeServo();
+
+        return new ActionProfile(
+                new ParallelAction(new IAction[]{
+                    new MotorAction(780, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                    new MotorAction(heights[height], 0.5, leftIntake.getPosition(), "intake"),
+                })
+        );
     }
 }
