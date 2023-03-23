@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
-import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -71,7 +70,7 @@ public class Left1ConeAutoOpmode extends DefaultOpmode {
                         new P2PDriveStep(1, new Pose2D(124, 0, 0), new Pose2D(124, 24, 0), SHORT_Y_PID),
                         new IKRobotStep(20, 0, 30, 1), // 0.5
                     }),
-                    new ParkingStep(StateKeys.CONE_POSITION, "left")
+//                    new ParkingStep(StateKeys.CONE_POSITION, "left")
             };
         } catch (ProfileCalculationException e) {
             throw new RuntimeException(e.getMessage());

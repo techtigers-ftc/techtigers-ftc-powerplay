@@ -15,7 +15,7 @@ public class SleeveDetection extends BasePipeline {
     private int intConePosition;
 
     @Override
-    public int getData() {
+    public double getData() {
         return intConePosition;
     }
     /*

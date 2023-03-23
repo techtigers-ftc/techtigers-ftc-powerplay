@@ -58,7 +58,7 @@ public class ConePipeline extends BasePipeline {
      * @return the position of the cone as an integer
      */
     @Override
-    public int getData() {
+    public double getData() {
         return this.position;
     }
 

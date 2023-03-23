@@ -44,7 +44,7 @@ import team.techtigers.ftc.core.processors.Subsystem;
 import team.techtigers.ftc.core.processors.SubsystemSet;
 import team.techtigers.ftc.core.utils.Pid;
 
-@Autonomous(name = "Left Bonus Auto", group = "TEST")
+@Autonomous(name = "Left Bonus1 Auto", group = "TEST")
 public class LeftBonusAutoOpmode extends BaseOpMode {
     private SerialStep coneDrop() {
         return new SerialStep(new IStep[] {

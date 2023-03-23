@@ -305,4 +305,8 @@ public enum StateKeys {
     TUNER_ACTION,
     TUNER_STATUS,
     TUNER_CANCEL,
+    YELLOW_AMOUNT,
+    TEST_HUE,
+    TEST_SATURATION,
+    TEST_VALUE
 }

@@ -50,13 +50,15 @@ public abstract class BaseOpMode extends LinearOpMode {
      * @return A boolean representing whether a debug server should be running
      */
     protected Boolean enableDebugMode() {
-        return false;
+        return true;
     }
 
     @Override
     public void runOpMode() {
+
         // Create inputs and subsystems
         ElapsedTime time = new ElapsedTime();
+        state = State.initialize();
         IInput rootInput = configInputs();
         ISubsystem rootSubsystem = configSubsystems();
 
@@ -70,7 +72,10 @@ public abstract class BaseOpMode extends LinearOpMode {
         });
 
         // Create state
-        state = State.initialize();
+
+        state.setValue(StateKeys.TEST_HUE, 0);
+        state.setValue(StateKeys.TEST_SATURATION, 0);
+        state.setValue(StateKeys.TEST_VALUE, 0);
 
         // Start Debug Server if necessary
         if (enableDebugMode()) {
