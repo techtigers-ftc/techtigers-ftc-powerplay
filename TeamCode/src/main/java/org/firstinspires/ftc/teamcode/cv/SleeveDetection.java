@@ -7,7 +7,7 @@ import org.opencv.core.Rect;
 import org.opencv.core.Scalar;
 import org.opencv.imgproc.Imgproc;
 
-import team.techtigers.ftc.core.debug.cv.BasePipeline;
+import team.techtigers.ftc.core.cv.BasePipeline;
 
 /**
  * A pipeline to return the custom sleeve's indicated position
@@ -16,7 +16,7 @@ public class SleeveDetection extends BasePipeline {
     private int intConePosition;
 
     @Override
-    public int getData() {
+    public double getData() {
         return intConePosition;
     }
     /*

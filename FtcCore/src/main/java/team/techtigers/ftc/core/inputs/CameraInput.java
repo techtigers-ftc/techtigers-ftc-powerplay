@@ -7,7 +7,7 @@ import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.debug.cv.BasePipeline;
+import team.techtigers.ftc.core.cv.BasePipeline;
 
 /**
  * The input that takes the result from the camera pipeline and puts it into state
