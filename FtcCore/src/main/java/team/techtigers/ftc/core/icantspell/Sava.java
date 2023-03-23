@@ -1,5 +1,8 @@
 package team.techtigers.ftc.core.icantspell;
 
+/**
+ * Mech team lead. Is very bossy
+ */
 public class Sava implements ICantSpell {
     @Override
     public int getAge() {
