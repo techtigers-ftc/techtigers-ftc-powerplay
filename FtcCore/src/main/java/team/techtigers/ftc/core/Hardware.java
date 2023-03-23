@@ -29,9 +29,13 @@ public enum Hardware {
      */
     BASE_SERVO_2,
     /**
-     * Joint Servo
+     * Left Joint Servo
      */
-    JOIN_SERVO,
+    JOINT_SERVO_1,
+    /**
+     * Right Joint Servo
+     */
+    JOINT_SERVO_2,
     /**
      * Claw Servo
      */
@@ -118,6 +122,10 @@ public enum Hardware {
     /**
      * Open CV camera
      */
-    OPENCV_CAMERA
+    OPENCV_CAMERA,
+    /**
+     * Distance sensor in intake claw
+     */
+    DISTANCE_SENSOR
 
 }

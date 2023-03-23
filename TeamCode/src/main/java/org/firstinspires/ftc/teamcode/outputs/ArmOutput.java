@@ -44,7 +44,7 @@ public class ArmOutput implements IOutput<ArmInstructions> {
         return new Hardware[]{
                 Hardware.BASE_SERVO_1,
                 Hardware.BASE_SERVO_2,
-                Hardware.JOIN_SERVO,
+                Hardware.JOINT_SERVO_1,
                 Hardware.CLAW_SERVO,
                 Hardware.WRIST_SERVO,
                 Hardware.ROTATION_SERVO_1,
@@ -58,7 +58,7 @@ public class ArmOutput implements IOutput<ArmInstructions> {
         rotation2 = (Servo) hardwareManager.getHardware(Hardware.ROTATION_SERVO_2);
         leftBase = (Servo) hardwareManager.getHardware(Hardware.BASE_SERVO_1);
         rightBase = (Servo) hardwareManager.getHardware(Hardware.BASE_SERVO_2);
-        joint = (Servo) hardwareManager.getHardware(Hardware.JOIN_SERVO);
+        joint = (Servo) hardwareManager.getHardware(Hardware.JOINT_SERVO_1);
         wrist = (Servo) hardwareManager.getHardware(Hardware.WRIST_SERVO);
         claw = (Servo) hardwareManager.getHardware(Hardware.CLAW_SERVO);
         claw.setPosition(1);
