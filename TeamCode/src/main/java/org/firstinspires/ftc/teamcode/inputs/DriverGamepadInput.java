@@ -1,7 +1,10 @@
 package org.firstinspires.ftc.teamcode.inputs;
 
+import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
@@ -15,12 +18,14 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  */
 public class DriverGamepadInput implements IInput {
     private Gamepad gamepad;
+    private DistanceSensor distanceSensor;
     private double intakeSlidePos;
     private int gearIndex;
     private boolean isWaiting;
 
     private final ElapsedTime time;
     private final double[] GEARS = new double[]{1, 0.5};
+    private static final double CONE_DISTANCE = 10;
 
     /**
      * Initialize driver input using HardwareManager
@@ -43,6 +48,7 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
         state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
         state.setValue(StateKeys.INTAKE_CLAW, 0);
+        state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 0);
 
         state.setValue(StateKeys.START_P2P_DRIVE, 0);
         state.setValue(StateKeys.DRIVER_CANCEL, 0);
@@ -90,6 +96,12 @@ public class DriverGamepadInput implements IInput {
 //            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
 //        }
 
+        if (distanceSensor.getDistance(DistanceUnit.CM) < CONE_DISTANCE) {
+            state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 1);
+        } else {
+            state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 0);
+        }
+
         if (gamepad.x && time.seconds() > 0.5) {
             gearIndex = Math.floorMod(gearIndex + 1, GEARS.length);
             time.reset();
@@ -112,11 +124,15 @@ public class DriverGamepadInput implements IInput {
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.GAMEPAD_1};
+        return new Hardware[]{
+                Hardware.GAMEPAD_1,
+//                Hardware.DISTANCE_SENSOR,
+        };
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
         gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD_1);
+        distanceSensor = (DistanceSensor) hardwareManager.getHardware(Hardware.DISTANCE_SENSOR);
     }
 }

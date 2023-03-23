@@ -45,6 +45,7 @@ public class IntakeProfileBuilder {
             case "transfer":
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
+                                new MotorAction(1, 0.5, claw.getPosition(), "claw"),
                             new ParallelAction(new IAction[]{
                                     new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                     new MotorAction(0.1, 0.5, leftIntake.getPosition(), "intake"),

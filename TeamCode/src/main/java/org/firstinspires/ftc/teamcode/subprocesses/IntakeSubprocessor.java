@@ -69,13 +69,15 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[3] = Math.max(outputValues[3], 0);
         outputValues[3] = Math.min(outputValues[3], 1);
 
-        if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
+        if (profileName == "receive" && state.getValue(StateKeys.INTAKE_CLAW_DISTANCE) == 1) {
+            startProfile("transfer");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
             startProfile("tuck");
-        } if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
-                startProfile("transfer");
-        } if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
+            startProfile("transfer");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
             startProfile("base");
-        } if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {
             startProfile("wait");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));

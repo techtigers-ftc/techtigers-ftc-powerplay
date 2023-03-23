@@ -155,6 +155,11 @@ public enum StateKeys {
     INTAKE_GOTO_RECEIVE,
 
     /**
+     * If the distance sensor sense a cone near. 1 if true, 0 if false
+     */
+    INTAKE_CLAW_DISTANCE,
+
+    /**
      * The quadrant the robot is in based on the position. Will be 0 if not in  a quadrant
      */
     ROBOT_QUADRANT,
