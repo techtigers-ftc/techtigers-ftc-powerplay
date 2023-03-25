@@ -10,6 +10,7 @@ public class DebugValues{
 
     public static void Set(String param, double value){
         debugValues.put(param,value);
+        debugValues.put("tag",0.0);
     }
 
     public static void clear(){
