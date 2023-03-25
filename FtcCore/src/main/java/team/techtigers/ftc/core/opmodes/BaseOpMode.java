@@ -101,6 +101,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 
 
         while (opModeIsActive()) {
+
             try {
                 double lastTime = time.milliseconds();
                 rootInput.update(state);

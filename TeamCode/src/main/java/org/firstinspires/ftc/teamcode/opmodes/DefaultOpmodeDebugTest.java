@@ -40,5 +40,9 @@ public class DefaultOpmodeDebugTest extends BaseOpMode {
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
         telemetry.addData("Param1",state.getValue(StateKeys.TUNER_PARAM_1));
+        DebugValues.Set("tag", 0.0);
+        DebugValues.Set("p",2.5);
+        DebugValues.Set("i",3);
+        telemetry.addData("tag",DebugValues.debugValues.get("tag"));
     }
 }

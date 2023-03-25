@@ -14,6 +14,7 @@ public class DebugValues{
 
     public static void clear(){
         debugValues.clear();
+        debugValues.put("tag", 0.0);
     }
 
     public static JSONObject getJson() throws JSONException {
