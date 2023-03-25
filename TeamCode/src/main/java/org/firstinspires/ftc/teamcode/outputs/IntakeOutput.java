@@ -20,7 +20,7 @@ public class IntakeOutput implements IOutput<IntakeInstructions>, IUseHardware {
 
     @Override
     public void update(IntakeInstructions instructions) throws StatePropertyNotFoundException {
-        this.leftIntake.setPosition(instructions.getIntakePosition());
+        this.leftIntake.setPosition(instructions.getIntakePosition()+0.02);
         this.rightIntake.setPosition(instructions.getIntakePosition());
         this.claw.setPosition(instructions.getClawPosition());
     }

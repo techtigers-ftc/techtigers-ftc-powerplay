@@ -88,6 +88,8 @@ public abstract class BaseOpMode extends LinearOpMode {
             rootSubsystem.update();
         } catch (StatePropertyNotFoundException e) {
             throw new IllegalArgumentException("A state property was not found: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
         }
 
         // Set Telemetry Logger

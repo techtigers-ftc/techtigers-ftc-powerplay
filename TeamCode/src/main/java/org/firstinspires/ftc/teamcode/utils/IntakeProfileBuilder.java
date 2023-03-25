@@ -24,7 +24,7 @@ public class IntakeProfileBuilder {
     public static ActionProfile createProfile(String profile) {
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
+//        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
         Servo claw = hwManager.getIntakeClaw();
 
@@ -35,8 +35,8 @@ public class IntakeProfileBuilder {
             case "tuck":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                                new MotorAction(0.1, 0.5, leftIntake.getPosition(), "intake"),
+//                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(0.05, 0.01, leftIntake.getPosition(), "intake"),
                         })
                 );
             /*
@@ -47,7 +47,7 @@ public class IntakeProfileBuilder {
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.5, claw.getPosition(), "claw"),
                             new ParallelAction(new IAction[]{
-                                    new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
+//                                    new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                     new MotorAction(0.1, 0.5, leftIntake.getPosition(), "intake"),
                             }),
                             new MotorAction(0, 0.5, claw.getPosition(), "claw"),
@@ -61,7 +61,7 @@ public class IntakeProfileBuilder {
             case "base":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
+//                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                 new MotorAction(0.4, 0.5, leftIntake.getPosition(), "intake"),
                         })
                 );
@@ -71,7 +71,7 @@ public class IntakeProfileBuilder {
             case "wait":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new MotorAction(580, 0.5, leftSlide.getCurrentPosition(), "slides"),
+//                                new MotorAction(580, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                 new MotorAction(0.5, 0.5, leftIntake.getPosition(), "intake"),
                                 new MotorAction(0, 0.5, claw.getPosition(), "claw"),
                         })
@@ -87,15 +87,15 @@ public class IntakeProfileBuilder {
      * @return An action profile to go to the position to grab a cone
      */
     public static ActionProfile createReceiveProfile(int height) {
-        double[] heights = new double[] {0, 1, 0.9, 0.8, 0.7, 0.6};
+        double[] heights = new double[] {0, 0.7, 0.66, 0.62, 0.58, 0.54};
         HardwareManager hwManager = HardwareManager.getInstance();
-        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
+//        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
 
         return new ActionProfile(
                 new ParallelAction(new IAction[]{
-                    new MotorAction(780, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                    new MotorAction(heights[height], 0.5, leftIntake.getPosition(), "intake"),
+//                    new MotorAction(780, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                    new MotorAction(heights[height], 0.01, leftIntake.getPosition(), "intake"),
                 })
         );
     }

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.checkerframework.checker.units.qual.A;
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
 import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
@@ -49,7 +50,7 @@ public class TestOpmode extends DefaultOpmode {
         return new InputSet(new IInput[]{
                 new TimeInput(),
                 new DriverGamepadInput(),
-                new ManipulatorGamepadInput("blue"),
+//                new ManipulatorGamepadInput("blue"),
         });
     }
 
@@ -60,9 +61,13 @@ public class TestOpmode extends DefaultOpmode {
 //                        new MecanumDriverOutput(),
 //                }),
                 new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-                        new SlidesManipulatorOutput("horizontal"),
+//                        new SlidesManipulatorOutput("horizontal"),
                         new IntakeOutput(),
                 }),
+//                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
+//                        new SlidesManipulatorOutput("vertical"),
+////                        new ArmOutput(),
+//                }),
         });
     }
 }

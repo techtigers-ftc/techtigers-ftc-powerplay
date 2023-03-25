@@ -47,7 +47,7 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_SERVO_POS, 0);
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
         state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
-        state.setValue(StateKeys.INTAKE_CLAW, 0);
+        state.setValue(StateKeys.INTAKE_CLAW, 0.3);
         state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 0);
 
         state.setValue(StateKeys.START_P2P_DRIVE, 0);
@@ -58,18 +58,18 @@ public class DriverGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        intakeSlidePos = (-gamepad.left_trigger + gamepad.right_trigger) * 60;
-
-        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, intakeSlidePos);
+//        intakeSlidePos = (-gamepad.left_trigger + gamepad.right_trigger) * 60;
+//
+//        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, intakeSlidePos);
 
         double intakePos = 0;
         double clawPos = 0;
         if (time.seconds() > 0.3) {
             if (gamepad.left_bumper) {
-                intakePos = -0.1;
+                intakePos = -0.05;
                 time.reset();
             } else if (gamepad.right_bumper) {
-                intakePos = 0.1;
+                intakePos = 0.05;
                 time.reset();
             } else if (gamepad.dpad_left) {
                 clawPos = -0.05;
@@ -78,6 +78,23 @@ public class DriverGamepadInput implements IInput {
                 clawPos = 0.05;
                 time.reset();
             }
+        }
+
+        if (gamepad.a) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 1);
+        } else if (gamepad.x) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 2);
+        } else if (gamepad.b) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 3);
+        } else if (gamepad.y) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 4);
+        } else if (gamepad.guide) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 5);
+        } else if (gamepad.back) {
+            state.setValue(StateKeys.INTAKE_GOTO_POS, 1);
+        } else {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+            state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
         }
 
         state.setValue(StateKeys.INTAKE_SERVO_POS, intakePos);
@@ -96,11 +113,11 @@ public class DriverGamepadInput implements IInput {
 //            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
 //        }
 
-        if (distanceSensor.getDistance(DistanceUnit.CM) < CONE_DISTANCE) {
-            state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 1);
-        } else {
-            state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 0);
-        }
+//        if (distanceSensor.getDistance(DistanceUnit.CM) < CONE_DISTANCE) {
+//            state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 1);
+//        } else {
+//            state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 0);
+//        }
 
         if (gamepad.x && time.seconds() > 0.5) {
             gearIndex = Math.floorMod(gearIndex + 1, GEARS.length);

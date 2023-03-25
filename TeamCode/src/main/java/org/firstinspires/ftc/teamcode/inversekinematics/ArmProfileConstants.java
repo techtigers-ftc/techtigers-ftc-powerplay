@@ -10,7 +10,6 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  * Class with constants to convert various measurements into motor commands
  */
 public class ArmProfileConstants {
-    private static final State state = State.getInstance();
     public static final double ROTATION_TORQUE = 5.0 / 6.0;
     public static final double BASE_TORQUE = 1.0 / 2.0;
     public static final double JOINT_TORQUE = 5.0 / 8.0;
