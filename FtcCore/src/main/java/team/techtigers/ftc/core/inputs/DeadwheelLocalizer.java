@@ -17,7 +17,7 @@ public class DeadwheelLocalizer implements IInput {
     double initialX;
     double initialY;
     double initalHeading;
-    final double gain;
+    double gain;
 
     /**
      * Initializes values so that we don't get null values
@@ -58,6 +58,8 @@ public class DeadwheelLocalizer implements IInput {
         if (state == null) {
             throw new IllegalArgumentException("State is null");
         }
+
+        gain = state.getValue(StateKeys.TUNER_PARAM_1);
 
         //gets delta distance
         double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);

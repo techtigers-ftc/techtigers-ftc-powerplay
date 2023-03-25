@@ -14,12 +14,10 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  */
 public class AutoTunerGamepadInput implements IInput {
     private static final double DEBOUNCE_SECONDS = 0.3;
-    private final double[] paramDefaults;
+    private final double paramDefault;
     private Gamepad gamepad;
 
-    private final StateKeys[] paramStateKeys;
-
-    private int stateKeyIndex;
+    private final StateKeys paramStateKey;
 
     private final int actionCount;
     private final int actionIndex;
@@ -32,18 +30,17 @@ public class AutoTunerGamepadInput implements IInput {
     /**
      * Initialize a new gamepad input for opmode tuner controls.
      *
-     * @param stateKeys   A map of state keys that will be mapped to parameters. Each parameter
-     *                    will be mapped to the state key at the appropriate index.
+     * @param stateKey The statekey that will be tuned
+     * @param initialValue The initial value for the statekey
      * @param actionCount The maximum number of profiles supported by the tuner.
      */
-    public AutoTunerGamepadInput(StateKeys[] stateKeys, double[] initialValues, int actionCount) {
+    public AutoTunerGamepadInput(StateKeys stateKey, double initialValue, int actionCount) {
         this.debounceTimer = new ElapsedTime();
-        this.paramStateKeys = stateKeys;
-        this.stateKeyIndex = 0;
+        this.paramStateKey = stateKey;
 
         this.actionCount = actionCount;
         this.actionIndex = 0;
-        this.paramDefaults = initialValues;
+        this.paramDefault = initialValue;
     }
 
     @Override
@@ -64,14 +61,26 @@ public class AutoTunerGamepadInput implements IInput {
     @Override
     public void init(State state) {
         this.debounceTimer.reset();
-        for (int index = 0; index < paramStateKeys.length; index++) {
-            state.setValue(paramStateKeys[index], paramDefaults[index]);
-        }
+        state.setValue(paramStateKey, paramDefault);
         state.setValue(StateKeys.TUNER_STATUS, 0);
         state.setValue(StateKeys.TUNER_ACTION, 0);
         state.setValue(StateKeys.TUNER_CANCEL, 0);
 
         //HACK: set defaults for params that subsystems use
+        state.setValue(StateKeys.DRIVE_POWER_X, 0);
+        state.setValue(StateKeys.DRIVE_POWER_Y, 0);
+        state.setValue(StateKeys.TURN_POWER, 0);
+
+        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
+        state.setValue(StateKeys.INTAKE_SERVO_POS, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
+        state.setValue(StateKeys.INTAKE_CLAW, 0.3);
+        state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 0);
+
+        state.setValue(StateKeys.START_P2P_DRIVE, 0);
+        state.setValue(StateKeys.DRIVER_CANCEL, 0);
+
         state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
         state.setValue(StateKeys.ARM_BASE_POS, 0);
         state.setValue(StateKeys.ARM_JOINT_POS, 0);
@@ -85,14 +94,7 @@ public class AutoTunerGamepadInput implements IInput {
         state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
         state.setValue(StateKeys.START_IK_PROFILE, 0);
 
-        state.setValue(StateKeys.DRIVE_POWER_X, 0);
-        state.setValue(StateKeys.DRIVE_POWER_Y, 0);
-        state.setValue(StateKeys.TURN_POWER, 0);
-
-        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
-        state.setValue(StateKeys.INTAKE_SERVO_POS, 0.5);
-        state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
-        state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
+        state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
         // HACK: end
     }
 
@@ -106,6 +108,8 @@ public class AutoTunerGamepadInput implements IInput {
         if (this.debounceTimer.seconds() < DEBOUNCE_SECONDS) {
             // It has been less than debounce time since the last input was received. Don't accept
             // anything for now
+            state.setValue(StateKeys.TUNER_CANCEL, 0);
+            state.setValue(StateKeys.TUNER_AUTO_ADJUST, 0);
             return;
         }
         boolean inputReceived = true;
@@ -113,7 +117,7 @@ public class AutoTunerGamepadInput implements IInput {
         if (gamepad.dpad_left || gamepad.dpad_right) {
             double multiplier = gamepad.dpad_right ? 1.0 : -1.0;
             multiplier = multiplier * deltaFactor[factorIndex];
-            StateKeys targetKey = this.paramStateKeys[this.stateKeyIndex];
+            StateKeys targetKey = paramStateKey;
             double targetValue = state.getValue(targetKey) + multiplier;
             state.setValue(targetKey, targetValue);
         } else if (gamepad.a) {
@@ -149,7 +153,7 @@ public class AutoTunerGamepadInput implements IInput {
      * @return current state key
      */
     public StateKeys getStateKey() {
-        return paramStateKeys[stateKeyIndex];
+        return paramStateKey;
     }
 
     /**

@@ -51,6 +51,8 @@ public class DriveAutoTunerInput implements IInput {
                 state.setValue(StateKeys.TUNER_STATUS, 0);
             } else if (state.getValue(StateKeys.TUNER_CANCEL) == 1) {
                 headingValues = new ArrayList<Double>();
+            } else if (state.getValue(StateKeys.TUNER_AUTO_ADJUST) == 1) {
+                state.setValue(StateKeys.TUNER_PARAM_1, getGain() * state.getValue(StateKeys.TUNER_PARAM_1));
             }
         }
     }
@@ -101,6 +103,7 @@ public class DriveAutoTunerInput implements IInput {
         for (double value: headingValues) {
             sum += value;
         }
-        return headingValues.size()/sum;
+//        return headingValues.size()/sum;
+        return 0.5;
     }
 }
