@@ -83,5 +83,6 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
         telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
         telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
     }
 }
