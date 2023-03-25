@@ -10,7 +10,7 @@ import java.util.Observer;
 import fi.iki.elonen.NanoHTTPD;
 import fi.iki.elonen.NanoWSD;
 import team.techtigers.ftc.core.logging.LogBuffer;
-import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.logging.TelemetryWriter;
 //import team.techtigers.ftc.core.logging.TelemetryWriter;
 
 import static java.lang.Math.max;
@@ -20,25 +20,23 @@ import static java.lang.Math.max;
  */
 public class DebugServer extends NanoWSD implements Observer {
     private static final int PORT = 8888;
-    ClientList clientList;
     team.techtigers.ftc.core.State state;
-    //    TelemetryWriter telemetryWriter;
+    TelemetryWriter telemetryWriter;
     HashMap<String, String> writerProperties = new HashMap<String, String>();
 
 
     /**
      * Initializes HTTP server running on a default port
      */
+
+
     public DebugServer(team.techtigers.ftc.core.State state) {
         super(PORT);
-        clientList = new ClientList();
         LogBuffer.getInstance().addObserver(this);
         this.state = state;
         this.writerProperties.put("telemetryWriter", "telemetry");
         this.writerProperties.put("telemetryWriter.format", "{date: HH:mm:ss.SSS},{level},{tag},{message}");
         this.writerProperties.put("telemetryWriter.level", "debug");
-
-
     }
 
     /**
@@ -70,12 +68,11 @@ public class DebugServer extends NanoWSD implements Observer {
 
     @Override
     protected WebSocket openWebSocket(IHTTPSession handshake) {
-        return new team.techtigers.ftc.core.debug.WebSocket(handshake, clientList, state);
+        return new team.techtigers.ftc.core.debug.WebSocket(handshake,state);
     }
 
     @Override
     public Response serve(IHTTPSession session) {
-
         if (session.getUri().startsWith("/logs")) {
             return returnLogs(session);
         } else if (session.getUri().startsWith("/log-stream")) {
@@ -127,7 +124,7 @@ public class DebugServer extends NanoWSD implements Observer {
     @Override
     public void update(Observable observable, Object o) {
         try {
-            clientList.sendToAll((String) o);
+            System.out.println("Update Called");
         } catch (Exception e) {
             e.printStackTrace();
         }
