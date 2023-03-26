@@ -19,8 +19,8 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
     private DcMotor leftBack;
     private DcMotor rightFront;
     private DcMotor rightBack;
-    private static final double LEFT_ADJUSTMENT = 0.955;
-    private static final double FRONT_ADJUSTMENT = 0.95;
+    private static final double LEFT_ADJUSTMENT = 0.98;
+    private static final double FRONT_ADJUSTMENT = 0.97;
     private static final double WHEEL_BASE = 29;
     private static final double TRACK_WIDTH = 30;
     private static final double ANGULAR_VELOCITY_CONST = 0.05 * (WHEEL_BASE + TRACK_WIDTH) / 2;

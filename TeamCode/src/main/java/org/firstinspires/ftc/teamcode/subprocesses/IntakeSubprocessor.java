@@ -27,7 +27,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         timer = new ElapsedTime();
         profile = null;
         // Slide Power, Slide Position, Intake Servo, Intake Claw
-        outputValues = new double[]{SLIDE_POWER, 0, 0, 0};
+        outputValues = new double[]{SLIDE_POWER, 0, 0.4, 0};
         profileName = "none";
     }
 
