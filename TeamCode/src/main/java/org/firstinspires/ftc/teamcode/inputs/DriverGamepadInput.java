@@ -71,13 +71,14 @@ public class DriverGamepadInput implements IInput {
             } else if (gamepad.right_bumper) {
                 intakePos = 0.05;
                 time.reset();
-            } else if (gamepad.dpad_left) {
-                clawPos = -0.05;
-                time.reset();
-            } else if (gamepad.dpad_right) {
-                clawPos = 0.05;
-                time.reset();
             }
+//            } else if (gamepad.dpad_left) {
+//                clawPos = -0.05;
+//                time.reset();
+//            } else if (gamepad.dpad_right) {
+//                clawPos = 0.05;
+//                time.reset();
+//            }
         }
 
         if (gamepad.a) {
@@ -130,7 +131,7 @@ public class DriverGamepadInput implements IInput {
 
         // D-Pad Drive
         state.setValue(StateKeys.DRIVE_POWER_X, (gamepad.dpad_up ? -0.5 : 0.0) + (gamepad.dpad_down ? 0.5 : 0.0));
-        state.setValue(StateKeys.DRIVE_POWER_Y, (gamepad.dpad_right ? 0.5 : 0.0) + (gamepad.dpad_left ? -0.5 : 0.0));
+        state.setValue(StateKeys.DRIVE_POWER_Y, (gamepad.dpad_right ? 1 : 0.0) + (gamepad.dpad_left ? -1 : 0.0));
 
         if (gearIndex == 0) {
             state.setValue(StateKeys.TURN_POWER, 0.5 * gamepad.right_stick_x * GEARS[gearIndex]);
