@@ -35,8 +35,8 @@ public class TuningRunResult {
 
     public void captureLateralDistResults(State state) throws StatePropertyNotFoundException {
         Result result = new Result(
-                Math.toDegrees(state.getValue(StateKeys.ROBOT_HEADING)),
-                Math.PI * 2
+                Math.toDegrees(state.getValue(StateKeys.ROBOT_HEADING))-360,
+                360
         );
         this.results.add(result);
     }
@@ -54,6 +54,8 @@ public class TuningRunResult {
         }
         double averageHeading = totalHeading/results.size();
         double averageDistance = totalDistance/results.size();
+
+        System.out.println("Stuff: " + averageHeading + ", " + averageDistance);
 
         return averageDistance>0? averageHeading/averageDistance: 0;
     }

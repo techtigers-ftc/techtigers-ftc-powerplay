@@ -12,7 +12,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
 public class DeadwheelLocalizer implements IInput {
-    private final double lateralDistance;
+    private double lateralDistance;
     private final double verticalDistance;
     double initialX;
     double initialY;
@@ -24,7 +24,7 @@ public class DeadwheelLocalizer implements IInput {
      * Initializes values so that we don't get null values
      */
     public DeadwheelLocalizer(double lateralDistance, double verticalDistance, double initialX, double initialY, double initalHeading) {
-        this.lateralDistance = lateralDistance;
+        this.lateralDistance = lateralDistance; // VALUE: 29.387
         this.verticalDistance = verticalDistance;
         this.initalHeading = initalHeading;
         this.initialX = initialX;
