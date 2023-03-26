@@ -4,9 +4,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
 import org.firstinspires.ftc.teamcode.inputs.DriveAutoTunerInput;
+import org.firstinspires.ftc.teamcode.inputs.TurnAutoTunerInput;
 import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -18,7 +18,6 @@ import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.InputSet;
 import team.techtigers.ftc.core.inputs.TimeInput;
-import team.techtigers.ftc.core.inputs.TunerGamepadInput;
 import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.processors.ISubsystem;
 import team.techtigers.ftc.core.processors.Subsystem;
@@ -76,15 +75,17 @@ public class AutoTunerOpmode extends DefaultOpmode {
         telemetry.addLine("------ TUNER ------");
         try {
             telemetry.addData("" + TUNER_KEY, state.getValue(TUNER_KEY));
-            telemetry.addData("Gain", tunerInput.getGain());
+            telemetry.addData("" + StateKeys.TUNER_PARAM_2, state.getValue(StateKeys.TUNER_PARAM_2));
+            telemetry.addData("Left Gain", tunerInput.getGain()[0]);
+            telemetry.addData("Right Gain", tunerInput.getGain()[1]);
             telemetry.addData("Tuner Status", state.getValue(StateKeys.TUNER_STATUS));
             telemetry.addLine("------ RUN VALUES ------");
-//            telemetry.addData("Robot Heading", state.getValue(StateKeys.ROBOT_HEADING));
-//            telemetry.addData("Robot X", state.getValue(StateKeys.ROBOT_X));
-//            telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-            telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
-            telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
-            telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
+            telemetry.addData("Robot Heading", Math.toDegrees(state.getValue(StateKeys.ROBOT_HEADING)));
+            telemetry.addData("Robot X", state.getValue(StateKeys.ROBOT_X));
+            telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+//            telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
+//            telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
+//            telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
             telemetry.addData("# of tests", tunerInput.getAmountOfTests());
         } catch (StatePropertyNotFoundException e) {
             telemetry.addData("Error showing telemetry", e.getMessage());

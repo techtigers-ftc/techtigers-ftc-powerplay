@@ -13,7 +13,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  * Used to tune values in different classes by using gamepad inputs
  */
 public class AutoTunerGamepadInput implements IInput {
-    private static final double DEBOUNCE_SECONDS = 0.3;
+    private static final double DEBOUNCE_SECONDS = 0.5;
     private final double paramDefault;
     private Gamepad gamepad;
 
@@ -61,7 +61,8 @@ public class AutoTunerGamepadInput implements IInput {
     @Override
     public void init(State state) {
         this.debounceTimer.reset();
-        state.setValue(paramStateKey, paramDefault);
+        state.setValue(StateKeys.TUNER_PARAM_1, 0.9999);
+        state.setValue(StateKeys.TUNER_PARAM_2, 1.0001);
         state.setValue(StateKeys.TUNER_STATUS, 0);
         state.setValue(StateKeys.TUNER_ACTION, 0);
         state.setValue(StateKeys.TUNER_CANCEL, 0);

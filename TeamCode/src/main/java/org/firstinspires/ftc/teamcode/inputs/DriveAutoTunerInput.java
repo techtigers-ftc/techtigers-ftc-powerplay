@@ -11,7 +11,6 @@ import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
-import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 
@@ -21,16 +20,14 @@ import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 public class DriveAutoTunerInput implements IInput {
     private AutoOpInput autoInput;
     private boolean isInAutoMode;
-    private ArrayList<Double> headingValues;
-
-    private final double TARGET_HEADING = 0;
+    private TuningRunResult runResults;
 
     @Override
     public void init(State state) {
         autoInput = new AutoOpInput(new IStep[]{});
         autoInput.init(state);
         isInAutoMode = false;
-        headingValues = new ArrayList<>();
+        runResults = new TuningRunResult();
     }
 
     @Override
@@ -38,7 +35,7 @@ public class DriveAutoTunerInput implements IInput {
         if (isInAutoMode) {
             if (autoInput.isFinished()) {
                 isInAutoMode = false;
-                headingValues.add(state.getValue(StateKeys.ROBOT_HEADING) - TARGET_HEADING);
+                runResults.captureEncoderDiffResults(state, 12000);
             } else {
                 autoInput.update(state);
             }
@@ -50,9 +47,11 @@ public class DriveAutoTunerInput implements IInput {
                 state.setValue(StateKeys.TUNER_CANCEL, 0);
                 state.setValue(StateKeys.TUNER_STATUS, 0);
             } else if (state.getValue(StateKeys.TUNER_CANCEL) == 1) {
-                headingValues = new ArrayList<Double>();
+                runResults = new TuningRunResult();
             } else if (state.getValue(StateKeys.TUNER_AUTO_ADJUST) == 1) {
-                state.setValue(StateKeys.TUNER_PARAM_1, getGain() * state.getValue(StateKeys.TUNER_PARAM_1));
+                state.setValue(StateKeys.TUNER_PARAM_1, getGain()[0]);
+                state.setValue(StateKeys.TUNER_PARAM_2, getGain()[1]);
+                runResults = new TuningRunResult();
             }
         }
     }
@@ -62,16 +61,10 @@ public class DriveAutoTunerInput implements IInput {
             case 0:
                 return new AutoOpInput(new IStep[]{
                         new DeadReckonDriveStep(2.5, -0.4, 0),
-                        new DeadReckonTurnStep(2.1, -0.3),
+                        new DeadReckonTurnStep(1.9, -0.3),
                         new DeadReckonDriveStep(2.0, -0.4, 0),
-                        new DeadReckonTurnStep(2.1, 0.3),
-                        new DeadReckonDriveStep(2.0, 0.3, 0),
-                });
-            case 1:
-                return new AutoOpInput(new IStep[]{
-                        new DeadReckonDriveStep(3.0, -0.3, 0),
-                        new DeadReckonTurnStep(4.2, -0.3),
-                        new DeadReckonDriveStep(3.5, 0.4, 0),
+                        new DeadReckonTurnStep(1.9, 0.3),
+                        new DeadReckonDriveStep(2.5, 0.4, 0),
                 });
 
             default:
@@ -92,18 +85,18 @@ public class DriveAutoTunerInput implements IInput {
      * @return The number of tests that have been run
      */
     public int getAmountOfTests() {
-        return headingValues.size();
+        return runResults.getResultCount();
     }
 
     /**
      * Returns a new gain to change values
      */
-    public double getGain() {
-        double sum = 0;
-        for (double value: headingValues) {
-            sum += value;
-        }
-//        return headingValues.size()/sum;
-        return 0.5;
+    public double[] getGain() throws StatePropertyNotFoundException {
+        State state = State.getInstance();
+        double factor = runResults.calculateGainFactor();
+        double newLeftGain = (1 + factor) * state.getValue(StateKeys.TUNER_PARAM_1);
+        double newRightGain = (1 - factor) * state.getValue(StateKeys.TUNER_PARAM_2);
+
+        return new double[] {newLeftGain, newRightGain};
     }
 }

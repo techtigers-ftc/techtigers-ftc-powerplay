@@ -17,7 +17,8 @@ public class DeadwheelLocalizer implements IInput {
     double initialX;
     double initialY;
     double initalHeading;
-    double gain;
+    double leftGain;
+    double rightGain;
 
     /**
      * Initializes values so that we don't get null values
@@ -28,7 +29,8 @@ public class DeadwheelLocalizer implements IInput {
         this.initalHeading = initalHeading;
         this.initialX = initialX;
         this.initialY = initialY;
-        this.gain = 0.999;
+        this.leftGain = 0.9999;
+        this.rightGain = 1.0001;
     }
 
 
@@ -59,11 +61,9 @@ public class DeadwheelLocalizer implements IInput {
             throw new IllegalArgumentException("State is null");
         }
 
-//        gain = state.getValue(StateKeys.TUNER_PARAM_1);
-
         //gets delta distance
-        double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);
-        double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST) * gain;
+        double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST) * leftGain;
+        double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST) * rightGain;
         double dn3 = state.getValue(StateKeys.DELTA_BACK_DIST);
 
         //calculates movements in robot centric POV
