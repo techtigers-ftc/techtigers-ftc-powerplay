@@ -6,6 +6,7 @@ import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.debug.DebugValues;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
@@ -64,7 +65,7 @@ public class DeadwheelLocalizer implements IInput {
         //gets delta distance
         double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST) * leftGain;
         double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST) * rightGain;
-        double dn3 = state.getValue(StateKeys.DELTA_BACK_DIST);
+        double dn3 = -state.getValue(StateKeys.DELTA_BACK_DIST);
 
         //calculates movements in robot centric POV
         double rTheta = (dn2 - dn1) / lateralDistance;
@@ -76,6 +77,9 @@ public class DeadwheelLocalizer implements IInput {
         double fY = state.getValue(StateKeys.DEADWHEEL_ROBOT_Y) - (rX * Math.sin(theta) + rY * Math.cos(theta));
         double fH = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta;
 
+//        DebugValues.set("x", fX);
+//        DebugValues.set("y", fY);
+//        DebugValues.set("h", fH);
         //set values
         state.setValue(StateKeys.DEADWHEEL_ROBOT_X, fX);
         state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, fY);

@@ -8,7 +8,7 @@ import java.util.HashMap;
 public class DebugValues{
     public static HashMap<String, Double> debugValues = new HashMap<String, Double>();
 
-    public static void Set(String param, double value){
+    public static void set(String param, double value){
         debugValues.put(param,value);
         debugValues.put("tag",0.0);
     }
