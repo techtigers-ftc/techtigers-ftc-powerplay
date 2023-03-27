@@ -8,6 +8,8 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
+import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
+import team.techtigers.ftc.core.opmodes.steps.DeadReckonTurnStep;
 import team.techtigers.ftc.core.opmodes.steps.IKFieldStep;
 import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
@@ -22,7 +24,12 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
     protected IStep[] configSteps() throws ProfileCalculationException {
         return new IStep[]{
                 new NoOpStep(0.5),
-                new P2PDriveStep(5.1, 3)
+                new P2PDriveStep(1.6, 3),
+                new DeadReckonDriveStep(0.5, 0.35, 0),
+                new ParallelStep(new IStep[]{
+                       new ActionStep(StateKeys.DEADWHEEL_ROBOT_X, 0, 0.01),
+                       new ActionStep(StateKeys.DEADWHEEL_ROBOT_HEADING, 0, 0.01),
+                })
         };
     }
 
