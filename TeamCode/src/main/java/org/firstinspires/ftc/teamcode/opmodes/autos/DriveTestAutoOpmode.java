@@ -24,12 +24,14 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
     protected IStep[] configSteps() throws ProfileCalculationException {
         return new IStep[]{
                 new NoOpStep(0.5),
-                new P2PDriveStep(1.6, 3),
-                new DeadReckonDriveStep(0.5, 0.35, 0),
-                new ParallelStep(new IStep[]{
-                       new ActionStep(StateKeys.DEADWHEEL_ROBOT_X, 0, 0.01),
-                       new ActionStep(StateKeys.DEADWHEEL_ROBOT_HEADING, 0, 0.01),
-                })
+//                new P2PDriveStep(1.6, 3),
+//                new DeadReckonDriveStep(0.5, 0.35, 0),
+//                new ParallelStep(new IStep[]{
+//                       new ActionStep(StateKeys.DEADWHEEL_ROBOT_X, 0, 0.01),
+//                       new ActionStep(StateKeys.DEADWHEEL_ROBOT_HEADING, 0, 0.01),
+//                })
+                new P2PDriveStep(3.1, 1),
+                new P2PDriveStep(1.1, 2),
         };
     }
 
