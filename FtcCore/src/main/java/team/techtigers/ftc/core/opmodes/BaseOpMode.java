@@ -53,7 +53,7 @@ public abstract class BaseOpMode extends LinearOpMode {
      * @return A boolean representing whether a debug server should be running
      */
     protected Boolean enableDebugMode() {
-        return false;
+        return true;
     }
 
     @Override
@@ -83,6 +83,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 
         // Initialize all inputs
         rootInput.init(state);
+        state.setValue(StateKeys.TUNER_PARAM_1,0);
         try {
             rootSubsystem.process(state);
             rootSubsystem.update();
@@ -102,6 +103,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 
 
         while (opModeIsActive()) {
+
             try {
                 double lastTime = time.milliseconds();
                 rootInput.update(state);
