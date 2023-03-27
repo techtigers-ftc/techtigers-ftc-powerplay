@@ -22,8 +22,9 @@ public class DriveFactory {
      * @throws ProfileCalculationException    when a profile calculation breaks
      */
     public static ActionProfile getDrive(int driveIndex) throws StatePropertyNotFoundException, ProfileCalculationException {
-        Pid[] LONG_X_PID = new Pid[]{new Pid(0.02, 2.5, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
-        Pid[] SHORT_Y_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0.1, 0, -3), new Pid(-0.2, 0, 0)};
+        Pid[] LONG_X_PID = new Pid[]{new Pid(0.02, 2.5, 2), new Pid(-0.1, 0, 0), new Pid(0, 0, 0)};
+        Pid[] SHORT_Y_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0.25, 0, 15), new Pid(0, 0, 0)};
+        Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
 
         State state = State.getInstance();
         Pose2D robotStart = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
@@ -35,14 +36,14 @@ public class DriveFactory {
                         new P2PDriveAction(3, new Pose2D(0, 0, 0), new Pose2D(124, 0, 0), LONG_X_PID),
                 }));
             case 2:
-                // Left strafe
+                // TURN LEFT
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1, new Pose2D(124, 0, 0), new Pose2D(124, 22, 0), SHORT_Y_PID),
+                        new P2PDriveAction(1, new Pose2D(124, 0, 0), new Pose2D(124, 0, -Math.PI/2), TURN_PID),
                 }));
             case 3:
                 // Right strafe
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1, new Pose2D(124, 0, 0), new Pose2D(124, -24, 0), SHORT_Y_PID),
+                        new P2PDriveAction(1.25, new Pose2D(0, 0, 0), new Pose2D(0, -60, 0), SHORT_Y_PID),
                 }));
             case 4:
                 // Left Park
