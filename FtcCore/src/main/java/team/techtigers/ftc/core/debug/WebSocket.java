@@ -40,13 +40,19 @@ public class WebSocket extends NanoWSD.WebSocket {
                 System.out.println(messageFrame.getTextPayload());
                 JSONObject message = new JSONObject(messageFrame.getTextPayload());
                 double param1 = message.getJSONObject("message").getDouble("param1");
+                double param2 = message.getJSONObject("message").getDouble("param2");
+                double param3 = message.getJSONObject("message").getDouble("param3");
+                double param4 = message.getJSONObject("message").getDouble("param4");
                 state.setValue(StateKeys.TUNER_PARAM_1,param1);
+                state.setValue(StateKeys.TUNER_PARAM_2,param2);
+                state.setValue(StateKeys.TUNER_PARAM_3,param2);
+                state.setValue(StateKeys.TUNER_PARAM_4,param2);
                 System.out.println("Statekeys param1 " + state.getValue(StateKeys.TUNER_PARAM_1));
                 this.send("{\"result\": \"Connected\"}");
 
             }else{
                 try {
-                    double robotXString = state.getValue(StateKeys.ROBOT_X);
+                    String robotXString = String.valueOf(state.getValue(StateKeys.ROBOT_X));
                     String robotYString = String.valueOf(state.getValue(StateKeys.ROBOT_Y));
                     String robotHString = String.valueOf(state.getValue(StateKeys.ROBOT_HEADING));
                     System.out.println("{tag: \"Localization\", robotX: \"" + robotXString + "\", robotY: \"" + robotYString + "\", robotH: \"" + robotHString + "\"}");
