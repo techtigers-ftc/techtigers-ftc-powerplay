@@ -17,6 +17,7 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  */
 public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private String profileName;
+    private int lastReceive;
 
     private final double SLIDE_POWER = 0.75;
 
@@ -27,8 +28,9 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         timer = new ElapsedTime();
         profile = null;
         // Slide Power, Slide Position, Intake Servo, Intake Claw
-        outputValues = new double[]{SLIDE_POWER, 0, 0.4, 0};
+        outputValues = new double[]{SLIDE_POWER, 0, 0.25, 0};
         profileName = "none";
+        lastReceive = 0;
     }
 
     /**
@@ -51,6 +53,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         profile = IntakeProfileBuilder.createReceiveProfile(height);
         timer.reset();
         this.profileName = "receive";
+        this.lastReceive = height;
     }
 
     @Override
@@ -65,16 +68,25 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[2] = Math.max(outputValues[2], 0);
         outputValues[2] = Math.min(outputValues[2], 1);
 
-        outputValues[3] += state.getValue(StateKeys.INTAKE_CLAW);
+        outputValues[3] = state.getValue(StateKeys.INTAKE_CLAW);
         outputValues[3] = Math.max(outputValues[3], 0);
         outputValues[3] = Math.min(outputValues[3], 1);
 
         if (profileName == "receive" && state.getValue(StateKeys.INTAKE_CLAW_DISTANCE) == 1) {
+            if (lastReceive == 1) {
+                startProfile("ground_transfer");
+            } else {
+                startProfile("transfer");
+            }
             startProfile("transfer");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
             startProfile("tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
-            startProfile("transfer");
+            if (lastReceive == 1) {
+                startProfile("ground_transfer");
+            } else {
+                startProfile("transfer");
+            }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
             startProfile("base");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {

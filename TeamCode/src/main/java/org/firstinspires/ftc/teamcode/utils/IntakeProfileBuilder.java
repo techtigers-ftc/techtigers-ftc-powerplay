@@ -7,6 +7,7 @@ import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.ContinuousServoAction;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
+import team.techtigers.ftc.core.motion.NothingAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
 
@@ -24,7 +25,7 @@ public class IntakeProfileBuilder {
     public static ActionProfile createProfile(String profile) {
         HardwareManager hwManager = HardwareManager.getInstance();
 
-//        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
+        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
         Servo claw = hwManager.getIntakeClaw();
 
@@ -35,8 +36,26 @@ public class IntakeProfileBuilder {
             case "tuck":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-//                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                                new MotorAction(0.05, 0.01, leftIntake.getPosition(), "intake"),
+                                new MotorAction(75, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(0.075, 0.01, leftIntake.getPosition(), "intake"),
+                        })
+                );
+            /*
+             * Moves the intake to the position to transfer the cone from the ground to the nest, and then goes to base
+             */
+            case "ground_transfer":
+                return new ActionProfile(
+                        new SerialAction(new IAction[] {
+                                new MotorAction(1, 0.3, claw.getPosition(), "claw"),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(75, 2, leftSlide.getCurrentPosition(), "slides"),
+                                        new SerialAction(new IAction[] {
+                                                new NothingAction(0.1),
+                                                new MotorAction(0.075, 1.2, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0, 0.3, claw.getPosition(), "claw"),
+                                                new MotorAction(0.3, 0.3, leftIntake.getPosition(), "intake"),
+                                        })
+                                }),
                         })
                 );
             /*
@@ -45,13 +64,18 @@ public class IntakeProfileBuilder {
             case "transfer":
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
-                                new MotorAction(1, 0.5, claw.getPosition(), "claw"),
+                            new MotorAction(1, 0.3, claw.getPosition(), "claw"),
                             new ParallelAction(new IAction[]{
-//                                    new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                                    new MotorAction(0.1, 0.5, leftIntake.getPosition(), "intake"),
+                                    new SerialAction(new IAction[] {
+                                            new NothingAction(0.5),
+                                            new MotorAction(75, 1.5, leftSlide.getCurrentPosition(), "slides"),
+                                    }),
+                                    new SerialAction(new IAction[] {
+                                            new MotorAction(0.075, 1.2, leftIntake.getPosition(), "intake"),
+                                            new MotorAction(0, 0.3, claw.getPosition(), "claw"),
+                                            new MotorAction(0.3, 0.3, leftIntake.getPosition(), "intake"),
+                                    })
                             }),
-                            new MotorAction(0, 0.5, claw.getPosition(), "claw"),
-                            new MotorAction(0.4, 0.5, leftIntake.getPosition(), "intake"),
                         })
                 );
             /*
@@ -62,7 +86,7 @@ public class IntakeProfileBuilder {
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
 //                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                                new MotorAction(0.4, 0.5, leftIntake.getPosition(), "intake"),
+                                new MotorAction(0.3, 0.5, leftIntake.getPosition(), "intake"),
                         })
                 );
             /*
@@ -71,8 +95,8 @@ public class IntakeProfileBuilder {
             case "wait":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-//                                new MotorAction(580, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                                new MotorAction(0.5, 0.5, leftIntake.getPosition(), "intake"),
+                                new MotorAction(1025, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(0.7, 0.5, leftIntake.getPosition(), "intake"),
                                 new MotorAction(0, 0.5, claw.getPosition(), "claw"),
                         })
                 );
@@ -88,13 +112,14 @@ public class IntakeProfileBuilder {
      */
     public static ActionProfile createReceiveProfile(int height) {
         double[] heights = new double[] {0, 0.7, 0.66, 0.62, 0.58, 0.54};
+        double[] slidePositions = new double[] {0, 1150, 1125, 1125, 1125, 1140};
         HardwareManager hwManager = HardwareManager.getInstance();
-//        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
+        DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
 
         return new ActionProfile(
                 new ParallelAction(new IAction[]{
-//                    new MotorAction(780, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                    new MotorAction(slidePositions[height], 0.5, leftSlide.getCurrentPosition(), "slides"),
                     new MotorAction(heights[height], 0.01, leftIntake.getPosition(), "intake"),
                 })
         );

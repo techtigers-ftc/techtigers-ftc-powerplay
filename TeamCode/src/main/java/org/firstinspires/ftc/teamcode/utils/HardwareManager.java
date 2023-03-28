@@ -262,21 +262,21 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");
-            leftBaseServo.setDirection(Servo.Direction.FORWARD);
+            leftBaseServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.BASE_SERVO_1, leftBaseServo);
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_2)) {
             rightBaseServo = hardwareMap.get(Servo.class, "right_base");
-            rightBaseServo.setDirection(Servo.Direction.REVERSE);
+            rightBaseServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.BASE_SERVO_2, rightBaseServo);
         }
         if (requiredHardware.contains(Hardware.JOINT_SERVO_1)) {
-            leftJointServo = hardwareMap.get(Servo.class, "joint");
+            leftJointServo = hardwareMap.get(Servo.class, "joint_1");
             leftJointServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.JOINT_SERVO_1, leftJointServo);
         }
         if (requiredHardware.contains(Hardware.JOINT_SERVO_2)) {
-            rightJointServo = hardwareMap.get(Servo.class, "joint");
+            rightJointServo = hardwareMap.get(Servo.class, "joint_2");
             rightJointServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.JOINT_SERVO_2, rightJointServo);
         }
@@ -305,6 +305,7 @@ public class HardwareManager implements IHardwareManager {
         if (requiredHardware.contains(Hardware.INTAKE_CLAW)) {
             intakeClaw = hardwareMap.get(Servo.class, "intake_claw");
             intakeClaw.setDirection(Servo.Direction.FORWARD);
+            intakeClaw.scaleRange(0, 0.3);
             hardware.put(Hardware.INTAKE_CLAW, intakeClaw);
         }
         if (requiredHardware.contains(Hardware.DISTANCE_SENSOR)) {
