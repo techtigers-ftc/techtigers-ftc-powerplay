@@ -30,7 +30,7 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
 //                       new ActionStep(StateKeys.DEADWHEEL_ROBOT_X, 0, 0.01),
 //                       new ActionStep(StateKeys.DEADWHEEL_ROBOT_HEADING, 0, 0.01),
 //                })
-                new P2PDriveStep(3.1, 1),
+//                new P2PDriveStep(3.1, 1),
                 new P2PDriveStep(1.1, 2),
         };
     }

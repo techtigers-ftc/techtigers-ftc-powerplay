@@ -22,11 +22,11 @@ public class DriveFactory {
      * @throws ProfileCalculationException    when a profile calculation breaks
      */
     public static ActionProfile getDrive(int driveIndex) throws StatePropertyNotFoundException, ProfileCalculationException {
+        State state = State.getInstance();
         Pid[] LONG_X_PID = new Pid[]{new Pid(0.02, 3.5, 2), new Pid(0, 0, 0), new Pid(0, 0, 0)};
         Pid[] SHORT_Y_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0.1, 25, 0), new Pid(0.5, 0, 0)};
-        Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.2, -40, 80)};
+        Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.3, -300, -53)}; // -0.3, -300, -100
 
-        State state = State.getInstance();
         Pose2D robotStart = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
                 state.getValue(StateKeys.ROBOT_HEADING));
         switch (driveIndex) {
