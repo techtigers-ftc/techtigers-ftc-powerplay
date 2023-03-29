@@ -252,12 +252,12 @@ public class HardwareManager implements IHardwareManager {
         // Servos
         if (requiredHardware.contains(Hardware.ROTATION_SERVO_1)) {
             rotationServo1 = hardwareMap.get(Servo.class, "rotation_1");
-            rotationServo1.setDirection(Servo.Direction.REVERSE);
+            rotationServo1.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.ROTATION_SERVO_1, rotationServo1);
         }
         if (requiredHardware.contains(Hardware.ROTATION_SERVO_2)) {
             rotationServo2 = hardwareMap.get(Servo.class, "rotation_2");
-            rotationServo2.setDirection(Servo.Direction.REVERSE);
+            rotationServo2.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.ROTATION_SERVO_2, rotationServo2);
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {

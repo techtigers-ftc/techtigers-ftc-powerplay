@@ -61,10 +61,10 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
-////                        new SlidesManipulatorOutput("vertical")
-//                }),
+                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
                 new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
                         new IntakeOutput(),
                         new SlidesManipulatorOutput("horizontal")
@@ -86,7 +86,7 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
         telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
         telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
-//        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
+        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
 //        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
 //        telemetry.addData("ARM Y", state.getValue(StateKeys.ARM_POS_Y));
 //        telemetry.addData("ARM Z", state.getValue(StateKeys.ARM_POS_Z));
