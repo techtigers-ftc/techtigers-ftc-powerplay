@@ -122,18 +122,6 @@ public class ArmProfileBuilder {
                                         currentArmState.slidePos,
                                         "slidePower",
                                         "slidePosition"),
-                                new ParallelAction(new IAction[]{
-                                        new MotorAction(
-                                                baseTarget,
-                                                0.5,
-                                                0,
-                                                "base"),
-                                        new MotorAction(
-                                                jointTarget,
-                                                0.5,
-                                                0,
-                                                "joint"),
-                                })
                         }),
                 }));
             case "drop":
