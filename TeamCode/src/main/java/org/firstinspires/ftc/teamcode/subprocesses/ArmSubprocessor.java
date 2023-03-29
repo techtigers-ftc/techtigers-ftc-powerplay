@@ -43,7 +43,8 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     public ArmSubprocessor(boolean isAuto) {
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
-        outputValues = new double[]{0.5, 0, 0, 0, 0, 1, 0};
+        // 0.5
+        outputValues = new double[]{0, 0, 0, 0, 0, 1, 0};
         this.isAuto = isAuto;
     }
 

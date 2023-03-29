@@ -65,10 +65,10 @@ public class DefaultOpmode extends BaseOpMode {
                         new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),
-                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-                        new IntakeOutput(),
-                        new SlidesManipulatorOutput("horizontal")
-                }),
+//                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
+//                        new IntakeOutput(),
+//                        new SlidesManipulatorOutput("horizontal")
+//                }),
                 new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -80,16 +80,16 @@ public class DefaultOpmode extends BaseOpMode {
      */
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
-        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
-        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
-        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
+//        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+//        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+//        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+//        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
+//        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
+//        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
         telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
-//        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
-//        telemetry.addData("ARM Y", state.getValue(StateKeys.ARM_POS_Y));
-//        telemetry.addData("ARM Z", state.getValue(StateKeys.ARM_POS_Z));
+        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
+        telemetry.addData("ARM Y", state.getValue(StateKeys.ARM_POS_Y));
+        telemetry.addData("ARM Z", state.getValue(StateKeys.ARM_POS_Z));
 //        telemetry.addData("Intake Claw Pos", HardwareManager.getInstance().getIntakeClaw().getPosition());
 //        telemetry.addData("Left Intake Pos", HardwareManager.getInstance().getLeftIntakeServo().getPosition());
 //        telemetry.addData("Right Intake Pos", HardwareManager.getInstance().getRightIntakeServo().getPosition());

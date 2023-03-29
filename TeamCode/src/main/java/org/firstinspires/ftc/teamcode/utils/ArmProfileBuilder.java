@@ -4,6 +4,8 @@ import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
@@ -34,6 +36,7 @@ public class ArmProfileBuilder {
         double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
         double baseTarget = baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE;
         double jointTarget = jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE;
+
         double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 
         double slideTarget = targetArmState.slidePos;

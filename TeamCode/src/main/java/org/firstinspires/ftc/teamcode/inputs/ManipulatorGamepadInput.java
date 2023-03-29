@@ -101,9 +101,9 @@ public class ManipulatorGamepadInput implements IInput {
             if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
 
                 armExtension += gamepad.left_stick_y;
-                armExtension = Math.min(Math.max(armExtension, 0), 56.23);
+                armExtension = Math.min(Math.max(armExtension, 0), 44.706);
                 armDegrees -= gamepad.left_stick_x * 2;
-                armDegrees = Math.min(Math.max(armDegrees, -90), 90);
+                armDegrees = Math.min(Math.max(armDegrees, -112.5), 112.5);
 
                 armX = (armExtension + 10) * Math.cos(Math.toRadians(armDegrees));
                 armY = (armExtension + 10) * Math.sin(Math.toRadians(armDegrees));

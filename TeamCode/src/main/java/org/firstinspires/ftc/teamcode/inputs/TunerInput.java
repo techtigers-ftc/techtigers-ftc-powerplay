@@ -65,19 +65,31 @@ public class TunerInput implements IInput {
 //                        new DeadReckonTurnStep(4.2, -0.3),
 //                        new DeadReckonDriveStep(3.5, 0.4, 0),
 //                });
+            case 0:
+                return new AutoOpInput(new IStep[]{
+                        new IKRobotStep(20, 0, 0, 2),
+                });
+            case 1:
+                return new AutoOpInput(new IStep[]{
+                        new IKRobotStep(40, 0, 0, 2),
+                });
+            case 2:
+                return new AutoOpInput(new IStep[]{
+                        new IKRobotStep(state.getValue(StateKeys.TUNER_PARAM_4), 0, 0, 2),
+                });
 //            case 0:
 //                return new AutoOpInput(new IStep[]{
 //                        new IKRobotStep(30, 0, 30, 2),
 //                        new IKRobotStep(30, state.getValue(StateKeys.TUNER_PARAM_2), 30, 2)
 //                });
-            case 0:
-                try {
-                    return new AutoOpInput(new IStep[]{
-                            new P2PDriveStep(1.1, 2),
-                    });
-                } catch (ProfileCalculationException e) {
-                    throw new RuntimeException(e.getMessage());
-                }
+//            case 0:
+//                try {
+//                    return new AutoOpInput(new IStep[]{
+//                            new P2PDriveStep(1.1, 2),
+//                    });
+//                } catch (ProfileCalculationException e) {
+//                    throw new RuntimeException(e.getMessage());
+//                }
 //            case 0:
 //                Pid[] X_PID = new Pid[] {new Pid(0.02, 3, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
 //                Pid[] Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
