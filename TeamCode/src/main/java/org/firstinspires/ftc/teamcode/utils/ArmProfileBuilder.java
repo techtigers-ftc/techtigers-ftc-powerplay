@@ -28,6 +28,7 @@ public class ArmProfileBuilder {
      * @return An action profile for the subsystem to run
      */
     public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
+        State state = State.getInstance();
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
@@ -36,6 +37,13 @@ public class ArmProfileBuilder {
         double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
         double baseTarget = baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE;
         double jointTarget = jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE;
+
+//        double rotationTarget;
+//        try {
+//            rotationTarget = rotationDegrees / (ArmProfileConstants.ROTATION_TORQUE * state.getValue(StateKeys.TUNER_PARAM_1));
+//        } catch (StatePropertyNotFoundException e) {
+//            throw new RuntimeException(e.getMessage());
+//        }
 
         double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 

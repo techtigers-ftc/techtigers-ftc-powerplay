@@ -12,6 +12,7 @@ import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
+import team.techtigers.ftc.core.opmodes.steps.IKFieldStep;
 import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
@@ -67,16 +68,16 @@ public class TunerInput implements IInput {
 //                });
             case 0:
                 return new AutoOpInput(new IStep[]{
-                        new IKRobotStep(20, 0, 0, 2),
+                        new IKFieldStep(42, 30, 0, 2),
                 });
-            case 1:
-                return new AutoOpInput(new IStep[]{
-                        new IKRobotStep(40, 0, 0, 2),
-                });
-            case 2:
-                return new AutoOpInput(new IStep[]{
-                        new IKRobotStep(state.getValue(StateKeys.TUNER_PARAM_4), 0, 0, 2),
-                });
+//            case 1:
+//                return new AutoOpInput(new IStep[]{
+//                        new IKRobotStep(40, 0, 0, 2),
+//                });
+//            case 2:
+//                return new AutoOpInput(new IStep[]{
+//                        new IKRobotStep(state.getValue(StateKeys.TUNER_PARAM_4), 0, 0, 2),
+//                });
 //            case 0:
 //                return new AutoOpInput(new IStep[]{
 //                        new IKRobotStep(30, 0, 30, 2),

@@ -39,17 +39,17 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
     private TunerGamepadInput gamepadInput;
     private static final StateKeys[] TUNER_KEYS = new StateKeys[]{
             StateKeys.TUNER_PARAM_1,
-            StateKeys.TUNER_PARAM_2,
-            StateKeys.TUNER_PARAM_3,
-            StateKeys.TUNER_PARAM_4,
+//            StateKeys.TUNER_PARAM_2,
+//            StateKeys.TUNER_PARAM_3,
+//            StateKeys.TUNER_PARAM_4,
     };
     private static final double[] PARAM_DEFAULTS = new double[]{
             288.75,
-            320,
-            290,
-            45,
+//            320,
+//            290,
+//            45,
     };
-    private static final int PROFILE_COUNT = 3;
+    private static final int PROFILE_COUNT = 1;
 
     @Override
     protected IInput configInputs() {
@@ -102,9 +102,9 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
             telemetry.addData("IK X: ", state.getValue(StateKeys.ARM_POS_X));
             telemetry.addData("IK Y", state.getValue(StateKeys.ARM_POS_Y));
             telemetry.addData("IK Z", state.getValue(StateKeys.ARM_POS_Z));
-//            telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-//            telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-//            telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+            telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+            telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+            telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
         } catch (StatePropertyNotFoundException e) {
             telemetry.addData("Error showing telemetry", e.getMessage());
         }
