@@ -20,9 +20,6 @@ import org.firstinspires.ftc.teamcode.utils.SlideConstants;
  * Subprocessor controlling the instructions to the arm
  */
 public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
-    private double clawState;
-    private final double clawOpen = 0.51282;
-    private final double wristSlope = 0.487179 * 1;
     private final boolean isAuto;
 
     private static final double SLIDE_MIN = SlideConstants.VERTICAL_SLIDE_MIN_TICKS;
@@ -44,7 +41,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
         // 0.5
-        outputValues = new double[]{0.3, 0, 0, 0, 0, 1, 0};
+        outputValues = new double[]{0.25, 0, 0, 0, 0, 1, 0};
         this.isAuto = isAuto;
     }
 
@@ -140,7 +137,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
         outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
         outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
-        outputValues[4] = profileState.containsKey("claw") ? profileState.get("claw") : clawState;
+        outputValues[4] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
         outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
         outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
     }

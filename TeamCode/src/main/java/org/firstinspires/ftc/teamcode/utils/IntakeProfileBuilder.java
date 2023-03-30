@@ -36,7 +36,7 @@ public class IntakeProfileBuilder {
             case "tuck":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new MotorAction(75, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(60, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                 new MotorAction(0.075, 0.01, leftIntake.getPosition(), "intake"),
                         })
                 );
@@ -48,7 +48,7 @@ public class IntakeProfileBuilder {
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.3, claw.getPosition(), "claw"),
                                 new ParallelAction(new IAction[]{
-                                        new MotorAction(75, 2, leftSlide.getCurrentPosition(), "slides"),
+                                        new MotorAction(60, 2, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
                                                 new MotorAction(0.075, 1.2, leftIntake.getPosition(), "intake"),
@@ -68,7 +68,7 @@ public class IntakeProfileBuilder {
                             new ParallelAction(new IAction[]{
                                     new SerialAction(new IAction[] {
                                             new NothingAction(0.5),
-                                            new MotorAction(75, 1.5, leftSlide.getCurrentPosition(), "slides"),
+                                            new MotorAction(60, 1.5, leftSlide.getCurrentPosition(), "slides"),
                                     }),
                                     new SerialAction(new IAction[] {
                                             new MotorAction(0.075, 1.2, leftIntake.getPosition(), "intake"),

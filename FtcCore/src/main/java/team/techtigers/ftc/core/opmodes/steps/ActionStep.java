@@ -14,6 +14,7 @@ public class ActionStep implements IStep {
     double value;
     StateKeys key;
     boolean isFinished;
+    int counter;
 
     /**
      * Initializes the step
@@ -27,6 +28,7 @@ public class ActionStep implements IStep {
         this.value = value;
         this.time = time;
         currTime = new ElapsedTime();
+        counter = 0;
     }
 
     @Override
@@ -38,7 +40,12 @@ public class ActionStep implements IStep {
 
     @Override
     public void update(State state) {
-        state.setValue(key, value);
+        if (counter == 0) {
+            state.setValue(key, value);
+            counter++;
+        } else {
+            state.setValue(key, 0);
+        }
         if (currTime.seconds() > time) {
             this.isFinished = true;
         }

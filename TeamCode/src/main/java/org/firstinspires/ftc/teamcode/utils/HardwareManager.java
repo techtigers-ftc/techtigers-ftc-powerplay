@@ -282,7 +282,8 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.CLAW_SERVO)) {
             clawServo = hardwareMap.get(Servo.class, "claw");
-            clawServo.scaleRange(0.25, 0.64);
+            clawServo.scaleRange(0, 0.2);
+            clawServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.CLAW_SERVO, clawServo);
         }
         if (requiredHardware.contains(Hardware.WRIST_SERVO)) {

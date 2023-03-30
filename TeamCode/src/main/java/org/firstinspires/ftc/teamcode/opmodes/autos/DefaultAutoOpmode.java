@@ -59,10 +59,10 @@ public class DefaultAutoOpmode extends DefaultOpmode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem(new ArmSubprocessor(true), new IOutput[]{
-//                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
+                new Subsystem(new ArmSubprocessor(true), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
                 new Subsystem(new IntakeSubprocessor(), new IOutput[]{
                         new IntakeOutput(),
                         new SlidesManipulatorOutput("horizontal")

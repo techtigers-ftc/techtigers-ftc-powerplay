@@ -31,7 +31,7 @@ public class ManipulatorGamepadInput implements IInput {
     private final double clawPos;
     private final int multiplier;
     private int selectedHeight;
-    private final double[] poleHeights = new double[]{40, 50, 75};
+    private final double[] poleHeights = new double[]{40, 55, 75};
 
     /**
      * Initialize driver input using HardwareManager
@@ -114,7 +114,7 @@ public class ManipulatorGamepadInput implements IInput {
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
             } else if (gamepad.dpad_right) {
                 armX = 26;
-                armY = 30;
+                armY = -30;
                 armZ = poleHeights[selectedHeight];
                 armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
                 armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - 10;
@@ -122,7 +122,7 @@ public class ManipulatorGamepadInput implements IInput {
                 time.reset();
             } else if (gamepad.dpad_left) {
                 armX = 26;
-                armY = -30;
+                armY = 30;
                 armZ = poleHeights[selectedHeight];
                 armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
                 armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - 10;

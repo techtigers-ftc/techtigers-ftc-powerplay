@@ -65,6 +65,5 @@ public class ArmOutput implements IOutput<ArmInstructions> {
         rightJoint = (Servo) hardwareManager.getHardware(Hardware.JOINT_SERVO_2);
         wrist = (Servo) hardwareManager.getHardware(Hardware.WRIST_SERVO);
         claw = (Servo) hardwareManager.getHardware(Hardware.CLAW_SERVO);
-        claw.setPosition(1);
     }
 }
