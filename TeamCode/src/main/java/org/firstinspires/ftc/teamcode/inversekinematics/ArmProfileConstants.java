@@ -17,7 +17,7 @@ public class ArmProfileConstants {
 
     public static final double SLIDE_CM_PER_TICK = SlideConstants.VERTICAL_SLIDE_MAX_CM / SlideConstants.VERTICAL_SLIDE_MAX_TICKS;
 
-    public static final double ROTATION_POWER_PER_DEGREE = 1.0 / (288.75 * ROTATION_TORQUE); // Multiplied by torque reciprocal
+    public static final double ROTATION_POWER_PER_DEGREE = 0.2 / (258.75 * ROTATION_TORQUE); // Multiplied by torque reciprocal
     public static double BASE_POWER_PER_DEGREE = 1.0 / (320 * BASE_TORQUE);
     // Multiplied by torque reciprocal
     public static double JOINT_POWER_PER_DEGREE = 1.0 / (290 * JOINT_TORQUE); // Multiplied by torque reciprocal;

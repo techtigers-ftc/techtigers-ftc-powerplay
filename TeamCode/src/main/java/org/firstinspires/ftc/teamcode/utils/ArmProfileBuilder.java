@@ -40,7 +40,7 @@ public class ArmProfileBuilder {
 
 //        double rotationTarget;
 //        try {
-//            rotationTarget = rotationDegrees / (ArmProfileConstants.ROTATION_TORQUE * state.getValue(StateKeys.TUNER_PARAM_1));
+//            rotationTarget = rotationDegrees / (ArmProfileConstants.ROTATION_TORQUE * state.getValue(StateKeys.TUNER_PARAM_1)) + 0.5;
 //        } catch (StatePropertyNotFoundException e) {
 //            throw new RuntimeException(e.getMessage());
 //        }

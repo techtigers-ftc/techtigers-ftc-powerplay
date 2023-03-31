@@ -49,7 +49,7 @@ public class DefaultOpmode extends BaseOpMode {
                 new TimeInput(),
                 new DriverGamepadInput(),
                 new ManipulatorGamepadInput("blue"),
-                new ImuInput(),
+//                new ImuInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),

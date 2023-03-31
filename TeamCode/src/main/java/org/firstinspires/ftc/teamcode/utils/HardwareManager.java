@@ -252,12 +252,12 @@ public class HardwareManager implements IHardwareManager {
         // Servos
         if (requiredHardware.contains(Hardware.ROTATION_SERVO_1)) {
             rotationServo1 = hardwareMap.get(Servo.class, "rotation_1");
-            rotationServo1.setDirection(Servo.Direction.FORWARD);
+            rotationServo1.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.ROTATION_SERVO_1, rotationServo1);
         }
         if (requiredHardware.contains(Hardware.ROTATION_SERVO_2)) {
             rotationServo2 = hardwareMap.get(Servo.class, "rotation_2");
-            rotationServo2.setDirection(Servo.Direction.FORWARD);
+            rotationServo2.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.ROTATION_SERVO_2, rotationServo2);
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {
@@ -306,7 +306,7 @@ public class HardwareManager implements IHardwareManager {
         if (requiredHardware.contains(Hardware.INTAKE_CLAW)) {
             intakeClaw = hardwareMap.get(Servo.class, "intake_claw");
             intakeClaw.setDirection(Servo.Direction.FORWARD);
-            intakeClaw.scaleRange(0, 0.3);
+            intakeClaw.scaleRange(0, 0.4);
             hardware.put(Hardware.INTAKE_CLAW, intakeClaw);
         }
         if (requiredHardware.contains(Hardware.DISTANCE_SENSOR)) {
