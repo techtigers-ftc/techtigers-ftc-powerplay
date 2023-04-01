@@ -65,33 +65,18 @@ public class DriverGamepadInput implements IInput {
         double intakePos = 0;
         if (time.seconds() > 0.3) {
             if (gamepad.left_bumper) {
-                intakePos = -0.05;
+                intakePos = -0.1;
                 time.reset();
             } else if (gamepad.right_bumper) {
-                intakePos = 0.05;
+                intakePos = 0.1;
                 time.reset();
             }
         }
         state.setValue(StateKeys.INTAKE_SERVO_POS, intakePos);
-//
-//        if (gamepad.dpad_up && !isWaiting) {
-//            state.setValue(StateKeys.INTAKE_GOTO_POS, 4);
-//            isWaiting = true;
-        if (gamepad.dpad_up) {
-            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 1);
-            isWaiting = false;
-        } else if (gamepad.x) {
-            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 2);
-        } else if (gamepad.right_stick_button) {
-            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 3);
-        } else if (gamepad.y) {
-            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 4);
-        } else if (gamepad.guide) {
-            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 5);
-        } else if (gamepad.back) {
+
+        if (gamepad.dpad_down) {
             state.setValue(StateKeys.INTAKE_GOTO_POS, 2);
         } else {
-            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
             state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
         }
 
@@ -100,25 +85,6 @@ public class DriverGamepadInput implements IInput {
         } else if (gamepad.b) {
             state.setValue(StateKeys.INTAKE_CLAW, 0);
         }
-
-//        if (gamepad.dpad_down) {
-//            state.setValue(StateKeys.INTAKE_GOTO_POS, 2);
-//        } else if (gamepad.dpad_up) {
-//            if (isWaiting) {
-//                state.setValue(StateKeys.INTAKE_GOTO_POS, 4);
-//            } else {
-//                state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 1);
-//            }
-//        } else {
-//            state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
-//            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
-//        }
-
-//        if (distanceSensor.getDistance(DistanceUnit.CM) < CONE_DISTANCE) {
-//            state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 1);
-//        } else {
-//            state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 0);
-//        }
 
         if (gamepad.x && time.seconds() > 0.5) {
             gearIndex = Math.floorMod(gearIndex + 1, GEARS.length);

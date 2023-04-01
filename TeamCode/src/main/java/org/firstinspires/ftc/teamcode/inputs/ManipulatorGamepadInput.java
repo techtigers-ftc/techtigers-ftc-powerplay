@@ -31,7 +31,8 @@ public class ManipulatorGamepadInput implements IInput {
     private final double clawPos;
     private final int multiplier;
     private int selectedHeight;
-    private final double[] poleHeights = new double[]{40, 50, 80};
+    private final double[] poleHeights = new double[]{20, 50, 80};
+    private boolean isWaiting;
 
     private final double CLAW_LENGTH = 12;
 
@@ -51,6 +52,7 @@ public class ManipulatorGamepadInput implements IInput {
         armExtension = 0;
         selectedHeight = 2;
         clawPos = 0;
+        isWaiting = false;
     }
 
     /**
@@ -80,6 +82,9 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.START_IK_PROFILE, 0);
 
         state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
+
+        state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+        state.setValue(StateKeys.INTAKE_WAIT, 0);
     }
 
     @Override
@@ -92,6 +97,19 @@ public class ManipulatorGamepadInput implements IInput {
             selectedHeight = 0;
         }
 
+        if (gamepad.right_bumper && !isWaiting) {
+            state.setValue(StateKeys.INTAKE_WAIT, 1);
+            isWaiting = true;
+        } else if (gamepad.right_bumper && isWaiting) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 1);
+            isWaiting = false;
+        } else if (gamepad.left_bumper) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 2);
+        } else {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+            state.setValue(StateKeys.INTAKE_WAIT, 0);
+        }
+
         if (time.seconds() > 0.5 && gamepad.b) {
             state.setValue(StateKeys.ARM_CLAW, 1);
             time.reset();
@@ -101,7 +119,6 @@ public class ManipulatorGamepadInput implements IInput {
 
         if (time.seconds() > 0.3) {
             if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
-
                 armExtension += gamepad.left_stick_y;
                 armExtension = Math.min(Math.max(armExtension, 0), 40);
                 armDegrees -= gamepad.left_stick_x * 2;
@@ -114,14 +131,16 @@ public class ManipulatorGamepadInput implements IInput {
                 armZ = Math.min(SlideConstants.VERTICAL_SLIDE_MAX_CM, Math.max(SlideConstants.VERTICAL_SLIDE_MIN_CM, armZ));
 
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
-            } else if (gamepad.dpad_right) {
-                armX = 26;
-                armY = -30;
-                armZ = poleHeights[selectedHeight];
-                armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
-                armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
-                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 3);
-                time.reset();
+            } else if (gamepad.dpad_down) {
+                if (selectedHeight != 0) {
+                    armX = 26;
+                    armY = -30;
+                    armZ = poleHeights[selectedHeight];
+                    armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
+                    armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
+                    state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 3);
+                    time.reset();
+                }
             } else if (gamepad.dpad_left) {
                 armX = 26;
                 armY = 30;
@@ -130,23 +149,25 @@ public class ManipulatorGamepadInput implements IInput {
                 armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 3);
                 time.reset();
-            } else if (gamepad.right_stick_x < 0) {
-                armX = -15;
-                armY = 30;
-                armZ = poleHeights[selectedHeight];
-                armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
-                armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
-                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 3);
-                time.reset();
-            } else if (gamepad.right_stick_x > 0) {
-                armX = -15;
+            } else if (gamepad.dpad_up) {
+                if (selectedHeight != 0) {
+                    armX = -26;
+                    armY = 30;
+                    armZ = poleHeights[selectedHeight];
+                    armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
+                    armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
+                    state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 3);
+                    time.reset();
+                }
+            } else if (gamepad.dpad_right) {
+                armX = -26;
                 armY = -30;
                 armZ = poleHeights[selectedHeight];
                 armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
                 armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 3);
                 time.reset();
-            } else if (gamepad.dpad_down) {
+            } else if (gamepad.left_stick_button) {
                 armX = 0;
                 armY = 0;
                 armZ = 0;

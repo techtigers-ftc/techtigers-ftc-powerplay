@@ -149,6 +149,8 @@ public enum StateKeys {
      */
     INTAKE_GOTO_POS,
 
+    INTAKE_WAIT,
+
     /**
      * Tells if the intake should receive a cone
      */

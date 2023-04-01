@@ -99,7 +99,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
             startProfile("base");
-        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {
+        } else if (state.getValue(StateKeys.INTAKE_WAIT) == 1) {
             startProfile("wait");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));

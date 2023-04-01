@@ -105,20 +105,19 @@ public class IntakeProfileBuilder {
 
     /**
      * Method to create a profile to receive a cone
-     * @param height The index in the heights array for a height of a cone
+     * @param pos The intake pos (short or long)
      * @return An action profile to go to the position to grab a cone
      */
-    public static ActionProfile createReceiveProfile(int height) {
-        double[] heights = new double[] {0, 0.7, 0.66, 0.62, 0.58, 0.54};
-        double[] slidePositions = new double[] {0, 1150, 1125, 1125, 1125, 1140};
+    public static ActionProfile createReceiveProfile(int pos) {
+        double[] slidePositions = new double[] {0, 1150, 140};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
 
         return new ActionProfile(
                 new ParallelAction(new IAction[]{
-                    new MotorAction(slidePositions[height], 0.5, leftSlide.getCurrentPosition(), "slides"),
-                    new MotorAction(heights[height], 0.01, leftIntake.getPosition(), "intake"),
+                    new MotorAction(slidePositions[pos], 0.5, leftSlide.getCurrentPosition(), "slides"),
+                    new MotorAction(0.7, 0.01, leftIntake.getPosition(), "intake"),
                 })
         );
     }
