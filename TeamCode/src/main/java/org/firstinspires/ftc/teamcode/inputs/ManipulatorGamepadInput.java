@@ -103,7 +103,7 @@ public class ManipulatorGamepadInput implements IInput {
                 armExtension += gamepad.left_stick_y;
                 armExtension = Math.min(Math.max(armExtension, 0), 40);
                 armDegrees -= gamepad.left_stick_x * 2;
-                armDegrees = Math.min(Math.max(armDegrees, -112.5), 112.5);
+                armDegrees = Math.min(Math.max(armDegrees, -150), 150);
 
                 armX = (armExtension + 10) * Math.cos(Math.toRadians(armDegrees));
                 armY = (armExtension + 10) * Math.sin(Math.toRadians(armDegrees));

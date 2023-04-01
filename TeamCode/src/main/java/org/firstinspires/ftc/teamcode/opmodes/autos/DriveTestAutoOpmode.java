@@ -13,27 +13,51 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
 import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
+import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
 @Autonomous(name = "DRIVE TEST", group = "TEST")
 public class DriveTestAutoOpmode extends DefaultAutoOpmode {
+
+    private SerialStep coneDrop(int height) {
+        return new SerialStep(new IStep[]{
+                new ParallelStep(new IStep[] {
+                        new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2.8),
+                        new IKRobotStep(0, 0, 0, 0.5),
+                }),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                new ParallelStep(new IStep[] {
+                        new SerialStep(new IStep[] {
+                                new IKRobotStep(0, 0, 40, 1.2),
+                                new IKFieldStep(155, 33, 75, 1),
+                        }),
+                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, height, 0.5),
+                }),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
+        });
+    }
+
     @Override
     protected IStep[] configSteps() throws ProfileCalculationException {
         return new IStep[]{
                 new NoOpStep(0.5),
                 new P2PDriveStep(1.6, 3),
                 new DeadReckonDriveStep(0.5, 0.35, 0),
-                new P2PDriveStep(3.3, 1),
+                new ParallelStep(new IStep[]{
+                        new SerialStep(new IStep[]{
+                                new IKRobotStep(5, -10, 75, 1.8),
+                                new IKRobotStep(20, 20, 75, 0.5),
+                        }),
+                        new P2PDriveStep(3.3, 1),
+                }),
                 new P2PDriveStep(1.1, 2),
-
-                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 2),
-                new IKRobotStep(0, 0, 0, 1),
-                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2.8),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
-                new IKRobotStep(0, 0, 50, 3),
-                new IKFieldStep(105, 30, 50, 3),
-//                new IKRobotStep(0, 0, 76, 2),
-//                new IKRobotStep(26, 30, 76, 2),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
+                new ParallelStep(new IStep[] {
+                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 0.5),
+                        new SerialStep(new IStep[] {
+                                new IKFieldStep(155, 33, 75, 0.5),
+                                new ActionStep(StateKeys.ARM_CLAW, 1, 0.5),
+                        })
+                }),
+                coneDrop(4),
         };
     }
 

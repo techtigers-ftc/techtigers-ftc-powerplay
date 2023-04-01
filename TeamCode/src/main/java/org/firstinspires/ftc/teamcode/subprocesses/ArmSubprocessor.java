@@ -41,7 +41,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
         // 0.5
-        outputValues = new double[]{0.45, 0, 0, 0, 0, 1, 0};
+        outputValues = new double[]{0.45, 0, 0, 0, isAuto? 1: 0, 1, 0};
         this.isAuto = isAuto;
     }
 
@@ -121,7 +121,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
-            startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
+            startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
         }

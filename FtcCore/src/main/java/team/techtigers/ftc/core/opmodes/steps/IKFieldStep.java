@@ -16,6 +16,11 @@ public class IKFieldStep implements IStep {
     private final double height;
     private final double duration;
     private double counter;
+    private int profile;
+
+    public IKFieldStep(double x, double y, double height, double duration) {
+        this(x, y, height, duration, 1);
+    }
 
     /**
      * Initializes the IKStep
@@ -25,13 +30,14 @@ public class IKFieldStep implements IStep {
      * @param height   The targeted height
      * @param duration THe duration of the profile
      */
-    public IKFieldStep(double x, double y, double height, double duration) {
+    public IKFieldStep(double x, double y, double height, double duration, int profile) {
         this.x = x;
         this.y = y;
         this.height = height;
         this.duration = duration;
         counter = 0;
         currTime = new ElapsedTime();
+        this.profile = profile;
     }
 
     @Override
@@ -39,7 +45,7 @@ public class IKFieldStep implements IStep {
         state.setValue(StateKeys.ARM_POS_X, x);
         state.setValue(StateKeys.ARM_POS_Y, y);
         state.setValue(StateKeys.ARM_POS_Z, height);
-        state.setValue(StateKeys.START_IK_PROFILE, 1);
+        state.setValue(StateKeys.START_IK_PROFILE, profile);
         this.isFinished = false;
         currTime.reset();
     }

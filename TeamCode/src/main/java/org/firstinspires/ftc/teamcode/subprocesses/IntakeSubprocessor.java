@@ -18,19 +18,25 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private String profileName;
     private int lastReceive;
+    private boolean isAuto;
 
     private final double SLIDE_POWER = 0.75;
+
+    public IntakeSubprocessor() {
+        this(false);
+    }
 
     /**
      * Initializes the Intake Subprocessor
      */
-    public IntakeSubprocessor() {
+    public IntakeSubprocessor(boolean isAuto) {
         timer = new ElapsedTime();
         profile = null;
         // Slide Power, Slide Position, Intake Servo, Intake Claw
         outputValues = new double[]{SLIDE_POWER, 0, 0.25, 0};
         profileName = "none";
         lastReceive = 0;
+        this.isAuto = isAuto;
     }
 
     /**
@@ -50,7 +56,11 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
      * @param height The height of the intended receive
      */
     private void startReceiveProfile(int height) {
-        profile = IntakeProfileBuilder.createReceiveProfile(height);
+        if (isAuto) {
+            profile = IntakeProfileBuilder.createAutoReceiveProfile(height);
+        } else {
+            profile = IntakeProfileBuilder.createReceiveProfile(height);
+        }
         timer.reset();
         this.profileName = "receive";
         this.lastReceive = height;

@@ -25,7 +25,7 @@ public class DriveFactory {
         State state = State.getInstance();
         Pid[] LONG_X_PID = new Pid[]{new Pid(0.02, 3.5, 2), new Pid(0, 0, 0), new Pid(0, 0, 0)};
         Pid[] SHORT_Y_PID = new Pid[]{new Pid(0, 0, 0), new Pid(-0.1, -25, 0), new Pid(0, 0, 0)};
-        Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.4, -300, -60)};
+        Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.4, -320, -60)};
 
         Pose2D robotStart = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
                 state.getValue(StateKeys.ROBOT_HEADING));

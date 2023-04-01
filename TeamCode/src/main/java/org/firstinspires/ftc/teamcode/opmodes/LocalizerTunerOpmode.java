@@ -44,7 +44,7 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
 //            StateKeys.TUNER_PARAM_4,
     };
     private static final double[] PARAM_DEFAULTS = new double[]{
-            288.75,
+            258.75,
 //            320,
 //            290,
 //            45,
