@@ -4,9 +4,12 @@ import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 
 import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
+import team.techtigers.ftc.core.motion.NothingAction;
 import team.techtigers.ftc.core.motion.ParallelAction;
 import team.techtigers.ftc.core.motion.SerialAction;
 import team.techtigers.ftc.core.motion.SlideAction;
@@ -26,6 +29,7 @@ public class ArmProfileBuilder {
      * @return An action profile for the subsystem to run
      */
     public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
+        State state = State.getInstance();
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
@@ -34,12 +38,21 @@ public class ArmProfileBuilder {
         double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
         double baseTarget = baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE;
         double jointTarget = jointDegrees * ArmProfileConstants.JOINT_POWER_PER_DEGREE;
+
+//        double rotationTarget;
+//        try {
+//            rotationTarget = rotationDegrees * 0.2 / (ArmProfileConstants.ROTATION_TORQUE * state.getValue(StateKeys.TUNER_PARAM_1)) + 0.5;
+//        } catch (StatePropertyNotFoundException e) {
+//            throw new RuntimeException(e.getMessage());
+//        }
+
         double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 
         double slideTarget = targetArmState.slidePos;
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
 
         double slideDuration = Math.abs((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM);
+        slideDuration = Math.min(slideDuration, 0.3);
 
         double rotationDuration = Math.abs(Math.max((rotationTarget - currentArmState.rotationPos) *
                 ArmProfileConstants.ROTATION_SECONDS_PER_POWER, 0));
@@ -63,7 +76,7 @@ public class ArmProfileBuilder {
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.5, slideDuration),
+                                        slideDuration,
                                         currentArmState.slidePos,
                                         "slidePosition"),
                                 new MotorAction(
@@ -115,59 +128,44 @@ public class ArmProfileBuilder {
                                 }),
                                 new SlideAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.5, slideDuration),
+                                        slideDuration,
                                         currentArmState.slidePos,
                                         "slidePower",
                                         "slidePosition"),
-                                new ParallelAction(new IAction[]{
-                                        new MotorAction(
-                                                baseTarget,
-                                                0.5,
-                                                0,
-                                                "base"),
-                                        new MotorAction(
-                                                jointTarget,
-                                                0.5,
-                                                0,
-                                                "joint"),
-                                })
                         }),
                 }));
             case "drop":
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new SlideAction(
-                                targetArmState.slidePos / (2 * ArmProfileConstants.SLIDE_CM_PER_TICK),
-                                Math.min(0.5, slideDuration),
-                                currentArmState.slidePos,
-                                "slidePower",
-                                "slidePosition"),
                         new ParallelAction(new IAction[]{
-                                new MotorAction(
-                                        rotationTarget,
-                                        rotationDuration,
-                                        currentArmState.rotationPos,
-                                        "rotation"),
-                                new MotorAction(
-                                        baseTarget,
-                                        rotationDuration,
-                                        currentArmState.basePos,
-                                        "base"),
-                                new MotorAction(
-                                        jointTarget,
-                                        rotationDuration,
-                                        currentArmState.jointPos,
-                                        "joint"),
-                                new MotorAction(
-                                        wristTarget,
-                                        wristDuration,
-                                        currentArmState.wristPos,
-                                        "wrist"),
                                 new SlideAction(
-                                        targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.5, slideDuration),
-                                        targetArmState.slidePos / (2 * ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                        targetArmState.slidePos / (ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                        slideDuration,
+                                        currentArmState.slidePos,
                                         "slidePower",
                                         "slidePosition"),
+                                new SerialAction(new IAction[]{
+                                        new NothingAction(Math.min(rotationDuration, 0.5)/2),
+                                        new MotorAction(
+                                                rotationTarget,
+                                                rotationDuration,
+                                                currentArmState.rotationPos,
+                                                "rotation"),
+                                        new MotorAction(
+                                                baseTarget,
+                                                rotationDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                jointTarget,
+                                                rotationDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                })
                         }),
                 }));
             default:

@@ -53,7 +53,7 @@ public abstract class BaseOpMode extends LinearOpMode {
      * @return A boolean representing whether a debug server should be running
      */
     protected Boolean enableDebugMode() {
-        return false;
+        return true;
     }
 
     @Override
@@ -91,6 +91,8 @@ public abstract class BaseOpMode extends LinearOpMode {
             rootSubsystem.update();
         } catch (StatePropertyNotFoundException e) {
             throw new IllegalArgumentException("A state property was not found: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
         }
 
         // Set Telemetry Logger
@@ -103,6 +105,7 @@ public abstract class BaseOpMode extends LinearOpMode {
 
 
         while (opModeIsActive()) {
+
             try {
                 double lastTime = time.milliseconds();
                 rootInput.update(state);

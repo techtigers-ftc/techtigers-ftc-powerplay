@@ -23,7 +23,8 @@ public class Rishabh implements ICantSpell {
                 "Quiz (Quick)",
                 "Majoruity (Majority)",
                 "Mesore (Measure)",
-                "telemtru (Telemetry)"
+                "telemtru (Telemetry)",
+                "JOIN_SERVO (JOINT_SERVO)"
         };
     }
 }

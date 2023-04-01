@@ -8,28 +8,35 @@ import org.firstinspires.ftc.teamcode.utils.SlideConstants;
 
 import java.util.HashMap;
 
-import team.techtigers.ftc.core.processors.ISubprocessor;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.ActionProfile;
 
 /**
  * The subprocessor controlling the intake instructions
  */
 public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private String profileName;
+    private int lastReceive;
+    private boolean isAuto;
 
-    private final double SLIDE_POWER = 0.75;
+    private final double SLIDE_POWER = 1;
+
+    public IntakeSubprocessor() {
+        this(false);
+    }
 
     /**
      * Initializes the Intake Subprocessor
      */
-    public IntakeSubprocessor() {
+    public IntakeSubprocessor(boolean isAuto) {
         timer = new ElapsedTime();
         profile = null;
-        outputValues = new double[]{SLIDE_POWER, 0, 0};
+        // Slide Power, Slide Position, Intake Servo, Intake Claw
+        outputValues = new double[]{SLIDE_POWER, 0, 0.25, 0};
         profileName = "none";
+        lastReceive = 0;
+        this.isAuto = isAuto;
     }
 
     /**
@@ -43,35 +50,68 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         this.profileName = profileName;
     }
 
+    /**
+     * Function to start a receive profile
+     *
+     * @param height The height of the intended receive
+     */
+    private void startReceiveProfile(int height) {
+        if (isAuto) {
+            profile = IntakeProfileBuilder.createAutoReceiveProfile(height);
+        } else {
+            profile = IntakeProfileBuilder.createReceiveProfile(height);
+        }
+        timer.reset();
+        this.profileName = "receive";
+        this.lastReceive = height;
+    }
+
     @Override
     protected void checkCommands(State state) throws StatePropertyNotFoundException {
         outputValues[0] = SLIDE_POWER;
+
         outputValues[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
         outputValues[1] = Math.max(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MIN_TICKS);
         outputValues[1] = Math.min(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MAX_TICKS);
 
-        outputValues[2] = state.getValue(StateKeys.INTAKE_SPINNER_POWER);
+        outputValues[2] += state.getValue(StateKeys.INTAKE_SERVO_POS);
+        outputValues[2] = Math.max(outputValues[2], 0);
+        outputValues[2] = Math.min(outputValues[2], 1);
 
-        if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 2) {
-            profileName = "none";
-        }
+        outputValues[3] = state.getValue(StateKeys.INTAKE_CLAW);
+        outputValues[3] = Math.max(outputValues[3], 0);
+        outputValues[3] = Math.min(outputValues[3], 1);
 
-        if (profileName.equals("receive")) {
-            outputValues[2] = 0;
-        }
-
-        if (state.getValue(StateKeys.INTAKE_GOTO_TRANSFER) == 1) {
+        if (profileName == "receive" && state.getValue(StateKeys.INTAKE_CLAW_DISTANCE) == 1) {
+            if (lastReceive == 1) {
+                startProfile("ground_transfer");
+            } else {
+                startProfile("transfer");
+            }
             startProfile("transfer");
-        } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) == 1) {
-            startProfile("receive");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
+            startProfile("tuck");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
+            if (lastReceive == 1) {
+                startProfile("ground_transfer");
+            } else {
+                startProfile("transfer");
+            }
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
+            startProfile("base");
+        } else if (state.getValue(StateKeys.INTAKE_WAIT) == 1) {
+            startProfile("wait");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
+            startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
         }
     }
 
     @Override
     protected void setProfileValues(HashMap<String, Double> profileState) {
-        outputValues[0] = SLIDE_POWER;
+        outputValues[0] = profileState.containsKey("slide_power") ? profileState.get("slide_power") : outputValues[0];
         outputValues[1] = profileState.containsKey("slides") ? profileState.get("slides") : outputValues[1];
-        outputValues[2] = profileState.containsKey("spinner") ? profileState.get("spinner") : outputValues[2];
+        outputValues[2] = profileState.containsKey("intake") ? profileState.get("intake") : outputValues[2];
+        outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
     }
 
     @Override

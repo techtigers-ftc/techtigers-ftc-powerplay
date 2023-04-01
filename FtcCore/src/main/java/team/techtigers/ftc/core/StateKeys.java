@@ -125,9 +125,14 @@ public enum StateKeys {
     INTAKE_SLIDE_POSITION,
 
     /**
-     * The power given to the spinner servos
+     * The power given to the intake servos
      */
-    INTAKE_SPINNER_POWER,
+    INTAKE_SERVO_POS,
+
+    /**
+     * The power given to the intake claw
+     */
+    INTAKE_CLAW,
 
     /**
      * The power given to the arm slides.
@@ -140,14 +145,21 @@ public enum StateKeys {
     ARM_SLIDE_POSITION_CHANGE,
 
     /**
-     * If the intake should go to the position to transfer the cone to the arm (Fully retracted)
+     * Tells what position the intake should go to
      */
-    INTAKE_GOTO_TRANSFER,
+    INTAKE_GOTO_POS,
+
+    INTAKE_WAIT,
 
     /**
-     * If the intake should go to the position to receive cones (Fully extended)
+     * Tells if the intake should receive a cone
      */
     INTAKE_GOTO_RECEIVE,
+
+    /**
+     * If the distance sensor sense a cone near. 1 if true, 0 if false
+     */
+    INTAKE_CLAW_DISTANCE,
 
     /**
      * The quadrant the robot is in based on the position. Will be 0 if not in  a quadrant
@@ -323,6 +335,7 @@ public enum StateKeys {
     TUNER_ACTION,
     TUNER_STATUS,
     TUNER_CANCEL,
+    TUNER_AUTO_ADJUST,
     TEST_HUE,
     TEST_SATURATION,
     TEST_VALUE,

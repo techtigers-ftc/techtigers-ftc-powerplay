@@ -6,29 +6,32 @@ import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.debug.DebugValues;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * Finds the net displacement of the robot in a small frame of time based on encoder movement
  */
 public class DeadwheelLocalizer implements IInput {
-    private final double lateralDistance;
+    private double lateralDistance;
     private final double verticalDistance;
     double initialX;
     double initialY;
     double initalHeading;
-    final double gain;
+    double leftGain;
+    double rightGain;
 
     /**
      * Initializes values so that we don't get null values
      */
     public DeadwheelLocalizer(double lateralDistance, double verticalDistance, double initialX, double initialY, double initalHeading) {
-        this.lateralDistance = lateralDistance;
+        this.lateralDistance = lateralDistance; // VALUE: 29.387
         this.verticalDistance = verticalDistance;
         this.initalHeading = initalHeading;
         this.initialX = initialX;
         this.initialY = initialY;
-        this.gain = 0.999;
+        this.leftGain = 0.9999;
+        this.rightGain = 1.0001;
     }
 
 
@@ -60,9 +63,9 @@ public class DeadwheelLocalizer implements IInput {
         }
 
         //gets delta distance
-        double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST);
-        double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST) * gain;
-        double dn3 = state.getValue(StateKeys.DELTA_BACK_DIST);
+        double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST) * leftGain;
+        double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST) * rightGain;
+        double dn3 = -state.getValue(StateKeys.DELTA_BACK_DIST);
 
         //calculates movements in robot centric POV
         double rTheta = (dn2 - dn1) / lateralDistance;
@@ -74,6 +77,9 @@ public class DeadwheelLocalizer implements IInput {
         double fY = state.getValue(StateKeys.DEADWHEEL_ROBOT_Y) - (rX * Math.sin(theta) + rY * Math.cos(theta));
         double fH = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta;
 
+//        DebugValues.set("x", fX);
+//        DebugValues.set("y", fY);
+//        DebugValues.set("h", fH);
         //set values
         state.setValue(StateKeys.DEADWHEEL_ROBOT_X, fX);
         state.setValue(StateKeys.DEADWHEEL_ROBOT_Y, fY);

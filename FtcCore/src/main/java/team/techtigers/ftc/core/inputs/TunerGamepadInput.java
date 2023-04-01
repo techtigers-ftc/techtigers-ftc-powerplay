@@ -72,6 +72,25 @@ public class TunerGamepadInput implements IInput {
         state.setValue(StateKeys.TUNER_CANCEL, 0);
 
         //HACK: set defaults for params that subsystems use
+        state.setValue(StateKeys.TUNER_STATUS, 0);
+        state.setValue(StateKeys.TUNER_ACTION, 0);
+        state.setValue(StateKeys.TUNER_CANCEL, 0);
+
+        //HACK: set defaults for params that subsystems use
+        state.setValue(StateKeys.DRIVE_POWER_X, 0);
+        state.setValue(StateKeys.DRIVE_POWER_Y, 0);
+        state.setValue(StateKeys.TURN_POWER, 0);
+
+        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
+        state.setValue(StateKeys.INTAKE_SERVO_POS, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
+        state.setValue(StateKeys.INTAKE_CLAW, 0.3);
+        state.setValue(StateKeys.INTAKE_CLAW_DISTANCE, 0);
+
+        state.setValue(StateKeys.START_P2P_DRIVE, 0);
+        state.setValue(StateKeys.DRIVER_CANCEL, 0);
+
         state.setValue(StateKeys.ARM_ROTATION_POS, 0.5);
         state.setValue(StateKeys.ARM_BASE_POS, 0);
         state.setValue(StateKeys.ARM_JOINT_POS, 0);
@@ -85,14 +104,7 @@ public class TunerGamepadInput implements IInput {
         state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
         state.setValue(StateKeys.START_IK_PROFILE, 0);
 
-        state.setValue(StateKeys.DRIVE_POWER_X, 0);
-        state.setValue(StateKeys.DRIVE_POWER_Y, 0);
-        state.setValue(StateKeys.TURN_POWER, 0);
-
-        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
-        state.setValue(StateKeys.INTAKE_SPINNER_POWER, 0.5);
-        state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
-        state.setValue(StateKeys.INTAKE_GOTO_TRANSFER, 0);
+        state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
         // HACK: end
     }
 

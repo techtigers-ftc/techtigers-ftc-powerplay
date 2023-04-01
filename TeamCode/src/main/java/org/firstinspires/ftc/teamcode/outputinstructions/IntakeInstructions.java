@@ -6,19 +6,23 @@ package org.firstinspires.ftc.teamcode.outputinstructions;
 public class IntakeInstructions implements ISlidesInstructions {
     private final double slidePower;
     private final double slidePosition;
-    private final double spinnerPower;
+    private final double intakePosition;
+    private final double clawPosition;
 
     /**
      * Initializes the Intake Instructions
      *
      * @param slidePower    How much power the horizontal slides are given
      * @param slidePosition What position the slides are told to go to
-     * @param spinnerPower  How much power the intake spinners are given
+     * @param intakePosition What position the intake servos go to
+     * @param clawPosition What position the claw goes to
      */
-    public IntakeInstructions(double slidePower, double slidePosition, double spinnerPower) {
+    public IntakeInstructions(double slidePower, double slidePosition, double intakePosition,
+                              double clawPosition) {
         this.slidePower = slidePower;
         this.slidePosition = slidePosition;
-        this.spinnerPower = spinnerPower;
+        this.intakePosition = intakePosition;
+        this.clawPosition = clawPosition;
     }
 
     /**
@@ -27,7 +31,7 @@ public class IntakeInstructions implements ISlidesInstructions {
      * @param powers The array containing the powers for the intake
      */
     public static IntakeInstructions createPowerInstructions(double[] powers) {
-        return new IntakeInstructions(powers[0], powers[1], powers[2]);
+        return new IntakeInstructions(powers[0], powers[1], powers[2], powers[3]);
     }
 
     @Override
@@ -41,9 +45,16 @@ public class IntakeInstructions implements ISlidesInstructions {
     }
 
     /**
-     * @return Power to be applied to the intake spinners
+     * @return Position to be applied to the intake servos
      */
-    public double getSpinnerPower() {
-        return spinnerPower;
+    public double getIntakePosition() {
+        return intakePosition;
+    }
+
+    /**
+     * @return The desired position for the claw
+     */
+    public double getClawPosition() {
+        return clawPosition;
     }
 }

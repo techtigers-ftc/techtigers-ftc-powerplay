@@ -20,9 +20,6 @@ import org.firstinspires.ftc.teamcode.utils.SlideConstants;
  * Subprocessor controlling the instructions to the arm
  */
 public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
-    private double clawState;
-    private final double clawOpen = 0.51282;
-    private final double wristSlope = 0.487179 * 1;
     private final boolean isAuto;
 
     private static final double SLIDE_MIN = SlideConstants.VERTICAL_SLIDE_MIN_TICKS;
@@ -43,8 +40,8 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     public ArmSubprocessor(boolean isAuto) {
         timer = new ElapsedTime();
         // Rotation, Base, Joint, Wrist, Claw, Slide Power, Slide Position
-        outputValues = new double[]{0.5, 0, 0, 0, 0, 1, 0};
-        clawState = 1;
+        // 0.5
+        outputValues = new double[]{0.45, 0, 0, 0, isAuto? 1: 0, 1, 0};
         this.isAuto = isAuto;
     }
 
@@ -92,7 +89,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         ArmState currentArmState = getCurrentArmState();
 
         double deltaX = x - pose.x;
-        double deltaY = -(y - pose.y);
+        double deltaY = y - pose.y;
 
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height, pose.orientation);
 
@@ -124,14 +121,16 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
-            startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
+            startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
         }
 
         if (state.getValue(StateKeys.ARM_CLAW) == 1) {
-            clawState = clawState == 1 ? 0 : 1;
+            outputValues[4] = outputValues[4] == 1 ? 0 : 1;
         }
+
+//        outputValues[4] += state.getValue(StateKeys.ARM_CLAW);
     }
 
     @Override
@@ -140,7 +139,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         outputValues[1] = profileState.containsKey("base") ? profileState.get("base") : outputValues[1];
         outputValues[2] = profileState.containsKey("joint") ? profileState.get("joint") : outputValues[2];
         outputValues[3] = profileState.containsKey("wrist") ? profileState.get("wrist") : outputValues[3];
-        clawState = profileState.containsKey("claw") ? profileState.get("claw") : clawState;
+        outputValues[4] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[4];
         outputValues[5] = profileState.containsKey("slidePower") ? profileState.get("slidePower") : outputValues[5];
         outputValues[6] = profileState.containsKey("slidePosition") ? profileState.get("slidePosition") : outputValues[6];
     }
@@ -149,11 +148,6 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     protected ArmInstructions getInstructions() {
         outputValues[6] = Math.max(outputValues[6], SLIDE_MIN);
         outputValues[6] = Math.min(outputValues[6], SLIDE_MAX);
-
-        outputValues[4] = (outputValues[3] * wristSlope) + (clawOpen * clawState);
-        if (isAuto && clawState == 1) {
-            outputValues[4] = 1;
-        }
 
         return ArmInstructions.createPowerInstructions(outputValues);
     }

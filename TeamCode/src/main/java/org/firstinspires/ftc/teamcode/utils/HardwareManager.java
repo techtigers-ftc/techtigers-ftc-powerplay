@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.utils;
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -38,7 +39,8 @@ public class HardwareManager implements IHardwareManager {
     private Servo rotationServo2;
     private Servo leftBaseServo;
     private Servo rightBaseServo;
-    private Servo jointServo;
+    private Servo leftJointServo;
+    private Servo rightJointServo;
     private Servo wristServo;
     private Servo clawServo;
     private Servo leftIntakeServo;
@@ -52,6 +54,8 @@ public class HardwareManager implements IHardwareManager {
     private HashMap<Hardware, Object> hardware;
     private final HardwareMap hardwareMap;
     private OpenCvCamera openCvCamera;
+    private Servo intakeClaw;
+    private DistanceSensor distanceSensor;
 
     /**
      * Initialize motors in HardwareManager
@@ -258,22 +262,28 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");
-            leftBaseServo.setDirection(Servo.Direction.FORWARD);
+            leftBaseServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.BASE_SERVO_1, leftBaseServo);
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_2)) {
             rightBaseServo = hardwareMap.get(Servo.class, "right_base");
-            rightBaseServo.setDirection(Servo.Direction.REVERSE);
+            rightBaseServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.BASE_SERVO_2, rightBaseServo);
         }
-        if (requiredHardware.contains(Hardware.JOIN_SERVO)) {
-            jointServo = hardwareMap.get(Servo.class, "joint");
-            jointServo.setDirection(Servo.Direction.REVERSE);
-            hardware.put(Hardware.JOIN_SERVO, jointServo);
+        if (requiredHardware.contains(Hardware.JOINT_SERVO_1)) {
+            leftJointServo = hardwareMap.get(Servo.class, "joint_1");
+            leftJointServo.setDirection(Servo.Direction.REVERSE);
+            hardware.put(Hardware.JOINT_SERVO_1, leftJointServo);
+        }
+        if (requiredHardware.contains(Hardware.JOINT_SERVO_2)) {
+            rightJointServo = hardwareMap.get(Servo.class, "joint_2");
+            rightJointServo.setDirection(Servo.Direction.FORWARD);
+            hardware.put(Hardware.JOINT_SERVO_2, rightJointServo);
         }
         if (requiredHardware.contains(Hardware.CLAW_SERVO)) {
             clawServo = hardwareMap.get(Servo.class, "claw");
-            clawServo.scaleRange(0.25, 0.64);
+            clawServo.scaleRange(0.25, 0.4);
+            clawServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.CLAW_SERVO, clawServo);
         }
         if (requiredHardware.contains(Hardware.WRIST_SERVO)) {
@@ -285,25 +295,23 @@ public class HardwareManager implements IHardwareManager {
 
         if (requiredHardware.contains(Hardware.INTAKE_SERVO_1)) {
             leftIntakeServo = hardwareMap.get(Servo.class, "left_intake_servo");
-            leftIntakeServo.setDirection(Servo.Direction.FORWARD);
+            leftIntakeServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.INTAKE_SERVO_1, leftIntakeServo);
         }
         if (requiredHardware.contains(Hardware.INTAKE_SERVO_2)) {
             rightIntakeServo = hardwareMap.get(Servo.class, "right_intake_servo");
-            rightIntakeServo.setDirection(Servo.Direction.REVERSE);
+            rightIntakeServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.INTAKE_SERVO_2, rightIntakeServo);
         }
-        if (requiredHardware.contains(Hardware.RIGHT_SWIVEL_CAM_SERVO)) {
-            Servo rightSwivelServo = hardwareMap.get(Servo.class, "right_swivel");
-            rightSwivelServo.setDirection(Servo.Direction.FORWARD);
-            hardware.put(Hardware.RIGHT_SWIVEL_CAM_SERVO, rightSwivelServo);
-            rightSwivelServo.scaleRange(0, 0.6);
+        if (requiredHardware.contains(Hardware.INTAKE_CLAW)) {
+            intakeClaw = hardwareMap.get(Servo.class, "intake_claw");
+            intakeClaw.setDirection(Servo.Direction.FORWARD);
+            intakeClaw.scaleRange(0, 0.4);
+            hardware.put(Hardware.INTAKE_CLAW, intakeClaw);
         }
-        if (requiredHardware.contains(Hardware.LEFT_SWIVEL_CAM_SERVO)) {
-            Servo leftSwivelServo = hardwareMap.get(Servo.class, "left_swivel");
-            leftSwivelServo.setDirection(Servo.Direction.REVERSE);
-            hardware.put(Hardware.LEFT_SWIVEL_CAM_SERVO, leftSwivelServo);
-            leftSwivelServo.scaleRange(0, 0.6);
+        if (requiredHardware.contains(Hardware.DISTANCE_SENSOR)) {
+            distanceSensor = hardwareMap.get(DistanceSensor.class, "distance_sensor");
+            hardware.put(Hardware.DISTANCE_SENSOR, distanceSensor);
         }
         // Imu
         if (requiredHardware.contains(Hardware.IMU)) {
@@ -440,8 +448,8 @@ public class HardwareManager implements IHardwareManager {
         return rightBaseServo;
     }
 
-    public Servo getJointServo() {
-        return jointServo;
+    public Servo getLeftJointServo() {
+        return leftJointServo;
     }
 
     public Servo getClawServo() {
@@ -458,6 +466,10 @@ public class HardwareManager implements IHardwareManager {
 
     public Servo getRightIntakeServo() {
         return rightIntakeServo;
+    }
+
+    public Servo getIntakeClaw() {
+        return intakeClaw;
     }
 
     public Gamepad getGamepad1() {

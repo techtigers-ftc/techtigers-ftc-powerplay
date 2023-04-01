@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.inputs;
 
+import org.checkerframework.checker.units.qual.A;
+
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.State;
@@ -10,10 +12,12 @@ import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
 import team.techtigers.ftc.core.opmodes.steps.ActionStep;
+import team.techtigers.ftc.core.opmodes.steps.IKFieldStep;
 import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
 import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
+import team.techtigers.ftc.core.opmodes.steps.PoseStep;
 import team.techtigers.ftc.core.utils.Pid;
 
 /**
@@ -65,9 +69,35 @@ public class TunerInput implements IInput {
 //                });
             case 0:
                 return new AutoOpInput(new IStep[]{
-                        new IKRobotStep(30, 0, 30, 2),
-                        new IKRobotStep(30, state.getValue(StateKeys.TUNER_PARAM_2), 30, 2)
+                        new PoseStep(150, 150, Math.PI/2.0),
+                        new IKFieldStep(180, 120, 80, 2),
                 });
+            case 1:
+                return new AutoOpInput(new IStep[]{
+                        new PoseStep(150, 150, Math.PI/2.0),
+                        new IKFieldStep(120, 120, 50, 2),
+                });
+//            case 1:
+//                return new AutoOpInput(new IStep[]{
+//                        new IKRobotStep(40, 0, 0, 2),
+//                });
+//            case 2:
+//                return new AutoOpInput(new IStep[]{
+//                        new IKRobotStep(state.getValue(StateKeys.TUNER_PARAM_4), 0, 0, 2),
+//                });
+//            case 0:
+//                return new AutoOpInput(new IStep[]{
+//                        new IKRobotStep(30, 0, 30, 2),
+//                        new IKRobotStep(30, state.getValue(StateKeys.TUNER_PARAM_2), 30, 2)
+//                });
+//            case 0:
+//                try {
+//                    return new AutoOpInput(new IStep[]{
+//                            new P2PDriveStep(1.1, 2),
+//                    });
+//                } catch (ProfileCalculationException e) {
+//                    throw new RuntimeException(e.getMessage());
+//                }
 //            case 0:
 //                Pid[] X_PID = new Pid[] {new Pid(0.02, 3, 2), new Pid(0, 0, 0), new Pid(-0.2, 0, 0)};
 //                Pid[] Y_PID = new Pid[] {new Pid(0, 0, 0), new Pid(0.1, 0, 0), new Pid(-0.2, 0, 0)};
