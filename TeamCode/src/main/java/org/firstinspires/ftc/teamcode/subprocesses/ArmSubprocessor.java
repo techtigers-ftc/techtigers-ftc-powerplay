@@ -129,6 +129,8 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         if (state.getValue(StateKeys.ARM_CLAW) == 1) {
             outputValues[4] = outputValues[4] == 1 ? 0 : 1;
         }
+
+//        outputValues[4] += state.getValue(StateKeys.ARM_CLAW);
     }
 
     @Override

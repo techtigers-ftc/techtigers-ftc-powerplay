@@ -91,7 +91,7 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("ARM Y", state.getValue(StateKeys.ARM_POS_Y));
         telemetry.addData("ARM Z", state.getValue(StateKeys.ARM_POS_Z));
 //        telemetry.addData("Intake Claw Pos", HardwareManager.getInstance().getIntakeClaw().getPosition());
-//        telemetry.addData("Arm Claw Pos", HardwareManager.getInstance().getClawServo().getPosition());
+        telemetry.addData("Arm Claw Pos", HardwareManager.getInstance().getClawServo().getPosition());
 //        telemetry.addData("Left Intake Pos", HardwareManager.getInstance().getLeftIntakeServo().getPosition());
 //        telemetry.addData("Right Intake Pos", HardwareManager.getInstance().getRightIntakeServo().getPosition());
         telemetry.addData("Horizontal Slide ticks", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());

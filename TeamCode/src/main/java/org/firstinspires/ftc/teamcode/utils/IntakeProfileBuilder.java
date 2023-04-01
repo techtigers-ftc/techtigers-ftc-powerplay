@@ -136,12 +136,10 @@ public class IntakeProfileBuilder {
     public static ActionProfile createAutoReceiveProfile(int height) {
         State state = State.getInstance();
 
-        double OFFSET_TO_WALL = 90;
         double LOCALIZATION_OFFSET = 23.25;
-//        double INTAKE_OFFSET = 33;
 
-        double[] heights = new double[] {0, 0.7, 0.66, 0.62, 0.58, 0.54};
-        double[] slidePositions = new double[] {0, 31, 31, 32, 33, 33};
+        double[] heights = new double[] {0, 0.68, 0.66, 0.62, 0.58, 0.54, 0.4};
+        double[] slidePositions = new double[] {0, 31, 31, 32, 33, 33, 40};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
@@ -149,7 +147,7 @@ public class IntakeProfileBuilder {
 
         try {
             slideDistance = (Math.abs(state.getValue(StateKeys.ROBOT_Y))
-                    + OFFSET_TO_WALL - slidePositions[height] - LOCALIZATION_OFFSET)
+                    - slidePositions[height] - LOCALIZATION_OFFSET)
                     / SlideConstants.HORIZONTAL_CM_PER_TICK;
         } catch (StatePropertyNotFoundException e) {
             throw new RuntimeException(e.getMessage());
