@@ -58,10 +58,14 @@ public abstract class BaseOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        // Create state
+        state = State.initialize();
         // Create inputs and subsystems
         ElapsedTime time = new ElapsedTime();
         IInput rootInput = configInputs();
         ISubsystem rootSubsystem = configSubsystems();
+
+
 
         // Create HardwareManager
         IHardwareManager hwManager = createHardwareManager();
@@ -72,8 +76,7 @@ public abstract class BaseOpMode extends LinearOpMode {
                 rootSubsystem
         });
 
-        // Create state
-        state = State.initialize();
+
 
         // Start Debug Server if necessary
         if (enableDebugMode()) {
