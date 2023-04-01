@@ -23,7 +23,7 @@ public class DriveFactory {
      */
     public static ActionProfile getDrive(int driveIndex) throws StatePropertyNotFoundException, ProfileCalculationException {
         State state = State.getInstance();
-        Pid[] LONG_X_PID = new Pid[]{new Pid(0.02, 3.5, 2), new Pid(0, 0, 0), new Pid(0, 0, 0)};
+        Pid[] LONG_X_PID = new Pid[]{new Pid(0.02, 3, 2), new Pid(0, 0, 0), new Pid(0, 0, 0)};
         Pid[] SHORT_Y_PID = new Pid[]{new Pid(0, 0, 0), new Pid(-0.1, -25, 0), new Pid(0, 0, 0)};
         Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.4, -320, -60)};
 
@@ -33,17 +33,17 @@ public class DriveFactory {
             case 1:
                 // Drive forward
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(3, new Pose2D(0, 0, 0), new Pose2D(130, 0, 0), LONG_X_PID),
+                        new P2PDriveAction(3, robotStart, new Pose2D(150, 150, 0), LONG_X_PID),
                 }));
             case 2:
                 // TURN LEFT
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1, new Pose2D(130, 0, 0), new Pose2D(130, 0, Math.PI/2), TURN_PID),
+                        new P2PDriveAction(1, robotStart, new Pose2D(150, 150, Math.PI/2), TURN_PID),
                 }));
             case 3:
                 // Right strafe
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1.5, new Pose2D(0, 0, 0), new Pose2D(0, 60, 0), SHORT_Y_PID),
+                        new P2PDriveAction(1.5, new Pose2D(16, 89, 0), new Pose2D(0, 150, 0), SHORT_Y_PID),
                 }));
             case 4:
                 // Left Park

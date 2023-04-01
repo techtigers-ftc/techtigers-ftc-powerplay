@@ -52,6 +52,7 @@ public class ArmProfileBuilder {
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
 
         double slideDuration = Math.abs((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM);
+        slideDuration = Math.min(slideDuration, 0.3);
 
         double rotationDuration = Math.abs(Math.max((rotationTarget - currentArmState.rotationPos) *
                 ArmProfileConstants.ROTATION_SECONDS_PER_POWER, 0));
@@ -75,7 +76,7 @@ public class ArmProfileBuilder {
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.5, slideDuration),
+                                        slideDuration,
                                         currentArmState.slidePos,
                                         "slidePosition"),
                                 new MotorAction(
@@ -127,7 +128,7 @@ public class ArmProfileBuilder {
                                 }),
                                 new SlideAction(
                                         targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
-                                        Math.min(0.5, slideDuration),
+                                        slideDuration,
                                         currentArmState.slidePos,
                                         "slidePower",
                                         "slidePosition"),
@@ -138,7 +139,7 @@ public class ArmProfileBuilder {
                         new ParallelAction(new IAction[]{
                                 new SlideAction(
                                         targetArmState.slidePos / (ArmProfileConstants.SLIDE_CM_PER_TICK),
-                                        Math.min(0.5, slideDuration),
+                                        slideDuration,
                                         currentArmState.slidePos,
                                         "slidePower",
                                         "slidePosition"),

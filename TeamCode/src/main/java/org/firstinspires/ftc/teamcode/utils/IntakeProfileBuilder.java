@@ -67,18 +67,13 @@ public class IntakeProfileBuilder {
             case "transfer":
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
-                            new MotorAction(1, 0.3, claw.getPosition(), "claw"),
-                            new ParallelAction(new IAction[]{
-                                    new SerialAction(new IAction[] {
-                                            new NothingAction(0.5),
-                                            new MotorAction(60, 1.5, leftSlide.getCurrentPosition(), "slides"),
-                                    }),
-                                    new SerialAction(new IAction[] {
-                                            new MotorAction(0.075, 1.2, leftIntake.getPosition(), "intake"),
-                                            new MotorAction(0, 0.3, claw.getPosition(), "claw"),
-                                            new MotorAction(0.3, 0.3, leftIntake.getPosition(), "intake"),
-                                    })
-                            }),
+                                new MotorAction(1, 0.1, claw.getPosition(), "claw"),
+                                new MotorAction(0.04, 1, leftIntake.getPosition(), "intake"),
+                                new MotorAction(0, 0.5, claw.getPosition(), "claw"),
+                                new ParallelAction(new IAction[] {
+                                        new MotorAction(0.3, 0.5, leftIntake.getPosition(), "intake"),
+                                        new MotorAction(60, 1, leftSlide.getCurrentPosition(), "slides"),
+                                }),
                         })
                 );
             /*
@@ -136,10 +131,10 @@ public class IntakeProfileBuilder {
     public static ActionProfile createAutoReceiveProfile(int height) {
         State state = State.getInstance();
 
-        double LOCALIZATION_OFFSET = 23.25;
+        double LOCALIZATION_OFFSET = 33.25;
 
-        double[] heights = new double[] {0, 0.68, 0.66, 0.62, 0.58, 0.54, 0.4};
-        double[] slidePositions = new double[] {0, 31, 31, 32, 33, 33, 40};
+        double[] heights = new double[] {0, 0.68, 0.66, 0.62, 0.58, 0.54};
+        double[] slidePositions = new double[] {0, 31, 31, 32, 31, 31};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
@@ -155,7 +150,7 @@ public class IntakeProfileBuilder {
 
         return new ActionProfile(
                 new ParallelAction(new IAction[]{
-                        new MotorAction(slideDistance, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                        new MotorAction(slideDistance, 0.01, leftSlide.getCurrentPosition(), "slides"),
                         new MotorAction(heights[height], 0.01, leftIntake.getPosition(), "intake"),
                 })
         );

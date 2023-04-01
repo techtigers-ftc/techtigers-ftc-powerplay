@@ -20,7 +20,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private int lastReceive;
     private boolean isAuto;
 
-    private final double SLIDE_POWER = 0.75;
+    private final double SLIDE_POWER = 1;
 
     public IntakeSubprocessor() {
         this(false);
@@ -108,7 +108,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
 
     @Override
     protected void setProfileValues(HashMap<String, Double> profileState) {
-        outputValues[0] = SLIDE_POWER;
+        outputValues[0] = profileState.containsKey("slide_power") ? profileState.get("slide_power") : outputValues[0];
         outputValues[1] = profileState.containsKey("slides") ? profileState.get("slides") : outputValues[1];
         outputValues[2] = profileState.containsKey("intake") ? profileState.get("intake") : outputValues[2];
         outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
