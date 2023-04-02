@@ -49,8 +49,8 @@ public class IntakeProfileBuilder {
             case "ground_transfer":
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
-                                new MotorAction(1, 0.1, claw.getPosition(), "claw"),
-                                new NothingAction(0.5),
+                                new MotorAction(1, 0.3, claw.getPosition(), "claw"),
+                                new NothingAction(0.75),
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(60, 2, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
@@ -69,10 +69,11 @@ public class IntakeProfileBuilder {
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.1, claw.getPosition(), "claw"),
+                                new NothingAction(0.5),
                                 new MotorAction(0.04, 1, leftIntake.getPosition(), "intake"),
                                 new MotorAction(0, 0.5, claw.getPosition(), "claw"),
                                 new ParallelAction(new IAction[] {
-                                        new MotorAction(0.3, 0.5, leftIntake.getPosition(), "intake"),
+                                        new MotorAction(0.4, 0.5, leftIntake.getPosition(), "intake"),
                                         new MotorAction(60, 1, leftSlide.getCurrentPosition(), "slides"),
                                 }),
                         })

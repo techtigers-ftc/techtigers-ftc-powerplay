@@ -91,7 +91,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             startProfile("transfer");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
             startProfile("tuck");
-        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2 && profileName != "transfer") {
             if (lastReceive == 1) {
                 startProfile("ground_transfer");
             } else {

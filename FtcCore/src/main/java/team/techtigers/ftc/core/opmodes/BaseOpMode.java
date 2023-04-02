@@ -60,15 +60,13 @@ public abstract class BaseOpMode extends LinearOpMode {
     public void runOpMode() {
         // Create state
         state = State.initialize();
+
+        // Create HardwareManager
+        IHardwareManager hwManager = createHardwareManager();
         // Create inputs and subsystems
         ElapsedTime time = new ElapsedTime();
         IInput rootInput = configInputs();
         ISubsystem rootSubsystem = configSubsystems();
-
-
-
-        // Create HardwareManager
-        IHardwareManager hwManager = createHardwareManager();
 
         // Initialize HardwareManager with the correct configs
         hwManager.init(new IUseHardware[]{

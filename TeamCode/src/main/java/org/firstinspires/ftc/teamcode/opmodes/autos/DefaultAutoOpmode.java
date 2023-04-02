@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
 import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
 import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -53,12 +54,13 @@ public class DefaultAutoOpmode extends DefaultOpmode {
                 new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
                 new AutoOpInput(steps)
         });
+
         return new InputSet(new IInput[]{baseInputs, layer2});
     }
 
     @Override
     protected ISubsystem configSubsystems() {
-        return new SubsystemSet(new ISubsystem[]{
+        SubsystemSet subsystems = new SubsystemSet(new ISubsystem[]{
                 new Subsystem(new ArmSubprocessor(true), new IOutput[]{
                         new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
@@ -71,5 +73,6 @@ public class DefaultAutoOpmode extends DefaultOpmode {
                         new MecanumDriverOutput(),
                 }),
         });
+        return subsystems;
     }
 }

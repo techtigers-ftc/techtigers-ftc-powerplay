@@ -135,19 +135,17 @@ public class ArmProfileBuilder {
                 }));
             case "drop":
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new ParallelAction(new IAction[]{
-                                new SlideAction(
-                                        targetArmState.slidePos / (ArmProfileConstants.SLIDE_CM_PER_TICK),
-                                        slideDuration,
-                                        currentArmState.slidePos,
-                                        "slidePower",
-                                        "slidePosition"),
-                                new MotorAction(
-                                        rotationTarget,
-                                        rotationDuration,
-                                        currentArmState.rotationPos,
-                                        "rotation"),
-                        }),
+                        new SlideAction(
+                                targetArmState.slidePos / (ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                slideDuration,
+                                currentArmState.slidePos,
+                                "slidePower",
+                                "slidePosition"),
+                        new MotorAction(
+                                rotationTarget,
+                                rotationDuration,
+                                currentArmState.rotationPos,
+                                "rotation"),
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
                                         baseTarget,

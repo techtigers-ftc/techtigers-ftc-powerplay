@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -51,7 +52,7 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
                 new DeadReckonDriveStep(0.5, 0.4, 0),
                 new ParallelStep(new IStep[]{
                         new SerialStep(new IStep[]{
-                                new IKRobotStep(5, -10, 80, 1.8),
+                                new IKRobotStep(5, 10, 80, 1.8),
                                 new IKRobotStep(10, 10, 80, 0.5),
                         }),
                         new P2PDriveStep(3.3, 1),

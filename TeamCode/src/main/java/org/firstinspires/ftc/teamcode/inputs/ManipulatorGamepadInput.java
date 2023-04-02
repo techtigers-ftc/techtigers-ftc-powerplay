@@ -31,7 +31,7 @@ public class ManipulatorGamepadInput implements IInput {
     private final double clawPos;
     private final int multiplier;
     private int selectedHeight;
-    private final double[] poleHeights = new double[]{20, 50, 80};
+    private final double[] poleHeights = new double[]{20, 53, 83};
     private boolean isWaiting;
 
     private final double CLAW_LENGTH = 12;
@@ -84,6 +84,7 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
 
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+        state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
         state.setValue(StateKeys.INTAKE_WAIT, 0);
     }
 
@@ -169,9 +170,11 @@ public class ManipulatorGamepadInput implements IInput {
                 armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
                 armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 2);
+                state.setValue(StateKeys.INTAKE_GOTO_POS, 2);
                 time.reset();
             } else {
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
+                state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
             }
         }
 

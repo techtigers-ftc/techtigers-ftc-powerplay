@@ -56,6 +56,7 @@ public class HardwareManager implements IHardwareManager {
     private OpenCvCamera openCvCamera;
     private Servo intakeClaw;
     private DistanceSensor distanceSensor;
+    private boolean resetHorizontals = false;
 
     /**
      * Initialize motors in HardwareManager
@@ -209,9 +210,11 @@ public class HardwareManager implements IHardwareManager {
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
             leftHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
             leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-            leftHorizontalSlide.setPower(1);
-            leftHorizontalSlide.setTargetPosition(0);
+            if (resetHorizontals) {
+                leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                leftHorizontalSlide.setPower(1);
+                leftHorizontalSlide.setTargetPosition(0);
+            }
             leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
             hardware.put(Hardware.LEFT_HORIZONTAL_SLIDE, leftHorizontalSlide);
         }
@@ -220,12 +223,13 @@ public class HardwareManager implements IHardwareManager {
             rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
             rightHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
             rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-            rightHorizontalSlide.setPower(1);
-            rightHorizontalSlide.setTargetPosition(0);
+            if (resetHorizontals) {
+                rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                rightHorizontalSlide.setPower(1);
+                rightHorizontalSlide.setTargetPosition(0);
+            }
             rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
             hardware.put(Hardware.RIGHT_HORIZONTAL_SLIDE, rightHorizontalSlide);
-
         }
 
         // Vertical slides
@@ -389,9 +393,8 @@ public class HardwareManager implements IHardwareManager {
         }
     }
 
-    public void resetHorizontalEncoders(){
-        leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+    public void resetHorizontalEncoders() {
+        resetHorizontals = true;
     }
 
     /**
