@@ -179,10 +179,10 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.RIGHT_BACK)) {
             rightBack = hardwareMap.get(DcMotor.class, "right_back");
+            rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             rightBack.setDirection(DcMotorSimple.Direction.REVERSE);
             rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             hardware.put(Hardware.RIGHT_BACK, rightBack);
-            rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         }
 
@@ -387,6 +387,11 @@ public class HardwareManager implements IHardwareManager {
         if (openCvCamera != null) {
             this.openCvCamera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
         }
+    }
+
+    public void resetHorizontalEncoders(){
+        leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
 
     /**

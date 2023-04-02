@@ -38,7 +38,7 @@ public class TestOpmode extends DefaultOpmode {
 //        super.setLogs();
         telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
         telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
-        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
+        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition() * 0.00134223318 * 1.0279);
 //        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
 //        telemetry.addData("Intake Claw Pos", HardwareManager.getInstance().getIntakeClaw().getPosition());
 //        telemetry.addData("Left Intake Pos", HardwareManager.getInstance().getLeftIntakeServo().getPosition());

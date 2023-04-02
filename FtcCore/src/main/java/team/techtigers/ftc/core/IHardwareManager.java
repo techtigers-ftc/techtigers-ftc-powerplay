@@ -11,5 +11,7 @@ public interface IHardwareManager {
 
     void init(IUseHardware[] iUseHardware);
 
+    void resetHorizontalEncoders();
+
     void cleanup();
 }
