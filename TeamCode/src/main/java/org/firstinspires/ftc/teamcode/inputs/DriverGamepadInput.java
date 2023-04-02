@@ -74,9 +74,19 @@ public class DriverGamepadInput implements IInput {
         }
         state.setValue(StateKeys.INTAKE_SERVO_POS, intakePos);
 
-        if (gamepad.dpad_down) {
+        if (gamepad.dpad_up && !isWaiting) {
+            state.setValue(StateKeys.INTAKE_WAIT, 1);
+            isWaiting = true;
+        } else if (gamepad.dpad_up && isWaiting) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 1);
+            isWaiting = false;
+        } else if (gamepad.left_bumper) {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 2);
+        } else if (gamepad.right_bumper || gamepad.dpad_down) {
             state.setValue(StateKeys.INTAKE_GOTO_POS, 2);
         } else {
+            state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
+            state.setValue(StateKeys.INTAKE_WAIT, 0);
             state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
         }
 
