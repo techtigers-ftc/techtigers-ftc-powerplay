@@ -142,30 +142,29 @@ public class ArmProfileBuilder {
                                         currentArmState.slidePos,
                                         "slidePower",
                                         "slidePosition"),
-                                new SerialAction(new IAction[]{
-                                        new NothingAction(Math.min(slideDuration, 0.5)/2),
-                                        new MotorAction(
-                                                rotationTarget,
-                                                rotationDuration,
-                                                currentArmState.rotationPos,
-                                                "rotation"),
-                                        new MotorAction(
-                                                baseTarget,
-                                                rotationDuration,
-                                                currentArmState.basePos,
-                                                "base"),
-                                        new MotorAction(
-                                                jointTarget,
-                                                rotationDuration,
-                                                currentArmState.jointPos,
-                                                "joint"),
-                                        new MotorAction(
-                                                wristTarget,
-                                                wristDuration,
-                                                currentArmState.wristPos,
-                                                "wrist"),
-                                })
+                                new MotorAction(
+                                        rotationTarget,
+                                        rotationDuration,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
                         }),
+                        new ParallelAction(new IAction[]{
+                                new MotorAction(
+                                        baseTarget,
+                                        rotationDuration,
+                                        currentArmState.basePos,
+                                        "base"),
+                                new MotorAction(
+                                        jointTarget,
+                                        rotationDuration,
+                                        currentArmState.jointPos,
+                                        "joint"),
+                                new MotorAction(
+                                        wristTarget,
+                                        wristDuration,
+                                        currentArmState.wristPos,
+                                        "wrist"),
+                        })
                 }));
             default:
                 return new ActionProfile(new SerialAction(new IAction[]{}));

@@ -262,12 +262,12 @@ public class HardwareManager implements IHardwareManager {
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_1)) {
             leftBaseServo = hardwareMap.get(Servo.class, "left_base");
-            leftBaseServo.setDirection(Servo.Direction.REVERSE);
+            leftBaseServo.setDirection(Servo.Direction.FORWARD);
             hardware.put(Hardware.BASE_SERVO_1, leftBaseServo);
         }
         if (requiredHardware.contains(Hardware.BASE_SERVO_2)) {
             rightBaseServo = hardwareMap.get(Servo.class, "right_base");
-            rightBaseServo.setDirection(Servo.Direction.FORWARD);
+            rightBaseServo.setDirection(Servo.Direction.REVERSE);
             hardware.put(Hardware.BASE_SERVO_2, rightBaseServo);
         }
         if (requiredHardware.contains(Hardware.JOINT_SERVO_1)) {

@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -21,20 +23,21 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
 
     private SerialStep coneDrop(int height) {
         return new SerialStep(new IStep[]{
+                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
                 new ParallelStep(new IStep[] {
-                        new SerialStep(new IStep[] {
-                                new ActionStep(StateKeys.ARM_CLAW, 1, 0.3),
-                                new IKRobotStep(0, 0, 0, 0.5),
-                        }),
-                        new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2.5),
+                        new IKRobotStep(0, 0, 0, 2),
+                        new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 3),
                 }),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.3),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
                 new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {
-                                new IKRobotStep(0, 0, 80, 1),
-                                new IKFieldStep(180, 120, 80, 0.5),
+                                new IKRobotStep(0, 0, 80, 2.0),
+                                new IKFieldStep(180, 120, 80, 1),
                         }),
-                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, height, 0.5),
+                        new SerialStep(new IStep[] {
+                                new NoOpStep(1),
+                                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, height, 0.5),
+                        })
                 }),
         });
     }
@@ -49,20 +52,23 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
                 new ParallelStep(new IStep[]{
                         new SerialStep(new IStep[]{
                                 new IKRobotStep(5, -10, 80, 1.8),
-                                new IKRobotStep(20, 20, 80, 0.5),
+                                new IKRobotStep(10, 10, 80, 0.5),
                         }),
                         new P2PDriveStep(3.3, 1),
                 }),
                 new P2PDriveStep(1.1, 2),
 //                new PoseStep(152, 150, Math.PI/2.0),
                 new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 1),
-                new ParallelStep(new IStep[] {
-                        new IKFieldStep(180, 120, 80, 0.5),
-                }),
+                new IKFieldStep(180, 120, 80, 2),
                 coneDrop(4),
-                coneDrop(3),
-                coneDrop(2),
-                coneDrop(1),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
+                new ParallelStep(new IStep[] {
+                        new IKRobotStep(0, 0, 0, 2),
+                        new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 3),
+                }),
+                new ParkingStep(StateKeys.CONE_POSITION)
+//                coneDrop(2),
+//                coneDrop(1),
 //                coneDrop(1),
         };
     }
