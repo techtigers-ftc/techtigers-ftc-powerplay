@@ -30,7 +30,10 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
                 }),
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.3),
                 new ParallelStep(new IStep[] {
-                        new IKFieldStep(180, 120, 80, 1.2),
+                        new SerialStep(new IStep[] {
+                                new IKRobotStep(0, 0, 80, 1),
+                                new IKFieldStep(180, 120, 80, 0.5),
+                        }),
                         new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, height, 0.5),
                 }),
         });
@@ -39,27 +42,27 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
     @Override
     protected IStep[] configSteps() throws ProfileCalculationException {
         return new IStep[]{
-//                new NoOpStep(0.5),
-//                new PoseStep(20, 89, 0),
-//                new P2PDriveStep(1.6, 3),
-//                new DeadReckonDriveStep(0.5, 0.4, 0),
-//                new ParallelStep(new IStep[]{
-//                        new SerialStep(new IStep[]{
-//                                new IKRobotStep(5, -10, 80, 1.8),
-//                                new IKRobotStep(20, 20, 80, 0.5),
-//                        }),
-//                        new P2PDriveStep(3.3, 1),
-//                }),
-//                new P2PDriveStep(1.1, 2),
-                new PoseStep(152, 146, Math.PI/2.0),
+                new NoOpStep(0.5),
+                new PoseStep(20, 89, 0),
+                new P2PDriveStep(1.6, 3),
+                new DeadReckonDriveStep(0.5, 0.4, 0),
+                new ParallelStep(new IStep[]{
+                        new SerialStep(new IStep[]{
+                                new IKRobotStep(5, -10, 80, 1.8),
+                                new IKRobotStep(20, 20, 80, 0.5),
+                        }),
+                        new P2PDriveStep(3.3, 1),
+                }),
+                new P2PDriveStep(1.1, 2),
+//                new PoseStep(152, 150, Math.PI/2.0),
                 new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 1),
                 new ParallelStep(new IStep[] {
                         new IKFieldStep(180, 120, 80, 0.5),
                 }),
-//                coneDrop(4),
-//                coneDrop(3),
-//                coneDrop(2),
-//                coneDrop(1),
+                coneDrop(4),
+                coneDrop(3),
+                coneDrop(2),
+                coneDrop(1),
 //                coneDrop(1),
         };
     }

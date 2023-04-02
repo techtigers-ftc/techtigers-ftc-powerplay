@@ -30,7 +30,7 @@ public class ArmProfileBuilder {
      */
     public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
         State state = State.getInstance();
-        double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
+        double rotationDegrees = Math.toDegrees(targetArmState.rotationPos) + 7;
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
         double wristDegrees = Math.max(Math.min(-baseDegrees + jointDegrees, 90), 0);
@@ -62,9 +62,8 @@ public class ArmProfileBuilder {
                 ArmProfileConstants.JOINT_SECONDS_PER_POWER, 0));
         double wristDuration = Math.max(Math.max(baseDuration, jointDuration), rotationDuration);
 
-//        State state = State.getInstance();
 //        System.out.println("-----------------------------------");
-//        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
+        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
 //        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK);
 //        System.out.printf("Durations: %f , %f , %f, %f \n", rotationDuration, baseDuration, jointDuration, slideDuration);
 //        System.out.printf("Current: %f, %f, %f, %f \n", currentArmState.rotationPos, currentArmState.basePos, currentArmState.jointPos, slideNow);

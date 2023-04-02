@@ -130,7 +130,7 @@ public class IntakeProfileBuilder {
     public static ActionProfile createAutoReceiveProfile(int height) {
         State state = State.getInstance();
 
-        double LOCALIZATION_OFFSET = 33.25;
+        double LOCALIZATION_OFFSET = 29.25;
 
         double[] heights = new double[] {0, 0.68, 0.66, 0.62, 0.58, 0.54};
         double[] slidePositions = new double[] {0, 31, 31, 32, 31, 31};
