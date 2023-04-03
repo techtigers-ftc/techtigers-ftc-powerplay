@@ -7,7 +7,6 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ActionProfile;
-import team.techtigers.ftc.core.motion.ContinuousServoAction;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
 import team.techtigers.ftc.core.motion.NothingAction;
@@ -48,18 +47,21 @@ public class IntakeProfileBuilder {
              */
             case "ground_transfer":
                 return new ActionProfile(
+//                        new SerialAction(new IAction[] {
+//                                new MotorAction(1, 0.3, claw.getPosition(), "claw"),
+//                                new NothingAction(0.75),
+//                                new ParallelAction(new IAction[]{
+//                                        new MotorAction(60, 2, leftSlide.getCurrentPosition(), "slides"),
+//                                        new SerialAction(new IAction[] {
+//                                                new NothingAction(0.1),
+//                                                new MotorAction(0.075, 1.2, leftIntake.getPosition(), "intake"),
+//                                                new MotorAction(0, 0.3, claw.getPosition(), "claw"),
+//                                                new MotorAction(0.5, 0.3, leftIntake.getPosition(), "intake"),
+//                                        })
+//                                }),
+//                        })
                         new SerialAction(new IAction[] {
-                                new MotorAction(1, 0.3, claw.getPosition(), "claw"),
-                                new NothingAction(0.75),
-                                new ParallelAction(new IAction[]{
-                                        new MotorAction(60, 2, leftSlide.getCurrentPosition(), "slides"),
-                                        new SerialAction(new IAction[] {
-                                                new NothingAction(0.1),
-                                                new MotorAction(0.075, 1.2, leftIntake.getPosition(), "intake"),
-                                                new MotorAction(0, 0.3, claw.getPosition(), "claw"),
-                                                new MotorAction(0.5, 0.3, leftIntake.getPosition(), "intake"),
-                                        })
-                                }),
+                                new MotorAction(0.075, 0.01, leftIntake.getPosition(), "intake")
                         })
                 );
             /*
@@ -82,23 +84,19 @@ public class IntakeProfileBuilder {
              * The base position for the intake so it doesn't interfere with the arm picking up the cone
              * from the nest
              */
-            case "base":
+            case "standby":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-//                                new MotorAction(0, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                 new MotorAction(0.3, 0.5, leftIntake.getPosition(), "intake"),
                         })
                 );
+
             /*
-             * Moves the intake to a position just before the cone(s).
+             * Position at the height to drop on ground junctions
              */
-            case "wait":
+            case "ground_position":
                 return new ActionProfile(
-                        new ParallelAction(new IAction[]{
-                                new MotorAction(1025, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                                new MotorAction(0.7, 0.5, leftIntake.getPosition(), "intake"),
-                                new MotorAction(0, 0.5, claw.getPosition(), "claw"),
-                        })
+                        new MotorAction(0.68, 0.01, leftIntake.getPosition(), "intake")
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);
@@ -106,21 +104,21 @@ public class IntakeProfileBuilder {
     }
 
     /**
-     * Method to create a profile to receive a cone
-     * @param pos The intake pos (short or long)
+     * Method to create a profile to go to the grab position a minimum distance from the arm
      * @return An action profile to go to the position to grab a cone
      */
-    public static ActionProfile createReceiveProfile(int pos) {
-        double[] slidePositions = new double[] {0, 1150, 140};
+    public static ActionProfile createGrabProfile() {
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
         Servo claw = hwManager.getIntakeClaw();
 
+        double slidePos = Math.max(leftSlide.getCurrentPosition(), 140);
+
         return new ActionProfile(
                 new ParallelAction(new IAction[]{
-                    new MotorAction(0, 0.1, claw.getPosition(), "claw"),
-                    new MotorAction(slidePositions[pos], 0.5, leftSlide.getCurrentPosition(), "slides"),
+                    new MotorAction(0, 0.3, claw.getPosition(), "claw"),
+                    new MotorAction(slidePos, 0.5, leftSlide.getCurrentPosition(), "slides"),
                     new MotorAction(0.7, 0.01, leftIntake.getPosition(), "intake"),
                 })
         );

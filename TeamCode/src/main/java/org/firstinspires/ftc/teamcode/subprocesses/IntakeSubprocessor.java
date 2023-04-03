@@ -33,6 +33,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         timer = new ElapsedTime();
         profile = null;
         // Slide Power, Slide Position, Intake Servo, Intake Claw
+        // 0.25
         outputValues = new double[]{SLIDE_POWER, 0, 0.25, 0};
         profileName = "none";
         lastReceive = 0;
@@ -59,7 +60,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         if (isAuto) {
             profile = IntakeProfileBuilder.createAutoReceiveProfile(height);
         } else {
-            profile = IntakeProfileBuilder.createReceiveProfile(height);
+            profile = IntakeProfileBuilder.createGrabProfile();
         }
         timer.reset();
         this.profileName = "receive";
@@ -88,7 +89,6 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             } else {
                 startProfile("transfer");
             }
-            startProfile("transfer");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
             startProfile("tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2 && profileName != "transfer") {
@@ -98,9 +98,9 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
                 startProfile("transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
-            startProfile("base");
-        } else if (state.getValue(StateKeys.INTAKE_WAIT) == 1) {
-            startProfile("wait");
+            startProfile("standby");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {
+            startProfile("ground_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
         }

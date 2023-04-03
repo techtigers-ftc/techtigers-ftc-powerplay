@@ -65,10 +65,10 @@ public class DefaultOpmode extends BaseOpMode {
                         new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),
-                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-                        new IntakeOutput(),
-                        new SlidesManipulatorOutput("horizontal")
-                }),
+//                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
+//                        new IntakeOutput(),
+//                        new SlidesManipulatorOutput("horizontal")
+//                }),
                 new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -94,6 +94,6 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Arm Claw Pos", HardwareManager.getInstance().getClawServo().getPosition());
 //        telemetry.addData("Left Intake Pos", HardwareManager.getInstance().getLeftIntakeServo().getPosition());
 //        telemetry.addData("Right Intake Pos", HardwareManager.getInstance().getRightIntakeServo().getPosition());
-        telemetry.addData("Horizontal Slide ticks", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
+//        telemetry.addData("Horizontal Slide ticks", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
     }
 }
