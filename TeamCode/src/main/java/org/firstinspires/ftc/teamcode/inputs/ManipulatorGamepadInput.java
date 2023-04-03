@@ -104,15 +104,15 @@ public class ManipulatorGamepadInput implements IInput {
 
         if (time.seconds() > 0.3) {
             if (gamepad.left_stick_x != 0 || gamepad.left_stick_y != 0 || gamepad.left_trigger > 0 || gamepad.right_trigger > 0) {
-                armExtension += gamepad.left_stick_y;
+                armExtension -= gamepad.left_stick_y;
                 armExtension = Math.min(Math.max(armExtension, 0), 40);
-                armDegrees -= gamepad.left_stick_x * 2;
+                armDegrees += gamepad.left_stick_x * 2;
                 armDegrees = Math.min(Math.max(armDegrees, -150), 150);
 
                 armX = (armExtension + CLAW_LENGTH) * Math.cos(Math.toRadians(armDegrees));
                 armY = (armExtension + CLAW_LENGTH) * Math.sin(Math.toRadians(armDegrees));
 
-                armZ += 10 * (-gamepad.left_trigger + gamepad.right_trigger);
+                armZ += 3 * (-gamepad.left_trigger + gamepad.right_trigger);
                 armZ = Math.min(SlideConstants.VERTICAL_SLIDE_MAX_CM, Math.max(SlideConstants.VERTICAL_SLIDE_MIN_CM, armZ));
 
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);

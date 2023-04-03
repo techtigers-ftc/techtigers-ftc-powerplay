@@ -46,11 +46,15 @@ public abstract class BaseSubprocessor<T> implements ISubprocessor<T> {
         } else {
             HashMap<String, Double> profileState;
 
-            if (timer.seconds() > profile.getDuration() || cancel(state)) {
+            if (timer.seconds() > profile.getDuration()) {
                 profileState = profile.getFinalPosition();
                 profile = null;
             } else {
                 profileState = profile.getOutputPowers(timer.seconds());
+            }
+
+            if (cancel(state)) {
+                profile = null;
             }
 
             setProfileValues(profileState);
