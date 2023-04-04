@@ -64,21 +64,21 @@ public class DriverGamepadInput implements IInput {
 
     @Override
     public void update(State state) throws StatePropertyNotFoundException {
-        intakeSlidePos = (-gamepad.left_trigger + gamepad.right_trigger) * 10;
+        intakeSlidePos = (-gamepad.left_trigger + gamepad.right_trigger) * 15;
 
         state.setValue(StateKeys.INTAKE_SLIDE_POSITION, intakeSlidePos);
 
-//        double intakePos = 0;
-//        if (time.seconds() > 0.3) {
-//            if (gamepad.left_bumper) {
-//                intakePos = -0.1;
-//                time.reset();
-//            } else if (gamepad.right_bumper) {
-//                intakePos = 0.1;
-//                time.reset();
-//            }
-//        }
-//        state.setValue(StateKeys.INTAKE_SERVO_POS, intakePos);
+        double intakePos = 0;
+        if (time.seconds() > 0.3) {
+            if (gamepad.dpad_left) {
+                intakePos = -0.05;
+                time.reset();
+            } else if (gamepad.dpad_right) {
+                intakePos = 0.05;
+                time.reset();
+            }
+        }
+        state.setValue(StateKeys.INTAKE_SERVO_POS, intakePos);
 
         if (gamepad.left_bumper) {
             // Grab
@@ -93,6 +93,7 @@ public class DriverGamepadInput implements IInput {
             // Standby
             state.setValue(StateKeys.INTAKE_GOTO_POS, 3);
         } else if (gamepad.y) {
+            // Ground
             state.setValue(StateKeys.INTAKE_GOTO_POS, 4);
         } else {
             state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
@@ -106,10 +107,10 @@ public class DriverGamepadInput implements IInput {
         }
 
         if (time.seconds() > 0.5) {
-            if (gamepad.start && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
+            if (gamepad.guide && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
                 time.reset();
                 state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 1);
-            } else if (gamepad.start && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 1) {
+            } else if (gamepad.guide && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 1) {
                 time.reset();
                 HardwareManager.getInstance().resetHorizontalEncoders();
                 state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 0);

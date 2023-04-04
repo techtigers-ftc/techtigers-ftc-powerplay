@@ -39,7 +39,7 @@ public class IntakeProfileBuilder {
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
                                 new MotorAction(60, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                                new MotorAction(0.075, 0.01, leftIntake.getPosition(), "intake"),
+                                new MotorAction(0.35, 1, leftIntake.getPosition(), "intake")
                         })
                 );
             /*
@@ -47,21 +47,17 @@ public class IntakeProfileBuilder {
              */
             case "ground_transfer":
                 return new ActionProfile(
-//                        new SerialAction(new IAction[] {
-//                                new MotorAction(1, 0.3, claw.getPosition(), "claw"),
-//                                new NothingAction(0.75),
-//                                new ParallelAction(new IAction[]{
-//                                        new MotorAction(60, 2, leftSlide.getCurrentPosition(), "slides"),
-//                                        new SerialAction(new IAction[] {
-//                                                new NothingAction(0.1),
-//                                                new MotorAction(0.075, 1.2, leftIntake.getPosition(), "intake"),
-//                                                new MotorAction(0, 0.3, claw.getPosition(), "claw"),
-//                                                new MotorAction(0.5, 0.3, leftIntake.getPosition(), "intake"),
-//                                        })
-//                                }),
-//                        })
                         new SerialAction(new IAction[] {
-                                new MotorAction(0.075, 0.01, leftIntake.getPosition(), "intake")
+                                new MotorAction(1, 0.5, claw.getPosition(), "claw"),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(60, 1.8, leftSlide.getCurrentPosition(), "slides"),
+                                        new SerialAction(new IAction[] {
+                                                new NothingAction(0.1),
+                                                new MotorAction(0.25, 1.2, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
+                                                new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
+                                        })
+                                }),
                         })
                 );
             /*
@@ -87,7 +83,7 @@ public class IntakeProfileBuilder {
             case "standby":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new MotorAction(0.3, 0.5, leftIntake.getPosition(), "intake"),
+                                new MotorAction(0.7, 0.5, leftIntake.getPosition(), "intake"),
                         })
                 );
 
@@ -96,7 +92,7 @@ public class IntakeProfileBuilder {
              */
             case "ground_position":
                 return new ActionProfile(
-                        new MotorAction(0.68, 0.01, leftIntake.getPosition(), "intake")
+                        new MotorAction(0.85, 0.01, leftIntake.getPosition(), "intake")
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);
@@ -119,7 +115,7 @@ public class IntakeProfileBuilder {
                 new ParallelAction(new IAction[]{
                     new MotorAction(0, 0.3, claw.getPosition(), "claw"),
                     new MotorAction(slidePos, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                    new MotorAction(0.7, 0.01, leftIntake.getPosition(), "intake"),
+                    new MotorAction(0.9, 0.01, leftIntake.getPosition(), "intake"),
                 })
         );
     }
@@ -134,7 +130,7 @@ public class IntakeProfileBuilder {
 
         double LOCALIZATION_OFFSET = 27.25;
 
-        double[] heights = new double[] {0, 0.68, 0.66, 0.62, 0.58, 0.54};
+        double[] heights = new double[] {0, 0.9, 0.86, 0.82, 0.78, 0.74};
         double[] slidePositions = new double[] {0, 31, 31, 32, 31, 31};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();

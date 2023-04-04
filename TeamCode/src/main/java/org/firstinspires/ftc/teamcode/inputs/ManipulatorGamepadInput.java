@@ -176,10 +176,10 @@ public class ManipulatorGamepadInput implements IInput {
         }
 
         if (time.seconds() > 0.5) {
-            if (gamepad.start && state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE) == 0) {
+            if (gamepad.guide && state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE) == 0) {
                 time.reset();
                 state.setValue(StateKeys.VERTICAL_SAFE_TOGGLE, 1);
-            } else if (gamepad.start && state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE) == 1) {
+            } else if (gamepad.guide && state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE) == 1) {
                 time.reset();
                 HardwareManager.getInstance().resetVerticalEncoders();
                 state.setValue(StateKeys.VERTICAL_SAFE_TOGGLE, 0);
