@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
@@ -100,6 +101,14 @@ public class DriverGamepadInput implements IInput {
             state.setValue(StateKeys.INTAKE_CLAW, 1);
         } else if (gamepad.b) {
             state.setValue(StateKeys.INTAKE_CLAW, 0);
+        }
+
+        if (gamepad.start && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
+            state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 1);
+
+        } else if (gamepad.start && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 1) {
+            HardwareManager.getInstance().resetHorizontalEncoders();
+            state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 0);
         }
 
         if (gamepad.x && time.seconds() > 0.5) {

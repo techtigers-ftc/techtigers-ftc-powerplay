@@ -72,8 +72,10 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[0] = SLIDE_POWER;
 
         outputValues[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
-        outputValues[1] = Math.max(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MIN_TICKS);
-        outputValues[1] = Math.min(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MAX_TICKS);
+        if(state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
+            outputValues[1] = Math.max(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MIN_TICKS);
+            outputValues[1] = Math.min(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MAX_TICKS);
+        }
 
         outputValues[2] += state.getValue(StateKeys.INTAKE_SERVO_POS);
         outputValues[2] = Math.max(outputValues[2], 0);
