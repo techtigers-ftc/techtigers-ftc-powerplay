@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.inversekinematics.Junction;
 import org.firstinspires.ftc.teamcode.inversekinematics.Quadrant;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.SlideConstants;
 
 import team.techtigers.ftc.core.Hardware;
@@ -82,6 +83,7 @@ public class ManipulatorGamepadInput implements IInput {
         state.setValue(StateKeys.START_IK_PROFILE, 0);
 
         state.setValue(StateKeys.MANIPULATOR_CANCEL, 0);
+        state.setValue(StateKeys.VERTICAL_SAFE_TOGGLE, 0);
 
     }
 
@@ -170,6 +172,17 @@ public class ManipulatorGamepadInput implements IInput {
                 time.reset();
             } else {
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
+            }
+        }
+
+        if (time.seconds() > 0.5) {
+            if (gamepad.start && state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE) == 0) {
+                time.reset();
+                state.setValue(StateKeys.VERTICAL_SAFE_TOGGLE, 1);
+            } else if (gamepad.start && state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE) == 1) {
+                time.reset();
+                HardwareManager.getInstance().resetVerticalEncoders();
+                state.setValue(StateKeys.VERTICAL_SAFE_TOGGLE, 0);
             }
         }
 

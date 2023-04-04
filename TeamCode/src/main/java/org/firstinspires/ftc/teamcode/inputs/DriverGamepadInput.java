@@ -57,6 +57,8 @@ public class DriverGamepadInput implements IInput {
         state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
         state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
 
+        state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 0);
+
         time.reset();
     }
 
@@ -103,12 +105,15 @@ public class DriverGamepadInput implements IInput {
             state.setValue(StateKeys.INTAKE_CLAW, 0);
         }
 
-        if (gamepad.start && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
-            state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 1);
-
-        } else if (gamepad.start && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 1) {
-            HardwareManager.getInstance().resetHorizontalEncoders();
-            state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 0);
+        if (time.seconds() > 0.5) {
+            if (gamepad.start && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
+                time.reset();
+                state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 1);
+            } else if (gamepad.start && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 1) {
+                time.reset();
+                HardwareManager.getInstance().resetHorizontalEncoders();
+                state.setValue(StateKeys.HORIZONTAL_SAFE_TOGGLE, 0);
+            }
         }
 
         if (gamepad.x && time.seconds() > 0.5) {
