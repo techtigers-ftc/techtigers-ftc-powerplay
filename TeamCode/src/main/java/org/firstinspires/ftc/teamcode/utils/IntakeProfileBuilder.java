@@ -31,14 +31,12 @@ public class IntakeProfileBuilder {
         Servo leftIntake = hwManager.getLeftIntakeServo();
         Servo claw = hwManager.getIntakeClaw();
         State state = State.getInstance();
-        state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
 
         switch (profile) {
             /*
              * Tucks the intake in as far as possible
              */
             case "tuck":
-                state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
                                 new MotorAction(60, 0.5, leftSlide.getCurrentPosition(), "slides"),
@@ -49,7 +47,6 @@ public class IntakeProfileBuilder {
              * Moves the intake to the position to transfer the cone from the ground to the nest, and then goes to base
              */
             case "ground_transfer":
-                state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
                 return new ActionProfile(
 //                        new SerialAction(new IAction[] {
 //                                new MotorAction(1, 0.3, claw.getPosition(), "claw"),
@@ -72,7 +69,6 @@ public class IntakeProfileBuilder {
              * Moves the intake to the position to transfer the cone to the nest, and then goes to base
              */
             case "transfer":
-                state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.1, claw.getPosition(), "claw"),
@@ -90,7 +86,6 @@ public class IntakeProfileBuilder {
              * from the nest
              */
             case "standby":
-                state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
                                 new MotorAction(0.3, 0.5, leftIntake.getPosition(), "intake"),
@@ -101,13 +96,11 @@ public class IntakeProfileBuilder {
              * Position at the height to drop on ground junctions
              */
             case "ground_position":
-                state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
                 return new ActionProfile(
                         new MotorAction(0.68, 0.01, leftIntake.getPosition(), "intake")
                 );
 
             case "out_da_way":
-                state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
                 return new ActionProfile(
                         new MotorAction(0.3, 0.5, leftIntake.getPosition(), "intake")
                 );

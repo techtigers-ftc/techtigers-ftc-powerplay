@@ -38,6 +38,8 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         profileName = "none";
         lastReceive = 0;
         this.isAuto = isAuto;
+        State state = State.getInstance();
+        state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
     }
 
     /**
@@ -72,7 +74,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[0] = SLIDE_POWER;
 
         outputValues[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
-        if(state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
+        if (state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
             outputValues[1] = Math.max(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MIN_TICKS);
             outputValues[1] = Math.min(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MAX_TICKS);
         }
@@ -87,25 +89,31 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
 
         if (profileName == "receive" && state.getValue(StateKeys.INTAKE_CLAW_DISTANCE) == 1) {
             if (lastReceive == 1) {
+                state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
                 startProfile("ground_transfer");
             } else {
                 startProfile("transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
+            state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
             startProfile("tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2 && profileName != "transfer") {
             if (lastReceive == 1) {
                 ;
             } else {
+                state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
                 startProfile("transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
+            state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
             startProfile("standby");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {
+            state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
             startProfile("ground_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
+            state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
             startProfile("out_da_way");
         }
     }
