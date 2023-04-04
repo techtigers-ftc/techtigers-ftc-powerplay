@@ -95,7 +95,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             startProfile("tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2 && profileName != "transfer") {
             if (lastReceive == 1) {
-                startProfile("ground_transfer");
+                ;
             } else {
                 startProfile("transfer");
             }
@@ -105,6 +105,8 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             startProfile("ground_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
+            startProfile("out_da_way");
         }
     }
 
