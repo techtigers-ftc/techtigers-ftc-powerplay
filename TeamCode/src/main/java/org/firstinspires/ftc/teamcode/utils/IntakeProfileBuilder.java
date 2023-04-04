@@ -30,6 +30,7 @@ public class IntakeProfileBuilder {
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
         Servo claw = hwManager.getIntakeClaw();
+        State state = State.getInstance();
 
         switch (profile) {
             /*

@@ -19,7 +19,6 @@ import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
  */
 public class DriverGamepadInput implements IInput {
     private Gamepad gamepad;
-    private DistanceSensor distanceSensor;
     private double intakeSlidePos;
     private int gearIndex;
     private boolean isWaiting;
@@ -154,6 +153,5 @@ public class DriverGamepadInput implements IInput {
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
         gamepad = (Gamepad) hardwareManager.getHardware(Hardware.GAMEPAD_1);
-        distanceSensor = (DistanceSensor) hardwareManager.getHardware(Hardware.DISTANCE_SENSOR);
     }
 }

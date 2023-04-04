@@ -38,6 +38,8 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         profileName = "none";
         lastReceive = 0;
         this.isAuto = isAuto;
+        State state = State.getInstance();
+        state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
     }
 
     /**
@@ -72,7 +74,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[0] = SLIDE_POWER;
 
         outputValues[1] += state.getValue(StateKeys.INTAKE_SLIDE_POSITION);
-        if(state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
+        if (state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {
             outputValues[1] = Math.max(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MIN_TICKS);
             outputValues[1] = Math.min(outputValues[1], SlideConstants.HORIZONTAL_SLIDE_MAX_TICKS);
         }
@@ -84,6 +86,12 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[3] = state.getValue(StateKeys.INTAKE_CLAW);
         outputValues[3] = Math.max(outputValues[3], 0);
         outputValues[3] = Math.min(outputValues[3], 1);
+
+        if (profileName == "receive" || profileName == "ground_transfer" || profileName == "tuck") {
+            state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
+        } else {
+            state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
+        }
 
         if (profileName == "receive" && state.getValue(StateKeys.INTAKE_CLAW_DISTANCE) == 1) {
             if (lastReceive == 1) {
@@ -105,7 +113,12 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             startProfile("ground_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 || state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 1) {
+                startProfile("standby");
+            }
         }
+
     }
 
     @Override
