@@ -134,6 +134,40 @@ public class ArmProfileBuilder {
                                         "slidePosition"),
                         }),
                 }));
+            case "delayed_receive":
+                return new ActionProfile(new SerialAction(new IAction[]{
+                        new NothingAction(0.7),
+                        new SerialAction(new IAction[]{
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                0.5,
+                                                rotationDuration + 0.75,
+                                                currentArmState.rotationPos,
+                                                "rotation"),
+                                        new MotorAction(
+                                                0,
+                                                baseDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                0,
+                                                jointDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                }),
+                                new SlideAction(
+                                        targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                        slideDuration,
+                                        currentArmState.slidePos,
+                                        "slidePower",
+                                        "slidePosition"),
+                        }),
+                }));
             case "drop":
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new SlideAction(
@@ -167,9 +201,8 @@ public class ArmProfileBuilder {
                 }));
 
             case "delayed_drop":
-                return new ActionProfile(new SerialAction(
-                        new IAction[]{
-                                new NothingAction(0.7),
+                return new ActionProfile(new SerialAction(new IAction[]{
+                        new NothingAction(0.7),
                         new SlideAction(
                                 targetArmState.slidePos / (ArmProfileConstants.SLIDE_CM_PER_TICK),
                                 slideDuration,

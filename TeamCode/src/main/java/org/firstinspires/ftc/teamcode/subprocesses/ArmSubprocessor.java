@@ -121,7 +121,11 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
-            startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0){
+                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
+            } else {
+                startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "delayed_receive");
+            }
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
             if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0){
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");

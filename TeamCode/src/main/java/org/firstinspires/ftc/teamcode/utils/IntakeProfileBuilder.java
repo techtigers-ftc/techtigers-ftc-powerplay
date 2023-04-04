@@ -99,11 +99,6 @@ public class IntakeProfileBuilder {
                 return new ActionProfile(
                         new MotorAction(0.68, 0.01, leftIntake.getPosition(), "intake")
                 );
-
-            case "out_da_way":
-                return new ActionProfile(
-                        new MotorAction(0.3, 0.5, leftIntake.getPosition(), "intake")
-                );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);
         }

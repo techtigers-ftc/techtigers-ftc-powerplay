@@ -87,35 +87,38 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[3] = Math.max(outputValues[3], 0);
         outputValues[3] = Math.min(outputValues[3], 1);
 
+        if (profileName == "receive" || profileName == "ground_transfer" || profileName == "tuck") {
+            state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
+        } else {
+            state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
+        }
+
         if (profileName == "receive" && state.getValue(StateKeys.INTAKE_CLAW_DISTANCE) == 1) {
             if (lastReceive == 1) {
-                state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
                 startProfile("ground_transfer");
             } else {
                 startProfile("transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
-            state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
             startProfile("tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2 && profileName != "transfer") {
             if (lastReceive == 1) {
-                ;
+                startProfile("ground_transfer");
             } else {
-                state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
                 startProfile("transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
-            state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
             startProfile("standby");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {
-            state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
             startProfile("ground_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
-        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
-            state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
-            startProfile("out_da_way");
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 || state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 1) {
+                startProfile("standby");
+            }
         }
+
     }
 
     @Override
