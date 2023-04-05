@@ -87,7 +87,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[3] = Math.max(outputValues[3], 0);
         outputValues[3] = Math.min(outputValues[3], 1);
 
-        if (profileName == "receive" || profileName == "ground_transfer" || profileName == "tuck") {
+        if (profileName == "ground_transfer" || profileName == "tuck") {
             state.setValue(StateKeys.IS_INTAKE_TUCKED, 1);
         } else {
             state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);

@@ -85,7 +85,7 @@ public class DriverGamepadInput implements IInput {
         } else if (gamepad.right_bumper) {
             // Transfer
             state.setValue(StateKeys.INTAKE_GOTO_POS, 2);
-        } else if (gamepad.dpad_down) {
+        } else if (gamepad.dpad_down || gamepad.left_stick_button) {
             // Tuck
             state.setValue(StateKeys.INTAKE_GOTO_POS, 1);
         } else if (gamepad.dpad_up) {
