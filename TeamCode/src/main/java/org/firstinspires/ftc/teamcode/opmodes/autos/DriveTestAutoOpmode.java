@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -20,6 +21,7 @@ import team.techtigers.ftc.core.opmodes.steps.PoseStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
 @Autonomous(name = "DRIVE TEST", group = "TEST")
+@Disabled
 public class DriveTestAutoOpmode extends DefaultAutoOpmode {
 
     private SerialStep coneDrop(int height) {
