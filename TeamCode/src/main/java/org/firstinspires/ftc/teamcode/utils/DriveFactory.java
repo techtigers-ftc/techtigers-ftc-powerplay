@@ -24,7 +24,7 @@ public class DriveFactory {
      */
     public static ActionProfile getDrive(int driveIndex) throws StatePropertyNotFoundException, ProfileCalculationException {
         State state = State.getInstance();
-        Pid[] LONG_X_PID = new Pid[]{new Pid(0.02, 0, 0), new Pid(0, 0, 0), new Pid(0, 0, 0)};
+        Pid[] LONG_X_PID = new Pid[]{new Pid(0.03, 0, 0), new Pid(0, 0, 0), new Pid(0.02, 0, 0)};
         Pid[] SHORT_Y_PID = new Pid[]{new Pid(0, 0, 0), new Pid(-0.1, -25, 0), new Pid(0, 0, 0)};
         Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.4, -320, -60)};
 
@@ -34,7 +34,7 @@ public class DriveFactory {
             case 1:
                 // Drive forward
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(2.5, robotStart, new Pose2D(150, 89, 0), LONG_X_PID),
+                        new P2PDriveAction(2, robotStart, new Pose2D(150, 92, 0), LONG_X_PID),
                 }));
             case 2:
                 // TURN LEFT

@@ -67,13 +67,18 @@ public class IntakeProfileBuilder {
             case "transfer":
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
-                                new MotorAction(1, 0.1, claw.getPosition(), "claw"),
-                                new NothingAction(0.5),
-                                new MotorAction(0.04, 1, leftIntake.getPosition(), "intake"),
-                                new MotorAction(0, 0.5, claw.getPosition(), "claw"),
-                                new ParallelAction(new IAction[] {
-                                        new MotorAction(0.4, 0.5, leftIntake.getPosition(), "intake"),
-                                        new MotorAction(60, 1, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(1, 0.5, claw.getPosition(), "claw"),
+                                new ParallelAction(new IAction[]{
+                                        new SerialAction(new IAction[] {
+                                                new NothingAction(0.5),
+                                                new MotorAction(60, 1.3, leftSlide.getCurrentPosition(), "slides"),
+                                        }),
+                                        new SerialAction(new IAction[] {
+                                                new NothingAction(0.1),
+                                                new MotorAction(0.25, 1.2, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
+                                                new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
+                                        })
                                 }),
                         })
                 );
@@ -129,7 +134,8 @@ public class IntakeProfileBuilder {
     public static ActionProfile createAutoReceiveProfile(int height) {
         State state = State.getInstance();
 
-        double LOCALIZATION_OFFSET = 27.25;
+        double LOCALIZATION_OFFSET = 20.25;
+        double CONE_DIAMETER = 4;
 
         double[] heights = new double[] {0, 0.9, 0.86, 0.82, 0.78, 0.74};
         double[] slidePositions = new double[] {0, 31, 31, 32, 31, 31};
@@ -140,7 +146,7 @@ public class IntakeProfileBuilder {
 
         try {
             slideDistance = (Math.abs(state.getValue(StateKeys.ROBOT_Y))
-                    - slidePositions[height] - LOCALIZATION_OFFSET)
+                    - slidePositions[height] - LOCALIZATION_OFFSET - CONE_DIAMETER)
                     / SlideConstants.HORIZONTAL_CM_PER_TICK;
         } catch (StatePropertyNotFoundException e) {
             throw new RuntimeException(e.getMessage());
