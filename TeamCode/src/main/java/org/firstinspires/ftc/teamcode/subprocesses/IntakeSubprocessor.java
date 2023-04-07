@@ -40,6 +40,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         this.isAuto = isAuto;
         State state = State.getInstance();
         state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
+
     }
 
     /**
