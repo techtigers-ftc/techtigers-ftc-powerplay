@@ -46,13 +46,13 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
     protected IStep[] configSteps() throws ProfileCalculationException {
         return new IStep[]{
                 new NoOpStep(0.5),
-                new PoseStep(20, 92, 0),
-                new NoOpStep(0.1),
+                new PoseStep(92, 20, Math.PI/2),
+//                new NoOpStep(0.1),
                 new P2PDriveStep(2.1, 1),
-                new P2PDriveStep(1, 2),
-                new NoOpStep(0.5),
-                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 2.5),
-                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2)
+//                new P2PDriveStep(1, 2),
+//                new NoOpStep(0.5),
+//                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 2.5),
+//                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2)
 //                coneDrop(2),
 //                coneDrop(1),
 //                coneDrop(1),

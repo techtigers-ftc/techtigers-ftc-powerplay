@@ -62,9 +62,11 @@ public class P2PDriveAction implements IAction {
             State state = State.getInstance();
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.duration)) {
-                double xPower = -this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X) - start.x));
-                double yPower = -this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y) - start.y));
+                double xPower = this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X) - start.x));
+                double yPower = this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y) - start.y));
                 double turnPower = this.headingPid.calculateOutput(target.orientation - state.getValue(StateKeys.ROBOT_HEADING));
+
+                System.out.println("Powers: " + xPower + ", " + yPower + ", " + turnPower);
 
                 outputPowers.put("xPower", xPower);
                 outputPowers.put("yPower", yPower);
