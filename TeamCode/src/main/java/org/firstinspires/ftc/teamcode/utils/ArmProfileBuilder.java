@@ -49,7 +49,7 @@ public class ArmProfileBuilder {
 
         double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 
-        double slideTarget = targetArmState.slidePos;
+        double slideTarget = Math.max(targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK, 10);
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
 
         double slideDuration = Math.abs((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM);
