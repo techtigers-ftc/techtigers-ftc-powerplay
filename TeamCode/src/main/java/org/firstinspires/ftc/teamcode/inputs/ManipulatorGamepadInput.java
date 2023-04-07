@@ -162,6 +162,14 @@ public class ManipulatorGamepadInput implements IInput {
                 armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
                 state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 3);
                 time.reset();
+            } else if (gamepad.right_stick_button) {
+                armX = 0;
+                armY = 0;
+                armZ = poleHeights[selectedHeight];
+                armDegrees = Math.toDegrees(InverseKinematicsPositionCalculator.calculateRotation(armX, armY, 0));
+                armExtension = Math.sqrt(Math.pow(armX, 2) + Math.pow(armY, 2)) - CLAW_LENGTH;
+                state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 3);
+                time.reset();
             } else if (gamepad.dpad_down) {
                 armX = 0;
                 armY = 0;

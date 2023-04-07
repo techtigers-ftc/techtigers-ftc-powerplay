@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.utils;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.actions.DistanceAction;
+
 import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
@@ -32,6 +34,18 @@ public class IntakeProfileBuilder {
         Servo claw = hwManager.getIntakeClaw();
         State state = State.getInstance();
 
+        if (profile.equals("ground_transfer")) {
+            try {
+                if (state.getValue(StateKeys.INTAKE_CLAW) == 1) {
+                    profile = "close_transfer";
+                } else {
+                    profile = "distance_transfer";
+                }
+            } catch (StatePropertyNotFoundException e) {
+                throw new RuntimeException(e.getMessage());
+            }
+        }
+
         switch (profile) {
             /*
              * Tucks the intake in as far as possible
@@ -44,14 +58,15 @@ public class IntakeProfileBuilder {
                         })
                 );
             /*
-             * Moves the intake to the position to transfer the cone from the ground to the nest, and then goes to base
+             * Moves the slides out till it senses a cone and grabs
              */
-            case "ground_transfer":
+            case "distance_transfer":
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
+                                new DistanceAction(3, leftSlide.getCurrentPosition(), "slides"),
                                 new MotorAction(1, 0.5, claw.getPosition(), "claw"),
                                 new ParallelAction(new IAction[]{
-                                        new MotorAction(60, 1.8, leftSlide.getCurrentPosition(), "slides"),
+                                        new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
                                                 new MotorAction(0.25, 1.2, leftIntake.getPosition(), "intake"),
@@ -59,12 +74,31 @@ public class IntakeProfileBuilder {
                                                 new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
                                         })
                                 }),
+                                new MotorAction(60, 0.5, 200, "slides"),
                         })
                 );
             /*
-             * Moves the intake to the position to transfer the cone to the nest, and then goes to base
+             * Transfers to nest immediately
              */
-            case "transfer":
+            case "close_transfer":
+                return new ActionProfile(
+                        new SerialAction(new IAction[] {
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                                        new SerialAction(new IAction[] {
+                                                new NothingAction(0.1),
+                                                new MotorAction(0.25, 1.2, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
+                                                new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
+                                        })
+                                }),
+                                new MotorAction(60, 0.5, 200, "slides"),
+                        })
+                );
+            /*
+             * Transfers to nest using a distance sensor
+             */
+            case "auto_transfer":
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.5, claw.getPosition(), "claw"),

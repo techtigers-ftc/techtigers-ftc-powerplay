@@ -17,10 +17,7 @@ public class SerialAction implements IAction {
      */
     public SerialAction(IAction[] actions) {
         this.actions = actions;
-        duration = 0;
-        for (IAction action : this.actions) {
-            this.duration = duration + action.getDuration();
-        }
+        calculateDuration();
     }
 
     /**
@@ -35,17 +32,21 @@ public class SerialAction implements IAction {
         for (IAction action : this.actions) {
             if (pointer < action.getDuration()) {
                 action.update(pointer, outputPowers);
+                calculateDuration();
                 return;
             }
             pointer = pointer - action.getDuration();
         }
+
     }
 
-    /**
-     * Gets the duration the serial action will run for
-     *
-     * @return Duration
-     */
+    private void calculateDuration() {
+        duration = 0;
+        for (IAction action : this.actions) {
+            duration += action.getDuration();
+        }
+    }
+
     @Override
     public double getDuration() {
         return duration;

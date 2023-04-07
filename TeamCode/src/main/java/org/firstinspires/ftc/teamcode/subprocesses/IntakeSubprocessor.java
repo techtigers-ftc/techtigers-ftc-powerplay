@@ -93,19 +93,14 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
         }
 
-        if (profileName == "receive" && state.getValue(StateKeys.INTAKE_CLAW_DISTANCE) == 1) {
-            if (lastReceive == 1) {
-                startProfile("ground_transfer");
-            } else {
-                startProfile("transfer");
-            }
-        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
+
+        if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
             startProfile("tuck");
-        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2 && profileName != "transfer") {
-            if (lastReceive == 1) {
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
+            if (!isAuto) {
                 startProfile("ground_transfer");
             } else {
-                startProfile("transfer");
+                startProfile("auto_transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
             startProfile("standby");
@@ -127,6 +122,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[1] = profileState.containsKey("slides") ? profileState.get("slides") : outputValues[1];
         outputValues[2] = profileState.containsKey("intake") ? profileState.get("intake") : outputValues[2];
         outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
+        State.getInstance().setValue(StateKeys.INTAKE_CLAW, outputValues[3]);
     }
 
     @Override

@@ -22,6 +22,7 @@ import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.CombinedLocalizer;
 import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
+import team.techtigers.ftc.core.inputs.DistanceSensorInput;
 import team.techtigers.ftc.core.inputs.EncoderInput;
 import team.techtigers.ftc.core.inputs.IInput;
 import team.techtigers.ftc.core.inputs.ImuInput;
@@ -50,6 +51,7 @@ public class DefaultOpmode extends BaseOpMode {
                 new DriverGamepadInput(),
                 new ManipulatorGamepadInput("blue"),
 //                new ImuInput(),
+                new DistanceSensorInput(),
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
@@ -87,8 +89,10 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
         telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
 //        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
-//        telemetry.addData("Horizontal Slide ticks", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
-//        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
+        telemetry.addData("Left Horiz Current", HardwareManager.getInstance().getLeftHorizontalSlide().getCurrentPosition());
+        telemetry.addData("Left Horiz Target", HardwareManager.getInstance().getLeftHorizontalSlide().getTargetPosition());
+        telemetry.addData("Right Horiz Current", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
+        telemetry.addData("Right Horiz Target", HardwareManager.getInstance().getRightHorizontalSlide().getTargetPosition());//        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
 //        telemetry.addData("ARM Y", state.getValue(StateKeys.ARM_POS_Y));
 //        telemetry.addData("ARM Z", state.getValue(StateKeys.ARM_POS_Z));
 //        telemetry.addData("Intake Claw Pos", HardwareManager.getInstance().getIntakeClaw().getPosition());
@@ -97,5 +101,6 @@ public class DefaultOpmode extends BaseOpMode {
 //        telemetry.addData("Right Intake Pos", HardwareManager.getInstance().getRightIntakeServo().getPosition());
         telemetry.addData("HORIZ Unsafe Mode", state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE));
         telemetry.addData("VERT Unsafe Mode", state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE));
+        telemetry.addData("Distance", state.getValue(StateKeys.DISTANCE_SENSOR));
     }
 }

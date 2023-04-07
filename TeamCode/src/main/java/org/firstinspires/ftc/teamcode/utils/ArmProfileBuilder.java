@@ -169,35 +169,38 @@ public class ArmProfileBuilder {
                         }),
                 }));
             case "drop":
-                return new ActionProfile(new SerialAction(new IAction[]{
+                return new ActionProfile(new ParallelAction(new IAction[]{
                         new SlideAction(
                                 targetArmState.slidePos / (ArmProfileConstants.SLIDE_CM_PER_TICK),
                                 slideDuration,
                                 currentArmState.slidePos,
                                 "slidePower",
                                 "slidePosition"),
-                        new ParallelAction(new IAction[]{
+                        new SerialAction(new IAction[]{
+                                new NothingAction(0.75),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                baseTarget,
+                                                baseDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                jointTarget,
+                                                jointDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                }),
                                 new MotorAction(
-                                        baseTarget,
-                                        baseDuration,
-                                        currentArmState.basePos,
-                                        "base"),
-                                new MotorAction(
-                                        jointTarget,
-                                        jointDuration,
-                                        currentArmState.jointPos,
-                                        "joint"),
-                                new MotorAction(
-                                        wristTarget,
-                                        wristDuration,
-                                        currentArmState.wristPos,
-                                        "wrist"),
-                        }),
-                        new MotorAction(
-                                rotationTarget,
-                                rotationDuration,
-                                currentArmState.rotationPos,
-                                "rotation"),
+                                        rotationTarget,
+                                        rotationDuration,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
+                        })
                 }));
 
             case "delayed_drop":
@@ -209,28 +212,31 @@ public class ArmProfileBuilder {
                                 currentArmState.slidePos,
                                 "slidePower",
                                 "slidePosition"),
-                        new ParallelAction(new IAction[]{
+                        new SerialAction(new IAction[]{
+                                new NothingAction(0.75),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                baseTarget,
+                                                baseDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                jointTarget,
+                                                jointDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                }),
                                 new MotorAction(
-                                        baseTarget,
-                                        baseDuration,
-                                        currentArmState.basePos,
-                                        "base"),
-                                new MotorAction(
-                                        jointTarget,
-                                        jointDuration,
-                                        currentArmState.jointPos,
-                                        "joint"),
-                                new MotorAction(
-                                        wristTarget,
-                                        wristDuration,
-                                        currentArmState.wristPos,
-                                        "wrist"),
-                        }),
-                        new MotorAction(
-                                rotationTarget,
-                                rotationDuration,
-                                currentArmState.rotationPos,
-                                "rotation"),
+                                        rotationTarget,
+                                        rotationDuration,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
+                        })
                 }));
 
             default:
