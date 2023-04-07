@@ -31,8 +31,15 @@ public class P2PDriveAction implements IAction {
         this.duration = duration;
         this.start = start;
         this.target = target;
-        this.xProfile = MotionProfileBuilder.build(target.x - start.x, duration, 80, 999999999);
-        this.yProfile = MotionProfileBuilder.build(target.y - start.y, duration, 80, 999999999);
+
+        // rotate to account for heading
+        double dFx = target.x - start.x;
+        double dFy = target.y - start.y;
+        double dRx = dFx * Math.cos(-target.orientation) - dFy * Math.sin(-target.orientation);
+        double dRy = dFx * Math.sin(-target.orientation) + dFy *Math.cos(-target.orientation);
+
+        this.xProfile = MotionProfileBuilder.build(dRx, duration, 80, 999999999);
+        this.yProfile = MotionProfileBuilder.build(dRy, duration, 80, 999999999);
         this.xTracker = new MotionTracker(xProfile, pids[0]);
         this.yTracker = new MotionTracker(yProfile, pids[1]);
         this.headingPid = pids[2];

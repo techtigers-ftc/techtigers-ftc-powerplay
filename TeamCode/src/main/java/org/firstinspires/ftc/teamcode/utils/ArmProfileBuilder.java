@@ -35,6 +35,7 @@ public class ArmProfileBuilder {
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
         double wristDegrees = Math.max(Math.min(-baseDegrees + jointDegrees, 90), 0);
+        System.out.println("Rotation Deg: " + rotationDegrees);
 
         double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
         double baseTarget = baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE;
