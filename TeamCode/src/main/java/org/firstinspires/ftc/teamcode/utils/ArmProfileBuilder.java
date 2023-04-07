@@ -177,7 +177,7 @@ public class ArmProfileBuilder {
                                 "slidePower",
                                 "slidePosition"),
                         new SerialAction(new IAction[]{
-                                new NothingAction(0.75),
+                                new NothingAction(0.25),
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
                                                 baseTarget,
@@ -213,7 +213,7 @@ public class ArmProfileBuilder {
                                 "slidePower",
                                 "slidePosition"),
                         new SerialAction(new IAction[]{
-                                new NothingAction(0.75),
+                                new NothingAction(0.25),
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
                                                 baseTarget,
