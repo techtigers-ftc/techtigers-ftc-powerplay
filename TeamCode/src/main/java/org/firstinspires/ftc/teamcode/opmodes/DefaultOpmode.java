@@ -64,11 +64,11 @@ public class DefaultOpmode extends BaseOpMode {
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
                 new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
-                        new ArmOutput(),
+//                        new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),
                 new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-                        new IntakeOutput(),
+//                        new IntakeOutput(),
                         new SlidesManipulatorOutput("horizontal")
                 }),
                 new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
@@ -89,10 +89,14 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
         telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
 //        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
-        telemetry.addData("Left Horiz Current", HardwareManager.getInstance().getLeftHorizontalSlide().getCurrentPosition());
-        telemetry.addData("Left Horiz Target", HardwareManager.getInstance().getLeftHorizontalSlide().getTargetPosition());
-        telemetry.addData("Right Horiz Current", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
-        telemetry.addData("Right Horiz Target", HardwareManager.getInstance().getRightHorizontalSlide().getTargetPosition());//        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
+//        telemetry.addData("Left Horiz Current", HardwareManager.getInstance().getLeftHorizontalSlide().getCurrentPosition());
+//        telemetry.addData("Left Horiz Target", HardwareManager.getInstance().getLeftHorizontalSlide().getTargetPosition());
+//        telemetry.addData("Right Horiz Current", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
+//        telemetry.addData("Right Horiz Target", HardwareManager.getInstance().getRightHorizontalSlide().getTargetPosition());//        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
+        telemetry.addData("Left Vert Current", HardwareManager.getInstance().getLeftVerticalSlide().getCurrentPosition());
+        telemetry.addData("Left Vert Target", HardwareManager.getInstance().getLeftVerticalSlide().getTargetPosition());
+        telemetry.addData("Right Vert Current", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
+        telemetry.addData("Right Vert Target", HardwareManager.getInstance().getRightVerticalSlide().getTargetPosition());//        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
 //        telemetry.addData("ARM Y", state.getValue(StateKeys.ARM_POS_Y));
 //        telemetry.addData("ARM Z", state.getValue(StateKeys.ARM_POS_Z));
 //        telemetry.addData("Intake Claw Pos", HardwareManager.getInstance().getIntakeClaw().getPosition());

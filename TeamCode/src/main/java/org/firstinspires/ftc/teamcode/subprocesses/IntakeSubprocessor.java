@@ -20,7 +20,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private int lastReceive;
     private boolean isAuto;
 
-    private final double SLIDE_POWER = 1;
+    private final double SLIDE_POWER = 0.5;
 
     public IntakeSubprocessor() {
         this(false);

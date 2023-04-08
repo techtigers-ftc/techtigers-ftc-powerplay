@@ -40,7 +40,7 @@ public class DistanceAction implements IAction {
             throw new RuntimeException(e.getMessage());
         }
 
-        outputPowers.put(key, outputPowers.get(key) + 5);
+        outputPowers.put(key, outputPowers.get(key) + 15);
     }
 
     @Override
