@@ -72,7 +72,7 @@ public class DeadwheelLocalizer implements IInput {
         double rX = (dn1 + dn2) / 2;
         double rY = (dn3 - (dn2 - dn1) * verticalDistance / lateralDistance);
 
-        double theta = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta / 2;
+        double theta = -(state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta / 2);
         double fX = state.getValue(StateKeys.DEADWHEEL_ROBOT_X) + rX * Math.cos(theta) - rY * Math.sin(theta);
         double fY = state.getValue(StateKeys.DEADWHEEL_ROBOT_Y) - (rX * Math.sin(theta) + rY * Math.cos(theta));
         double fH = state.getValue(StateKeys.DEADWHEEL_ROBOT_HEADING) + rTheta;

@@ -47,9 +47,10 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
         return new IStep[]{
                 new NoOpStep(0.5),
                 new PoseStep(92, 20, Math.PI/2),
-//                new NoOpStep(0.1),
+                new NoOpStep(0.1),
                 new P2PDriveStep(2.1, 1),
-//                new P2PDriveStep(1, 2),
+                new P2PDriveStep(1.1, 2),
+                new P2PDriveStep(1.3, 6),
 //                new NoOpStep(0.5),
 //                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 2.5),
 //                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2)
