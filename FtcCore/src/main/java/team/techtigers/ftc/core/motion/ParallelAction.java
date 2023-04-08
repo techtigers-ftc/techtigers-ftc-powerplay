@@ -16,10 +16,7 @@ public class ParallelAction implements IAction {
      */
     public ParallelAction(IAction[] actions) {
         this.actions = actions;
-        duration = 0;
-        for (IAction action : actions) {
-            duration = Math.max(duration, action.getDuration());
-        }
+        calculateDuration();
     }
 
     /**
@@ -33,6 +30,14 @@ public class ParallelAction implements IAction {
             for (IAction action : actions) {
                 action.update(time, outputPowers);
             }
+            calculateDuration();
+        }
+    }
+
+    private void calculateDuration() {
+        duration = 0;
+        for (IAction action : actions) {
+            duration = Math.max(duration, action.getDuration());
         }
     }
 

@@ -50,7 +50,7 @@ public class ArmProfileBuilder {
 
         double wristTarget = wristDegrees * ArmProfileConstants.WRIST_POWER_PER_DEGREE;
 
-        double slideTarget = targetArmState.slidePos;
+        double slideTarget = Math.max(targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK, 100);
         double slideNow = currentArmState.slidePos * ArmProfileConstants.SLIDE_CM_PER_TICK;
 
         double slideDuration = Math.abs((slideTarget - slideNow) * ArmProfileConstants.SLIDE_SECONDS_PER_CM);
@@ -76,7 +76,7 @@ public class ArmProfileBuilder {
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new ParallelAction(new IAction[]{
                                 new MotorAction(
-                                        targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                        slideTarget,
                                         slideDuration,
                                         currentArmState.slidePos,
                                         "slidePosition"),
@@ -128,7 +128,7 @@ public class ArmProfileBuilder {
                                                 "wrist"),
                                 }),
                                 new SlideAction(
-                                        targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                        slideTarget,
                                         slideDuration,
                                         currentArmState.slidePos,
                                         "slidePower",
@@ -162,7 +162,7 @@ public class ArmProfileBuilder {
                                                 "wrist"),
                                 }),
                                 new SlideAction(
-                                        targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK,
+                                        slideTarget,
                                         slideDuration,
                                         currentArmState.slidePos,
                                         "slidePower",
@@ -170,68 +170,74 @@ public class ArmProfileBuilder {
                         }),
                 }));
             case "drop":
-                return new ActionProfile(new SerialAction(new IAction[]{
+                return new ActionProfile(new ParallelAction(new IAction[]{
                         new SlideAction(
-                                targetArmState.slidePos / (ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                slideTarget,
                                 slideDuration,
                                 currentArmState.slidePos,
                                 "slidePower",
                                 "slidePosition"),
-                        new ParallelAction(new IAction[]{
+                        new SerialAction(new IAction[]{
+                                new NothingAction(0.25),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                baseTarget,
+                                                baseDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                jointTarget,
+                                                jointDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                }),
                                 new MotorAction(
-                                        baseTarget,
-                                        baseDuration,
-                                        currentArmState.basePos,
-                                        "base"),
-                                new MotorAction(
-                                        jointTarget,
-                                        jointDuration,
-                                        currentArmState.jointPos,
-                                        "joint"),
-                                new MotorAction(
-                                        wristTarget,
-                                        wristDuration,
-                                        currentArmState.wristPos,
-                                        "wrist"),
-                        }),
-                        new MotorAction(
-                                rotationTarget,
-                                rotationDuration,
-                                currentArmState.rotationPos,
-                                "rotation"),
+                                        rotationTarget,
+                                        rotationDuration,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
+                        })
                 }));
 
             case "delayed_drop":
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new NothingAction(0.7),
                         new SlideAction(
-                                targetArmState.slidePos / (ArmProfileConstants.SLIDE_CM_PER_TICK),
+                                slideTarget,
                                 slideDuration,
                                 currentArmState.slidePos,
                                 "slidePower",
                                 "slidePosition"),
-                        new ParallelAction(new IAction[]{
+                        new SerialAction(new IAction[]{
+                                new NothingAction(0.25),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                baseTarget,
+                                                baseDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                jointTarget,
+                                                jointDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                }),
                                 new MotorAction(
-                                        baseTarget,
-                                        baseDuration,
-                                        currentArmState.basePos,
-                                        "base"),
-                                new MotorAction(
-                                        jointTarget,
-                                        jointDuration,
-                                        currentArmState.jointPos,
-                                        "joint"),
-                                new MotorAction(
-                                        wristTarget,
-                                        wristDuration,
-                                        currentArmState.wristPos,
-                                        "wrist"),
-                        }),
-                        new MotorAction(
-                                rotationTarget,
-                                rotationDuration,
-                                currentArmState.rotationPos,
-                                "rotation"),
+                                        rotationTarget,
+                                        rotationDuration,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
+                        })
                 }));
 
             default:
