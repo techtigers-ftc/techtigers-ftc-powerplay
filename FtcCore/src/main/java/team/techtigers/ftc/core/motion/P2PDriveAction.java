@@ -31,8 +31,14 @@ public class P2PDriveAction implements IAction {
         this.duration = duration;
         this.start = start;
         this.target = target;
-        this.xProfile = MotionProfileBuilder.build(target.x - start.x, duration, 80, 999999999);
-        this.yProfile = MotionProfileBuilder.build(target.y - start.y, duration, 80, 999999999);
+
+        // rotate to account for heading
+        double dFx = target.x - start.x;
+        double dFy = target.y - start.y;
+        Pose2D newVector = rotateFieldToRobot(dFx, dFy, start.orientation);
+
+        this.xProfile = MotionProfileBuilder.build(newVector.x, duration, 80, 999999999);
+        this.yProfile = MotionProfileBuilder.build(newVector.y, duration, 80, 999999999);
         this.xTracker = new MotionTracker(xProfile, pids[0]);
         this.yTracker = new MotionTracker(yProfile, pids[1]);
         this.headingPid = pids[2];
@@ -55,9 +61,16 @@ public class P2PDriveAction implements IAction {
             State state = State.getInstance();
             this.currTime = state.getValue(StateKeys.TIME);
             if (this.currTime < (this.initialTime + this.duration)) {
-                double xPower = -this.xTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_X) - start.x));
-                double yPower = -this.yTracker.calculateOutput(new MotionState(0, 0, state.getValue(StateKeys.ROBOT_Y) - start.y));
-                double turnPower = this.headingPid.calculateOutput(target.orientation - state.getValue(StateKeys.ROBOT_HEADING));
+                double dFx = state.getValue(StateKeys.ROBOT_X) - start.x;
+                double dFy = state.getValue(StateKeys.ROBOT_Y) - start.y;
+                Pose2D newVector = rotateFieldToRobot(dFx, dFy, state.getValue(StateKeys.ROBOT_HEADING));
+
+                double xPower = -this.xTracker.calculateOutput(
+                        new MotionState(0, 0, newVector.x));
+                double yPower = this.yTracker.calculateOutput(
+                        new MotionState(0, 0, newVector.y));
+                double turnPower = this.headingPid.calculateOutput(
+                        target.orientation - state.getValue(StateKeys.ROBOT_HEADING));
 
                 outputPowers.put("xPower", xPower);
                 outputPowers.put("yPower", yPower);
@@ -70,6 +83,12 @@ public class P2PDriveAction implements IAction {
         } catch (Exception e) {
             throw new RuntimeException(e.getMessage());
         }
+    }
+
+    private Pose2D rotateFieldToRobot(double dFx, double dFy, double orientation) {
+        double dRx = dFx * Math.cos(-orientation) - dFy * Math.sin(-orientation);
+        double dRy = dFx * Math.sin(-orientation) + dFy * Math.cos(-orientation);
+        return new Pose2D(dRx, dRy, 0);
     }
 
     @Override

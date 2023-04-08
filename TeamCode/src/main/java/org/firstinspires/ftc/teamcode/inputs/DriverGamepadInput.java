@@ -135,7 +135,7 @@ public class DriverGamepadInput implements IInput {
             state.setValue(StateKeys.TURN_POWER, 0.5 * gamepad.right_stick_x * GEARS[gearIndex]);
         }
 
-        if (gamepad.back) {
+        if (gamepad.back || gamepad.right_stick_button) {
             state.setValue(StateKeys.DRIVER_CANCEL, 1);
         } else {
             state.setValue(StateKeys.DRIVER_CANCEL, 0);

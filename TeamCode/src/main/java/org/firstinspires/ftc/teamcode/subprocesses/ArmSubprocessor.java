@@ -89,7 +89,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         ArmState currentArmState = getCurrentArmState();
 
         double deltaX = x - pose.x;
-        double deltaY = y - pose.y;
+        double deltaY = -(y - pose.y);
 
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height, pose.orientation);
 

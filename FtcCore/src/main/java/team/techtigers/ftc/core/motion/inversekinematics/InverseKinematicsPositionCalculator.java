@@ -38,7 +38,9 @@ public class InverseKinematicsPositionCalculator {
      */
     public static double calculateRotation(double x, double y, double currentHeading) {
         double totalAngle = Math.atan2(y, x) + currentHeading;
-
+        if (totalAngle > Math.PI) {
+            totalAngle -= 2*Math.PI;
+        }
         return totalAngle;
     }
 }

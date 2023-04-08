@@ -1,80 +1,53 @@
 package org.firstinspires.ftc.teamcode.actions;
 
-import com.qualcomm.robotcore.hardware.DistanceSensor;
-import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.utils.SlideConstants;
 
 import java.util.HashMap;
 
+import team.techtigers.ftc.core.State;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.IAction;
-import team.techtigers.ftc.core.utils.Pid;
+import team.techtigers.ftc.core.opmodes.steps.IStep;
 
-/**
- * Moves slides to a point a certain distance away from something
- */
 public class DistanceAction implements IAction {
+    private double distance;
+    private String key;
     private double duration;
-    private final double targetDistance;
-    private final double initialPosition;
-    private final String key;
-    private DistanceSensor sensor;
-    private int counter;
-    private Pid pid;
+    private double initialPosition;
 
-    /**
-     * Initializes values for the distance action
-     *
-     * @param targetDistance  Target distance for the sensor
-     * @param initialDistance Initial distance of the sensor
-     * @param sensor The distance sensor
-     * @param key The key of the slides
-     */
-    public DistanceAction(double targetDistance, double initialDistance, DistanceSensor sensor, String key) {
-        this.targetDistance = targetDistance;
-        this.initialPosition = initialDistance / SlideConstants.HORIZONTAL_CM_PER_TICK;
+    public DistanceAction(double distance, double intitialPosition, String key) {
+        this.distance = distance;
         this.key = key;
-        this.sensor = sensor;
-        this.counter = 0;
-        this.pid = new Pid(SlideConstants.HORIZONTAL_CM_PER_TICK, 0, 0);
         this.duration = Double.POSITIVE_INFINITY;
+        this.initialPosition = intitialPosition;
     }
 
-    /**
-     * Calculates the position of the servo at a given time
-     *
-     * @param time         Current time in seconds
-     * @param outputPowers The hashmap that the action sets powers in
-     */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
-        if (counter == 0) {
-            pid.reset();
-            counter++;
-        }
-        double error = targetDistance - sensor.getDistance(DistanceUnit.CM);
+        State state = State.getInstance();
 
-        if (Math.abs(error) < 2) {
-            duration = time;
-            return;
+        if (outputPowers.get(key) == null) {
+            outputPowers.put(key, initialPosition);
         }
-        double targetPosition = pid.calculateOutput(error) + initialPosition;
-        outputPowers.put(key, targetPosition);
+        try {
+            if (state.getValue(StateKeys.DISTANCE_SENSOR) <= distance
+                    || outputPowers.get(key) > SlideConstants.HORIZONTAL_SLIDE_MAX_TICKS) {
+                duration = time;
+                return;
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
+        }
+
+        outputPowers.put(key, outputPowers.get(key) + 15);
     }
 
-    /**
-     * Returns duration for action in seconds
-     *
-     * @return The total duration of the action
-     */
     @Override
     public double getDuration() {
         return duration;
     }
 
     @Override
-    public void setFinalPosition(HashMap<String, Double> outputPowers) {
-        outputPowers.put(key, targetDistance / SlideConstants.HORIZONTAL_CM_PER_TICK);
-    }
+    public void setFinalPosition(HashMap<String, Double> outputPowers) {}
 }
