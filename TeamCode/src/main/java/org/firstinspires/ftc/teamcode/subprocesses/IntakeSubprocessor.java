@@ -20,7 +20,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private int lastReceive;
     private boolean isAuto;
 
-    private final double SLIDE_POWER = 0.5;
+    private final double SLIDE_POWER = 1;
 
     public IntakeSubprocessor() {
         this(false);
@@ -95,23 +95,27 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         }
 
 
-        if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1) {
+        if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1 && state.getValue(StateKeys.IS_ARM_DROPPING) == 0) {
             startProfile("tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
             if (!isAuto) {
                 startProfile("ground_transfer");
-            } else {
+            }
+            else {
                 startProfile("auto_transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
+            // was standby
             startProfile("standby");
-        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 4) {
+        } else if (state.getValue(StateKeys.INTAKE_GROUND_POS) == 1) {
             startProfile("ground_position");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 5) {
+            startProfile("powerstack_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 || state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
             if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 1) {
-                startProfile("standby");
+                startReceiveProfile(1);
             }
         }
 

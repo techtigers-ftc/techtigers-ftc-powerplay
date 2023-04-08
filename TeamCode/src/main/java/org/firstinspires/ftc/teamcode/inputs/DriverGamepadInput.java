@@ -88,22 +88,33 @@ public class DriverGamepadInput implements IInput {
         } else if (gamepad.dpad_down || gamepad.left_stick_button) {
             // Tuck
             state.setValue(StateKeys.INTAKE_GOTO_POS, 1);
-        } else if (gamepad.dpad_up) {
-            // Standby
-            state.setValue(StateKeys.INTAKE_GOTO_POS, 3);
-        } else if (gamepad.y) {
-            // Ground
-            state.setValue(StateKeys.INTAKE_GOTO_POS, 4);
+        }
+//        else if (gamepad.dpad_right) {
+//            // Standby
+//            state.setValue(StateKeys.INTAKE_GOTO_POS, 3);
+//        }
+        else if (gamepad.dpad_up) {
+            state.setValue(StateKeys.INTAKE_GOTO_POS, 5);
         } else {
             state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
             state.setValue(StateKeys.INTAKE_GOTO_POS, 0);
         }
 
         if (gamepad.a) {
-            state.setValue(StateKeys.INTAKE_CLAW, 1);
-        } else if (gamepad.b) {
-            state.setValue(StateKeys.INTAKE_CLAW, 0);
+            if (time.seconds() > 0.3) {
+                if (state.getValue(StateKeys.INTAKE_CLAW) == 1) {
+                    state.setValue(StateKeys.INTAKE_CLAW, 0);
+                } else {
+                    state.setValue(StateKeys.INTAKE_CLAW, 1);
+                }
+                time.reset();
+            }
+//            if
+//            state.setValue(StateKeys.INTAKE_CLAW, 1);
         }
+//        else if (gamepad.b) {
+//            state.setValue(StateKeys.INTAKE_CLAW, 0);
+//        }
 
         if (time.seconds() > 0.5) {
             if (gamepad.guide && state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE) == 0) {

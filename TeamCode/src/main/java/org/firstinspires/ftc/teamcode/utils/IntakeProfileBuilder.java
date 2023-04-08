@@ -63,7 +63,7 @@ public class IntakeProfileBuilder {
             case "distance_transfer":
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
-                                new DistanceAction(3, leftSlide.getCurrentPosition(), "slides"),
+//                                new DistanceAction(3, leftSlide.getCurrentPosition(), "slides"),
                                 new MotorAction(1, 0.5, claw.getPosition(), "claw"),
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
@@ -133,6 +133,16 @@ public class IntakeProfileBuilder {
             case "ground_position":
                 return new ActionProfile(
                         new MotorAction(0.85, 0.01, leftIntake.getPosition(), "intake")
+                );
+            /*
+             * Extend the slides out while moving
+             */
+            case "powerstack_position":
+                return new ActionProfile(
+                       new ParallelAction(new IAction[]{
+                               new MotorAction(0.9, 0.5, claw.getPosition(), "intake"),
+                               new MotorAction(1035, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                       })
                 );
             default:
                 throw new IllegalArgumentException("Unknown profile: " + profile);

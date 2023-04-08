@@ -21,6 +21,7 @@ import org.firstinspires.ftc.teamcode.utils.SlideConstants;
  */
 public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     private final boolean isAuto;
+    private String lastProfile = "";
 
     private static final double SLIDE_MIN = SlideConstants.VERTICAL_SLIDE_MIN_TICKS;
     private static final double SLIDE_MAX = SlideConstants.VERTICAL_SLIDE_MAX_TICKS;
@@ -115,22 +116,35 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         double stateArmX = state.getValue(StateKeys.ARM_POS_X);
         double stateArmY = state.getValue(StateKeys.ARM_POS_Y);
         double stateArmZ = state.getValue(StateKeys.ARM_POS_Z);
+//        if (profile)
+        if (!((this.lastProfile.equals("receive")) || (this.lastProfile.equals("delayed_receive")))) {
+            state.setValue(StateKeys.IS_ARM_DROPPING, 1);
+        } else {
+            state.setValue(StateKeys.IS_ARM_DROPPING, 0);
+        }
 
         if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
             startIKProfile(stateArmX, stateArmY, stateArmZ, state, "regular");
+            this.lastProfile = "regular";
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
+            this.lastProfile = "regular";
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
             if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0){
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
+                this.lastProfile = "receive";
+
             } else {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "delayed_receive");
+                this.lastProfile = "delayed_receive";
             }
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
-            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0){
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0) {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
+                this.lastProfile = "drop";
             } else {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "delayed_drop");
+                this.lastProfile = "delayed_drop";
             }
 
         }
