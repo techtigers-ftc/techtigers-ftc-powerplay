@@ -64,11 +64,11 @@ public class DefaultOpmode extends BaseOpMode {
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
                 new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
+                        new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),
                 new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
+                        new IntakeOutput(),
                         new SlidesManipulatorOutput("horizontal")
                 }),
                 new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{

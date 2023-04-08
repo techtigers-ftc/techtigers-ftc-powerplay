@@ -32,7 +32,7 @@ public class ManipulatorGamepadInput implements IInput {
     private final double clawPos;
     private final int multiplier;
     private int selectedHeight;
-    private final double[] poleHeights = new double[]{27, 53, 87};
+    private final double[] poleHeights = new double[]{27, 53, 85};
     private boolean isWaiting;
 
     private final double CLAW_LENGTH = 11;
