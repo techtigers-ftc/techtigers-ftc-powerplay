@@ -27,11 +27,18 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     @Override
     public void update(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
-        leftSlide.setPower(instructions.getSlidePower());
-        rightSlide.setPower(instructions.getSlidePower());
+        double slideAverage = (leftSlide.getCurrentPosition() + rightSlide.getCurrentPosition())/2;
+        double slideChange = Math.abs(instructions.getSlidePosition() - slideAverage);
+        if (slideChange > 10) {
+//            leftSlide.setPower(instructions.getSlidePower());
+//            rightSlide.setPower(instructions.getSlidePower());
 
-        leftSlide.setTargetPosition((int) instructions.getSlidePosition());
-        rightSlide.setTargetPosition((int) instructions.getSlidePosition());
+            leftSlide.setTargetPosition((int) instructions.getSlidePosition());
+            rightSlide.setTargetPosition((int) instructions.getSlidePosition());
+        } else {
+            leftSlide.setTargetPosition(Math.max(leftSlide.getCurrentPosition(), 0));
+            rightSlide.setTargetPosition(Math.max(rightSlide.getCurrentPosition(), 0));
+        }
     }
 
     @Override

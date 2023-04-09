@@ -15,7 +15,7 @@ public class SlideConstants {
     // TUNE
     public static double HORIZONTAL_SLIDE_MAX_CM = 95.0; // + 33
 
-    public static double HORIZONTAL_SLIDE_MIN_TICKS = 0;
+    public static double HORIZONTAL_SLIDE_MIN_TICKS = 30;
     public static double HORIZONTAL_SLIDE_MIN_CM = 0;
     public static double HORIZONTAL_CM_PER_TICK = HORIZONTAL_SLIDE_MAX_CM/HORIZONTAL_SLIDE_MAX_TICKS;
 }
