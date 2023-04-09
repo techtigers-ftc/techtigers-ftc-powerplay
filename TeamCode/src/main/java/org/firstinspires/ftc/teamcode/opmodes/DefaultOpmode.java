@@ -65,7 +65,7 @@ public class DefaultOpmode extends BaseOpMode {
         return new SubsystemSet(new ISubsystem[]{
                 new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
                         new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
+                        new SlidesManipulatorOutput("vertical")
                 }),
                 new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
                         new IntakeOutput(),

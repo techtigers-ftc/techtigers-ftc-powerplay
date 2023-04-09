@@ -237,6 +237,7 @@ public class HardwareManager implements IHardwareManager {
 //            leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             leftVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             leftVerticalSlide.setTargetPosition(0);
+            leftVerticalSlide.setPower(1);
             leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
             hardware.put(Hardware.LEFT_VERTICAL_SLIDE, leftVerticalSlide);
         }
@@ -247,6 +248,7 @@ public class HardwareManager implements IHardwareManager {
 //            rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             rightVerticalSlide.setTargetPosition(0);
+            rightVerticalSlide.setPower(1);
             hardware.put(Hardware.RIGHT_VERTICAL_SLIDE, rightVerticalSlide);
             rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         }
