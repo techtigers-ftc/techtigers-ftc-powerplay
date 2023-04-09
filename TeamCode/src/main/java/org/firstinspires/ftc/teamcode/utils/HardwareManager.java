@@ -214,9 +214,9 @@ public class HardwareManager implements IHardwareManager {
             leftHorizontalSlide = hardwareMap.get(DcMotor.class, "left_horizontal_slide");
             leftHorizontalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 //            leftHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            leftHorizontalSlide.setTargetPosition(0);
             leftHorizontalSlide.setPower(1);
-            leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             hardware.put(Hardware.LEFT_HORIZONTAL_SLIDE, leftHorizontalSlide);
         }
 
@@ -224,9 +224,9 @@ public class HardwareManager implements IHardwareManager {
             rightHorizontalSlide = hardwareMap.get(DcMotor.class, "right_horizontal_slide");
             rightHorizontalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
 //            rightHorizontalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            rightHorizontalSlide.setTargetPosition(0);
             rightHorizontalSlide.setPower(1);
-            rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             hardware.put(Hardware.RIGHT_HORIZONTAL_SLIDE, rightHorizontalSlide);
         }
 
@@ -236,8 +236,7 @@ public class HardwareManager implements IHardwareManager {
             leftVerticalSlide.setDirection(DcMotorSimple.Direction.REVERSE);
 //            leftVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             leftVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-            leftVerticalSlide.setTargetPosition(0);
-            leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            leftVerticalSlide.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             hardware.put(Hardware.LEFT_VERTICAL_SLIDE, leftVerticalSlide);
         }
 
@@ -246,9 +245,8 @@ public class HardwareManager implements IHardwareManager {
             rightVerticalSlide.setDirection(DcMotorSimple.Direction.FORWARD);
 //            rightVerticalSlide.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             rightVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-            rightVerticalSlide.setTargetPosition(0);
+            rightVerticalSlide.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             hardware.put(Hardware.RIGHT_VERTICAL_SLIDE, rightVerticalSlide);
-            rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         }
 
         // Servos
@@ -393,24 +391,18 @@ public class HardwareManager implements IHardwareManager {
 
     public void resetHorizontalEncoders() {
         rightHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightHorizontalSlide.setPower(1);
-        rightHorizontalSlide.setTargetPosition(0);
-        rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        rightHorizontalSlide.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
         leftHorizontalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        leftHorizontalSlide.setPower(1);
-        leftHorizontalSlide.setTargetPosition(0);
-        leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        leftHorizontalSlide.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     public void resetVerticalEncoders() {
         rightVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightVerticalSlide.setPower(1);
-        rightVerticalSlide.setTargetPosition(0);
-        rightVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        rightVerticalSlide.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
         leftVerticalSlide.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        leftVerticalSlide.setPower(1);
-        leftVerticalSlide.setTargetPosition(0);
-        leftVerticalSlide.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        leftVerticalSlide.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
     /**
