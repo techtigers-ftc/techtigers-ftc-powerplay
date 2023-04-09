@@ -27,14 +27,24 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     @Override
     public void update(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
+        if (name.equals("vertical")) {
+            updateVertical(instructions);
+        } else {
+            updateHorizontal(instructions);
+        }
+    }
+
+    private void updateVertical(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
+        leftSlide.setTargetPosition((int) Math.max(instructions.getSlidePosition(), 0));
+        rightSlide.setTargetPosition((int) Math.max(instructions.getSlidePosition(), 0));
+    }
+
+    private void updateHorizontal(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
         double slideAverage = (leftSlide.getCurrentPosition() + rightSlide.getCurrentPosition())/2;
         double slideChange = Math.abs(instructions.getSlidePosition() - slideAverage);
 
         System.out.println("Slide Change: " + slideChange);
         if (slideChange > 10) {
-//            leftSlide.setPower(instructions.getSlidePower());
-//            rightSlide.setPower(instructions.getSlidePower());
-
             leftSlide.setTargetPosition((int) instructions.getSlidePosition());
             rightSlide.setTargetPosition((int) instructions.getSlidePosition());
         } else {
