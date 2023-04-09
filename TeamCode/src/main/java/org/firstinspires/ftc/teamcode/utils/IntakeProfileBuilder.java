@@ -120,7 +120,7 @@ public class IntakeProfileBuilder {
              * The base position for the intake so it doesn't interfere with the arm picking up the cone
              * from the nest
              */
-            case "standby":
+            case "out_da_way":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
                                 new MotorAction(0.7, 0.5, leftIntake.getPosition(), "intake"),

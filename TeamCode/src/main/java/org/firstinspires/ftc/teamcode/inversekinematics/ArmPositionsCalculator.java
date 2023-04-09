@@ -11,8 +11,8 @@ import team.techtigers.ftc.core.motion.inversekinematics.InverseKinematicsPositi
 public class ArmPositionsCalculator {
     private static final double L1 = 22.2;
     private static final double L2 = 22.506;
-    private static final double CLAW_LENGTH = 11;
-    private static final double SLIDE_MAX = 60;
+    private static final double CLAW_LENGTH = 8;
+    private static final double SLIDE_MAX = 70;
     private static final double SLIDE_MIN = SlideConstants.VERTICAL_SLIDE_MIN_CM;
 
     /**

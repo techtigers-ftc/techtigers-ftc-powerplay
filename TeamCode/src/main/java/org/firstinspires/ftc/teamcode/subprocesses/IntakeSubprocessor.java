@@ -35,7 +35,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         // Slide Power, Slide Position, Intake Servo, Intake Claw
         // 0.25
         outputValues = new double[]{SLIDE_POWER, 0, 0.45, 0};
-        profileName = "none";
+        profileName = "tuck";
         lastReceive = 0;
         this.isAuto = isAuto;
         State state = State.getInstance();
@@ -94,7 +94,6 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
         }
 
-
         if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1 && state.getValue(StateKeys.IS_ARM_DROPPING) == 0) {
             startProfile("tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
@@ -115,7 +114,8 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 || state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
             if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 1) {
-                startReceiveProfile(1);
+                startProfile("out_da_way");
+//                startReceiveProfile(1);
             }
         }
 
@@ -127,7 +127,6 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues[1] = profileState.containsKey("slides") ? profileState.get("slides") : outputValues[1];
         outputValues[2] = profileState.containsKey("intake") ? profileState.get("intake") : outputValues[2];
         outputValues[3] = profileState.containsKey("claw") ? profileState.get("claw") : outputValues[3];
-        State.getInstance().setValue(StateKeys.INTAKE_CLAW, outputValues[3]);
     }
 
     @Override
