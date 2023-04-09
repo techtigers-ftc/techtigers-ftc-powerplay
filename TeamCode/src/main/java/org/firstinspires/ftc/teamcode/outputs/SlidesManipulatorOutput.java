@@ -30,7 +30,7 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
     public SlidesManipulatorOutput(String name) {
         this.name = name;
         this.isRunning = false;
-        this.motionPID = new Pid(0.01, 0, 5);
+        this.motionPID = new Pid(0.01, 0, 0);
     }
 
     @Override
