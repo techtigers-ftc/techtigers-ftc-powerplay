@@ -30,12 +30,11 @@ public class ArmProfileBuilder {
      */
     public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
         State state = State.getInstance();
-        state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
         double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
         double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
         double wristDegrees = Math.max(Math.min(-baseDegrees + jointDegrees, 90), 0);
-        System.out.println("Rotation Deg: " + rotationDegrees);
+//        System.out.println("Rotation Deg: " + rotationDegrees);
 
         double rotationTarget = rotationDegrees * ArmProfileConstants.ROTATION_POWER_PER_DEGREE + 0.5;
         double baseTarget = baseDegrees * ArmProfileConstants.BASE_POWER_PER_DEGREE;
@@ -65,7 +64,7 @@ public class ArmProfileBuilder {
         double wristDuration = Math.max(Math.max(baseDuration, jointDuration), rotationDuration);
 
 //        System.out.println("-----------------------------------");
-        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
+//        System.out.printf("Degrees: %f , %f , %f, %f \n", rotationDegrees, baseDegrees, jointDegrees, wristDegrees);
 //        System.out.printf("Targets: %f , %f , %f, %f, %f, %f \n", rotationTarget, baseTarget, jointTarget, slideTarget, wristTarget, targetArmState.slidePos / ArmProfileConstants.SLIDE_CM_PER_TICK);
 //        System.out.printf("Durations: %f , %f , %f, %f \n", rotationDuration, baseDuration, jointDuration, slideDuration);
 //        System.out.printf("Current: %f, %f, %f, %f \n", currentArmState.rotationPos, currentArmState.basePos, currentArmState.jointPos, slideNow);
@@ -179,6 +178,11 @@ public class ArmProfileBuilder {
                                 "slidePosition"),
                         new SerialAction(new IAction[]{
                                 new NothingAction(0.25),
+                                new MotorAction(
+                                        rotationTarget,
+                                        rotationDuration,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
                                                 baseTarget,
@@ -196,11 +200,6 @@ public class ArmProfileBuilder {
                                                 currentArmState.wristPos,
                                                 "wrist"),
                                 }),
-                                new MotorAction(
-                                        rotationTarget,
-                                        rotationDuration,
-                                        currentArmState.rotationPos,
-                                        "rotation"),
                         })
                 }));
 

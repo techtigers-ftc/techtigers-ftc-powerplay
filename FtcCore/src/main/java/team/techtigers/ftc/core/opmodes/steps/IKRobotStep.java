@@ -15,7 +15,12 @@ public class IKRobotStep implements IStep{
     private final double y;
     private final double height;
     private final double duration;
+    private final int profile;
     private double counter;
+
+    public IKRobotStep(double x, double y, double height, double duration) {
+        this(x, y, height, duration, 1);
+    }
 
     /**
      * Initializes the IKStep
@@ -24,11 +29,12 @@ public class IKRobotStep implements IStep{
      * @param height The targeted height
      * @param duration THe duration of the profile
      */
-    public IKRobotStep(double x, double y, double height, double duration){
+    public IKRobotStep(double x, double y, double height, double duration, int profile){
         this.x = x;
         this.y = y;
         this.height = height;
         this.duration = duration;
+        this.profile = profile;
         counter = 0;
         currTime = new ElapsedTime();
     }
@@ -38,7 +44,7 @@ public class IKRobotStep implements IStep{
         state.setValue(StateKeys.ARM_POS_X, x);
         state.setValue(StateKeys.ARM_POS_Y, y);
         state.setValue(StateKeys.ARM_POS_Z, height);
-        state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 1);
+        state.setValue(StateKeys.START_ROBOT_IK_PROFILE, profile);
         this.isFinished = false;
         currTime.reset();
     }

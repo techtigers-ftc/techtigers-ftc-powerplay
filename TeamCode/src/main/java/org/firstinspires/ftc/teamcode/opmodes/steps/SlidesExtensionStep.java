@@ -7,6 +7,11 @@ import team.techtigers.ftc.core.opmodes.steps.IStep;
 
 public class SlidesExtensionStep implements IStep {
     boolean done = false;
+    double intakeDistance;
+
+    public SlidesExtensionStep() {
+        intakeDistance = 0;
+    }
 
     @Override
     public void init(State state) {
@@ -19,14 +24,13 @@ public class SlidesExtensionStep implements IStep {
             if (state.getValue(StateKeys.DISTANCE_SENSOR) < 3) {
                 state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
                 this.done = true;
-                state.setValue(StateKeys.INTAKE_CLAW, 1);
                 return;
             }
         } catch (Exception e) {
-
+            throw new RuntimeException(e.getMessage());
         }
 
-        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 10);
+        state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 7);
     }
 
     @Override

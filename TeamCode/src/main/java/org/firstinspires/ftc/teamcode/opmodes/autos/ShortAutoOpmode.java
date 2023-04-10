@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.SlidesExtensionStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -23,20 +24,11 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
 
     private SerialStep coneDrop(int height) {
         return new SerialStep(new IStep[]{
-                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
-                new ParallelStep(new IStep[] {
-                        new IKRobotStep(0, 0, 0, 2),
-                        new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 3),
-                }),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
-                new ParallelStep(new IStep[] {
-                        new SerialStep(new IStep[] {
-                                new IKRobotStep(0, 0, 80, 2.0),
-                                new IKFieldStep(180, 120, 80, 1),
-                        }),
-                        new SerialStep(new IStep[] {
-                                new NoOpStep(1),
-                                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, height, 0.5),
+                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, height, 1.2),
+                new ParallelStep(new IStep[]{
+                        new SerialStep(new IStep[]{
+                                new SlidesExtensionStep(),
+                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2.5),
                         })
                 }),
         });
@@ -54,7 +46,20 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
 
                 new PoseStep(90, 150, Math.PI),
                 new NoOpStep(0.1),
-                new ParkingStep(StateKeys.CONE_POSITION)
+                new ParallelStep(new IStep[] {
+                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 1.1),
+                }),
+                new ParallelStep(new IStep[] {
+                        new SerialStep(new IStep[] {
+                                new SlidesExtensionStep(),
+                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2.5),
+                        })
+                }),
+                coneDrop(4),
+                coneDrop(3),
+                coneDrop(2),
+                coneDrop(1),
+
 
 //                new P2PDriveStep(1.3, 6),
 //                new NoOpStep(0.5),

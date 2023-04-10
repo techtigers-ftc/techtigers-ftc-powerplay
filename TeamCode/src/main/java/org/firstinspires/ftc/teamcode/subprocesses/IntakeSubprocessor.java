@@ -20,7 +20,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private int lastReceive;
     private boolean isAuto;
 
-    private final double SLIDE_POWER = 1;
+    private final double SLIDE_POWER;
 
     public IntakeSubprocessor() {
         this(false);
@@ -30,6 +30,9 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
      * Initializes the Intake Subprocessor
      */
     public IntakeSubprocessor(boolean isAuto) {
+        this.isAuto = isAuto;
+        SLIDE_POWER = 1;
+
         timer = new ElapsedTime();
         profile = null;
         // Slide Power, Slide Position, Intake Servo, Intake Claw
@@ -37,10 +40,6 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         outputValues = new double[]{SLIDE_POWER, 0, 0.45, 0};
         profileName = "tuck";
         lastReceive = 0;
-        this.isAuto = isAuto;
-        State state = State.getInstance();
-        state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
-
     }
 
     /**
