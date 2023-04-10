@@ -24,6 +24,7 @@ public class MotionProfileBuilder {
         // Calculate Required Acceleration and time for acceleration
         double timeForAcceleration = duration - distance / maxVelocity;
         double effectiveAcceleration = maxVelocity / timeForAcceleration;
+        System.out.printf("Duration: %f, Distance: %f, Max Velo: %f, Time for Accel: %f\n", duration, distance, maxVelocity, timeForAcceleration);
 
         // Calculate jerk (When assuming the discriminant of the acceleration quadratic is 0)
         double jerk = (4 * effectiveAcceleration) / timeForAcceleration;
