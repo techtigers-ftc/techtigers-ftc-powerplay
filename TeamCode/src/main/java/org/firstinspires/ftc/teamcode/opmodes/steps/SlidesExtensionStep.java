@@ -11,6 +11,7 @@ public class SlidesExtensionStep implements IStep {
     @Override
     public void init(State state) {
         state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
+        state.setValue(StateKeys.AUTO_CONES_REMAINING,5);
     }
 
     @Override
