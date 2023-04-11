@@ -20,6 +20,8 @@ public class SlidesExtensionStep implements IStep {
                 state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
                 this.done = true;
                 state.setValue(StateKeys.INTAKE_CLAW, 1);
+                double autoConesRemaining = state.getValue(StateKeys.AUTO_CONES_REMAINING);
+                state.setValue(StateKeys.AUTO_CONES_REMAINING,autoConesRemaining-1);
                 return;
             }
         } catch (Exception e) {
