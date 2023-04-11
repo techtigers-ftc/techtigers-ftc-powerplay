@@ -4,8 +4,6 @@ import org.firstinspires.ftc.teamcode.inversekinematics.ArmProfileConstants;
 import org.firstinspires.ftc.teamcode.inversekinematics.ArmState;
 
 import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
-import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.motion.ActionProfile;
 import team.techtigers.ftc.core.motion.IAction;
 import team.techtigers.ftc.core.motion.MotorAction;
@@ -18,7 +16,8 @@ import team.techtigers.ftc.core.motion.SlideAction;
  * Creates Articulation Profiles to perform tasks on the robot
  */
 public class ArmProfileBuilder {
-    private static final double STARTING_OFFSET = Math.toRadians(5);
+    private static final double BASE_STARTING_OFFSET = Math.toRadians(5);
+    private static final double ROTATION_OFFSET = Math.toRadians(5);
 
     /**
      * Creates an action profile for the arm
@@ -30,8 +29,8 @@ public class ArmProfileBuilder {
      */
     public static ActionProfile createProfile(ArmState targetArmState, ArmState currentArmState, String profileName) {
         State state = State.getInstance();
-        double rotationDegrees = Math.toDegrees(targetArmState.rotationPos);
-        double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - STARTING_OFFSET), 0));
+        double rotationDegrees = Math.toDegrees(targetArmState.rotationPos + ROTATION_OFFSET);
+        double baseDegrees = Math.toDegrees(Math.PI / 2.0 - Math.max((targetArmState.basePos - BASE_STARTING_OFFSET), 0));
         double jointDegrees = Math.toDegrees(targetArmState.jointPos - Math.PI);
         double wristDegrees = Math.max(Math.min(-baseDegrees + jointDegrees, 90), 0);
 //        System.out.println("Rotation Deg: " + rotationDegrees);
@@ -178,12 +177,47 @@ public class ArmProfileBuilder {
                                 "slidePosition"),
                         new SerialAction(new IAction[]{
                                 new NothingAction(0.25),
-                                new MotorAction(
-                                        rotationTarget,
-                                        rotationDuration,
-                                        currentArmState.rotationPos,
-                                        "rotation"),
                                 new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                rotationTarget,
+                                                rotationDuration,
+                                                currentArmState.rotationPos,
+                                                "rotation"),
+                                        new MotorAction(
+                                                baseTarget,
+                                                baseDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                jointTarget,
+                                                jointDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                }),
+                        })
+                }));
+
+            case "auto_medium_drop":
+                return new ActionProfile(new ParallelAction(new IAction[]{
+                        new SlideAction(
+                                slideTarget,
+                                slideDuration,
+                                currentArmState.slidePos,
+                                "slidePower",
+                                "slidePosition"),
+                        new SerialAction(new IAction[]{
+                                new NothingAction(0.5),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                rotationTarget,
+                                                rotationDuration,
+                                                currentArmState.rotationPos,
+                                                "rotation"),
                                         new MotorAction(
                                                 baseTarget,
                                                 baseDuration,

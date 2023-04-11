@@ -130,8 +130,9 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
             startIKProfile(stateArmX, stateArmY, stateArmZ, state, "receive");
             this.lastProfile = "receive";
         } else if (state.getValue(StateKeys.START_IK_PROFILE) == 3) {
-            startIKProfile(stateArmX, stateArmY, stateArmZ, state, "drop");
-            this.lastProfile = "drop";
+            startIKProfile(stateArmX, stateArmY, stateArmZ, state, "auto_medium_drop");
+            this.lastProfile = "auto_medium_drop";
+
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
             this.lastProfile = "regular";
