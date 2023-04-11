@@ -137,7 +137,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
             this.lastProfile = "regular";
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
-            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0){
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0 && !isAuto){
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
                 this.lastProfile = "receive";
 
@@ -145,7 +145,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "delayed_receive");
                 this.lastProfile = "delayed_receive";
             }
-        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 && !isAuto) {
             if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0) {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
                 this.lastProfile = "drop";

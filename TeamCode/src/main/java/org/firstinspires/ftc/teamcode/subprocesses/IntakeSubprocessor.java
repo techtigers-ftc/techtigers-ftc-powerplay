@@ -111,8 +111,9 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             startProfile("powerstack_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
-        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 || state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
-            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 1) {
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 ||
+                state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 1 && !isAuto) {
                 startProfile("out_da_way");
 //                startReceiveProfile(1);
             }

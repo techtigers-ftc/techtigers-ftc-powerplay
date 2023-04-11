@@ -23,12 +23,16 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 public class ShortAutoOpmode extends DefaultAutoOpmode {
 
     private SerialStep coneDrop(int nextHeight) {
+        return coneDrop(nextHeight, 1.5);
+    }
+
+    private SerialStep coneDrop(int nextHeight, double dropDuration) {
         double[] intakeDuration = new double[] {0, 2.2, 2, 1.8, 1.6, 1.4};
 
         return new SerialStep(new IStep[]{
                 new ParallelStep(new IStep[] {
                         new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, nextHeight, 1.2),
-                        new IKFieldStep(120, 120, 53, 1.5, 3),
+                        new IKFieldStep(120, 120, 53, dropDuration, 3),
                 }),
                 new ParallelStep(new IStep[]{
                         new SerialStep(new IStep[] {
@@ -48,22 +52,15 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
     protected IStep[] configSteps() throws ProfileCalculationException {
         return new IStep[]{
                 new NoOpStep(0.5),
-//                new PoseStep(92, 20, Math.PI/2),
-//                new NoOpStep(0.1),
-//                new P2PDriveStep(2.1, 1),
-//                new NoOpStep(2),
-//                new P2PDriveStep(2.1, 2),
-
-                new PoseStep(90, 150, Math.PI),
+                new PoseStep(91, 20, Math.PI/2),
                 new NoOpStep(0.1),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
                 new ParallelStep(new IStep[] {
-                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 0.9),
-                        new IKRobotStep(0, 0, 0, 1),
+                        new P2PDriveStep(2.1, 1),
+                        new IKRobotStep(-20, -20, 53, 2, 3),
                 }),
-                new SlidesExtensionStep(),
-                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 1.8),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+                new P2PDriveStep(1.3, 2),
+
+                coneDrop(5, 0.5),
                 coneDrop(4),
                 coneDrop(3),
                 coneDrop(2),
