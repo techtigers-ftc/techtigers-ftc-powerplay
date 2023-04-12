@@ -37,7 +37,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         profile = null;
         // Slide Power, Slide Position, Intake Servo, Intake Claw
         // 0.25
-        outputValues = new double[]{SLIDE_POWER, 0, 0.45, 0};
+        outputValues = new double[]{SLIDE_POWER, 0, 0.5, 0};
         profileName = "tuck";
         lastReceive = 0;
     }
@@ -98,8 +98,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
             if (!isAuto) {
                 startProfile("ground_transfer");
-            }
-            else {
+            } else {
                 startProfile("auto_transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {

@@ -30,8 +30,8 @@ public class DeadwheelLocalizer implements IInput {
         this.initalHeading = initalHeading;
         this.initialX = initialX;
         this.initialY = initialY;
-        this.leftGain = 0.9999;
-        this.rightGain = 1.0001;
+        this.leftGain = 1;
+        this.rightGain = 1;
     }
 
 

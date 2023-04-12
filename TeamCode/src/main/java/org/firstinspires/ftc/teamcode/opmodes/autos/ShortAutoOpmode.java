@@ -56,9 +56,9 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
                 new NoOpStep(0.1),
                 new ParallelStep(new IStep[] {
                         new P2PDriveStep(2.1, 1),
-//                        new IKRobotStep(-20, -20, 53, 2, 3),
+                        new IKRobotStep(-20, -20, 53, 2, 3),
                 }),
-//                new P2PDriveStep(1.3, 2),
+                new P2PDriveStep(1.3, 2),
 
 //                coneDrop(5, 0.5),
 //                coneDrop(4),

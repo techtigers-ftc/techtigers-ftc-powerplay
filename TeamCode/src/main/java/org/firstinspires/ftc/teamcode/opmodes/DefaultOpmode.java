@@ -63,14 +63,14 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
-                        new ArmOutput(),
-                        new SlidesManipulatorOutput("vertical")
-                }),
-                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-                        new IntakeOutput(),
-                        new SlidesManipulatorOutput("horizontal")
-                }),
+//                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
+//                        new ArmOutput(),
+//                        new SlidesManipulatorOutput("vertical")
+//                }),
+//                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
+//                        new IntakeOutput(),
+//                        new SlidesManipulatorOutput("horizontal")
+//                }),
                 new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -89,7 +89,7 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
         telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
 //        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
-        telemetry.addData("Left Horiz Current", HardwareManager.getInstance().getLeftHorizontalSlide().getCurrentPosition());
+//        telemetry.addData("Left Horiz Current", HardwareManager.getInstance().getLeftHorizontalSlide().getCurrentPosition());
 //        telemetry.addData("Left Horiz Target", HardwareManager.getInstance().getLeftHorizontalSlide().getTargetPosition());
 //        telemetry.addData("Right Horiz Current", HardwareManager.getInstance().getRightHorizontalSlide().getCurrentPosition());
 //        telemetry.addData("Right Horiz Target", HardwareManager.getInstance().getRightHorizontalSlide().getTargetPosition());//        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
@@ -103,8 +103,8 @@ public class DefaultOpmode extends BaseOpMode {
 //        telemetry.addData("Arm Claw Pos", HardwareManager.getInstance().getClawServo().getPosition());
 //        telemetry.addData("Left Intake Pos", HardwareManager.getInstance().getLeftIntakeServo().getPosition());
 //        telemetry.addData("Right Intake Pos", HardwareManager.getInstance().getRightIntakeServo().getPosition());
-        telemetry.addData("HORIZ Unsafe Mode", state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE));
-        telemetry.addData("VERT Unsafe Mode", state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE));
-        telemetry.addData("Distance", state.getValue(StateKeys.DISTANCE_SENSOR));
+//        telemetry.addData("HORIZ Unsafe Mode", state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE));
+//        telemetry.addData("VERT Unsafe Mode", state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE));
+//        telemetry.addData("Distance", state.getValue(StateKeys.DISTANCE_SENSOR));
     }
 }
