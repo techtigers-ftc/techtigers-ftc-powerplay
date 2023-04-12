@@ -35,15 +35,22 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
     }
 
     private void updateVertical(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
-        leftSlide.setTargetPosition((int) Math.max(instructions.getSlidePosition(), 0));
-        rightSlide.setTargetPosition((int) Math.max(instructions.getSlidePosition(), 0));
+        double slideAverage = (leftSlide.getCurrentPosition() + rightSlide.getCurrentPosition())/2;
+        double slideChange = Math.abs(instructions.getSlidePosition() - slideAverage);
+
+//        if (slideChange < 10 && slideAverage < 500) {
+//            leftSlide.setTargetPosition(leftSlide.getCurrentPosition());
+//            rightSlide.setTargetPosition(rightSlide.getCurrentPosition());
+//        } else {
+            leftSlide.setTargetPosition((int) Math.max(instructions.getSlidePosition(), 0));
+            rightSlide.setTargetPosition((int) Math.max(instructions.getSlidePosition(), 0));
+//        }
     }
 
     private void updateHorizontal(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
         double slideAverage = (leftSlide.getCurrentPosition() + rightSlide.getCurrentPosition())/2;
         double slideChange = Math.abs(instructions.getSlidePosition() - slideAverage);
 
-        System.out.println("Slide Change: " + slideChange);
         if (slideChange > 10) {
             leftSlide.setTargetPosition((int) instructions.getSlidePosition());
             rightSlide.setTargetPosition((int) instructions.getSlidePosition());

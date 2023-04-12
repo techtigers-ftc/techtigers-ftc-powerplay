@@ -69,7 +69,7 @@ public class IntakeProfileBuilder {
                                         new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
-                                                new MotorAction(0.25, 1.2, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.25, 1.5, leftIntake.getPosition(), "intake"),
                                                 new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
                                                 new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
                                         })
@@ -87,7 +87,7 @@ public class IntakeProfileBuilder {
                                         new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
-                                                new MotorAction(0.25, 1.2, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.25, 1.5, leftIntake.getPosition(), "intake"),
                                                 new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
                                                 new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
                                         })
@@ -145,7 +145,7 @@ public class IntakeProfileBuilder {
                 return new ActionProfile(
                        new ParallelAction(new IAction[]{
                                new MotorAction(0.9, 0.5, claw.getPosition(), "intake"),
-                               new MotorAction(1035, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                               new MotorAction(935, 0.5, leftSlide.getCurrentPosition(), "slides"),
                        })
                 );
             default:

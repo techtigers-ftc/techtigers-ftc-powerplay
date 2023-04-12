@@ -250,6 +250,11 @@ public class ArmProfileBuilder {
                                 new NothingAction(0.25),
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
+                                                rotationTarget,
+                                                rotationDuration,
+                                                currentArmState.rotationPos,
+                                                "rotation"),
+                                        new MotorAction(
                                                 baseTarget,
                                                 baseDuration,
                                                 currentArmState.basePos,
@@ -265,11 +270,6 @@ public class ArmProfileBuilder {
                                                 currentArmState.wristPos,
                                                 "wrist"),
                                 }),
-                                new MotorAction(
-                                        rotationTarget,
-                                        rotationDuration,
-                                        currentArmState.rotationPos,
-                                        "rotation"),
                         })
                 }));
 
