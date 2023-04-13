@@ -348,4 +348,5 @@ public enum StateKeys {
     INTAKE_GROUND_POS,
     IS_ARM_DROPPING,
     CONES_LEFT,
+    ARE_CONES_INTACT
 }

@@ -23,6 +23,10 @@ public class SlidesExtensionStep implements IStep {
     public void update(State state)  {
         try {
             if (state.getValue(StateKeys.DISTANCE_SENSOR) < 4 || intakeDistance > 150) {
+
+                if (intakeDistance > 150){
+                    state.setValue(StateKeys.ARE_CONES_INTACT, 0);
+                }
                 state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
                 this.done = true;
                 return;
