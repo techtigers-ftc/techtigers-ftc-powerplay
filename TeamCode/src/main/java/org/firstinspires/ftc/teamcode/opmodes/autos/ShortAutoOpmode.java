@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.SlidesExtensionStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -21,24 +22,29 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 @Autonomous(name = "SHORT", group = "TEST")
 public class ShortAutoOpmode extends DefaultAutoOpmode {
 
-    private SerialStep coneDrop(int height) {
+    private SerialStep coneDrop(int nextHeight) {
+        return coneDrop(nextHeight, 1.5);
+    }
+
+    private SerialStep coneDrop(int nextHeight, double dropDuration) {
+        double[] intakeDuration = new double[] {0, 2.2, 2, 1.8, 1.6, 1.4};
+
         return new SerialStep(new IStep[]{
-                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
                 new ParallelStep(new IStep[] {
-                        new IKRobotStep(0, 0, 0, 2),
-                        new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 3),
+                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, nextHeight, 1.2),
+                        new IKFieldStep(120, 120, 53, dropDuration, 3),
                 }),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 1),
-                new ParallelStep(new IStep[] {
+                new ParallelStep(new IStep[]{
                         new SerialStep(new IStep[] {
-                                new IKRobotStep(0, 0, 80, 2.0),
-                                new IKFieldStep(180, 120, 80, 1),
+                                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+                                new IKRobotStep(0, 0, 0, 1.5, 1),
                         }),
-                        new SerialStep(new IStep[] {
-                                new NoOpStep(1),
-                                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, height, 0.5),
+                        new SerialStep(new IStep[]{
+                                new SlidesExtensionStep(),
+                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, intakeDuration[nextHeight]+0.4),
                         })
                 }),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
         });
     }
 
@@ -46,25 +52,30 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
     protected IStep[] configSteps() throws ProfileCalculationException {
         return new IStep[]{
                 new NoOpStep(0.5),
-//                new PoseStep(92, 20, Math.PI/2),
-//                new NoOpStep(0.1),
-//                new P2PDriveStep(2.1, 1),
-//                new P2PDriveStep(1.1, 2),
-
-                new PoseStep(150, 150, Math.PI),
+                new PoseStep(91, 20, Math.PI/2),
                 new NoOpStep(0.1),
-                new IKRobotStep(0, 0, 57, 2),
-                new IKFieldStep(120, 120, 57, 3),
-                new IKFieldStep(120, 180, 85, 3),
-                new IKFieldStep(180, 120, 85, 3),
+                new ParallelStep(new IStep[] {
+                        new P2PDriveStep(2.1, 1),
+                        new IKRobotStep(-20, -20, 53, 2, 3),
+                }),
+                new P2PDriveStep(1.3, 2),
 
-//                new P2PDriveStep(1.3, 6),
-//                new NoOpStep(0.5),
-//                new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 2.5),
-//                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 2)
-//                coneDrop(2),
-//                coneDrop(1),
-//                coneDrop(1),
+                coneDrop(5, 0.5),
+                coneDrop(4),
+                coneDrop(3),
+                coneDrop(2),
+                coneDrop(1),
+
+                new ParallelStep(new IStep[] {
+                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 1, 1.2),
+                        new IKFieldStep(120, 120, 53, 1.5, 3),
+                }),
+                new ParallelStep(new IStep[]{
+                        new SerialStep(new IStep[]{
+                                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+                                new IKRobotStep(0, 0, 0, 1.5, 1),
+                        }),
+                })
         };
     }
 

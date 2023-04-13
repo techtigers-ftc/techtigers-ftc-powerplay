@@ -20,7 +20,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
     private int lastReceive;
     private boolean isAuto;
 
-    private final double SLIDE_POWER = 1;
+    private final double SLIDE_POWER;
 
     public IntakeSubprocessor() {
         this(false);
@@ -30,17 +30,16 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
      * Initializes the Intake Subprocessor
      */
     public IntakeSubprocessor(boolean isAuto) {
+        this.isAuto = isAuto;
+        SLIDE_POWER = 1;
+
         timer = new ElapsedTime();
         profile = null;
         // Slide Power, Slide Position, Intake Servo, Intake Claw
         // 0.25
-        outputValues = new double[]{SLIDE_POWER, 0, 0.45, 0};
+        outputValues = new double[]{SLIDE_POWER, 0, 0.5, 0};
         profileName = "tuck";
         lastReceive = 0;
-        this.isAuto = isAuto;
-        State state = State.getInstance();
-        state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
-
     }
 
     /**
@@ -99,8 +98,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
             if (!isAuto) {
                 startProfile("ground_transfer");
-            }
-            else {
+            } else {
                 startProfile("auto_transfer");
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
@@ -112,8 +110,9 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             startProfile("powerstack_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_RECEIVE) != 0) {
             startReceiveProfile((int) state.getValue(StateKeys.INTAKE_GOTO_RECEIVE));
-        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 || state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
-            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 1) {
+        } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3 ||
+                state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 1 && !isAuto) {
                 startProfile("out_da_way");
 //                startReceiveProfile(1);
             }

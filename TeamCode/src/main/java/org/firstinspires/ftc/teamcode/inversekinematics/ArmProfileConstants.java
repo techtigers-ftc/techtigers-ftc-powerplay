@@ -25,7 +25,7 @@ public class ArmProfileConstants {
     public static final double WRIST_POWER_PER_DEGREE = 1.0 / (90.0 * WRIST_TORQUE); // Multiplied by torque reciprocal
 
     public static final double SLIDE_SECONDS_PER_CM = 1.0 / SlideConstants.VERTICAL_SLIDE_MAX_CM;
-    public static final double ROTATION_SECONDS_PER_POWER = 0.75 / ROTATION_TORQUE;
+    public static final double ROTATION_SECONDS_PER_POWER = 0.5 / ROTATION_TORQUE;
     public static final double BASE_SECONDS_PER_POWER = 1.0 / BASE_TORQUE;
     public static final double JOINT_SECONDS_PER_POWER = 0.5 / JOINT_TORQUE;
 

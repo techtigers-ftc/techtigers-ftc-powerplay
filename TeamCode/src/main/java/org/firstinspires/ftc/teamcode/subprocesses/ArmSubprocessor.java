@@ -126,11 +126,18 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         if (state.getValue(StateKeys.START_IK_PROFILE) == 1) {
             startIKProfile(stateArmX, stateArmY, stateArmZ, state, "regular");
             this.lastProfile = "regular";
+        } else if (state.getValue(StateKeys.START_IK_PROFILE) == 2) {
+            startIKProfile(stateArmX, stateArmY, stateArmZ, state, "receive");
+            this.lastProfile = "receive";
+        } else if (state.getValue(StateKeys.START_IK_PROFILE) == 3) {
+            startIKProfile(stateArmX, stateArmY, stateArmZ, state, "auto_medium_drop");
+            this.lastProfile = "auto_medium_drop";
+
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 1) {
             startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "regular");
             this.lastProfile = "regular";
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 2) {
-            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0){
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0 && !isAuto){
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "receive");
                 this.lastProfile = "receive";
 
@@ -139,7 +146,7 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
                 this.lastProfile = "delayed_receive";
             }
         } else if (state.getValue(StateKeys.START_ROBOT_IK_PROFILE) == 3) {
-            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0) {
+            if (state.getValue(StateKeys.IS_INTAKE_TUCKED) == 0 && !isAuto) {
                 startRobotCenteredIKProfile(stateArmX, stateArmY, stateArmZ, "drop");
                 this.lastProfile = "drop";
             } else {
