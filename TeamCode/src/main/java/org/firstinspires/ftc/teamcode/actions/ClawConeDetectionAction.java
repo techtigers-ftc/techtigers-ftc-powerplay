@@ -24,10 +24,11 @@ public class ClawConeDetectionAction implements IAction {
             if (dist < CLOSED_CLAW_DISTANCE) {
                 double curr = State.getInstance().getValue(StateKeys.CONES_LEFT);
                 State.getInstance().setValue(StateKeys.CONES_LEFT, curr - 1);
-                duration = time;
             }
+            duration = time;
+            return;
         } catch (StatePropertyNotFoundException e) {
-            e.printStackTrace();
+            new RuntimeException(e.getMessage());
         }
     }
 
