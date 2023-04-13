@@ -60,22 +60,22 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
                 }),
                 new P2PDriveStep(1.3, 2),
 
-//                coneDrop(5, 0.5),
-//                coneDrop(4),
-//                coneDrop(3),
-//                coneDrop(2),
-//                coneDrop(1),
-//
-//                new ParallelStep(new IStep[] {
-//                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 1, 1.2),
-//                        new IKFieldStep(120, 120, 53, 1.5, 3),
-//                }),
-//                new ParallelStep(new IStep[]{
-//                        new SerialStep(new IStep[]{
-//                                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
-//                                new IKRobotStep(0, 0, 0, 1.5, 1),
-//                        }),
-//                })
+                coneDrop(5, 0.5),
+                coneDrop(4),
+                coneDrop(3),
+                coneDrop(2),
+                coneDrop(1),
+
+                new ParallelStep(new IStep[] {
+                        new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 1, 1.2),
+                        new IKFieldStep(120, 120, 53, 1.5, 3),
+                }),
+                new ParallelStep(new IStep[]{
+                        new SerialStep(new IStep[]{
+                                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+                                new IKRobotStep(0, 0, 0, 1.5, 1),
+                        }),
+                })
         };
     }
 
