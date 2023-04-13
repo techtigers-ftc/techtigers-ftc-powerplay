@@ -63,14 +63,14 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
-//                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
-//                }),
+                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
+                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
+                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
                 new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -105,6 +105,6 @@ public class DefaultOpmode extends BaseOpMode {
 //        telemetry.addData("Right Intake Pos", HardwareManager.getInstance().getRightIntakeServo().getPosition());
 //        telemetry.addData("HORIZ Unsafe Mode", state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE));
 //        telemetry.addData("VERT Unsafe Mode", state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE));
-//        telemetry.addData("Distance", state.getValue(StateKeys.DISTANCE_SENSOR));
+        telemetry.addData("Distance", state.getValue(StateKeys.DISTANCE_SENSOR));
     }
 }

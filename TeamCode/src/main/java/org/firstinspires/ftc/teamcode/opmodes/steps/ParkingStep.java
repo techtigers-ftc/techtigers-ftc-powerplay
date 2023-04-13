@@ -40,19 +40,15 @@ public class ParkingStep implements IStep {
      * @return A Serial Step for the parking movement
      */
     private IStep getParkingMovement(int pos) throws ProfileCalculationException, StatePropertyNotFoundException {
-        switch (1) {
+        switch (pos) {
             case ConePositions.CONE_LEFT:
-                return new ParallelStep(new IStep[]{
-                        new P2PDriveStep(1, 4)
-                });
+                return new P2PDriveStep(1, 4);
             case ConePositions.CONE_MIDDLE:
-                return new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2, -0.4, 0)
-                });
+                return new NoOpStep(0.1);
             case ConePositions.CONE_RIGHT:
-                return new NoOpStep(1);
+                return new P2PDriveStep(1, 6);
             default:
-                return new NoOpStep(1);
+                return new NoOpStep(0.15);
         }
     }
 

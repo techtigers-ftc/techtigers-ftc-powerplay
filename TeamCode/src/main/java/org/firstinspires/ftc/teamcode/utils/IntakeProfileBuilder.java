@@ -58,6 +58,13 @@ public class IntakeProfileBuilder {
                         })
                 );
             /*
+             * Half-Tuck used only in auto
+             */
+            case "half-tuck":
+                return new ActionProfile(
+                        new MotorAction(0.5, 0.5, leftIntake.getPosition(), "intake")
+                );
+            /*
              * Moves the slides out till it senses a cone and grabs
              */
             case "distance_transfer":
@@ -102,7 +109,7 @@ public class IntakeProfileBuilder {
                 double intakeDuration = (leftIntake.getPosition() - 0.78) * 5 + 0.8;
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
-                                new MotorAction(1, 0.1, claw.getPosition(), "claw"),
+                                new MotorAction(1, 0.2, claw.getPosition(), "claw"),
                                 new ParallelAction(new IAction[]{
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.5),
@@ -185,8 +192,8 @@ public class IntakeProfileBuilder {
         double LOCALIZATION_OFFSET = 16.25;
         double CONE_DIAMETER = 10;
 
-        double[] heights = new double[] {0, 0.94, 0.9, 0.86, 0.82, 0.78};
-        double[] slidePositions = new double[] {0, 32, 33, 33, 33, 33};
+        double[] heights = new double[] {0, 0.92, 0.88, 0.86, 0.82, 0.78};
+        double[] slidePositions = new double[] {0, 32, 33, 34.5, 33, 33};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();

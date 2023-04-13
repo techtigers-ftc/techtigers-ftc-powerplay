@@ -93,8 +93,11 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             state.setValue(StateKeys.IS_INTAKE_TUCKED, 0);
         }
 
-        if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1 && state.getValue(StateKeys.IS_ARM_DROPPING) == 0) {
+        if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1
+                && (state.getValue(StateKeys.IS_ARM_DROPPING) == 0 || isAuto)) {
             startProfile("tuck");
+        } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1.5) {
+            startProfile("half-tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {
             if (!isAuto) {
                 startProfile("ground_transfer");
@@ -103,7 +106,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
             }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 3) {
             // was standby
-            startProfile("standby");
+            startProfile("out_da_way");
         } else if (state.getValue(StateKeys.INTAKE_GROUND_POS) == 1) {
             startProfile("ground_position");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 5) {
