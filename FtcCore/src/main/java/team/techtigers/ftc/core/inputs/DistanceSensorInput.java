@@ -27,6 +27,8 @@ public class DistanceSensorInput implements IInput, IUseHardware {
     @Override
     public void init(State state) {
         state.setValue(StateKeys.DISTANCE_SENSOR, 0);
+        state.setValue(StateKeys.CONES_LEFT, 5);
+        state.setValue(StateKeys.ARE_CONES_INTACT, 1);
     }
 
     @Override
