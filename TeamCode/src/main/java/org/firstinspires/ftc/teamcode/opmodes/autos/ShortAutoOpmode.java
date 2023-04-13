@@ -101,9 +101,8 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
         super.setLogs();
-        telemetry.addData("ARM X", state.getValue(StateKeys.ARM_POS_X));
-        telemetry.addData("ARM Y", state.getValue(StateKeys.ARM_POS_Y));
-        telemetry.addData("ARM Z", state.getValue(StateKeys.ARM_POS_Z));
-
+        telemetry.addData("Cones Remaining", state.getValue(StateKeys.CONES_LEFT));
+        telemetry.addData("Is stack standing", state.getValue(StateKeys.ARE_CONES_INTACT));
+        telemetry.addData("Park Pos", state.getValue(StateKeys.CONE_POSITION));
     }
 }

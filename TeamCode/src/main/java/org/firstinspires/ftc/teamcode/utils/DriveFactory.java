@@ -57,7 +57,7 @@ public class DriveFactory {
             case 5:
                 // Middle Park
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new NothingAction(0.1),
+                        new P2PDriveAction(1, robotStart, new Pose2D(90, 150, Math.PI), PARK_PID)
                 }));
             case 6:
                 // Right Park

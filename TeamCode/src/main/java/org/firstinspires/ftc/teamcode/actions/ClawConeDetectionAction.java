@@ -20,14 +20,7 @@ public class ClawConeDetectionAction implements IAction {
      */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
-
-
         try {
-
-            if (State.getInstance().getValue(StateKeys.ARE_CONES_INTACT) == 0) {
-                duration = time;
-                return;
-            }
             double dist = State.getInstance().getValue(StateKeys.DISTANCE_SENSOR);
             if (dist < CLOSED_CLAW_DISTANCE) {
                 double curr = State.getInstance().getValue(StateKeys.CONES_LEFT);

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.utils;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.actions.ClawConeDetectionAction;
 import org.firstinspires.ftc.teamcode.actions.DistanceAction;
 
 import team.techtigers.ftc.core.State;
@@ -118,6 +119,7 @@ public class IntakeProfileBuilder {
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
                                                 new MotorAction(0.25, intakeDuration, leftIntake.getPosition(), "intake"),
+                                                new ClawConeDetectionAction(),
                                                 new MotorAction(0, 0.1, claw.getPosition(), "claw"),
                                         }),
                                 }),
@@ -188,6 +190,11 @@ public class IntakeProfileBuilder {
      */
     public static ActionProfile createAutoReceiveProfile(int height) {
         State state = State.getInstance();
+        try {
+            height = (int) state.getValue(StateKeys.CONES_LEFT);
+        } catch (StatePropertyNotFoundException e) {
+            throw new RuntimeException(e.getMessage());
+        }
 
         double LOCALIZATION_OFFSET = 16.25;
         double CONE_DIAMETER = 10;

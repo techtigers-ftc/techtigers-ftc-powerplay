@@ -22,7 +22,13 @@ public class SlidesExtensionStep implements IStep {
     @Override
     public void update(State state)  {
         try {
-            if (state.getValue(StateKeys.DISTANCE_SENSOR) < 4 || intakeDistance > 150) {
+            if (state.getValue(StateKeys.ARE_CONES_INTACT) == 0) {
+                state.setValue(StateKeys.INTAKE_SLIDE_POSITION, 0);
+                this.done = true;
+                return;
+            }
+
+            if (state.getValue(StateKeys.DISTANCE_SENSOR) < 3.5 || intakeDistance > 150) {
 
                 if (intakeDistance > 150){
                     state.setValue(StateKeys.ARE_CONES_INTACT, 0);
