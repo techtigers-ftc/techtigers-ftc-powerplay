@@ -107,7 +107,7 @@ public class IntakeProfileBuilder {
              * Transfers to nest during auto
              */
             case "auto_transfer":
-                double intakeDuration = (leftIntake.getPosition() - 0.78) * 5 + 0.8;
+                double intakeDuration = (leftIntake.getPosition() - 0.78) * 5 + 0.9;
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.2, claw.getPosition(), "claw"),
@@ -178,7 +178,7 @@ public class IntakeProfileBuilder {
                 new ParallelAction(new IAction[]{
                     new MotorAction(0, 0.3, claw.getPosition(), "claw"),
                     new MotorAction(slidePos, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                    new MotorAction(0.9, 0.01, leftIntake.getPosition(), "intake"),
+                    new MotorAction(0.925, 0.01, leftIntake.getPosition(), "intake"),
                 })
         );
     }

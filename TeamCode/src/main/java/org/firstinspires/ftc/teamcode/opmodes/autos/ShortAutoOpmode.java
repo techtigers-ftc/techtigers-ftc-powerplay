@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.SlidesExtensionStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.TurnAdjustStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -27,7 +28,7 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
     }
 
     private SerialStep coneDrop(int nextHeight, double dropDuration) {
-        double[] intakeDuration = new double[] {0, 2.2, 2, 1.8, 1.6, 1.4};
+        double[] intakeDuration = new double[] {0, 2.3, 2.1, 1.9, 1.7, 1.5};
 
         return new SerialStep(new IStep[]{
                 new ParallelStep(new IStep[] {
@@ -79,6 +80,7 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
                 new P2PDriveStep(1.25, 2),
 
                 firstDrop(),
+                new TurnAdjustStep(false),
                 coneDrop(4),
                 coneDrop(3),
                 coneDrop(2),

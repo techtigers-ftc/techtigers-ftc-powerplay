@@ -39,7 +39,6 @@ public class ResetHorizontalEncodersOpmode extends BaseOpMode {
     @Override
     protected IHardwareManager createHardwareManager() {
          IHardwareManager hw = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
-         hw.resetHorizontalEncoders();
          return hw;
     }
 
@@ -83,4 +82,8 @@ public class ResetHorizontalEncodersOpmode extends BaseOpMode {
 
     }
 
+    @Override
+    protected boolean resetHorizontals() {
+        return true;
+    }
 }

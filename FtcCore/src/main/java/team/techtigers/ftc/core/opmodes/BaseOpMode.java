@@ -52,8 +52,15 @@ public abstract class BaseOpMode extends LinearOpMode {
      *
      * @return A boolean representing whether a debug server should be running
      */
-    protected Boolean enableDebugMode() {
+    protected boolean enableDebugMode() {
         return true;
+    }
+
+    /**
+     * @return If the opmode should reset the horizontal slides
+     */
+    protected boolean resetHorizontals() {
+        return false;
     }
 
     @Override
@@ -74,7 +81,9 @@ public abstract class BaseOpMode extends LinearOpMode {
                 rootSubsystem
         });
 
-
+        if (resetHorizontals()) {
+            hwManager.resetHorizontalEncoders();
+        }
 
         // Start Debug Server if necessary
         if (enableDebugMode()) {

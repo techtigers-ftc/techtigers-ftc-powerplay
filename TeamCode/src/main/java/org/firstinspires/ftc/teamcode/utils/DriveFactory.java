@@ -45,9 +45,9 @@ public class DriveFactory {
                         new P2PDriveAction(1.25, robotStart, new Pose2D(91, 150, Math.PI), TURN_PID),
                 }));
             case 3:
-                // Right strafe
+                // TURN RIGHT
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1.5, new Pose2D(16, 89, 0), new Pose2D(0, 150, 0), SHORT_Y_PID),
+                        new P2PDriveAction(1.25, robotStart, new Pose2D(91, 150, 0), TURN_PID),
                 }));
             case 4:
                 // Left Park

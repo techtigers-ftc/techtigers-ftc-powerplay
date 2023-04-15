@@ -48,7 +48,7 @@ public class ParkingStep implements IStep {
             case ConePositions.CONE_RIGHT:
                 return new P2PDriveStep(1, 6);
             default:
-                return new NoOpStep(0.1);
+                return new P2PDriveStep(1, 5);
         }
     }
 

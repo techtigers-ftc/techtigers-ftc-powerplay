@@ -75,4 +75,9 @@ public class DefaultAutoOpmode extends DefaultOpmode {
         });
         return subsystems;
     }
+
+    @Override
+    protected boolean resetHorizontals() {
+        return true;
+    }
 }
