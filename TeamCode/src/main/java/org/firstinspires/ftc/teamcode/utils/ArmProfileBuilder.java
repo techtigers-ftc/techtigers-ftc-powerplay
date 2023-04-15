@@ -237,6 +237,42 @@ public class ArmProfileBuilder {
                         })
                 }));
 
+
+            case "auto_high_drop":
+                return new ActionProfile(new ParallelAction(new IAction[]{
+                        new SlideAction(
+                                slideTarget,
+                                slideDuration,
+                                currentArmState.slidePos,
+                                "slidePower",
+                                "slidePosition"),
+                        new SerialAction(new IAction[]{
+                                new NothingAction(1.0000),
+                                new ParallelAction(new IAction[]{
+                                        new MotorAction(
+                                                rotationTarget,
+                                                rotationDuration,
+                                                currentArmState.rotationPos,
+                                                "rotation"),
+                                        new MotorAction(
+                                                baseTarget,
+                                                baseDuration,
+                                                currentArmState.basePos,
+                                                "base"),
+                                        new MotorAction(
+                                                jointTarget,
+                                                jointDuration,
+                                                currentArmState.jointPos,
+                                                "joint"),
+                                        new MotorAction(
+                                                wristTarget,
+                                                wristDuration,
+                                                currentArmState.wristPos,
+                                                "wrist"),
+                                }),
+                        })
+                }));
+
             case "delayed_drop":
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new NothingAction(0.7),
