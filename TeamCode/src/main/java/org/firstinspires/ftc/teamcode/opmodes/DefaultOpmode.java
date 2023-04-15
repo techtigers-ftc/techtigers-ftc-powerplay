@@ -67,10 +67,10 @@ public class DefaultOpmode extends BaseOpMode {
                         new ArmOutput(),
                         new SlidesManipulatorOutput("vertical")
                 }),
-                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-                        new IntakeOutput(),
-                        new SlidesManipulatorOutput("horizontal")
-                }),
+//                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
+//                        new IntakeOutput(),
+//                        new SlidesManipulatorOutput("horizontal")
+//                }),
                 new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),

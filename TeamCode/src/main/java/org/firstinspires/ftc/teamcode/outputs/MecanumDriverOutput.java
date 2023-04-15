@@ -19,8 +19,8 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
     private DcMotor leftBack;
     private DcMotor rightFront;
     private DcMotor rightBack;
-    private static final double LEFT_ADJUSTMENT = 0.98;
-    private static final double FRONT_ADJUSTMENT = 0.97;
+    private static final double LEFT_ADJUSTMENT = 0.94;
+    private static final double FRONT_ADJUSTMENT = 1;
     private static final double WHEEL_BASE = 29;
     private static final double TRACK_WIDTH = 30;
     private static final double ANGULAR_VELOCITY_CONST = 0.05 * (WHEEL_BASE + TRACK_WIDTH) / 2;
@@ -68,9 +68,9 @@ public class MecanumDriverOutput implements IOutput<DriveInstructions>, IUseHard
         double[] motorPowers = this.computeDrive(xPower, yPower, turnPower);
 
         double[] motorFactors = new double[]{
-                0.976*FRONT_ADJUSTMENT,
-                0.935*LEFT_ADJUSTMENT*FRONT_ADJUSTMENT,
-                0.913*LEFT_ADJUSTMENT,
+                1,
+                1 * LEFT_ADJUSTMENT,
+                1 * LEFT_ADJUSTMENT,
                 1
         };
         this.rightFront.setPower(motorPowers[0] * motorFactors[0]);
