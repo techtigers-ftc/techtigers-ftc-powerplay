@@ -25,13 +25,13 @@ public class DeadwheelLocalizer implements IInput {
      * Initializes values so that we don't get null values
      */
     public DeadwheelLocalizer(double lateralDistance, double verticalDistance, double initialX, double initialY, double initalHeading) {
-        this.lateralDistance = lateralDistance; // VALUE: 29.387
+        this.lateralDistance = lateralDistance; // VALUE: 27.85
         this.verticalDistance = verticalDistance;
         this.initalHeading = initalHeading;
         this.initialX = initialX;
         this.initialY = initialY;
-        this.leftGain = 1;
-        this.rightGain = 1;
+        this.leftGain = 1.0014;
+        this.rightGain = 0.9986;
     }
 
 

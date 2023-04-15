@@ -64,7 +64,7 @@ public class LocalizerTunerOpmode extends DefaultOpmode {
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
                 new CameraInput(sleeveDetection, StateKeys.CONE_POSITION),
-                new DeadwheelLocalizer(29.387, 7.3, 0, 0, 0),
+                new DeadwheelLocalizer(28.409, 7.3, 0, 0, 0),
                 new CombinedLocalizer(0, 0, 0),
         });
     }

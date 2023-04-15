@@ -55,7 +55,7 @@ public class DefaultOpmode extends BaseOpMode {
                 new EncoderInput(StateKeys.DELTA_BACK_DIST),
                 new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
                 new EncoderInput(StateKeys.DELTA_LEFT_DIST),
-                new DeadwheelLocalizer(29.387, 7.3, 0, 0, 0),
+                new DeadwheelLocalizer(28.409, 7.3, 0, 0, 0),
                 new CombinedLocalizer(0, 0, 0),
         });
     }
@@ -63,10 +63,10 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
-                        new ArmOutput(),
-                        new SlidesManipulatorOutput("vertical")
-                }),
+//                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
+//                        new ArmOutput(),
+//                        new SlidesManipulatorOutput("vertical")
+//                }),
 //                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
 //                        new IntakeOutput(),
 //                        new SlidesManipulatorOutput("horizontal")
@@ -103,8 +103,8 @@ public class DefaultOpmode extends BaseOpMode {
 //        telemetry.addData("Arm Claw Pos", HardwareManager.getInstance().getClawServo().getPosition());
 //        telemetry.addData("Left Intake Pos", HardwareManager.getInstance().getLeftIntakeServo().getPosition());
 //        telemetry.addData("Right Intake Pos", HardwareManager.getInstance().getRightIntakeServo().getPosition());
-//        telemetry.addData("HORIZ Unsafe Mode", state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE));
-//        telemetry.addData("VERT Unsafe Mode", state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE));
+        telemetry.addData("HORIZ Unsafe Mode", state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE));
+        telemetry.addData("VERT Unsafe Mode", state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE));
         telemetry.addData("Distance", state.getValue(StateKeys.DISTANCE_SENSOR));
     }
 }

@@ -61,9 +61,9 @@ public class DriveAutoTunerInput implements IInput {
             case 0:
                 return new AutoOpInput(new IStep[]{
                         new DeadReckonDriveStep(2.5, -0.4, 0),
-                        new DeadReckonTurnStep(1.9, -0.3),
+                        new DeadReckonTurnStep(2.1, -0.3),
                         new DeadReckonDriveStep(2.0, -0.4, 0),
-                        new DeadReckonTurnStep(1.9, 0.3),
+                        new DeadReckonTurnStep(2.1, 0.3),
                         new DeadReckonDriveStep(2.5, 0.4, 0),
                 });
 

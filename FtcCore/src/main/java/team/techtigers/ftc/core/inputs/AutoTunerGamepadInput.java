@@ -61,8 +61,9 @@ public class AutoTunerGamepadInput implements IInput {
     @Override
     public void init(State state) {
         this.debounceTimer.reset();
-        state.setValue(StateKeys.TUNER_PARAM_1, 1);
-        state.setValue(StateKeys.TUNER_PARAM_2, 1);
+        state.setValue(StateKeys.TUNER_PARAM_1, paramDefault);
+//        state.setValue(StateKeys.TUNER_PARAM_1, 1);
+//        state.setValue(StateKeys.TUNER_PARAM_2, 1);
         state.setValue(StateKeys.TUNER_STATUS, 0);
         state.setValue(StateKeys.TUNER_ACTION, 0);
         state.setValue(StateKeys.TUNER_CANCEL, 0);

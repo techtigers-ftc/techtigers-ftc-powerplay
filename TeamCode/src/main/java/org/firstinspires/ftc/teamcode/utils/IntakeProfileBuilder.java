@@ -77,12 +77,12 @@ public class IntakeProfileBuilder {
                                         new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
-                                                new MotorAction(0.25, 1.2, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.225, 0.7, leftIntake.getPosition(), "intake"),
                                                 new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
                                                 new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
                                         })
                                 }),
-                                new MotorAction(60, 0.5, 200, "slides"),
+                                new MotorAction(60, 0.3, 200, "slides"),
                         })
                 );
             /*
@@ -95,30 +95,30 @@ public class IntakeProfileBuilder {
                                         new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
-                                                new MotorAction(0.25, 1.2, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.225, 0.7, leftIntake.getPosition(), "intake"),
                                                 new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
                                                 new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
                                         })
                                 }),
-                                new MotorAction(60, 0.5, 200, "slides"),
+                                new MotorAction(60, 0.3, 200, "slides"),
                         })
                 );
             /*
              * Transfers to nest during auto
              */
             case "auto_transfer":
-                double intakeDuration = (leftIntake.getPosition() - 0.78) * 5 + 0.9;
+                double intakeDuration = 0.7;
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.2, claw.getPosition(), "claw"),
                                 new ParallelAction(new IAction[]{
                                         new SerialAction(new IAction[] {
-                                                new NothingAction(0.5),
+                                                new NothingAction(0.25),
                                                 new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                         }),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
-                                                new MotorAction(0.25, intakeDuration, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.225, intakeDuration, leftIntake.getPosition(), "intake"),
                                                 new ClawConeDetectionAction(),
                                                 new MotorAction(0, 0.1, claw.getPosition(), "claw"),
                                         }),
