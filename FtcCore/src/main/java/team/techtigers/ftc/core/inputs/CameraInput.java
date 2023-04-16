@@ -1,5 +1,7 @@
 package team.techtigers.ftc.core.inputs;
 
+import com.qualcomm.robotcore.hardware.Servo;
+
 import org.openftc.easyopencv.OpenCvCamera;
 
 import team.techtigers.ftc.core.Hardware;
@@ -16,6 +18,7 @@ public class CameraInput implements IInput {
     BasePipeline pipeline;
     StateKeys key;
     OpenCvCamera openCvCamera;
+    Servo cameraServo;
     boolean writePos;
 
     /**
@@ -43,6 +46,7 @@ public class CameraInput implements IInput {
     @Override
     public void init(State state) {
         state.setValue(this.key, 0);
+        cameraServo.setPosition(0.5);
     }
 
     @Override
@@ -50,17 +54,19 @@ public class CameraInput implements IInput {
         if (writePos) {
             state.setValue(this.key, this.pipeline.getData());
             writePos = false;
+            cameraServo.setPosition(0);
         }
     }
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.OPENCV_CAMERA};
+        return new Hardware[]{Hardware.OPENCV_CAMERA, Hardware.CAMERA_SERVO};
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
         this.openCvCamera = (OpenCvCamera) hardwareManager.getHardware(Hardware.OPENCV_CAMERA);
+        this.cameraServo = (Servo) hardwareManager.getHardware(Hardware.CAMERA_SERVO);
         openCvCamera.setPipeline(pipeline);
     }
 }

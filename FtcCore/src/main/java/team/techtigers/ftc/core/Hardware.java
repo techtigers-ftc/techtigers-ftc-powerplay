@@ -81,8 +81,7 @@ public enum Hardware {
     /**
      * Camera servos
      */
-    LEFT_SWIVEL_CAM_SERVO,
-    RIGHT_SWIVEL_CAM_SERVO,
+    CAMERA_SERVO,
     /**
      * Left Encoder
      */

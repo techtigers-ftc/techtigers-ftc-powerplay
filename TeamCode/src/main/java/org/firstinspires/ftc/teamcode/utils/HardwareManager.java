@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.hardware.bosch.BNO055IMU;
-import com.qualcomm.hardware.rev.RevColorSensorV3;
-import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
@@ -24,8 +22,6 @@ import java.util.concurrent.TimeoutException;
 import team.techtigers.ftc.core.Hardware;
 import team.techtigers.ftc.core.IHardwareManager;
 import team.techtigers.ftc.core.IUseHardware;
-import team.techtigers.ftc.core.State;
-import team.techtigers.ftc.core.StateKeys;
 
 /**
  * This class stores instances of all the hardware on the robot
@@ -49,6 +45,7 @@ public class HardwareManager implements IHardwareManager {
     private Servo clawServo;
     private Servo leftIntakeServo;
     private Servo rightIntakeServo;
+    private Servo cameraServo;
     private final Gamepad gamepad1;
     private final Gamepad gamepad2;
     private final Telemetry telemetry;
@@ -379,6 +376,12 @@ public class HardwareManager implements IHardwareManager {
         if (requiredHardware.contains(Hardware.OPENCV_CAMERA)) {
             waitForCamera();
         }
+
+        if (requiredHardware.contains(Hardware.CAMERA_SERVO)) {
+            cameraServo = hardwareMap.get(Servo.class, "camera_servo");
+            hardware.put(Hardware.CAMERA_SERVO, cameraServo);
+        }
+
         for (IUseHardware hardwareUser : hardwareUsers) {
             hardwareUser.setHardware(this);
         }
@@ -504,5 +507,9 @@ public class HardwareManager implements IHardwareManager {
 
     public Gamepad getGamepad2() {
         return gamepad2;
+    }
+
+    public Servo getCameraServo() {
+        return cameraServo;
     }
 }

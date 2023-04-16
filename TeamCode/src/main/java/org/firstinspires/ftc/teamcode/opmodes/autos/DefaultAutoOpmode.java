@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.opmodes.autos;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.cv.SleeveDetection;
+import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
 import org.firstinspires.ftc.teamcode.opmodes.DefaultOpmode;
 import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
 import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
@@ -16,6 +19,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 import team.techtigers.ftc.core.inputs.AutoOpInput;
 import team.techtigers.ftc.core.inputs.CameraInput;
 import team.techtigers.ftc.core.inputs.IInput;
@@ -29,7 +33,7 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 /**
  * Default Auto base for all other auto-ops
  */
-@Disabled
+@Autonomous
 public class DefaultAutoOpmode extends DefaultOpmode {
     /**
      * @return A set of steps for the robot to run
@@ -79,5 +83,12 @@ public class DefaultAutoOpmode extends DefaultOpmode {
     @Override
     protected boolean resetHorizontals() {
         return true;
+    }
+
+    @Override
+    protected void setLogs() throws StatePropertyNotFoundException {
+        super.setLogs();
+        telemetry.addData("Cone POs", state.getValue(StateKeys.CONE_POSITION));
+        telemetry.addData("Camera Pos", HardwareManager.getInstance().getCameraServo().getPosition());
     }
 }
