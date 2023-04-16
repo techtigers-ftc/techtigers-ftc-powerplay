@@ -197,9 +197,9 @@ public class IntakeProfileBuilder {
         }
 
         double LOCALIZATION_OFFSET = 16.25;
-        double CONE_DIAMETER = 11;
+        double CONE_DIAMETER = 14;
 
-        double[] heights = new double[] {0, 0.92, 0.88, 0.86, 0.82, 0.78};
+        double[] heights = new double[] {0, 0.92, 0.88, 0.86, 0.82, 0.8};
         double[] slidePositions = new double[] {0, 32, 33, 34.5, 34, 34};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();

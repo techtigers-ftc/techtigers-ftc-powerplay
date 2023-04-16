@@ -247,12 +247,17 @@ public class ArmProfileBuilder {
                                 "slidePower",
                                 "slidePosition"),
                         new SerialAction(new IAction[]{
-                                new NothingAction(1.0000),
+                                new NothingAction(0.3),
+                                new MotorAction(
+                                        0.567,
+                                        0.75,
+                                        currentArmState.rotationPos,
+                                        "rotation"),
                                 new ParallelAction(new IAction[]{
                                         new MotorAction(
                                                 rotationTarget,
-                                                rotationDuration,
-                                                currentArmState.rotationPos,
+                                                0.5,
+                                                0.567,
                                                 "rotation"),
                                         new MotorAction(
                                                 baseTarget,

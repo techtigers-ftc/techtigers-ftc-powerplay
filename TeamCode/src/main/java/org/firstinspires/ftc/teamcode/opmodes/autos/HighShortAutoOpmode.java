@@ -21,14 +21,14 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
 @Autonomous(name = "HighSHORT", group = "TEST")
 public class HighShortAutoOpmode extends DefaultAutoOpmode {
-    private double HIGH_DROP_HEIGHT = 85;
+    private double HIGH_DROP_HEIGHT = 80;
 
     private SerialStep coneDrop(int nextHeight) {
-        return coneDrop(nextHeight, 1.5);
+        return coneDrop(nextHeight, 1.9);
     }
 
     private SerialStep coneDrop(int nextHeight, double dropDuration) {
-        double[] intakeDuration = new double[] {0, 2.3, 2.1, 1.9, 1.7, 1.5};
+        double intakeDuration = nextHeight == 1? 2: 1.8;
 
         return new SerialStep(new IStep[]{
                 new ParallelStep(new IStep[] {
@@ -42,10 +42,10 @@ public class HighShortAutoOpmode extends DefaultAutoOpmode {
                         }),
                         new SerialStep(new IStep[]{
                                 new SlidesExtensionStep(),
-                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, intakeDuration[nextHeight]+0.4),
+                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, intakeDuration),
                         })
                 }),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.2),
         });
     }
 
@@ -58,12 +58,12 @@ public class HighShortAutoOpmode extends DefaultAutoOpmode {
                                 new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 1.8),
                         }),
                         new SerialStep(new IStep[]{
-                                new IKFieldStep(120, 180, HIGH_DROP_HEIGHT, 0.5, 4),
+                                new IKFieldStep(120, 180, HIGH_DROP_HEIGHT, 0.75, 1),
                                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
                                 new IKRobotStep(0, 0, 0, 2, 1),
                         }),
                 }),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.2),
         });
     }
 
@@ -71,16 +71,20 @@ public class HighShortAutoOpmode extends DefaultAutoOpmode {
     protected IStep[] configSteps() throws ProfileCalculationException {
         return new IStep[]{
                 new NoOpStep(0.5),
-                new PoseStep(91, 20, Math.PI/2),
+                new PoseStep(91, 15, Math.PI/2),
                 new NoOpStep(0.1),
                 new ParallelStep(new IStep[] {
-                        new P2PDriveStep(2.1, 1),
-                        new IKRobotStep(-20, -20, HIGH_DROP_HEIGHT, 2, 4),
+                        new SerialStep(new IStep[] {
+                                new P2PDriveStep(2.5, 1),
+                                new P2PDriveStep(1.25, 2),
+                        }),
+                        new SerialStep(new IStep[] {
+                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 1.5, 0.5),
+                                new IKRobotStep(-20, 20, HIGH_DROP_HEIGHT, 2, 3),
+                        }),
                 }),
-                new P2PDriveStep(1.25, 2),
 
                 firstDrop(),
-                new TurnAdjustStep(false),
                 coneDrop(4),
                 coneDrop(3),
                 coneDrop(2),
@@ -88,7 +92,7 @@ public class HighShortAutoOpmode extends DefaultAutoOpmode {
 
                 new ParallelStep(new IStep[] {
                         new ActionStep(StateKeys.INTAKE_GOTO_POS, 3, 0.5),
-                        new IKFieldStep(120, 180, HIGH_DROP_HEIGHT, 1.5, 4),
+                        new IKFieldStep(120, 180, HIGH_DROP_HEIGHT, 1.9, 4),
                 }),
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
                 new ParallelStep(new IStep[]{
