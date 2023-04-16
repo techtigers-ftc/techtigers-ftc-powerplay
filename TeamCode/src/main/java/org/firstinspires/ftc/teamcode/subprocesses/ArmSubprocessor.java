@@ -89,8 +89,14 @@ public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
         Pose2D pose = getRobotPose(state);
         ArmState currentArmState = getCurrentArmState();
 
-        double deltaX = x - pose.x;
-        double deltaY = -(y - pose.y);
+        double ikX = pose.x + 6*Math.cos(pose.orientation);
+        double ikY = pose.y + 6*Math.sin(pose.orientation);
+
+        double deltaX = x - ikX;
+        double deltaY = -(y - ikY);
+
+        // Account for different centers of robot and IK
+
 
         ArmState targetArmState = ArmPositionsCalculator.getArmPositions(deltaX, deltaY, height, pose.orientation);
 

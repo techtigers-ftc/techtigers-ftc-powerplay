@@ -69,13 +69,13 @@ public class TunerInput implements IInput {
 //                });
             case 0:
                 return new AutoOpInput(new IStep[]{
-                        new PoseStep(150, 150, Math.PI/2.0),
-                        new IKFieldStep(180, 120, 80, 2),
+                        new PoseStep(90, 150, Math.PI),
+                        new IKFieldStep(120, 120, 53, 2, 3),
                 });
             case 1:
                 return new AutoOpInput(new IStep[]{
-                        new PoseStep(150, 150, Math.PI/2.0),
-                        new IKFieldStep(120, 120, 50, 2),
+                        new PoseStep(90, 150, Math.PI),
+                        new IKFieldStep(120, 180, 83, 2, 4),
                 });
 //            case 1:
 //                return new AutoOpInput(new IStep[]{

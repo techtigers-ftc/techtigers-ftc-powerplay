@@ -107,7 +107,7 @@ public class IntakeProfileBuilder {
              * Transfers to nest during auto
              */
             case "auto_transfer":
-                double intakeDuration = 0.9;
+                double intakeDuration = leftIntake.getPosition() == 0.92? 1.2: 1;
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.2, claw.getPosition(), "claw"),
@@ -197,17 +197,17 @@ public class IntakeProfileBuilder {
         }
 
         double LOCALIZATION_OFFSET = 16.25;
-        double CONE_DIAMETER = 13;
+        double CONE_DIAMETER = 11;
 
         double[] heights = new double[] {0, 0.92, 0.88, 0.86, 0.82, 0.78};
-        double[] slidePositions = new double[] {0, 32, 33, 34.5, 33, 33};
+        double[] slidePositions = new double[] {0, 32, 33, 34.5, 34, 34};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
         double actualDistance;
         try {
             actualDistance = Math.sqrt(Math.pow(state.getValue(StateKeys.ROBOT_X), 2) +
-                    Math.pow(state.getValue(StateKeys.ROBOT_Y) - 150, 2));
+                    Math.pow(state.getValue(StateKeys.ROBOT_Y) - 143, 2));
         } catch (StatePropertyNotFoundException e) {
             throw new RuntimeException(e.getMessage());
         }

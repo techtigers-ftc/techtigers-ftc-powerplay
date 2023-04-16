@@ -54,7 +54,7 @@ public class CameraInput implements IInput {
         if (writePos) {
             state.setValue(this.key, this.pipeline.getData());
             writePos = false;
-            cameraServo.setPosition(0);
+            cameraServo.setPosition(0.9);
         }
     }
 

@@ -33,7 +33,7 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 /**
  * Default Auto base for all other auto-ops
  */
-@Autonomous
+@Disabled
 public class DefaultAutoOpmode extends DefaultOpmode {
     /**
      * @return A set of steps for the robot to run
