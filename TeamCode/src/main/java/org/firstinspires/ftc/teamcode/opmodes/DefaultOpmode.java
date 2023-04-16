@@ -63,14 +63,14 @@ public class DefaultOpmode extends BaseOpMode {
     @Override
     protected ISubsystem configSubsystems() {
         return new SubsystemSet(new ISubsystem[]{
-//                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
-//                        new ArmOutput(),
-//                        new SlidesManipulatorOutput("vertical")
-//                }),
-//                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
-//                        new IntakeOutput(),
-//                        new SlidesManipulatorOutput("horizontal")
-//                }),
+                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
+                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
+                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
                 new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
                         new MecanumDriverOutput(),
                 }),
@@ -85,7 +85,7 @@ public class DefaultOpmode extends BaseOpMode {
         telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
         telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
         telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
-        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
+        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightFront().getCurrentPosition());
         telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
         telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
 //        telemetry.addData("Vertical Slide ticks", HardwareManager.getInstance().getRightVerticalSlide().getCurrentPosition());
@@ -105,6 +105,6 @@ public class DefaultOpmode extends BaseOpMode {
 //        telemetry.addData("Right Intake Pos", HardwareManager.getInstance().getRightIntakeServo().getPosition());
         telemetry.addData("HORIZ Unsafe Mode", state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE));
         telemetry.addData("VERT Unsafe Mode", state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE));
-        telemetry.addData("Distance", state.getValue(StateKeys.DISTANCE_SENSOR));
+//        telemetry.addData("Distance", state.getValue(StateKeys.DISTANCE_SENSOR));
     }
 }

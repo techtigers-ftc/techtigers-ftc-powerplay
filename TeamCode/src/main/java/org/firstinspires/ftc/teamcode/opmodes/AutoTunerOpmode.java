@@ -85,7 +85,7 @@ public class AutoTunerOpmode extends DefaultOpmode {
             telemetry.addData("Robot Heading", Math.toDegrees(state.getValue(StateKeys.ROBOT_HEADING)));
             telemetry.addData("Robot X", state.getValue(StateKeys.ROBOT_X));
             telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-            telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getLeftFront().getCurrentPosition());
+            telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightFront().getCurrentPosition());
             telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
             telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
             telemetry.addData("# of tests", tunerInput.getAmountOfTests());

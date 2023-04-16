@@ -28,7 +28,6 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
     }
 
     private SerialStep coneDrop(int nextHeight, double dropDuration) {
-        double[] intakeDuration = new double[] {0, 2.3, 2.1, 1.9, 1.7, 1.5};
 
         return new SerialStep(new IStep[]{
                 new ParallelStep(new IStep[] {
@@ -42,7 +41,7 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
                         }),
                         new SerialStep(new IStep[]{
                                 new SlidesExtensionStep(),
-                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, intakeDuration[nextHeight]+0.4),
+                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 1.7),
                         })
                 }),
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
@@ -55,7 +54,7 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
                         new SerialStep(new IStep[]{
                                 new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, 5, 1.2),
                                 new SlidesExtensionStep(),
-                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 1.8),
+                                new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 1.7),
                         }),
                         new SerialStep(new IStep[]{
                                 new IKFieldStep(120, 120, 53, 0.5, 1),
@@ -97,6 +96,11 @@ public class ShortAutoOpmode extends DefaultAutoOpmode {
                         new ParkingStep(StateKeys.CONE_POSITION),
                 }),
                 new ActionStep(StateKeys.INTAKE_GOTO_POS, 1, 0.5),
+
+//                new PoseStep(90, 150, Math.PI),
+//                new NoOpStep(0.1),
+//                new IKFieldStep(120, 120, 53, 3, 3),
+//                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
         };
     }
 

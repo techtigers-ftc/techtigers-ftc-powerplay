@@ -77,7 +77,7 @@ public class IntakeProfileBuilder {
                                         new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
-                                                new MotorAction(0.225, 0.7, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.225, 1, leftIntake.getPosition(), "intake"),
                                                 new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
                                                 new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
                                         })
@@ -95,7 +95,7 @@ public class IntakeProfileBuilder {
                                         new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
-                                                new MotorAction(0.225, 0.7, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.225, 1, leftIntake.getPosition(), "intake"),
                                                 new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
                                                 new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
                                         })
@@ -107,7 +107,7 @@ public class IntakeProfileBuilder {
              * Transfers to nest during auto
              */
             case "auto_transfer":
-                double intakeDuration = 0.7;
+                double intakeDuration = 0.9;
                 return new ActionProfile(
                         new SerialAction(new IAction[] {
                                 new MotorAction(1, 0.2, claw.getPosition(), "claw"),
@@ -118,7 +118,7 @@ public class IntakeProfileBuilder {
                                         }),
                                         new SerialAction(new IAction[] {
                                                 new NothingAction(0.1),
-                                                new MotorAction(0.225, intakeDuration, leftIntake.getPosition(), "intake"),
+                                                new MotorAction(0.22, intakeDuration, leftIntake.getPosition(), "intake"),
                                                 new ClawConeDetectionAction(),
                                                 new MotorAction(0, 0.1, claw.getPosition(), "claw"),
                                         }),
@@ -197,7 +197,7 @@ public class IntakeProfileBuilder {
         }
 
         double LOCALIZATION_OFFSET = 16.25;
-        double CONE_DIAMETER = 10;
+        double CONE_DIAMETER = 13;
 
         double[] heights = new double[] {0, 0.92, 0.88, 0.86, 0.82, 0.78};
         double[] slidePositions = new double[] {0, 32, 33, 34.5, 33, 33};

@@ -17,7 +17,7 @@ import team.techtigers.ftc.core.motion.SlideAction;
  */
 public class ArmProfileBuilder {
     private static final double BASE_STARTING_OFFSET = Math.toRadians(5);
-    private static final double ROTATION_OFFSET = Math.toRadians(5);
+    private static final double ROTATION_OFFSET = Math.toRadians(-7.5);
 
     /**
      * Creates an action profile for the arm

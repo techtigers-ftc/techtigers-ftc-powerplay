@@ -63,7 +63,7 @@ public class DeadwheelLocalizer implements IInput {
         }
 
         //gets delta distance
-        double dn1 = state.getValue(StateKeys.DELTA_LEFT_DIST) * leftGain;
+        double dn1 = -state.getValue(StateKeys.DELTA_LEFT_DIST) * leftGain;
         double dn2 = -state.getValue(StateKeys.DELTA_RIGHT_DIST) * rightGain;
         double dn3 = -state.getValue(StateKeys.DELTA_BACK_DIST);
 
