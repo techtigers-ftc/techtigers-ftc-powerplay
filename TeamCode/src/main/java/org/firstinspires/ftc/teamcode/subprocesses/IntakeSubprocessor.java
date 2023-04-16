@@ -37,7 +37,7 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
         profile = null;
         // Slide Power, Slide Position, Intake Servo, Intake Claw
         // 0.25
-        outputValues = new double[]{SLIDE_POWER, 0, 0.5, 0};
+        outputValues = new double[]{SLIDE_POWER, 0, 0.4, 0};
         profileName = "tuck";
         lastReceive = 0;
     }

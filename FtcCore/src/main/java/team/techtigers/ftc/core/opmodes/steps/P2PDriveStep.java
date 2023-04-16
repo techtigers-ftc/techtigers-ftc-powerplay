@@ -30,13 +30,16 @@ public class P2PDriveStep implements IStep {
 
     @Override
     public void init(State state) {
-        state.setValue(StateKeys.START_P2P_DRIVE, driveIndex);
+        state.setValue(StateKeys.START_P2P_DRIVE, 0);
         timer.reset();
     }
 
     @Override
     public void update(State state) {
         if (counter == 0) {
+            state.setValue(StateKeys.START_P2P_DRIVE, driveIndex);
+            counter++;
+        } else {
             state.setValue(StateKeys.START_P2P_DRIVE, 0);
         }
     }
