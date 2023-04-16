@@ -28,7 +28,7 @@ public class DriveFactory {
         Pid[] LONG_X_PID = new Pid[]{new Pid(0.03, 0, 0), new Pid(0, 0, 0), new Pid(0, 0, 0)};
         Pid[] SHORT_Y_PID = new Pid[]{new Pid(0, 0, 0), new Pid(-0.1, -25, 0), new Pid(0, 0, 0)};
         Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.85, 0, -35)};
-        Pid[] PARK_PID = new Pid[]{new Pid(0.1, 0, 20), new Pid(0, 0, 0), new Pid(0, 0, 0)};
+        Pid[] PARK_PID = new Pid[]{new Pid(0.03, 0, 80), new Pid(0, 0, 0), new Pid(0, 0, 0)};
 
         Pose2D robotStart = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
                 state.getValue(StateKeys.ROBOT_HEADING));
@@ -50,19 +50,19 @@ public class DriveFactory {
                         new P2PDriveAction(1.25, robotStart, new Pose2D(91, 150, 0), TURN_PID),
                 }));
             case 4:
-                // Left Park
+                // Left Park 1
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1, robotStart, new Pose2D(30, 150, Math.PI), PARK_PID)
+                        new P2PDriveAction(1, robotStart, new Pose2D(30, 145, Math.PI), PARK_PID)
                 }));
             case 5:
-                // Middle Park
+                // Left Park 2
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1, robotStart, new Pose2D(90, 150, Math.PI), PARK_PID)
+                        new P2PDriveAction(1, robotStart, new Pose2D(100, 145, Math.PI), PARK_PID)
                 }));
             case 6:
-                // Right Park
+                // Left Park 3
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1, robotStart, new Pose2D(150, 150, Math.PI), PARK_PID)
+                        new P2PDriveAction(1, robotStart, new Pose2D(160, 145, Math.PI), PARK_PID)
                 }));
             default:
                 return new ActionProfile(new SerialAction(new IAction[]{
