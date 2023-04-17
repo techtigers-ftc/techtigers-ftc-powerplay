@@ -3,8 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
-import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -69,7 +68,7 @@ public class DriveTestAutoOpmode extends DefaultAutoOpmode {
                         new IKRobotStep(0, 0, 0, 2),
                         new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 3),
                 }),
-                new ParkingStep(StateKeys.CONE_POSITION)
+                new LeftParkingStep(StateKeys.CONE_POSITION)
 //                coneDrop(2),
 //                coneDrop(1),
 //                coneDrop(1),

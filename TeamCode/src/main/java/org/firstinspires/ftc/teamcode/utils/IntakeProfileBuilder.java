@@ -197,7 +197,7 @@ public class IntakeProfileBuilder {
         }
 
         double LOCALIZATION_OFFSET = 16.25;
-        double CONE_DIAMETER = 14;
+        double CONE_DIAMETER = 12;
 
         double[] heights = new double[] {0, 0.92, 0.88, 0.86, 0.82, 0.8};
         double[] slidePositions = new double[] {0, 32, 33, 34.5, 34, 34};
@@ -206,8 +206,11 @@ public class IntakeProfileBuilder {
         Servo leftIntake = hwManager.getLeftIntakeServo();
         double actualDistance;
         try {
-            actualDistance = Math.sqrt(Math.pow(state.getValue(StateKeys.ROBOT_X), 2) +
-                    Math.pow(state.getValue(StateKeys.ROBOT_Y) - 143, 2));
+            double deltaX = state.getValue(StateKeys.ROBOT_X) > 180?
+                    360 - state.getValue(StateKeys.ROBOT_X): state.getValue(StateKeys.ROBOT_X);
+
+            actualDistance = Math.sqrt(Math.pow(deltaX, 2) +
+                    Math.pow(Math.abs(state.getValue(StateKeys.ROBOT_Y)) - 143, 2));
         } catch (StatePropertyNotFoundException e) {
             throw new RuntimeException(e.getMessage());
         }

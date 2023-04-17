@@ -239,6 +239,8 @@ public class ArmProfileBuilder {
 
 
             case "auto_high_drop":
+                double midRotation = rotationTarget > 0.5? 0.567: 0.433;
+
                 return new ActionProfile(new ParallelAction(new IAction[]{
                         new SlideAction(
                                 slideTarget,
@@ -249,7 +251,7 @@ public class ArmProfileBuilder {
                         new SerialAction(new IAction[]{
                                 new NothingAction(0.3),
                                 new MotorAction(
-                                        0.567,
+                                        midRotation,
                                         0.75,
                                         currentArmState.rotationPos,
                                         "rotation"),

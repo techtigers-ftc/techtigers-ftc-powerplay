@@ -6,20 +6,13 @@ import team.techtigers.ftc.core.State;
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
-import team.techtigers.ftc.core.motion.inversekinematics.Pose2D;
-import team.techtigers.ftc.core.opmodes.steps.DeadReckonDriveStep;
-import team.techtigers.ftc.core.opmodes.steps.IKRobotStep;
 import team.techtigers.ftc.core.opmodes.steps.IStep;
-import team.techtigers.ftc.core.opmodes.steps.NoOpStep;
 import team.techtigers.ftc.core.opmodes.steps.P2PDriveStep;
-import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
-import team.techtigers.ftc.core.opmodes.steps.SerialStep;
-import team.techtigers.ftc.core.utils.Pid;
 
 /**
  * Step that runs a different serial step based on the parking spot
  */
-public class ParkingStep implements IStep {
+public class LeftParkingStep implements IStep {
     private final StateKeys key;
     private IStep step;
 
@@ -28,7 +21,7 @@ public class ParkingStep implements IStep {
      *
      * @param key The Statekey to check for the parking position
      */
-    public ParkingStep(StateKeys key) {
+    public LeftParkingStep(StateKeys key) {
         this.key = key;
         this.step = null;
     }
@@ -42,13 +35,13 @@ public class ParkingStep implements IStep {
     private IStep getParkingMovement(int pos) throws ProfileCalculationException, StatePropertyNotFoundException {
         switch (pos) {
             case ConePositions.CONE_LEFT:
-                return new P2PDriveStep(1, 4);
+                return new P2PDriveStep(1, 5);
             case ConePositions.CONE_MIDDLE:
-                return new P2PDriveStep(1, 5);
-            case ConePositions.CONE_RIGHT:
                 return new P2PDriveStep(1, 6);
+            case ConePositions.CONE_RIGHT:
+                return new P2PDriveStep(1, 7);
             default:
-                return new P2PDriveStep(1, 5);
+                return new P2PDriveStep(1, 6);
         }
     }
 

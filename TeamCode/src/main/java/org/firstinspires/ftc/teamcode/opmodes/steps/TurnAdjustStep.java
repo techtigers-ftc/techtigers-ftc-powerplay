@@ -29,7 +29,7 @@ public class TurnAdjustStep implements IStep {
         try {
             if (state.getValue(StateKeys.ARE_CONES_INTACT) == 0) {
                 if (isRight) {
-                    step = new P2PDriveStep(1.25, 3);
+                    step = new P2PDriveStep(1.25, 4);
                 } else {
                     step = new P2PDriveStep(1.25, 2);
                 }

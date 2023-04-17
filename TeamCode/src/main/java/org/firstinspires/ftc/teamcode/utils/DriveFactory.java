@@ -34,35 +34,54 @@ public class DriveFactory {
                 state.getValue(StateKeys.ROBOT_HEADING));
         switch (driveIndex) {
             case 1:
-                // Drive forward
+                // Drive forward (LEFT)
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new P2PDriveAction(2, robotStart, new Pose2D(91, 148, Math.PI/2), LONG_X_PID),
                 }));
-
             case 2:
                 // TURN LEFT
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new P2PDriveAction(1.25, robotStart, new Pose2D(91, 148, Math.PI), TURN_PID),
                 }));
             case 3:
-                // TURN RIGHT
+                // DRIVE FORWARD (RIGHT)
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1.25, robotStart, new Pose2D(91, 148, 0), TURN_PID),
+                        new P2PDriveAction(2, robotStart, new Pose2D(267.5, 145, Math.PI/2), LONG_X_PID),
                 }));
             case 4:
+                // TURN RIGHT
+                return new ActionProfile(new SerialAction(new IAction[]{
+                        new P2PDriveAction(1.25, robotStart, new Pose2D(267.5, 145, 0), TURN_PID),
+                }));
+            case 5:
                 // Left Park 1
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new P2PDriveAction(1, robotStart, new Pose2D(30, 148, Math.PI), PARK_PID)
                 }));
-            case 5:
+            case 6:
                 // Left Park 2
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new P2PDriveAction(1, robotStart, new Pose2D(100, 148, Math.PI), PARK_PID)
                 }));
-            case 6:
+            case 7:
                 // Left Park 3
                 return new ActionProfile(new SerialAction(new IAction[]{
                         new P2PDriveAction(1, robotStart, new Pose2D(165, 148, Math.PI), PARK_PID)
+                }));
+            case 8:
+                // Right Park 1
+                return new ActionProfile(new SerialAction(new IAction[]{
+//                        new P2PDriveAction(1, robotStart, new Pose2D(30, 148, Math.PI), PARK_PID)
+                }));
+            case 9:
+                // Right Park 2
+                return new ActionProfile(new SerialAction(new IAction[]{
+//                        new P2PDriveAction(1, robotStart, new Pose2D(100, 148, Math.PI), PARK_PID)
+                }));
+            case 10:
+                // Right Park 3
+                return new ActionProfile(new SerialAction(new IAction[]{
+//                        new P2PDriveAction(1, robotStart, new Pose2D(165, 148, Math.PI), PARK_PID)
                 }));
             default:
                 return new ActionProfile(new SerialAction(new IAction[]{

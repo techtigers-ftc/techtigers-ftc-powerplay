@@ -18,13 +18,13 @@ public class MotionProfileBuilder {
 
         // Check if peakVelocity is too high
         if (Math.abs(peakVelocity) > 2 * Math.abs(maxVelocity)) {
+            System.out.println("Distance: " + distance + ", Peak Velo: " + peakVelocity + "Duration");
             throw new ProfileCalculationException("Peak Velocity is too high");
         }
 
         // Calculate Required Acceleration and time for acceleration
         double timeForAcceleration = duration - distance / maxVelocity;
         double effectiveAcceleration = maxVelocity / timeForAcceleration;
-        System.out.printf("Duration: %f, Distance: %f, Max Velo: %f, Time for Accel: %f\n", duration, distance, maxVelocity, timeForAcceleration);
 
         // Calculate jerk (When assuming the discriminant of the acceleration quadratic is 0)
         double jerk = (4 * effectiveAcceleration) / timeForAcceleration;

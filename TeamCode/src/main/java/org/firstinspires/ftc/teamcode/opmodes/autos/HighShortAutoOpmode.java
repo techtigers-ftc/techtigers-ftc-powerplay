@@ -2,9 +2,8 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.opmodes.steps.ParkingStep;
+import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.SlidesExtensionStep;
-import org.firstinspires.ftc.teamcode.opmodes.steps.TurnAdjustStep;
 
 import team.techtigers.ftc.core.StateKeys;
 import team.techtigers.ftc.core.exceptions.ProfileCalculationException;
@@ -98,7 +97,7 @@ public class HighShortAutoOpmode extends DefaultAutoOpmode {
                 new ParallelStep(new IStep[]{
                         new IKRobotStep(0, 0, 0, 1, 1),
                         new ActionStep(StateKeys.INTAKE_GOTO_POS, 1.5, 0.5),
-                        new ParkingStep(StateKeys.CONE_POSITION),
+                        new LeftParkingStep(StateKeys.CONE_POSITION),
                 }),
                 new ActionStep(StateKeys.INTAKE_GOTO_POS, 1, 0.5),
         };
