@@ -82,12 +82,12 @@ public class DefaultOpmode extends BaseOpMode {
      */
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
-        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
-        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
-        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightFront().getCurrentPosition());
-        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
-        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
+//        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+//        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+//        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+//        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightFront().getCurrentPosition());
+//        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
+//        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
         telemetry.addData("HORIZ Unsafe Mode", state.getValue(StateKeys.HORIZONTAL_SAFE_TOGGLE));
         telemetry.addData("VERT Unsafe Mode", state.getValue(StateKeys.VERTICAL_SAFE_TOGGLE));
 

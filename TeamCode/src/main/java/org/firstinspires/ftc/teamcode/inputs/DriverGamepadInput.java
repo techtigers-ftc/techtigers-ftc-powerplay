@@ -92,6 +92,8 @@ public class DriverGamepadInput implements IInput {
             state.setValue(StateKeys.INTAKE_GOTO_POS, 1);
         } else if (gamepad.dpad_up) {
             state.setValue(StateKeys.INTAKE_GOTO_POS, 5);
+        } else if (gamepad.y) {
+            state.setValue(StateKeys.INTAKE_GOTO_POS, 3);
         } else {
             state.setValue(StateKeys.INTAKE_GOTO_RECEIVE, 0);
             state.setValue(StateKeys.INTAKE_GOTO_POS, 0);

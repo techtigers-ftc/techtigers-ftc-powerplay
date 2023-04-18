@@ -84,6 +84,12 @@ public class DefaultAutoOpmode extends DefaultOpmode {
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
         super.setLogs();
+        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightFront().getCurrentPosition());
+        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
+        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
         telemetry.addData("Cone POs", state.getValue(StateKeys.CONE_POSITION));
         telemetry.addData("Camera Pos", HardwareManager.getInstance().getCameraServo().getPosition());
     }
