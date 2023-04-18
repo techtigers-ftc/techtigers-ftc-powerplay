@@ -79,7 +79,12 @@ public class ResetHorizontalEncodersOpmode extends BaseOpMode {
      */
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
-
+        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightFront().getCurrentPosition());
+        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
+        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
+        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
     }
 
     @Override

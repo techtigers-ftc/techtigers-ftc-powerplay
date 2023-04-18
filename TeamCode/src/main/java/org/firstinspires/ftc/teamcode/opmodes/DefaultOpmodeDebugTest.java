@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -20,6 +21,7 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
 
 
 @TeleOp(name = "DefaultOpmodeDebugTest", group = "Test")
+@Disabled
 public class DefaultOpmodeDebugTest extends BaseOpMode {
     @Override
     protected IHardwareManager createHardwareManager() {

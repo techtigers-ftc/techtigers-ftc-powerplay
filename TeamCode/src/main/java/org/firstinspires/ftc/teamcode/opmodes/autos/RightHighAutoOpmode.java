@@ -19,7 +19,7 @@ import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
 import team.techtigers.ftc.core.opmodes.steps.PoseStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
-@Autonomous(name = "RIGHT HIGH", group = "GOVIND BAD")
+@Autonomous(name = "Right High", group = "Right")
 public class RightHighAutoOpmode extends DefaultAutoOpmode {
     private double HIGH_DROP_HEIGHT = 80;
 

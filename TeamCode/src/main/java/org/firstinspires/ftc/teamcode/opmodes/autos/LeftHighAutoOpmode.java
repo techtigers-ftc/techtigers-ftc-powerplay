@@ -18,8 +18,8 @@ import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
 import team.techtigers.ftc.core.opmodes.steps.PoseStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
-@Autonomous(name = "HighSHORT", group = "TEST")
-public class HighShortAutoOpmode extends DefaultAutoOpmode {
+@Autonomous(name = "Left High", group = "Left")
+public class LeftHighAutoOpmode extends DefaultAutoOpmode {
     private double HIGH_DROP_HEIGHT = 80;
 
     private SerialStep coneDrop(int nextHeight) {

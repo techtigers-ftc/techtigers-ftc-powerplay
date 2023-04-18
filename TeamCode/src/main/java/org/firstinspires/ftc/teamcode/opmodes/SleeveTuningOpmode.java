@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.cv.ColorTunerPipeline;
@@ -43,6 +44,7 @@ import team.techtigers.ftc.core.processors.SubsystemSet;
  * Test Opmode with default inputs and subprocessors for the entire robot
  */
 @TeleOp(name = "SleeveTuningOpmode", group = "Test")
+@Disabled
 public class SleeveTuningOpmode extends BaseOpMode {
     @Override
     protected IHardwareManager createHardwareManager() {

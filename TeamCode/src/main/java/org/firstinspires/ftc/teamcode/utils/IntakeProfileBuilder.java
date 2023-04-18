@@ -55,7 +55,7 @@ public class IntakeProfileBuilder {
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
                                 new MotorAction(60, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                                new MotorAction(0.35, 1, leftIntake.getPosition(), "intake")
+                                new MotorAction(0.4, 1, leftIntake.getPosition(), "intake")
                         })
                 );
             /*
@@ -63,7 +63,7 @@ public class IntakeProfileBuilder {
              */
             case "half-tuck":
                 return new ActionProfile(
-                        new MotorAction(0.5, 0.5, leftIntake.getPosition(), "intake")
+                        new MotorAction(0.55, 0.5, leftIntake.getPosition(), "intake")
                 );
             /*
              * Moves the slides out till it senses a cone and grabs
@@ -136,7 +136,7 @@ public class IntakeProfileBuilder {
             case "out_da_way":
                 return new ActionProfile(
                         new ParallelAction(new IAction[]{
-                                new MotorAction(0.7, 0.5, leftIntake.getPosition(), "intake"),
+                                new MotorAction(0.75, 0.5, leftIntake.getPosition(), "intake"),
                         })
                 );
 
@@ -145,7 +145,7 @@ public class IntakeProfileBuilder {
              */
             case "ground_position":
                 return new ActionProfile(
-                        new MotorAction(0.85, 0.01, leftIntake.getPosition(), "intake")
+                        new MotorAction(0.9, 0.01, leftIntake.getPosition(), "intake")
                 );
             /*
              * Extend the slides out while moving
@@ -153,7 +153,7 @@ public class IntakeProfileBuilder {
             case "powerstack_position":
                 return new ActionProfile(
                        new ParallelAction(new IAction[]{
-                               new MotorAction(0.9, 0.5, claw.getPosition(), "intake"),
+                               new MotorAction(0.975, 0.5, claw.getPosition(), "intake"),
                                new MotorAction(935, 0.5, leftSlide.getCurrentPosition(), "slides"),
                        })
                 );
@@ -178,7 +178,7 @@ public class IntakeProfileBuilder {
                 new ParallelAction(new IAction[]{
                     new MotorAction(0, 0.3, claw.getPosition(), "claw"),
                     new MotorAction(slidePos, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                    new MotorAction(0.925, 0.01, leftIntake.getPosition(), "intake"),
+                    new MotorAction(0.975, 0.01, leftIntake.getPosition(), "intake"),
                 })
         );
     }
@@ -196,10 +196,10 @@ public class IntakeProfileBuilder {
             throw new RuntimeException(e.getMessage());
         }
 
-        double LOCALIZATION_OFFSET = 16.25;
+        double LOCALIZATION_OFFSET = 20;
         double CONE_DIAMETER = 12;
 
-        double[] heights = new double[] {0, 0.92, 0.88, 0.86, 0.82, 0.8};
+        double[] heights = new double[] {0, 0.97, 0.93, 0.91, 0.87, 0.83};
         double[] slidePositions = new double[] {0, 32, 33, 34.5, 34, 34};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();

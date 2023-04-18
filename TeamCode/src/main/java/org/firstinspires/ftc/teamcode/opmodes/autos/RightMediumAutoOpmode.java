@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.RightParkingStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.SlidesExtensionStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.TurnAdjustStep;
@@ -20,8 +19,8 @@ import team.techtigers.ftc.core.opmodes.steps.ParallelStep;
 import team.techtigers.ftc.core.opmodes.steps.PoseStep;
 import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
-@Autonomous(name = "RIGHT SHORT", group = "GOVIND BAD")
-public class RightShortAutoOpmode extends DefaultAutoOpmode {
+@Autonomous(name = "Right Medium", group = "Right")
+public class RightMediumAutoOpmode extends DefaultAutoOpmode {
 
     private SerialStep coneDrop(int nextHeight) {
         return coneDrop(nextHeight, 1.5);
@@ -30,12 +29,12 @@ public class RightShortAutoOpmode extends DefaultAutoOpmode {
     private SerialStep coneDrop(int nextHeight, double dropDuration) {
         double intakeDuration = nextHeight == 1? 2: 1.8;
 
-        return new SerialStep(new IStep[]{
+        return new SerialStep(new IStep[] {
                 new ParallelStep(new IStep[] {
                         new ActionStep(StateKeys.INTAKE_GOTO_RECEIVE, nextHeight, 1.2),
                         new IKFieldStep(240, 120, 53, dropDuration, 3),
                 }),
-                new ParallelStep(new IStep[]{
+                new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {
                                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
                                 new IKRobotStep(0, 0, 0, 1.5, 1),

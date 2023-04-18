@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
@@ -25,6 +26,7 @@ import team.techtigers.ftc.core.processors.Subsystem;
 import team.techtigers.ftc.core.processors.SubsystemSet;
 
 @TeleOp(name = "TestOpMode", group = "TEST")
+@Disabled
 public class TestOpmode extends BaseOpMode {
     @Override
     protected void setLogs() throws StatePropertyNotFoundException {
