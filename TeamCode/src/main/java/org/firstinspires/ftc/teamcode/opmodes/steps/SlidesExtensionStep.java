@@ -30,7 +30,7 @@ public class SlidesExtensionStep implements IStep {
                 return;
             }
 
-            if (state.getValue(StateKeys.DISTANCE_SENSOR) < 3 || intakeDistance > LIMIT) {
+            if (state.getValue(StateKeys.DISTANCE_SENSOR) < 3.5 || intakeDistance > LIMIT) {
 
                 if (intakeDistance > LIMIT){
                     state.setValue(StateKeys.ARE_CONES_INTACT, 0);
