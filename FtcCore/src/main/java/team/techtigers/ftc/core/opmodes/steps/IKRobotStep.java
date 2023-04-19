@@ -51,6 +51,7 @@ public class IKRobotStep implements IStep{
 
     @Override
     public void update(State state) {
+        System.out.println("IK ROBOT STEP");
         if (counter > 0) {
             state.setValue(StateKeys.START_ROBOT_IK_PROFILE, 0);
         }

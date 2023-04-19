@@ -172,7 +172,7 @@ public class IntakeProfileBuilder {
         Servo leftIntake = hwManager.getLeftIntakeServo();
         Servo claw = hwManager.getIntakeClaw();
 
-        double slidePos = Math.max(leftSlide.getCurrentPosition(), 140);
+        double slidePos = Math.max(leftSlide.getCurrentPosition(), 220);
 
         return new ActionProfile(
                 new ParallelAction(new IAction[]{
@@ -196,7 +196,7 @@ public class IntakeProfileBuilder {
             throw new RuntimeException(e.getMessage());
         }
 
-        double LOCALIZATION_OFFSET = 20;
+        double LOCALIZATION_OFFSET = 21;
         double CONE_DIAMETER = 12;
 
         double[] heights = new double[] {0, 0.97, 0.93, 0.91, 0.87, 0.83};

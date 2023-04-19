@@ -76,7 +76,7 @@ public class LeftHighAutoOpmode extends DefaultAutoOpmode {
                 new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {
                                 new P2PDriveStep(2.5, 1),
-                                new P2PExceptionStep(),
+//                                new P2PExceptionStep(),
                                 new P2PDriveStep(1.25, 2),
                         }),
                         new SerialStep(new IStep[] {

@@ -76,7 +76,7 @@ public class RightMediumAutoOpmode extends DefaultAutoOpmode {
                 new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {
                                 new P2PDriveStep(2.5, 3),
-                                new P2PExceptionStep(),
+//                                new P2PExceptionStep(),
                                 new P2PDriveStep(1.25, 4),
                         }),
                         new SerialStep(new IStep[] {

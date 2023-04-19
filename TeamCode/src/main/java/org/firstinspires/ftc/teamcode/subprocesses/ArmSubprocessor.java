@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.utils.SlideConstants;
  */
 public class ArmSubprocessor extends BaseSubprocessor<ArmInstructions> {
     private final boolean isAuto;
-    private String lastProfile = "";
+    private String lastProfile = "receive";
 
     private static final double SLIDE_MIN = SlideConstants.VERTICAL_SLIDE_MIN_TICKS;
     private static final double SLIDE_MAX = SlideConstants.VERTICAL_SLIDE_MAX_TICKS;

@@ -17,6 +17,7 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 public class P2PExceptionStep implements IStep {
     private IStep step;
     boolean isFinished;
+    boolean calucatedStep;
 
     /**
      * Initializes the parking step
@@ -29,10 +30,13 @@ public class P2PExceptionStep implements IStep {
     @Override
     public void init(State state) {
         try {
-            if (Math.abs(state.getValue(StateKeys.ROBOT_HEADING)) > 15) {
+            System.out.println("Heading: " + state.getValue(StateKeys.ROBOT_HEADING));
+            if (Math.abs(Math.toDegrees(state.getValue(StateKeys.ROBOT_HEADING))) > 50) {
                 step = new SerialStep(new IStep[]{
-                        new DeadReckonDriveStep(2, -0.3, 0),
-                        new IKRobotStep(0, 0, 0, 2, 2),
+                        new NoOpStep(0.1),
+                        new IKRobotStep(0, 0, 0, 2, 1),
+                        new DeadReckonDriveStep(2, 0.4, 0),
+                        new NoOpStep(3),
                         new ActionStep(StateKeys.INTAKE_GOTO_POS, 1, 1),
                         new NoOpStep()
                 });
