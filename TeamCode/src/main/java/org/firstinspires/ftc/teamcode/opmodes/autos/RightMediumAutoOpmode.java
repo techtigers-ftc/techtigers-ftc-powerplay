@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.opmodes.steps.P2PExceptionStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.RightParkingStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.SlidesExtensionStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.TurnAdjustStep;
@@ -75,6 +76,7 @@ public class RightMediumAutoOpmode extends DefaultAutoOpmode {
                 new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {
                                 new P2PDriveStep(2.5, 3),
+                                new P2PExceptionStep(),
                                 new P2PDriveStep(1.25, 4),
                         }),
                         new SerialStep(new IStep[] {
