@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.opmodes.steps.AlignToStackStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.LeftParkingStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.P2PExceptionStep;
 import org.firstinspires.ftc.teamcode.opmodes.steps.SlidesExtensionStep;
@@ -22,6 +23,7 @@ import team.techtigers.ftc.core.opmodes.steps.SerialStep;
 
 @Autonomous(name = "Left Medium", group = "Left")
 public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
+    public static double CONE_DIAMETER = 12;
 
     private SerialStep coneDrop(int nextHeight) {
         return coneDrop(nextHeight, 1.5);
@@ -69,9 +71,15 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
 
     @Override
     protected IStep[] configSteps() throws ProfileCalculationException {
+        double heading = 0;
+        try {
+            heading = Math.PI/2 + Math.atan((state.getValue(StateKeys.ROBOT_X)-150)/(CONE_DIAMETER-state.getValue(StateKeys.ROBOT_Y)));
+        } catch (StatePropertyNotFoundException e) {
+            throw new RuntimeException(e.getMessage());
+        }
         return new IStep[]{
                 new NoOpStep(0.5),
-                new PoseStep(91, 15, Math.PI/2),
+                new AlignToStackStep(91, 15, Math.PI),
                 new NoOpStep(0.1),
                 new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {
