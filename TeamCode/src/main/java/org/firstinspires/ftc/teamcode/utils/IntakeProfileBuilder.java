@@ -59,6 +59,16 @@ public class IntakeProfileBuilder {
                         })
                 );
             /*
+             * SPEED Tucks the intake in as far as possible
+             */
+            case "speed_tuck":
+                return new ActionProfile(
+                        new ParallelAction(new IAction[]{
+                                new MotorAction(60, 0.3, leftSlide.getCurrentPosition(), "slides"),
+                                new MotorAction(0.4, 0.3, leftIntake.getPosition(), "intake")
+                        })
+                );
+            /*
              * Half-Tuck used only in auto
              */
             case "half-tuck":
@@ -196,11 +206,11 @@ public class IntakeProfileBuilder {
             throw new RuntimeException(e.getMessage());
         }
 
-        double LOCALIZATION_OFFSET = 21;
-        double CONE_DIAMETER = 12;
+        double LOCALIZATION_OFFSET = 27;
+        double CONE_DIAMETER = 10;
 
-        double[] heights = new double[] {0, 0.97, 0.93, 0.91, 0.87, 0.83};
-        double[] slidePositions = new double[] {0, 32, 33, 34.5, 34, 34};
+        double[] heights = new double[] {0, 0.95, 0.91, 0.89, 0.85, 0.81};
+        double[] slidePositions = new double[] {0, 27, 28, 29.5, 29, 29};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();
@@ -210,7 +220,7 @@ public class IntakeProfileBuilder {
                     360 - state.getValue(StateKeys.ROBOT_X): state.getValue(StateKeys.ROBOT_X);
 
             actualDistance = Math.sqrt(Math.pow(deltaX, 2) +
-                    Math.pow(Math.abs(state.getValue(StateKeys.ROBOT_Y)) - 143, 2));
+                    Math.pow(Math.abs(state.getValue(StateKeys.ROBOT_Y)) - 150, 2));
         } catch (StatePropertyNotFoundException e) {
             throw new RuntimeException(e.getMessage());
         }

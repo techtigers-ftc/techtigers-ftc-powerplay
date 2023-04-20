@@ -86,7 +86,6 @@ public class RightMediumAutoOpmode extends DefaultAutoOpmode {
                 }),
 
                 firstDrop(),
-                new TurnAdjustStep(true),
                 coneDrop(4),
                 coneDrop(3),
                 coneDrop(2),

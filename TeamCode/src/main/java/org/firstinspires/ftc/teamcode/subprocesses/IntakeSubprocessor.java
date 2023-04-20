@@ -95,7 +95,11 @@ public class IntakeSubprocessor extends BaseSubprocessor<IntakeInstructions> {
 
         if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1
                 && (state.getValue(StateKeys.IS_ARM_DROPPING) == 0 || isAuto)) {
-            startProfile("tuck");
+            if (isAuto) {
+                startProfile("speed_tuck");
+            } else {
+                startProfile("tuck");
+            }
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 1.5) {
             startProfile("half-tuck");
         } else if (state.getValue(StateKeys.INTAKE_GOTO_POS) == 2) {

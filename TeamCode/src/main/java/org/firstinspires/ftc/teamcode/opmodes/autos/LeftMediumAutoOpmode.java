@@ -75,7 +75,7 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
                 new NoOpStep(0.1),
                 new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {
-                                new P2PDriveStep(2.5, 1),
+                                new P2PDriveStep(2.3, 1),
 //                                new P2PExceptionStep(),
                                 new P2PDriveStep(1.25, 2),
                         }),
@@ -86,7 +86,6 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
                 }),
 
                 firstDrop(),
-                new TurnAdjustStep(false),
                 coneDrop(4),
                 coneDrop(3),
                 coneDrop(2),
