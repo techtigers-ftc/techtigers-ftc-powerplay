@@ -206,7 +206,7 @@ public class IntakeProfileBuilder {
             throw new RuntimeException(e.getMessage());
         }
 
-        double LOCALIZATION_OFFSET = 27;
+        double LOCALIZATION_OFFSET = 24;
         double CONE_DIAMETER = 10;
 
         double[] heights = new double[] {0, 0.95, 0.91, 0.89, 0.85, 0.81};

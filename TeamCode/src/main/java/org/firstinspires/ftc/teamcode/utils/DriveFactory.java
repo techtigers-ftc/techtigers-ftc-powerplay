@@ -30,7 +30,7 @@ public class DriveFactory {
         Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.75, 0, -35)};
         Pid[] PARK_PID = new Pid[]{new Pid(0.03, 0, 80), new Pid(0, 0, 0), new Pid(0, 0, 0)};
 
-        double yLength = 138;
+        double yLength = 144;
 
         Pose2D robotStart = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
                 state.getValue(StateKeys.ROBOT_HEADING));

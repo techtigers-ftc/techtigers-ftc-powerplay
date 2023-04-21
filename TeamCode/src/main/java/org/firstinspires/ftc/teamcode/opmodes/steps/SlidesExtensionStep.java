@@ -10,7 +10,7 @@ public class SlidesExtensionStep implements IStep {
     boolean done = false;
     double intakeDistance;
     final double SPEED = 7;
-    final double LIMIT = 10.0 / SlideConstants.HORIZONTAL_CM_PER_TICK;
+    final double LIMIT = 13.0 / SlideConstants.HORIZONTAL_CM_PER_TICK;
 
     public SlidesExtensionStep() {
         intakeDistance = 0;
