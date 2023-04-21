@@ -71,15 +71,9 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
 
     @Override
     protected IStep[] configSteps() throws ProfileCalculationException {
-        double heading = 0;
-        try {
-            heading = Math.PI/2 + Math.atan((state.getValue(StateKeys.ROBOT_X)-150)/(CONE_DIAMETER-state.getValue(StateKeys.ROBOT_Y)));
-        } catch (StatePropertyNotFoundException e) {
-            throw new RuntimeException(e.getMessage());
-        }
         return new IStep[]{
                 new NoOpStep(0.5),
-                new AlignToStackStep(91, 15, Math.PI),
+                new PoseStep(91, 15, Math.PI/2),
                 new NoOpStep(0.1),
                 new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {

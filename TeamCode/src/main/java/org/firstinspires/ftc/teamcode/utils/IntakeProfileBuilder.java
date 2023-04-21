@@ -188,7 +188,7 @@ public class IntakeProfileBuilder {
                 new ParallelAction(new IAction[]{
                     new MotorAction(0, 0.3, claw.getPosition(), "claw"),
                     new MotorAction(slidePos, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                    new MotorAction(0.975, 0.01, leftIntake.getPosition(), "intake"),
+                    new MotorAction(0.95, 0.01, leftIntake.getPosition(), "intake"),
                 })
         );
     }

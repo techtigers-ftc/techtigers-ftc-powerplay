@@ -35,7 +35,7 @@ public class ManipulatorGamepadInput implements IInput {
     private final double[] poleHeights = new double[]{30, 57, 85};
     private boolean isWaiting;
 
-    private final double CLAW_LENGTH = 13;
+    private final double CLAW_LENGTH = 16;
 
     /**
      * Initialize driver input using HardwareManager

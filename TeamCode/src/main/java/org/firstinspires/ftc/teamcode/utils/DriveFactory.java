@@ -30,7 +30,7 @@ public class DriveFactory {
         Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.75, 0, -35)};
         Pid[] PARK_PID = new Pid[]{new Pid(0.03, 0, 80), new Pid(0, 0, 0), new Pid(0, 0, 0)};
 
-        double yLength = 136;
+        double yLength = 153;
 
         Pose2D robotStart = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
                 state.getValue(StateKeys.ROBOT_HEADING));
@@ -43,7 +43,7 @@ public class DriveFactory {
             case 2:
                 // TURN LEFT
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1.25, robotStart, new Pose2D(91, yLength, Math.PI), TURN_PID),
+                        new P2PDriveAction(1.25, robotStart, new Pose2D(91, yLength, Math.toRadians(185)), TURN_PID),
                 }));
             case 3:
                 // DRIVE FORWARD (RIGHT)
