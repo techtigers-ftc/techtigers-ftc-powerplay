@@ -206,11 +206,11 @@ public class IntakeProfileBuilder {
             throw new RuntimeException(e.getMessage());
         }
 
-        double LOCALIZATION_OFFSET = 27;
+        double LOCALIZATION_OFFSET = 23;
         double CONE_DIAMETER = 10;
 
         double[] heights = new double[] {0, 0.95, 0.91, 0.89, 0.85, 0.81};
-        double[] slidePositions = new double[] {0, 27, 28, 29.5, 29, 29};
+        double[] slidePositions = new double[] {0, 29, 29, 29.5, 29, 29};
         HardwareManager hwManager = HardwareManager.getInstance();
         DcMotor leftSlide = hwManager.getLeftHorizontalSlide();
         Servo leftIntake = hwManager.getLeftIntakeServo();

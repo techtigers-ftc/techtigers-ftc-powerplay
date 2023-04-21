@@ -95,7 +95,7 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
                         new ActionStep(StateKeys.INTAKE_GOTO_POS, 3, 0.5),
                         new IKFieldStep(120, 120, 53, 1.5, 3),
                 }),
-                new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
+                new ActionStep(StateKeys.ARM_CLAW, 1, 0.3),
                 new ParallelStep(new IStep[]{
                         new IKRobotStep(0, 0, 0, 1, 1),
                         new ActionStep(StateKeys.INTAKE_GOTO_POS, 1.5, 0.5),
