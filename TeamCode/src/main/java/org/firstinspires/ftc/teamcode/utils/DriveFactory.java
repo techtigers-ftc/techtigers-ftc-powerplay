@@ -27,10 +27,10 @@ public class DriveFactory {
         State state = State.getInstance();
         Pid[] LONG_X_PID = new Pid[]{new Pid(0.03, 0, 0), new Pid(0, 0, 0), new Pid(0, 0, 0)};
         Pid[] SHORT_Y_PID = new Pid[]{new Pid(0, 0, 0), new Pid(-0.1, -25, 0), new Pid(0, 0, 0)};
-        Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.75, 0, -35)};
+        Pid[] TURN_PID = new Pid[]{new Pid(0, 0, 0), new Pid(0, 0, 0), new Pid(-0.73, 0, -35)};
         Pid[] PARK_PID = new Pid[]{new Pid(0.03, 0, 80), new Pid(0, 0, 0), new Pid(0, 0, 0)};
 
-        double yLength = 153;
+        double yLength = 148;
 
         Pose2D robotStart = new Pose2D(state.getValue(StateKeys.ROBOT_X), state.getValue(StateKeys.ROBOT_Y),
                 state.getValue(StateKeys.ROBOT_HEADING));
@@ -38,12 +38,12 @@ public class DriveFactory {
             case 1:
                 // Drive forward (LEFT)
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(2, robotStart, new Pose2D(91, yLength, Math.PI/2), LONG_X_PID),
+                        new P2PDriveAction(3, robotStart, new Pose2D(91, yLength, Math.PI/2), LONG_X_PID),
                 }));
             case 2:
                 // TURN LEFT
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1.25, robotStart, new Pose2D(91, yLength, Math.toRadians(185)), TURN_PID),
+                        new P2PDriveAction(1.7, robotStart, new Pose2D(91, yLength, Math.toRadians(180)), TURN_PID),
                 }));
             case 3:
                 // DRIVE FORWARD (RIGHT)
@@ -68,7 +68,7 @@ public class DriveFactory {
             case 7:
                 // Left Park 3
                 return new ActionProfile(new SerialAction(new IAction[]{
-                        new P2PDriveAction(1, robotStart, new Pose2D(165, yLength, Math.PI), PARK_PID)
+                        new P2PDriveAction(1, robotStart, new Pose2D(160, yLength, Math.PI), PARK_PID)
                 }));
             case 8:
                 // Right Park 1

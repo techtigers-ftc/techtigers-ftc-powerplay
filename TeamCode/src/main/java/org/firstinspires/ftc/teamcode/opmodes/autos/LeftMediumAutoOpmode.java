@@ -60,7 +60,7 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
                                 new ActionStep(StateKeys.INTAKE_GOTO_POS, 2, 1.8),
                         }),
                         new SerialStep(new IStep[]{
-                                new IKFieldStep(120, 120, 53, 0.5, 1),
+                                new IKFieldStep(120, 120, 53, 1, 1),
                                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.1),
                                 new IKRobotStep(0, 0, 0, 2, 1),
                         }),
@@ -77,9 +77,9 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
                 new NoOpStep(0.1),
                 new ParallelStep(new IStep[] {
                         new SerialStep(new IStep[] {
-                                new P2PDriveStep(2.3, 1),
+                                new P2PDriveStep(3.1, 1),
 //                                new P2PExceptionStep(),
-                                new P2PDriveStep(1.25, 2),
+                                new P2PDriveStep(1.7, 2),
                         }),
                         new SerialStep(new IStep[] {
                                 new ActionStep(StateKeys.INTAKE_GOTO_POS, 1.5, 0.5),
@@ -91,8 +91,6 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
                 coneDrop(4),
                 coneDrop(3),
                 coneDrop(2),
-                coneDrop(1),
-
                 new ParallelStep(new IStep[] {
                         new ActionStep(StateKeys.INTAKE_GOTO_POS, 3, 0.5),
                         new IKFieldStep(120, 120, 53, 1.5, 3),
@@ -100,10 +98,10 @@ public class LeftMediumAutoOpmode extends DefaultAutoOpmode {
                 new ActionStep(StateKeys.ARM_CLAW, 1, 0.3),
                 new ParallelStep(new IStep[]{
                         new IKRobotStep(0, 0, 0, 1, 1),
-                        new ActionStep(StateKeys.INTAKE_GOTO_POS, 1.5, 0.5),
+                        new ActionStep(StateKeys.INTAKE_GOTO_POS, 1.5, 1),
                         new LeftParkingStep(StateKeys.CONE_POSITION),
                 }),
-                new ActionStep(StateKeys.INTAKE_GOTO_POS, 1, 0.5),
+                new ActionStep(StateKeys.INTAKE_GOTO_POS, 1, 1),
         };
     }
 
