@@ -184,13 +184,25 @@ public class IntakeProfileBuilder {
 
         double slidePos = Math.max(leftSlide.getCurrentPosition(), 220);
 
-        return new ActionProfile(
+        return new ActionProfile(new SerialAction(new IAction[]{
                 new ParallelAction(new IAction[]{
-                    new MotorAction(0, 0.3, claw.getPosition(), "claw"),
-                    new MotorAction(slidePos, 0.5, leftSlide.getCurrentPosition(), "slides"),
-                    new MotorAction(0.95, 0.01, leftIntake.getPosition(), "intake"),
-                })
-        );
+                        new MotorAction(0, 0.3, claw.getPosition(), "claw"),
+                        new MotorAction(slidePos, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                        new MotorAction(0.95, 1, leftIntake.getPosition(), "intake"),
+                }),
+                new DistanceAction(3, slidePos, "slides"),
+                new MotorAction(1, 0.3, claw.getPosition(), "claw"),
+                new ParallelAction(new IAction[]{
+                        new MotorAction(200, 0.5, leftSlide.getCurrentPosition(), "slides"),
+                        new SerialAction(new IAction[]{
+                                new NothingAction(0.1),
+                                new MotorAction(0.225, 1, leftIntake.getPosition(), "intake"),
+                                new MotorAction(0.5, 0.3, claw.getPosition(), "claw"),
+                                new MotorAction(0.45, 0.3, leftIntake.getPosition(), "intake"),
+                        })
+                }),
+                new MotorAction(60, 0.3, 200, "slides")
+        }));
     }
 
     /**
