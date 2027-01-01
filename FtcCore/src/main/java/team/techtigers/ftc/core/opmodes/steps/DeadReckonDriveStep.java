@@ -14,6 +14,7 @@ public class DeadReckonDriveStep implements IStep {
 
     /**
      * Initialize a DeadReckonDriveStep
+     *
      * @param time The required time
      * @param xVel The required X velocity
      * @param yVel The required Y velocity
@@ -33,12 +34,17 @@ public class DeadReckonDriveStep implements IStep {
 
     @Override
     public void update(State state) {
-        state.setValue(StateKeys.DRIVE_POWER_X, this.xVel);
-        state.setValue(StateKeys.DRIVE_POWER_Y, this.yVel);
+        if (this.isFinished()) {
+            state.setValue(StateKeys.DRIVE_POWER_X, 0);
+            state.setValue(StateKeys.DRIVE_POWER_Y, 0);
+        } else {
+            state.setValue(StateKeys.DRIVE_POWER_X, this.xVel);
+            state.setValue(StateKeys.DRIVE_POWER_Y, this.yVel);
+        }
     }
 
     @Override
     public boolean isFinished() {
-        return this.currTime.milliseconds() >= this.time;
+        return this.currTime.seconds() >= this.time;
     }
 }

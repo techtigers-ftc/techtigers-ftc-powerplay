@@ -27,6 +27,18 @@ public class MotionTracker {
     }
 
     /**
+     * Overload constructor to take a pid object instead of values
+     *
+     * @param profile The motion profile for the tracker
+     * @param pid     The Pid object
+     */
+    public MotionTracker(MotionProfile profile, Pid pid) {
+        this.runTime = new ElapsedTime();
+        this.profile = profile;
+        this.pid = pid;
+    }
+
+    /**
      * Resets the timer (Run when starting MotionProfile cycle)
      */
     public void init() {
@@ -36,9 +48,10 @@ public class MotionTracker {
 
     /**
      * Returns if the tracker has reached the profile duration
+     *
      * @return True if tracking is complete, false otherwise
      */
-    public boolean isFinished(){
+    public boolean isFinished() {
         return runTime.seconds() > profile.duration;
     }
 

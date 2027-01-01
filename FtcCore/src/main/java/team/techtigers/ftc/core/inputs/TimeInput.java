@@ -1,4 +1,5 @@
 package team.techtigers.ftc.core.inputs;
+
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import team.techtigers.ftc.core.Hardware;

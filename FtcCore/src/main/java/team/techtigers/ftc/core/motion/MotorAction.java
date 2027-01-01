@@ -14,43 +14,36 @@ public class MotorAction implements IAction {
     private final String key;
 
     /**
-     * Initializes values for servo action (Will default initial position to 0)
-     *
-     * @param targetPosition Target position of the servo
-     * @param duration       Duration that the servo should rotate over in seconds
-     */
-    public MotorAction(double targetPosition, double duration, String key) {
-        this(targetPosition, duration, 0, key);
-    }
-
-    /**
      * Initializes values for servo action
      *
-     * @param targetPosition Target position of the servo
-     * @param duration       Duration that the servo should rotate over in seconds
+     * @param targetPosition  Target position of the servo
+     * @param duration        Duration that the servo should rotate over in seconds
      * @param initialPosition Initial postition of the servo
      */
     public MotorAction(double targetPosition, double duration, double initialPosition, String key) {
         this.targetPosition = targetPosition;
-        this.duration = (INTERVAL * (int) (duration / INTERVAL));
-        if (this.duration == 0) {
-            this.duration = duration;
-        }
         this.initialPosition = initialPosition;
         double actualDistance = targetPosition - this.initialPosition;
-        this.stepSize = actualDistance / (this.duration / INTERVAL);
+        this.duration = (INTERVAL * (int) (duration / INTERVAL));
+        double stepSize = 0;
+        if (this.duration == 0) {
+            this.duration = duration;
+        } else {
+            stepSize = actualDistance / (this.duration / INTERVAL);
+        }
+        this.stepSize = Double.isNaN(stepSize) ? 0 : stepSize;
         this.key = key;
     }
 
     /**
      * Calculates the position of the servo at a given time
      *
-     * @param time Current time in seconds
+     * @param time         Current time in seconds
      * @param outputPowers The hashmap that the action sets powers in
      */
     @Override
     public void update(double time, HashMap<String, Double> outputPowers) {
-        double currentStep = Math.floor(time/ INTERVAL);
+        double currentStep = Math.floor(time / INTERVAL);
 
         double position;
         if (stepSize < 0) {

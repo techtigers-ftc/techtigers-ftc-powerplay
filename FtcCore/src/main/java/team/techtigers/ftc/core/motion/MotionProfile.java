@@ -1,7 +1,7 @@
 package team.techtigers.ftc.core.motion;
 
 /**
- * A motion profile, described using several MotionSegments (specifically 7)
+ * A motion profile, described using several MotionSegments (specifically 5)
  */
 public class MotionProfile {
     private final MotionSegment[] segments;
@@ -9,6 +9,7 @@ public class MotionProfile {
 
     /**
      * Creates the motion profile
+     *
      * @param segments The motion segments for the profile
      * @param duration The duration of the profile
      */
@@ -19,19 +20,17 @@ public class MotionProfile {
 
     /**
      * Get the required MotionState at a given time
+     *
      * @param time The given time
      * @return Return the required MotionState
      */
     public MotionState getMotionState(double time) {
-        double timeSoFar = this.segments[0].getDuration();
-        double lastTimeSoFar = 0;
-        for (int i = 1; i<5; i++) {
-            if (timeSoFar > time) {
-                return this.segments[i-1].getMotionState(time - lastTimeSoFar);
+        for (MotionSegment segment : this.segments) {
+            if (time > segment.getDuration()) {
+                time -= segment.getDuration();
+            } else {
+                return segment.getMotionState(time);
             }
-            timeSoFar += this.segments[i].getDuration();
-            lastTimeSoFar += this.segments[i-1].getDuration();
-
         }
         return new MotionState(0, 0, 0);
     }

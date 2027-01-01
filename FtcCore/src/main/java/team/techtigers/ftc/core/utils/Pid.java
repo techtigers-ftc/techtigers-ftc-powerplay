@@ -8,10 +8,10 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Computes an output based input and PID values
  */
 public class Pid {
-    private ElapsedTime runTime;
-    private double kp;
-    private double ki;
-    private double kd;
+    private final ElapsedTime runTime;
+    private final double kp;
+    private final double ki;
+    private final double kd;
 
     private double lastError;
     private double lastTime;
@@ -28,12 +28,11 @@ public class Pid {
         this.runTime = new ElapsedTime();
 
         this.kp = kp;
-        this.ki = ki;
+        this.ki = ki * 0.000001;
         this.kd = kd;
 
         this.lastError = 0;
-        this.lastTime = 0;
-        this.lastTime = 0;
+        this.lastTime = runTime.milliseconds();
     }
 
     /**
@@ -44,7 +43,6 @@ public class Pid {
 
         this.lastError = 0;
         this.lastTime = runTime.milliseconds();
-        this.lastTime = 0;
     }
 
     /**
@@ -64,7 +62,7 @@ public class Pid {
     /**
      * Calculate the PID output with a given derivative calculation, most likely the velocity
      *
-     * @param error The error reported from an external source
+     * @param error      The error reported from an external source
      * @param deltaError The given derivative calculation, most likely the velocity
      * @return The PID correction
      */

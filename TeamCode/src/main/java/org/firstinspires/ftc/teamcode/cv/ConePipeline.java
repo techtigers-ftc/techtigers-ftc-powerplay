@@ -24,14 +24,14 @@ public class ConePipeline extends BasePipeline {
     private final static Scalar UPPER_BOUND_RIGHT = new Scalar(0, 0, 0);
     private final static Scalar LOWER_BOUND_MIDDLE = new Scalar(0, 0, 0);
     private final static Scalar UPPER_BOUND_MIDDLE = new Scalar(0, 0, 0);
-    Scalar[][] bounds = new Scalar[][] {
-            new Scalar[] {
+    Scalar[][] bounds = new Scalar[][]{
+            new Scalar[]{
                     LOWER_BOUND_LEFT, UPPER_BOUND_LEFT
             },
-            new Scalar[] {
+            new Scalar[]{
                     LOWER_BOUND_RIGHT, UPPER_BOUND_RIGHT
             },
-            new Scalar[] {
+            new Scalar[]{
                     LOWER_BOUND_MIDDLE, UPPER_BOUND_MIDDLE
             }
     };
@@ -47,6 +47,7 @@ public class ConePipeline extends BasePipeline {
 
     /**
      * Initialize the pipeline with a default position
+     *
      * @param defaultPosition The default position to use if no position is detected.
      */
     public ConePipeline(int defaultPosition) {
@@ -55,10 +56,11 @@ public class ConePipeline extends BasePipeline {
 
     /**
      * Determine the position of the cone
+     *
      * @return the position of the cone as an integer
      */
     @Override
-    public int getData() {
+    public double getData() {
         return this.position;
     }
 
@@ -81,11 +83,9 @@ public class ConePipeline extends BasePipeline {
         int maxIndex = maxIndex(percs);
         if (maxIndex == 0) {
             this.position = ConePositions.CONE_LEFT;
-        }
-        else if (maxIndex == 1) {
+        } else if (maxIndex == 1) {
             this.position = ConePositions.CONE_MIDDLE;
-        }
-        else if (maxIndex == 2) {
+        } else if (maxIndex == 2) {
             this.position = ConePositions.CONE_RIGHT;
         }
         return mat;
@@ -93,13 +93,14 @@ public class ConePipeline extends BasePipeline {
 
     /**
      * Returns the index of the max value of an array of elements
+     *
      * @param elements The array of elements to choose from
      * @return The index
      */
     public static int maxIndex(double[] elements) {
         int index = -1;
         double maxSoFar = Double.NEGATIVE_INFINITY;
-        for (int i = 0; i < elements.length; i ++) {
+        for (int i = 0; i < elements.length; i++) {
             if (elements[i] > maxSoFar) {
                 maxSoFar = elements[i];
                 index = i;
@@ -110,9 +111,10 @@ public class ConePipeline extends BasePipeline {
 
     /**
      * Is the pipeline ready
+     *
      * @return if it is ready or not
      */
-    public boolean isReady(){
+    public boolean isReady() {
         return this.isReady;
     }
 }

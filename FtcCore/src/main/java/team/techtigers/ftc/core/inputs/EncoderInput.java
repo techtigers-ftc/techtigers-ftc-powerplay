@@ -19,32 +19,22 @@ public class EncoderInput implements IInput, IUseHardware {
     private DcMotor encoder;
     private final StateKeys name;
     private TaggedLogger logger;
-    private final double cmPerTick;
     private StateKeys velocityKey;
     private StateKeys accelerationKey;
     private final double prevTime;
     private double prevVelocity;
-
+    //multiplying by gain (1.0188)
+    private static final double X_CM_PER_TICK = 0.00134223318 * 1.00682;
+    private final double Y_CM_PER_TICK = 0.00134223318 * 1.0034;
 
     /**
      * Initializes the last position and sets class variables
      *
-     * @param name    Name of the encoder
+     * @param name Name of the encoder
      */
-    public EncoderInput(StateKeys name, double cmPerTick) {
-        if (encoder == null) {
-            throw new IllegalArgumentException("Encoder Is null");
-        }
-        if (name == null) {
-            throw new IllegalArgumentException("Name Is null");
-        }
-        if (cmPerTick <= 0) {
-            throw new IllegalArgumentException("Illegal cmPerTick value");
-        }
-        this.encoder = encoder;
+    public EncoderInput(StateKeys name) {
         this.lastPos = 0;
         this.name = name;
-        this.cmPerTick = cmPerTick;
         this.velocityKey = null;
         this.accelerationKey = null;
         this.prevTime = 0;
@@ -52,26 +42,18 @@ public class EncoderInput implements IInput, IUseHardware {
     }
 
     /**
-     * Initializes encoder with default wheel radius and encoder ticks
-     *
-     */
-    public EncoderInput(StateKeys name) {
-        this(name, 0.0023);
-    }
-
-    /**
-     * Initalizes the encoder value in state
+     * Initializes the encoder value in state
      */
     @Override
     public void init(State state) {
         if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
-        state.setValue(name, encoder.getCurrentPosition() * cmPerTick);
-        if (velocityKey != null){
+        state.setValue(name, encoder.getCurrentPosition() * X_CM_PER_TICK);
+        if (velocityKey != null) {
             state.setValue(velocityKey, 0);
         }
-        if (accelerationKey != null){
+        if (accelerationKey != null) {
             state.setValue(accelerationKey, 0);
         }
     }
@@ -85,19 +67,27 @@ public class EncoderInput implements IInput, IUseHardware {
         if (state == null) {
             throw new IllegalArgumentException("state is null");
         }
-        double position = encoder.getCurrentPosition() * cmPerTick;
+
+        double position;
+
+        if (name == StateKeys.DELTA_RIGHT_DIST || name == StateKeys.DELTA_LEFT_DIST) {
+            position = encoder.getCurrentPosition() * X_CM_PER_TICK;
+        } else {
+            position = encoder.getCurrentPosition() * Y_CM_PER_TICK; //state.getValue(StateKeys.TUNER_PARAM_1));
+        }
+
         double deltaDist = (position - lastPos);
-        state.setValue(name, position);
+        state.setValue(name, deltaDist);
         lastPos = position;
 
-        if (velocityKey != null){
+        if (velocityKey != null) {
             // compute velocity
             double currTime = state.getValue(StateKeys.TIME);
-            double deltaTime =  currTime - this.prevTime;
+            double deltaTime = currTime - this.prevTime;
             double velocity = deltaDist / deltaTime;
             state.setValue(velocityKey, velocity);
 
-            if (accelerationKey != null){
+            if (accelerationKey != null) {
                 // compute acceleration
                 double deltaVelocity = velocity - prevVelocity;
                 double acceleration = deltaVelocity / deltaTime;
@@ -109,41 +99,59 @@ public class EncoderInput implements IInput, IUseHardware {
 
     /**
      * Enables the class to record the velocity of the robot
+     *
      * @param velocityKey the StateKey of the velocity for the encoder
      * @return this so that it is stackable
      */
-    public EncoderInput captureVelocity(StateKeys velocityKey){
+    public EncoderInput captureVelocity(StateKeys velocityKey) {
         this.velocityKey = velocityKey;
         return this;
     }
+
     /**
      * Enables the class to record the acceleration of the robot
+     *
      * @param accelerationKey the StateKey of the acceleration for the encoder
      * @return this so that it is stackable
      */
-    public EncoderInput captureAcceleration(StateKeys accelerationKey){
+    public EncoderInput captureAcceleration(StateKeys accelerationKey) {
         this.accelerationKey = accelerationKey;
         return this;
     }
 
     @Override
     public Hardware[] getRequiredHardware() {
-        return new Hardware[]{Hardware.LEFT_ENCODER, Hardware.RIGHT_ENCODER, Hardware.BACK_ENCODER, Hardware.RIGHT_HORIZONTAL_SLIDE};
+
+        if (name == StateKeys.DELTA_BACK_DIST) {
+            return new Hardware[]{Hardware.BACK_ENCODER};
+        }
+        if (name == StateKeys.DELTA_RIGHT_DIST) {
+            return new Hardware[]{Hardware.RIGHT_ENCODER};
+        }
+        if (name == StateKeys.DELTA_LEFT_DIST) {
+            return new Hardware[]{Hardware.LEFT_ENCODER};
+        }
+        if (name == StateKeys.RIGHT_HORIZONTAL_SLIDE_POS) {
+            return new Hardware[]{Hardware.RIGHT_HORIZONTAL_SLIDE};
+        } else {
+            return new Hardware[]{
+                    Hardware.LEFT_ENCODER, Hardware.RIGHT_ENCODER, Hardware.BACK_ENCODER, Hardware.RIGHT_HORIZONTAL_SLIDE};
+        }
+
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        if (name == StateKeys.DELTA_BACK_DIST){
+        if (name == StateKeys.DELTA_BACK_DIST) {
             encoder = (DcMotor) hardwareManager.getHardware(Hardware.BACK_ENCODER);
         }
-        if (name == StateKeys.DELTA_RIGHT_DIST){
+        if (name == StateKeys.DELTA_RIGHT_DIST) {
             encoder = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_ENCODER);
         }
-        if (name == StateKeys.DELTA_LEFT_DIST){
+        if (name == StateKeys.DELTA_LEFT_DIST) {
             encoder = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_ENCODER);
         }
-
-        if (name == StateKeys.RIGHT_HORIZONTAL_SLIDE_POS){
+        if (name == StateKeys.RIGHT_HORIZONTAL_SLIDE_POS) {
             encoder = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
         }
 

@@ -9,8 +9,9 @@ public abstract class BasePipeline extends OpenCvPipeline {
 
     /**
      * Method to return data after processing an image
+     *
      * @return An integer representing position, image, etc.
      * Constants for these ints MUST be defined in CameraDataConstants
      */
-    public abstract int getData();
+    public abstract double getData();
 }

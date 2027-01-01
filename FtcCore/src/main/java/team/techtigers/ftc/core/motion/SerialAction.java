@@ -12,20 +12,18 @@ public class SerialAction implements IAction {
 
     /**
      * Creates the Serial Action
+     *
      * @param actions The actions to be run
      */
     public SerialAction(IAction[] actions) {
         this.actions = actions;
-        duration = 0;
-        for (IAction action : this.actions) {
-            this.duration = duration + action.getDuration();
-        }
+        calculateDuration();
     }
 
     /**
      * Updates the servo positions
      *
-     * @param time Current time
+     * @param time         Current time
      * @param outputPowers Hashmap of servo powers
      */
     @Override
@@ -34,16 +32,21 @@ public class SerialAction implements IAction {
         for (IAction action : this.actions) {
             if (pointer < action.getDuration()) {
                 action.update(pointer, outputPowers);
+                calculateDuration();
                 return;
             }
             pointer = pointer - action.getDuration();
         }
+
     }
 
-    /**
-     * Gets the duration the serial action will run for
-     * @return Duration
-     */
+    private void calculateDuration() {
+        duration = 0;
+        for (IAction action : this.actions) {
+            duration += action.getDuration();
+        }
+    }
+
     @Override
     public double getDuration() {
         return duration;
@@ -51,7 +54,7 @@ public class SerialAction implements IAction {
 
     @Override
     public void setFinalPosition(HashMap<String, Double> outputPowers) {
-        for (IAction action: actions) {
+        for (IAction action : actions) {
             action.setFinalPosition(outputPowers);
         }
     }

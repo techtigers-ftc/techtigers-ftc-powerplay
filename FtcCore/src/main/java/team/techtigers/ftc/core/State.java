@@ -1,21 +1,34 @@
 package team.techtigers.ftc.core;
 
 import java.util.HashMap;
-import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
  * A class that stores inputs, which are accessible from any area of the code
  */
 public class State {
     private final HashMap<StateKeys, Double> state;
+    private static State instance;
 
     /**
      * Initializes an empty state that can hold double values
      */
-    public State() {
+    private State() {
         // Initializes the Hashmap for where all inputs are stored
         state = new HashMap<>();
+    }
+
+    public static State initialize() {
+        instance = new State();
+        return instance;
+    }
+
+    public static State getInstance() {
+        if (instance == null) {
+            throw new IllegalArgumentException("No instance of State created");
+        }
+        return instance;
     }
 
     /**

@@ -1,0 +1,94 @@
+package org.firstinspires.ftc.teamcode.opmodes;
+
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.inputs.DriverGamepadInput;
+import org.firstinspires.ftc.teamcode.inputs.ManipulatorGamepadInput;
+import org.firstinspires.ftc.teamcode.outputinstructions.ArmInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.DriveInstructions;
+import org.firstinspires.ftc.teamcode.outputinstructions.IntakeInstructions;
+import org.firstinspires.ftc.teamcode.outputs.ArmOutput;
+import org.firstinspires.ftc.teamcode.outputs.IntakeOutput;
+import org.firstinspires.ftc.teamcode.outputs.MecanumDriverOutput;
+import org.firstinspires.ftc.teamcode.outputs.SlidesManipulatorOutput;
+import org.firstinspires.ftc.teamcode.subprocesses.ArmSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.DriverSubprocessor;
+import org.firstinspires.ftc.teamcode.subprocesses.IntakeSubprocessor;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
+import team.techtigers.ftc.core.IHardwareManager;
+import team.techtigers.ftc.core.StateKeys;
+import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
+import team.techtigers.ftc.core.inputs.CombinedLocalizer;
+import team.techtigers.ftc.core.inputs.DeadwheelLocalizer;
+import team.techtigers.ftc.core.inputs.EncoderInput;
+import team.techtigers.ftc.core.inputs.IInput;
+import team.techtigers.ftc.core.inputs.InputSet;
+import team.techtigers.ftc.core.inputs.TimeInput;
+import team.techtigers.ftc.core.opmodes.BaseOpMode;
+import team.techtigers.ftc.core.outputs.IOutput;
+import team.techtigers.ftc.core.processors.ISubsystem;
+import team.techtigers.ftc.core.processors.Subsystem;
+import team.techtigers.ftc.core.processors.SubsystemSet;
+
+/**
+ * Test Opmode with default inputs and subprocessors for the entire robot
+ */
+@TeleOp(name = "ResetHorizontalEncoders", group = "Test")
+public class ResetHorizontalEncodersOpmode extends BaseOpMode {
+    @Override
+    protected IHardwareManager createHardwareManager() {
+         IHardwareManager hw = HardwareManager.initialize(hardwareMap, telemetry, gamepad1, gamepad2);
+         return hw;
+    }
+
+    @Override
+    protected IInput configInputs() {
+        return new InputSet(new IInput[]{
+                new TimeInput(),
+                new DriverGamepadInput(),
+                new ManipulatorGamepadInput("blue"),
+//                new ImuInput(),
+                new EncoderInput(StateKeys.DELTA_BACK_DIST),
+                new EncoderInput(StateKeys.DELTA_RIGHT_DIST),
+                new EncoderInput(StateKeys.DELTA_LEFT_DIST),
+                new DeadwheelLocalizer(28.409, 7.3, 0, 0, 0),
+                new CombinedLocalizer(0, 0, 0),
+        });
+    }
+
+    @Override
+    protected ISubsystem configSubsystems() {
+        return new SubsystemSet(new ISubsystem[]{
+                new Subsystem<ArmInstructions>(new ArmSubprocessor(), new IOutput[]{
+                        new ArmOutput(),
+                        new SlidesManipulatorOutput("vertical")
+                }),
+                new Subsystem<IntakeInstructions>(new IntakeSubprocessor(), new IOutput[]{
+                        new IntakeOutput(),
+                        new SlidesManipulatorOutput("horizontal")
+                }),
+                new Subsystem<DriveInstructions>(new DriverSubprocessor(), new IOutput[]{
+                        new MecanumDriverOutput(),
+                }),
+        });
+    }
+
+    /**
+     * Sets any logs needed in code
+     */
+    @Override
+    protected void setLogs() throws StatePropertyNotFoundException {
+        telemetry.addData("Left Encoder Ticks", HardwareManager.getInstance().getRightFront().getCurrentPosition());
+        telemetry.addData("Right Encoder Ticks", HardwareManager.getInstance().getRightBack().getCurrentPosition());
+        telemetry.addData("Back Encoder Ticks", HardwareManager.getInstance().getLeftBack().getCurrentPosition());
+        telemetry.addData("Robot X: ", state.getValue(StateKeys.ROBOT_X));
+        telemetry.addData("Robot Y", state.getValue(StateKeys.ROBOT_Y));
+        telemetry.addData("Robot Heading: ", state.getValue(StateKeys.ROBOT_HEADING) * 180 / Math.PI);
+    }
+
+    @Override
+    protected boolean resetHorizontals() {
+        return true;
+    }
+}

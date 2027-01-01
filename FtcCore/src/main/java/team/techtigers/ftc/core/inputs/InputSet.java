@@ -67,14 +67,13 @@ public class InputSet implements IInput {
                     requiredHardware.add(hardware);
                 }
             }
-
         }
-        return requiredHardware.toArray(new Hardware[]{});
+        return requiredHardware.toArray(new Hardware[requiredHardware.size()]);
     }
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        for (IUseHardware user : inputs){
+        for (IUseHardware user : inputs) {
             user.setHardware(hardwareManager);
         }
     }

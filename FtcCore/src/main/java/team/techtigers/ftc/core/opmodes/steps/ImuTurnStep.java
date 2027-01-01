@@ -24,11 +24,12 @@ public class ImuTurnStep implements IStep {
 
     /**
      * Initializes all of the values
-     * @param pid pid object
+     *
+     * @param pid         pid object
      * @param targetAngle target angle for the robot
-     * @param tolerance tolerence of the target angle
+     * @param tolerance   tolerence of the target angle
      */
-    public ImuTurnStep(Pid pid, double targetAngle, double tolerance){
+    public ImuTurnStep(Pid pid, double targetAngle, double tolerance) {
         this.pid = pid;
         this.targetAngle = targetAngle;
         this.tolerance = tolerance;
@@ -52,7 +53,7 @@ public class ImuTurnStep implements IStep {
     /**
      * Updates all of the values of the turn
      */
-    public void update(State state){
+    public void update(State state) {
         double actual = 0;
         try {
             actual = state.getValue(StateKeys.IMU_ROBOT_HEADING);
@@ -61,18 +62,18 @@ public class ImuTurnStep implements IStep {
         }
         double error = actual - targetAngle;
 
-        if (isDebouncing){
-            if (debounceTime.seconds() >= 0.3){
+        if (isDebouncing) {
+            if (debounceTime.seconds() >= 0.3) {
                 isDebouncing = false;
                 isFinished = isAtTarget(error);
-            } else{
+            } else {
                 turnPower = 0;
             }
-        } else if( isAtTarget(error)){
+        } else if (isAtTarget(error)) {
             isDebouncing = true;
             debounceTime.reset();
             turnPower = 0;
-        } else{
+        } else {
             this.turnPower = pid.calculateOutput(error);
         }
 
@@ -94,14 +95,14 @@ public class ImuTurnStep implements IStep {
      *
      * @return target power of turn. Range -1 to 1
      */
-    private boolean isAtTarget(double error){
-        if(error > 180){
+    private boolean isAtTarget(double error) {
+        if (error > 180) {
             error = error - 360;
         }
-        if (error < -180){
+        if (error < -180) {
             error = error + 360;
         }
 
-        return  Math.abs(error) <= tolerance;
+        return Math.abs(error) <= tolerance;
     }
 }

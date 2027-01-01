@@ -125,9 +125,14 @@ public enum StateKeys {
     INTAKE_SLIDE_POSITION,
 
     /**
-     * The power given to the spinner servos
+     * The power given to the intake servos
      */
-    INTAKE_SPINNER_POWER,
+    INTAKE_SERVO_POS,
+
+    /**
+     * The power given to the intake claw
+     */
+    INTAKE_CLAW,
 
     /**
      * The power given to the arm slides.
@@ -140,49 +145,41 @@ public enum StateKeys {
     ARM_SLIDE_POSITION_CHANGE,
 
     /**
-     * If the intake should go to the position to transfer the cone to the arm (Fully retracted)
+     * Tells what position the intake should go to
      */
-    INTAKE_GOTO_TRANSFER,
+    INTAKE_GOTO_POS,
+
+    INTAKE_WAIT,
 
     /**
-     * If the intake should go to the position to receive cones (Fully extended)
+     * Tells if the intake should receive a cone
      */
     INTAKE_GOTO_RECEIVE,
 
     /**
-     * If the arm should go to receive position
+     * If the distance sensor sense a cone near. 1 if true, 0 if false
      */
-    ARM_GOTO_POS_RECEIVE,
+    INTAKE_CLAW_DISTANCE,
 
     /**
-     * Drops the element on the bottom right high pole (Config 1)
+     * The quadrant the robot is in based on the position. Will be 0 if not in  a quadrant
      */
-    ARM_GOTO_BOTTOM_RIGHT_HIGH,
+    ROBOT_QUADRANT,
 
     /**
-     * Drops the element on the top left high pole (Config 1)
+     * The targeted x position of the arm
      */
-    ARM_GOTO_TOP_LEFT_HIGH,
+    ARM_POS_X,
 
     /**
-     * Drops the element on the top right medium pole (Config 1)
+     * The targeted y position of the arm
      */
-    ARM_GOTO_TOP_RIGHT_MEDIUM,
-
-     /**
-     * Drops the element on the top right high pole (Config 2)
-     */
-    ARM_GOTO_TOP_RIGHT_HIGH,
-
-     /**
-     * Drops the element on the bottom left high pole (Config 2)
-     */
-    ARM_GOTO_BOTTOM_LEFT_HIGH,
+    ARM_POS_Y,
 
     /**
-     * Drops the element on the top left medium pole (Config 2)
+     * The targeted z (height) position of the arm
      */
-    ARM_GOTO_TOP_LEFT_MEDIUM,
+    ARM_POS_Z,
 
     /**
      * User controlled rotation servo position
@@ -202,17 +199,18 @@ public enum StateKeys {
     /**
      * Makes the claw open
      */
-    ARM_CLAW_OPEN,
+    ARM_CLAW,
 
     /**
-     * Makes the claw close
+     * Controls the rotation servo
      */
-    ARM_CLAW_CLOSE,
+    ARM_ROTATION,
 
     /**
-     * Makes the claw flex
+     * Controls slide position
      */
-    ARM_CLAW_FLEX,
+    ARM_SLIDE_POS,
+
     /**
      * Heading of the robot according to the IMU
      */
@@ -232,4 +230,123 @@ public enum StateKeys {
      * The position of the cone
      */
     CONE_POSITION,
+
+    /**
+     * Whether the right camera is detecting
+     */
+    IS_RIGHT_CAMERA_DETECTING,
+
+    /**
+     * Whether the left camera is detecting
+     */
+    IS_LEFT_CAMERA_DETECTING,
+
+    /**
+     * Robot X according to the left camera
+     */
+    LEFT_CAM_ROBOT_X,
+
+    /**
+     * Robot Y according to the left camera
+     */
+    LEFT_CAM_ROBOT_Y,
+    /**
+     * Robot Heading according to the left camera
+     */
+    LEFT_CAM_ROBOT_HEADING,
+
+    /**
+     * Robot Velocity in the X direction
+     */
+    ROBOT_VELOCITY_X,
+    /**
+     * Robot velocity in the Y direction
+     */
+    ROBOT_VELOCITY_Y,
+
+    /**
+     * Robot X according to the right camera
+     */
+    RIGHT_CAM_ROBOT_X,
+    /**
+     * Robot Y according to the right camera
+     */
+    RIGHT_CAM_ROBOT_Y,
+    /**
+     * Robot heading according to the right camera
+     */
+    RIGHT_CAM_ROBOT_HEADING,
+
+    /**
+     * Robot X according to the deadwheels
+     */
+    DEADWHEEL_ROBOT_X,
+    /**
+     * Robot Y according to the deadwheels
+     */
+    DEADWHEEL_ROBOT_Y,
+    /**
+     * Robot Heading according to the deadwheels
+     */
+    DEADWHEEL_ROBOT_HEADING,
+
+    /**
+     * Left swivel servo angle
+     */
+    LEFT_SWIVEL_ANGLE,
+    /**
+     * Right swivel servo angle
+     */
+    RIGHT_SWIVEL_ANGLE,
+
+    /**
+     * Command to start an IK profile
+     */
+    START_IK_PROFILE,
+
+    /**
+     * Command to start a robot centric IK profile
+     */
+    START_ROBOT_IK_PROFILE,
+
+    /**
+     * Command to start a P2P drive for the robot. Different numbers represent different drives
+     */
+    START_P2P_DRIVE,
+
+    /**
+     * Cancels profiles running in the drive subsystem
+     */
+    DRIVER_CANCEL,
+
+    /**
+     * Cancels profiles running in the arm and intake subsystems
+     */
+    MANIPULATOR_CANCEL,
+
+    /**
+     * Parameters used while tuning values on the robot
+     */
+    TUNER_PARAM_1,
+    TUNER_PARAM_2,
+    TUNER_PARAM_3,
+    TUNER_PARAM_4,
+    TUNER_PARAM_5,
+    TUNER_ACTION,
+    TUNER_STATUS,
+    TUNER_CANCEL,
+    TUNER_AUTO_ADJUST,
+    TEST_HUE,
+    TEST_SATURATION,
+    TEST_VALUE,
+    CONE_STRIP_X_CENTER,
+    CONE_STRIP_Y_CENTER,
+    VERTICAL_SAFE_TOGGLE,
+    HORIZONTAL_SAFE_TOGGLE,
+    DISTANCE_SENSOR,
+    IS_INTAKE_TUCKED,
+    INTAKE_GROUND_POS,
+    IS_ARM_DROPPING,
+    CONES_LEFT,
+    ARE_CONES_INTACT
 }

@@ -14,7 +14,8 @@ public class DeadReckonTurnStep implements IStep {
 
     /**
      * Initialize a DeadReckonDriveStep
-     * @param time The required time
+     *
+     * @param time      The required time
      * @param turnPower The power given to turn the robot
      */
     public DeadReckonTurnStep(double time, double turnPower) {
@@ -31,11 +32,15 @@ public class DeadReckonTurnStep implements IStep {
 
     @Override
     public void update(State state) {
-        state.setValue(StateKeys.TURN_POWER, turnPower);
+        if (currTime.seconds() >= time) {
+            state.setValue(StateKeys.TURN_POWER, 0);
+        } else {
+            state.setValue(StateKeys.TURN_POWER, turnPower);
+        }
     }
 
     @Override
     public boolean isFinished() {
-        return this.currTime.milliseconds() >= this.time;
+        return this.currTime.seconds() >= this.time;
     }
 }

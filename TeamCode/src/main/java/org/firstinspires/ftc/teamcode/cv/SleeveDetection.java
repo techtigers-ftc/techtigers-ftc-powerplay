@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.cv;
+
 import org.opencv.core.Core;
 import org.opencv.core.Mat;
 import org.opencv.core.Point;
@@ -15,7 +16,7 @@ public class SleeveDetection extends BasePipeline {
     private int intConePosition;
 
     @Override
-    public int getData() {
+    public double getData() {
         return intConePosition;
     }
     /*
@@ -34,16 +35,17 @@ public class SleeveDetection extends BasePipeline {
     }
 
     // TOPLEFT anchor point for the bounding box
-    private final static Point SLEEVE_TOPLEFT_ANCHOR_POINT = new Point(135, 30);
+//    100, 250
+    private final static Point SLEEVE_TOPLEFT_ANCHOR_POINT = new Point(70, 150);
 
     // Width and height for the bounding box
-    public static int REGION_WIDTH = 55;
-    public static int REGION_HEIGHT = 55;
+    public static int REGION_WIDTH = 10;
+    public static int REGION_HEIGHT = 30;
 
     // Color definitions
     private final Scalar
-            YELLOW  = new Scalar(255, 255, 0),
-            CYAN    = new Scalar(0, 255, 255),
+            YELLOW = new Scalar(255, 255, 0),
+            CYAN = new Scalar(0, 255, 255),
             MAGENTA = new Scalar(255, 0, 255);
 
     // Anchor point definitions
@@ -98,7 +100,38 @@ public class SleeveDetection extends BasePipeline {
                     2
             );
         }
-
+////        top left
+//        Imgproc.rectangle(
+//                input,
+//                new Point(135, 320-87),
+//                new Point(140, 320-92),
+//                new Scalar(85, 255, 255),
+//                2
+//        );
+////        top right
+//        Imgproc.rectangle(
+//                input,
+//                new Point(135, 320-52),
+//                new Point(140, 320-57),
+//                new Scalar(85, 255, 255),
+//                2
+//        );
+////        bottom right
+//        Imgproc.rectangle(
+//                input,
+//                new Point(75, 320-43),
+//                new Point(80, 320-48),
+//                new Scalar(85, 255, 255),
+//                2
+//        );
+////        bottom left
+//        Imgproc.rectangle(
+//                input,
+//                new Point(75, 320-100),
+//                new Point(80, 320-105),
+//                new Scalar(85, 255, 255),
+//                2
+//        );
         // Release and return input
         areaMat.release();
         return input;

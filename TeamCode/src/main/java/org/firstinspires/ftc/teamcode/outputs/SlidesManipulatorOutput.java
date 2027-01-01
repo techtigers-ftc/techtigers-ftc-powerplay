@@ -11,7 +11,7 @@ import team.techtigers.ftc.core.outputs.IOutput;
 import team.techtigers.ftc.core.exceptions.StatePropertyNotFoundException;
 
 /**
- * Controls the vertical slides on the robot
+ * Controls the slides on the robot
  */
 public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
     private DcMotor leftSlide;
@@ -20,7 +20,6 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     /**
      * Initializes slide motors
-     *
      */
     public SlidesManipulatorOutput(String name) {
         this.name = name;
@@ -28,18 +27,44 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     @Override
     public void update(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
-        leftSlide.setPower(instructions.getSlidePower());
-        rightSlide.setPower(instructions.getSlidePower());
+        if (name.equals("vertical")) {
+            updateVertical(instructions);
+        } else {
+            updateHorizontal(instructions);
+        }
+    }
 
-        leftSlide.setTargetPosition((int) instructions.getSlidePosition());
-        rightSlide.setTargetPosition((int) instructions.getSlidePosition());
+    private void updateVertical(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
+        double slideAverage = (leftSlide.getCurrentPosition() + rightSlide.getCurrentPosition())/2;
+        double slideChange = Math.abs(instructions.getSlidePosition() - slideAverage);
+
+//        if (slideChange < 10 && slideAverage < 500) {
+//            leftSlide.setTargetPosition(leftSlide.getCurrentPosition());
+//            rightSlide.setTargetPosition(rightSlide.getCurrentPosition());
+//        } else {
+            leftSlide.setTargetPosition((int) Math.max(instructions.getSlidePosition(), 0));
+            rightSlide.setTargetPosition((int) Math.max(instructions.getSlidePosition(), 0));
+//        }
+    }
+
+    private void updateHorizontal(ISlidesInstructions instructions) throws StatePropertyNotFoundException {
+        double slideAverage = (leftSlide.getCurrentPosition() + rightSlide.getCurrentPosition())/2;
+        double slideChange = Math.abs(instructions.getSlidePosition() - slideAverage);
+
+        if (slideChange > 10) {
+            leftSlide.setTargetPosition((int) instructions.getSlidePosition());
+            rightSlide.setTargetPosition((int) instructions.getSlidePosition());
+        } else {
+            leftSlide.setTargetPosition(Math.max(leftSlide.getCurrentPosition(), 0));
+            rightSlide.setTargetPosition(Math.max(rightSlide.getCurrentPosition(), 0));
+        }
     }
 
     @Override
     public Hardware[] getRequiredHardware() {
-        if (name == "horizontal") {
+        if (name.equals("horizontal")) {
             return new Hardware[]{Hardware.LEFT_HORIZONTAL_SLIDE, Hardware.RIGHT_HORIZONTAL_SLIDE};
-        } else if (name == "vertical") {
+        } else if (name.equals("vertical")) {
             return new Hardware[]{Hardware.LEFT_VERTICAL_SLIDE, Hardware.RIGHT_VERTICAL_SLIDE};
         }
         return new Hardware[]{
@@ -51,10 +76,10 @@ public class SlidesManipulatorOutput implements IOutput<ISlidesInstructions> {
 
     @Override
     public void setHardware(IHardwareManager hardwareManager) {
-        if (name == "horizontal"){
+        if (name.equals("horizontal")) {
             leftSlide = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_HORIZONTAL_SLIDE);
             rightSlide = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_HORIZONTAL_SLIDE);
-        } else if (name == "vertical"){
+        } else if (name.equals("vertical")) {
             leftSlide = (DcMotor) hardwareManager.getHardware(Hardware.LEFT_VERTICAL_SLIDE);
             rightSlide = (DcMotor) hardwareManager.getHardware(Hardware.RIGHT_VERTICAL_SLIDE);
         }
